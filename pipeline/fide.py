@@ -17,48 +17,74 @@ import datetime as dt
 import gzip
 import io
 import re
+import time
 import urllib.error
 import urllib.request
 import zipfile
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-BASE = "https://ratings.fide.com/download/"
+HOSTS = [
+    "https://ratings.fide.com/download/",
+    "http://ratings.fide.com/download/",
+    "https://ratings1090.fide.com/download/",
+]
+UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+      "(KHTML, like Gecko) Chrome/131.0 Safari/537.36")
 MIN_RATING = 1800
 MONTHS = ["jan", "feb", "mar", "apr", "may", "jun",
           "jul", "aug", "sep", "oct", "nov", "dec"]
 FIELDS = ["fide_id", "name", "fed", "sex", "title", "rating", "byear", "flag"]
 
 
-def candidate_urls(year: int, month: int) -> list[str]:
+class Unreachable(Exception):
+    """The FIDE server could not be contacted at all (timeout, DNS, refused)."""
+
+
+def candidate_files(year: int, month: int) -> list[str]:
     tag = f"{MONTHS[month - 1]}{year % 100:02d}frl"
-    return [
-        f"{BASE}standard_{tag}_xml.zip",
-        f"{BASE}standard_{tag}.zip",
-        f"{BASE}{tag}_xml.zip",
-        f"{BASE}{tag}.zip",
-    ]
+    return [f"standard_{tag}_xml.zip", f"standard_{tag}.zip",
+            f"{tag}_xml.zip", f"{tag}.zip"]
 
 
-def fetch(url: str, timeout: int = 120) -> bytes | None:
-    req = urllib.request.Request(url, headers={"User-Agent": "prodigy-index/1.0"})
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            data = r.read()
-    except urllib.error.HTTPError as e:
-        if e.code in (403, 404):
-            return None
-        raise
-    # FIDE sometimes serves an HTML error page with status 200
-    return data if data[:2] == b"PK" else None
+def fetch(url: str, timeout: int = 45, tries: int = 3) -> bytes | None:
+    """Returns the zip bytes, None if the file does not exist,
+    or raises Unreachable if the server never answers."""
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    last = None
+    for attempt in range(tries):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                data = r.read()
+            # FIDE sometimes serves an HTML error page with status 200
+            return data if data[:2] == b"PK" else None
+        except urllib.error.HTTPError as e:
+            if e.code in (403, 404, 410):
+                return None
+            last = e
+        except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as e:
+            last = e
+        time.sleep(5 * (attempt + 1))
+    raise Unreachable(f"{url}: {last}")
+
+
+_dead_hosts: set[str] = set()
 
 
 def download_month(year: int, month: int) -> bytes | None:
-    for url in candidate_urls(year, month):
-        data = fetch(url)
-        if data:
-            return data
-    return None
+    for host in HOSTS:
+        if host in _dead_hosts:
+            continue
+        try:
+            for name in candidate_files(year, month):
+                data = fetch(host + name)
+                if data:
+                    return data
+            return None            # host answered, file just doesn't exist
+        except Unreachable as e:
+            print(f"  ! {e} - trying next host")
+            _dead_hosts.add(host)
+    raise Unreachable("No FIDE download host could be reached from this machine.")
 
 
 # ---------------------------------------------------------------- parsing
@@ -214,7 +240,16 @@ def sync(data_dir: Path, start=(2001, 1), end: dt.date | None = None,
         key = f"{y:04d}-{m:02d}"
         is_recent = (end.year - y) * 12 + end.month - m <= 2
         if dt.date(y, m, 1) not in have and (key not in known_missing or is_recent):
-            data = download_month(y, m)
+            try:
+                data = download_month(y, m)
+            except Unreachable as e:
+                missing_file.parent.mkdir(parents=True, exist_ok=True)
+                missing_file.write_text("\n".join(sorted(known_missing)) + "\n")
+                log(f"STOPPED at {key}: {e}")
+                if new:
+                    log(f"{new} list(s) were saved before the stop; run again to continue.")
+                    return new
+                raise SystemExit("FIDE could not be reached. See the connection check step.")
             if data:
                 rows = junior_rows(parse_zip(data), y)
                 save_list(list_path(data_dir, y, m), rows)
