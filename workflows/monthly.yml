@@ -1,0 +1,47 @@
+name: Update Prodigy Index
+
+on:
+  schedule:
+    # FIDE publishes the new list on/just before the 1st; try daily on the 1st-5th
+    - cron: "17 6 1-5 * *"
+  workflow_dispatch:
+    inputs:
+      full_rebuild:
+        description: "Recompute every month since 2015"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download new FIDE lists and build
+        run: |
+          python run.py sync
+          if [ "${{ inputs.full_rebuild }}" = "true" ] || [ ! -f site/data/index.json ]; then
+            python run.py build
+          else
+            python run.py update
+          fi
+      - name: Commit data
+        run: |
+          git config user.name "prodigy-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data site
+          git diff --cached --quiet || git commit -m "Update $(date -u +%Y-%m)"
+          git push
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
