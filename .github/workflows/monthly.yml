@@ -21,10 +21,15 @@ jobs:
     environment:
       name: github-pages
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
+      - name: Check connection to FIDE
+        run: |
+          for u in https://ratings.fide.com/download_lists.phtml http://ratings.fide.com/download_lists.phtml https://ratings1090.fide.com/download_lists.phtml; do
+            curl -sS -o /dev/null -w "$u -> %{http_code} in %{time_total}s\n" --max-time 30 -A "Mozilla/5.0" "$u" || echo "$u -> no answer"
+          done
       - name: Download new FIDE lists and build
         run: |
           python run.py sync
