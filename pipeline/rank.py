@@ -1,0 +1,110 @@
+"""Prodigy rank.
+
+A player's prodigy rank is 1 + the number of OTHER players in history whose
+best rating at or before the same age is strictly higher than the player's
+current rating. Ties share a rank.
+
+Implementation: sweep over age. Every historical rating is a point
+(age, rating, player). Processing points in age order while keeping each
+player's running maximum in a Fenwick tree over rating values lets us answer
+"how many players had already reached > R by age A" in O(log n).
+"""
+from __future__ import annotations
+
+import csv
+import datetime as dt
+import re
+import unicodedata
+from dataclasses import dataclass
+from pathlib import Path
+
+MAX_RATING = 3200
+
+
+@dataclass
+class Point:
+    player: str          # unique key (fide id or "x:<name>")
+    age: float
+    rating: int
+
+
+class Fenwick:
+    def __init__(self, n: int):
+        self.n, self.t = n, [0] * (n + 1)
+
+    def add(self, i: int, v: int):
+        i += 1
+        while i <= self.n:
+            self.t[i] += v
+            i += i & -i
+
+    def prefix(self, i: int) -> int:       # sum of [0, i]
+        i += 1
+        s = 0
+        while i > 0:
+            s += self.t[i]
+            i -= i & -i
+        return s
+
+
+def prodigy_ranks(points: list[Point], queries: list[tuple[str, float, int]]) -> dict[str, int]:
+    """queries: (player, age, rating). Returns {player: rank}."""
+    pts = sorted(points, key=lambda p: p.age)
+    qs = sorted(queries, key=lambda q: q[1])
+    bit, best, total = Fenwick(MAX_RATING + 1), {}, 0
+    out, i = {}, 0
+    for player, age, rating in qs:
+        while i < len(pts) and pts[i].age <= age + 1e-9:
+            p = pts[i]
+            old = best.get(p.player)
+            if old is None or p.rating > old:
+                if old is not None:
+                    bit.add(old, -1)
+                else:
+                    total += 1
+                bit.add(min(p.rating, MAX_RATING), 1)
+                best[p.player] = p.rating
+            i += 1
+        above = total - bit.prefix(min(rating, MAX_RATING))
+        own = best.get(player)
+        if own is not None and own > rating:
+            above -= 1            # don't count the player's own earlier peak
+        out[player] = above + 1
+    return out
+
+
+# ---------------------------------------------------------------- birthdays
+
+def norm_name(name: str) -> str:
+    """'Oro, Faustino' and 'Faustino Oro' -> 'faustino oro' (sorted tokens)."""
+    s = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().lower()
+    toks = re.findall(r"[a-z]+", s)
+    return " ".join(sorted(toks))
+
+
+class Birthdays:
+    """data/birthdays.csv: fide_id,name,birthdate(YYYY-MM-DD),source"""
+
+    def __init__(self, path: Path):
+        self.by_id, self.by_name = {}, {}
+        if path.exists():
+            with open(path, encoding="utf-8") as f:
+                for r in csv.DictReader(f):
+                    if not r.get("birthdate"):
+                        continue
+                    d = dt.date.fromisoformat(r["birthdate"].strip())
+                    if r.get("fide_id", "").strip():
+                        self.by_id[int(r["fide_id"])] = d
+                    if r.get("name", "").strip():
+                        self.by_name[(norm_name(r["name"]), d.year)] = d
+
+    def get(self, fide_id, name, byear) -> tuple[dt.date, bool]:
+        d = self.by_id.get(fide_id) or self.by_name.get((norm_name(name), byear))
+        if d and d.year == byear:
+            return d, True
+        # conservative default: 1 January of the birth year (oldest possible)
+        return dt.date(byear, 1, 1), False
+
+
+def age_at(birth: dt.date, on: dt.date) -> float:
+    return (on - birth).days / 365.25
