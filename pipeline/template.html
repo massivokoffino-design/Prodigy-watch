@@ -82,7 +82,13 @@ tr:hover .cmpbtn,.cmpbtn:focus-visible{opacity:1}
 /* compare */
 #compare{display:none;padding-top:18px}
 .picker{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.picker input{min-width:300px;flex:0 1 380px}
+.ac{position:relative;flex:0 1 420px;min-width:300px}
+.ac input{width:100%}
+#acList{position:absolute;z-index:5;left:0;right:0;top:100%;margin:2px 0 0;padding:0;list-style:none;background:var(--paper);border:1px solid var(--ink);max-height:340px;overflow:auto;box-shadow:0 8px 24px rgba(20,26,46,.12)}
+#acList li{display:flex;align-items:center;gap:8px;padding:8px 10px;cursor:pointer;font-size:15px}
+#acList li small{margin-left:auto;color:var(--muted);font-size:13px}
+#acList li[aria-selected=true],#acList li:hover{background:var(--wash)}
+#acList li.none{color:var(--muted);cursor:default}
 .chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ink);padding:4px 6px 4px 10px;font-weight:600;font-size:14px;border-radius:2px}
 .chip button{all:unset;cursor:pointer;color:var(--muted);font-size:18px;line-height:1;padding:0 2px}
 .chip button:hover{color:var(--record)}
@@ -102,7 +108,7 @@ tr:hover .cmpbtn,.cmpbtn:focus-visible{opacity:1}
 footer{margin:48px 0 40px;font-size:13px;color:var(--muted)}
 
 @media (max-width:860px){.hero{grid-template-columns:1fr}.hero aside{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:16px}.notes{grid-template-columns:1fr}.tools{margin-left:0;width:100%}}
-@media (max-width:640px){.hide-sm{display:none}td,th{padding:7px 7px}.mast{grid-template-columns:1fr}.issue{text-align:left}.hero .plot{height:300px}.picker input{min-width:0;flex:1}.tools input{flex:1;min-width:0}.tools select{flex:none}.rec,.cmpbtn{display:none}.ttl{width:auto;margin-right:6px}td.rk,th.rk{width:40px}td.rk{font-size:17px}}
+@media (max-width:640px){.hide-sm{display:none}td,th{padding:7px 7px}.mast{grid-template-columns:1fr}.issue{text-align:left}.hero .plot{height:300px}.ac{min-width:0;flex:1}.tools input{flex:1;min-width:0}.tools select{flex:none}.rec,.cmpbtn{display:none}.ttl{width:auto;margin-right:6px}td.rk,th.rk{width:40px}td.rk{font-size:17px}}
 </style>
 </head>
 <body>
@@ -149,8 +155,10 @@ footer{margin:48px 0 40px;font-size:13px;color:var(--muted)}
 
 <div id="compare">
   <div class="picker">
-    <input id="pq" list="plist" placeholder="Add a player (up to four)" autocomplete="off" aria-label="Add a player">
-    <datalist id="plist"></datalist>
+    <div class="ac">
+      <input id="pq" placeholder="Type a name to add a player (up to four)" autocomplete="off" aria-label="Add a player" role="combobox" aria-expanded="false" aria-controls="acList">
+      <ul id="acList" role="listbox" hidden></ul>
+    </div>
     <span id="chips"></span>
   </div>
   <p id="cmpEmpty" class="hint">Add two or more players to see their ratings side by side at the same age. You can also use Compare next to any name in the lists.</p>
@@ -259,8 +267,9 @@ let players=null, byKey={}, picked=[], chart=null;
 async function loadPlayers(){
   if(players) return;
   try{players=await (await fetch('data/players.json')).json()}catch(e){players=[]}
-  players.forEach(p=>{byKey[p.key]=p; p.by=p.pts.length?Math.round(p.pts[0][2].slice(0,4)-p.pts[0][0]):''});
-  $('#plist').innerHTML=players.map(p=>`<option value="${esc(p.name)} (${p.fed}${p.by?', b. '+p.by:''})">`).join('');
+  const fold=t=>t.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  players.forEach(p=>{byKey[p.key]=p; p.by=p.pts.length?Math.floor(+p.pts[0][2].slice(0,4)+(+p.pts[0][2].slice(5,7)-1)/12-p.pts[0][0]):'';
+    p.best=Math.max(...p.pts.map(x=>x[1])); p.q=fold(p.name+' '+p.fed)});
 }
 function showTab(name){document.querySelector(`nav.sections button[data-list="${name}"]`).click()}
 async function addCompare(key,go){
@@ -275,10 +284,31 @@ async function openCompare(){
   if(h&&!picked.length) h[1].split(',').forEach(k=>byKey[k]&&picked.length<4&&picked.push(k));
   drawCompare();
 }
-$('#pq').addEventListener('change',e=>{
-  const v=e.target.value; const p=players&&players.find(p=>v.startsWith(p.name+' ('+p.fed));
-  if(p) addCompare(p.key); e.target.value='';
+let acItems=[], acSel=-1;
+function acRender(){
+  const q=$('#pq').value.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+  const list=$('#acList');
+  if(!q||!players){list.hidden=true;$('#pq').setAttribute('aria-expanded','false');return}
+  const words=q.split(/\s+/);
+  acItems=players.filter(p=>!picked.includes(p.key)&&words.every(w=>p.q.includes(w)))
+    .sort((a,b)=>b.best-a.best).slice(0,12);
+  acSel=acItems.length?0:-1;
+  list.innerHTML=acItems.length?acItems.map((p,i)=>`<li role="option" id="ac${i}" aria-selected="${i===acSel}" data-k="${p.key}">${flag(p.fed)}${esc(p.name)}<small>${p.by?'born '+p.by+', ':''}best ${p.best}</small></li>`).join('')
+    :'<li class="none">No junior with that name in the records. Only players rated 2450+ as juniors, or who have appeared on a list, can be compared.</li>';
+  list.hidden=false;$('#pq').setAttribute('aria-expanded','true');
+}
+function acPick(k){ if(!k) return; $('#pq').value=''; $('#acList').hidden=true; addCompare(k); }
+$('#pq').addEventListener('input',async()=>{await loadPlayers();acRender()});
+$('#pq').addEventListener('keydown',e=>{
+  const n=acItems.length; if(!n) return;
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();acSel=(acSel+(e.key==='ArrowDown'?1:n-1))%n;
+    document.querySelectorAll('#acList li').forEach((li,i)=>li.setAttribute('aria-selected',i===acSel));
+    $('#pq').setAttribute('aria-activedescendant','ac'+acSel)}
+  else if(e.key==='Enter'&&acSel>=0){e.preventDefault();acPick(acItems[acSel].key)}
+  else if(e.key==='Escape'){$('#acList').hidden=true}
 });
+$('#acList').addEventListener('mousedown',e=>{const li=e.target.closest('li[data-k]');if(li){e.preventDefault();acPick(li.dataset.k)}});
+$('#pq').addEventListener('blur',()=>setTimeout(()=>$('#acList').hidden=true,100));
 function ratingAt(p,age){let best=null,cur=null;for(const pt of p.pts){if(pt[0]<=age+1e-9){cur=pt;if(!best||pt[1]>best[1])best=pt}else break}return {cur,best}}
 function drawCompare(){
   $('#chips').innerHTML=picked.map((k,i)=>`<span class="chip"><i class="key" style="background:${COLORS[i]}"></i>${flag(byKey[k].fed)}${esc(byKey[k].name)}<button onclick="picked.splice(${i},1);drawCompare()" aria-label="Remove ${esc(byKey[k].name)}">×</button></span>`).join(' ');

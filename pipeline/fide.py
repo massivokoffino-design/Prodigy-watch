@@ -32,6 +32,7 @@ HOSTS = [
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0 Safari/537.36")
 MIN_RATING = 1800
+PARSER_VERSION = "2"
 MONTHS = ["jan", "feb", "mar", "apr", "may", "jun",
           "jul", "aug", "sep", "oct", "nov", "dec"]
 FIELDS = ["fide_id", "name", "fed", "sex", "title", "rating", "byear", "flag", "bdate"]
@@ -94,13 +95,13 @@ def _int(s) -> int | None:
     return int(s) if s.isdigit() else None
 
 
-def parse_zip(data: bytes) -> list[dict]:
+def parse_zip(data: bytes, list_year: int | None = None) -> list[dict]:
     with zipfile.ZipFile(io.BytesIO(data)) as z:
         name = max(z.namelist(), key=lambda n: z.getinfo(n).file_size)
         raw = z.read(name)
     if name.lower().endswith(".xml") or raw.lstrip()[:1] == b"<":
         return list(parse_xml(raw))
-    return list(parse_txt(raw.decode("latin-1")))
+    return list(parse_txt(raw.decode("latin-1"), list_year))
 
 
 def parse_xml(raw: bytes):
@@ -123,75 +124,75 @@ def parse_xml(raw: bytes):
         el.clear()
 
 
-_RATING_HDR = re.compile(r"^(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)\d{2}$|^RTG$|^RATING$", re.I)
+_ROW = re.compile(
+    r"^\s*(?P<id>\d{3,})\s+(?P<name>\S.*?)\s{2,}"
+    r"(?:(?P<title>[A-Za-z]{1,3})\s+)?(?P<fed>[A-Z]{3})\s+"
+    r"(?P<rating>\d{3,4})\s+(?P<games>\d{1,3})"
+    r"(?:\s+(?P<birth>\d{4}|\d{1,2}\.\d{1,2}\.\d{2,4}|\.\s*\.))?"
+    r"(?:\s+(?P<flag>[wWiI]{1,2}))?\s*$")
 
 
-def _column_map(header: str) -> dict[str, int]:
-    """Find the start position of each column from the header line."""
-    cols = {}
-    for m in re.finditer(r"\S+(?: (?=Number)\S+)?", header):
-        tok, pos = m.group(0).upper(), m.start()
-        if tok.startswith("ID") and "id" not in cols:
-            cols["id"] = pos
-        elif tok == "NAME":
-            cols["name"] = pos
-        elif tok in ("FED", "COUNTRY"):
-            cols["fed"] = pos
-        elif tok == "SEX":
-            cols["sex"] = pos
-        elif tok in ("TIT", "TITL", "TITLE") and "title" not in cols:
-            cols["title"] = pos
-        elif _RATING_HDR.match(tok) and "rating" not in cols:
-            cols["rating"] = pos
-        elif tok in ("B-DAY", "BORN", "BDAY", "B-YEAR", "BIRTHDAY"):
-            cols["byear"] = pos
-        elif tok == "FLAG":
-            cols["flag"] = pos
-    return cols
+def _birth(raw: str | None, list_year: int):
+    """Returns (byear, exact_date_iso) from '1993', '17.01.72', '17.01.1972'."""
+    if not raw:
+        return None, ""
+    m = re.fullmatch(r"(\d{1,2})\.(\d{1,2})\.(\d{2,4})", raw)
+    if m:
+        d, mo, y = (int(x) for x in m.groups())
+        if y < 100:
+            y = 2000 + y if 2000 + y <= list_year else 1900 + y
+        try:
+            return y, dt.date(y, mo, d).isoformat()
+        except ValueError:
+            return y, ""
+    if re.fullmatch(r"(19|20)\d{2}", raw):
+        return int(raw), ""
+    return None, ""
 
 
-def parse_txt(text: str):
+def parse_txt(text: str, list_year: int | None = None):
+    """Parses every FIDE TXT layout used since 2001 (header names and column
+    positions changed several times, so rows are read by pattern)."""
     lines = text.splitlines()
     if not lines:
         return
-    cols = _column_map(lines[0])
-    order = sorted(cols.items(), key=lambda kv: kv[1])
-    spans = {k: (s, order[i + 1][1] if i + 1 < len(order) else None)
-             for i, (k, s) in enumerate(order)}
-
-    def cut(line, key):
-        if key not in spans:
-            return ""
-        a, b = spans[key]
-        # numbers are right aligned and can start a char or two left of header
-        if key in ("rating", "byear"):
-            a = max(0, a - 2)
-        return line[a:b].strip()
-
+    if list_year is None:
+        m = re.search(r"\b[A-Za-z]{3}(\d{2})\b", lines[0])
+        list_year = 2000 + int(m.group(1)) if m else dt.date.today().year
     for line in lines[1:]:
-        if not line.strip():
+        m = _ROW.match(line)
+        if not m:
             continue
-        flag = cut(line, "flag")
-        sex = cut(line, "sex") or ("F" if "w" in flag.lower() else "M")
-        rating = re.search(r"\d{3,4}", cut(line, "rating"))
-        byear = re.search(r"(19|20)\d{2}", cut(line, "byear"))
+        byear, bdate = _birth(m.group("birth"), list_year)
+        if byear is not None and not (1900 <= byear <= list_year):
+            byear, bdate = None, ""
+        flag = (m.group("flag") or "").lower()
+        title = m.group("title") or ""
+        if title.lower() in ("w", "i", "wi"):   # a flag mistaken for a title
+            title = ""
         yield {
-            "fide_id": _int(cut(line, "id").split()[0] if cut(line, "id") else ""),
-            "name": cut(line, "name"),
-            "fed": cut(line, "fed")[:3],
-            "sex": "F" if sex.upper().startswith(("F", "W")) else "M",
-            "title": (cut(line, "title").split() or [""])[0],
-            "rating": int(rating.group()) if rating else None,
-            "byear": int(byear.group()) if byear else None,
+            "fide_id": int(m.group("id")),
+            "name": m.group("name").strip(),
+            "fed": m.group("fed"),
+            "sex": "F" if "w" in flag else "M",
+            "title": title,
+            "rating": int(m.group("rating")),
+            "byear": byear,
             "flag": flag,
+            "bdate": bdate,
         }
 
 
 def junior_rows(rows, year: int) -> list[dict]:
+    rows = list(rows)
+    # Lists without any birth column (Jan 2001) keep rows without a birth year;
+    # the year is borrowed from other lists by FIDE id when building.
+    no_birth_list = sum(1 for r in rows if r["byear"]) < len(rows) / 2
+    rows = [r for r in rows if r["byear"] or no_birth_list]
     out = []
     for r in rows:
-        if r["fide_id"] and r["rating"] and r["byear"] \
-                and r["rating"] >= MIN_RATING and r["byear"] >= year - 18:
+        if r["fide_id"] and r["rating"] and r["rating"] >= MIN_RATING \
+                and (not r["byear"] or r["byear"] >= year - 18):
             out.append(r)
     return out
 
@@ -216,7 +217,7 @@ def load_list(path: Path) -> list[dict]:
     for r in rows:
         r["fide_id"] = int(r["fide_id"])
         r["rating"] = int(r["rating"])
-        r["byear"] = int(r["byear"])
+        r["byear"] = int(r["byear"] or 0)
         r["bdate"] = r.get("bdate") or ""
     return rows
 
@@ -234,6 +235,10 @@ def sync(data_dir: Path, start=(2001, 1), end: dt.date | None = None,
     """Download every month not stored yet. Returns number of new lists."""
     end = end or dt.date.today()
     have = set(stored_months(data_dir))
+    version_file = data_dir / "lists" / "_parser_version.txt"
+    old = not version_file.exists() or version_file.read_text().strip() < PARSER_VERSION
+    if old:   # TXT-era lists (2001 - mid 2012) were read by an older parser
+        have = {d for d in have if not (dt.date(2001, 1, 1) <= d < dt.date(2012, 8, 1))}
     missing_file = data_dir / "lists" / "_missing.txt"
     known_missing = set(missing_file.read_text().split()) if missing_file.exists() else set()
     y, m, new = start[0], start[1], 0
@@ -252,7 +257,7 @@ def sync(data_dir: Path, start=(2001, 1), end: dt.date | None = None,
                     return new
                 raise SystemExit("FIDE could not be reached. See the connection check step.")
             if data:
-                rows = junior_rows(parse_zip(data), y)
+                rows = junior_rows(parse_zip(data, y), y)
                 save_list(list_path(data_dir, y, m), rows)
                 log(f"{key}: {len(rows)} junior rows")
                 new += 1
@@ -263,4 +268,5 @@ def sync(data_dir: Path, start=(2001, 1), end: dt.date | None = None,
             y, m = y + 1, 1
     missing_file.parent.mkdir(parents=True, exist_ok=True)
     missing_file.write_text("\n".join(sorted(known_missing)) + "\n")
+    version_file.write_text(PARSER_VERSION + "\n")
     return new

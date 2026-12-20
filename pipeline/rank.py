@@ -47,9 +47,10 @@ class Fenwick:
         return s
 
 
-def prodigy_ranks(points: list[Point], queries: list[tuple[str, float, int]]) -> dict[str, int]:
+def prodigy_ranks(points: list[Point], queries: list[tuple[str, float, int]],
+                  presorted: bool = False) -> dict[str, int]:
     """queries: (player, age, rating). Returns {player: rank}."""
-    pts = sorted(points, key=lambda p: p.age)
+    pts = points if presorted else sorted(points, key=lambda p: p.age)
     qs = sorted(queries, key=lambda q: q[1])
     bit, best, total = Fenwick(MAX_RATING + 1), {}, 0
     out, i = {}, 0

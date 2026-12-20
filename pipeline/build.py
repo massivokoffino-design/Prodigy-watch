@@ -7,11 +7,14 @@ import json
 from pathlib import Path
 
 from . import fide
-from .rank import Birthdays, Point, age_at, prodigy_ranks
+from .rank import Birthdays, Point, age_at, norm_name, prodigy_ranks
 
 OPEN_SIZE, GIRLS_SIZE = 100, 50
 JUNIOR_AGE = 18.0
 INCLUDE_INACTIVE = False
+MIN_AGE = 4.0
+MODERN_FROM = dt.date(2001, 1, 1)
+MARGIN = 150
 
 
 def display_name(name: str) -> str:
@@ -33,27 +36,39 @@ class Database:
         self.months = fide.stored_months(data_dir)
         self.lists: dict[dt.date, list[dict]] = {}
         loaded = {d: fide.load_list(fide.list_path(data_dir, d.year, d.month)) for d in self.months}
-        # exact birthdays found in any list (OlimpBase has many) apply to every list
+        # exact birthdays found in any list (OlimpBase, FIDE 2002-05) apply to every list
         exact = {r["fide_id"]: dt.date.fromisoformat(r["bdate"])
                  for rows in loaded.values() for r in rows if r["bdate"]}
+        # lists without a birth column (Jan 2001) borrow the year from other lists
+        byear_of = {r["fide_id"]: r["byear"] for rows in loaded.values() for r in rows if r["byear"]}
         # (list_date, player_key, age, rating, sex)
         self.history: list[tuple[dt.date, str, float, int, str]] = []
         self.meta: dict[str, dict] = {}
+        self.ident: dict[str, tuple] = {}
+        self._rank_cache: dict = {}
         for d in self.months:
-            rows = loaded[d]
-            for r in rows:
+            rows = []
+            for r in loaded[d]:
+                if not r["byear"]:
+                    r["byear"] = byear_of.get(r["fide_id"], 0)
+                    if not r["byear"] or r["byear"] < d.year - 18:
+                        continue
                 birth, known = self.bdays.get(r["fide_id"], r["name"], r["byear"])
                 if not known and r["fide_id"] in exact and exact[r["fide_id"]].year == r["byear"]:
                     birth, known = exact[r["fide_id"]], True
                 r["age"] = age_at(birth, d)
                 r["bday_known"] = known
+                rows.append(r)
                 if r["age"] < JUNIOR_AGE:
                     self.history.append((d, str(r["fide_id"]), r["age"], r["rating"], r["sex"]))
+                    self.ident[str(r["fide_id"])] = (norm_name(r["name"]), r["byear"], d)
                     self.meta[str(r["fide_id"])] = {
                         "id": r["fide_id"], "name": display_name(r["name"]), "fed": r["fed"],
                         "sex": r["sex"], "title": r["title"], "bk": r["bday_known"]}
             self.lists[d] = rows
         self._load_extra()
+        self._merge_identities()
+        self._drop_implausible()
 
     def _load_extra(self):
         """data/history_extra.csv: older records (e.g. pre-2001 lists).
@@ -72,10 +87,63 @@ class Database:
                     key = r["fide_id"].strip() or "x:" + r["name"].strip()
                     sex = "F" if r.get("sex", "").upper().startswith("F") else "M"
                     self.history.append((on, key, age, int(r["rating"]), sex))
+                    prev = self.ident.get(key)
+                    if not prev or prev[2] < on:
+                        self.ident[key] = (norm_name(r["name"]), birth.year, on)
                     self.meta.setdefault(key, {
                         "id": int(r["fide_id"]) if r["fide_id"].strip().isdigit() else None,
                         "name": display_name(r["name"]), "fed": r.get("fed", ""),
                         "sex": sex, "title": r.get("title", ""), "bk": True})
+
+    def _merge_identities(self):
+        """One player can carry several keys: FIDE renumbered its ids around
+        2000 and lists before 1990 have no ids at all. Keys with the same name
+        and birth year are merged into the key seen on the most recent list."""
+        groups: dict[tuple, list[str]] = {}
+        for k, (nm, by, last) in self.ident.items():
+            groups.setdefault((nm, by), []).append(k)
+        canon = {}
+        for keys in groups.values():
+            if len(keys) > 1:
+                main = max(keys, key=lambda k: self.ident[k][2])
+                for k in keys:
+                    canon[k] = main
+        if not canon:
+            return
+        self.history = [(ld, canon.get(k, k), a, rt, sx) for (ld, k, a, rt, sx) in self.history]
+        for k, main in canon.items():
+            if k != main:
+                self.meta.pop(k, None)
+        self.merged = len(canon)
+
+    def _drop_implausible(self):
+        """Source data has wrong birth years (adults shown as 5-year-olds,
+        a father linked to his son's birthday). Such players would create
+        fake age records, so they are removed:
+          1. anyone ever listed younger than MIN_AGE;
+          2. pre-2001 players rated more than MARGIN above the best modern
+             (2001+) rating at the same age."""
+        bad = {k for (_, k, a, _, _) in self.history if a < MIN_AGE}
+        modern = sorted((a, rt) for (ld, k, a, rt, _) in self.history
+                        if ld >= MODERN_FROM and k not in bad)
+        ages, best, m = [], [], 0
+        for a, rt in modern:
+            m = max(m, rt)
+            ages.append(a)
+            best.append(m)
+        import bisect
+
+        def ceiling(a):
+            i = bisect.bisect_right(ages, a + 0.5) - 1
+            return (best[i] if i >= 0 else 1800) + MARGIN
+
+        for (ld, k, a, rt, _) in self.history:
+            if ld < MODERN_FROM and rt > ceiling(a):
+                bad.add(k)
+        self.dropped = sorted(bad)
+        self.history = [h for h in self.history if h[1] not in bad]
+        for d, rows in self.lists.items():
+            self.lists[d] = [r for r in rows if str(r["fide_id"]) not in bad]
 
     def nearest(self, target: dt.date) -> dt.date | None:
         c = [d for d in self.months if d <= target]
@@ -87,17 +155,43 @@ class Database:
                 and (INCLUDE_INACTIVE or "i" not in r["flag"].lower())]
 
     def ranks(self, d: dt.date, girls: bool) -> dict[str, int]:
-        pts = [Point(k, a, rt) for (ld, k, a, rt, sx) in self.history
-               if ld <= d and (not girls or sx == "F")]
-        qs = [(str(r["fide_id"]), r["age"], r["rating"]) for r in self.eligible(d)
-              if not girls or r["sex"] == "F"]
-        return prodigy_ranks(pts, qs)
+        key = (d, girls)
+        if key not in self._rank_cache:
+            if not hasattr(self, "_peaks"):
+                self._peaks = personal_bests(self.history)
+            pts = [Point(k, a, rt) for (a, rt, k, ld, sx) in self._peaks
+                   if ld <= d and (not girls or sx == "F")]
+            qs = [(str(r["fide_id"]), r["age"], r["rating"]) for r in self.eligible(d)
+                  if not girls or r["sex"] == "F"]
+            self._rank_cache[key] = prodigy_ranks(pts, qs, presorted=True)
+        return self._rank_cache[key]
+
+
+def personal_bests(history) -> list[tuple]:
+    """Only points where a player beats their own earlier best matter for
+    'best rating by age A', and a player's points come in date order, so this
+    reduction is valid for every date cutoff. Returned sorted by age."""
+    by_player: dict[str, list] = {}
+    for (ld, k, a, rt, sx) in history:
+        by_player.setdefault(k, []).append((a, rt, k, ld, sx))
+    out = []
+    for pts in by_player.values():
+        pts.sort()
+        best = -1
+        for p in pts:
+            if p[1] > best:
+                best = p[1]
+                out.append(p)
+    out.sort()
+    return out
 
 
 def record_line(db: Database, d: dt.date, girls: bool) -> list:
     """Progression of the all-time best rating by age: [[age, rating, name], ...]."""
-    pts = sorted((a, rt, k) for (ld, k, a, rt, sx) in db.history
-                 if ld <= d and (not girls or sx == "F"))
+    if not hasattr(db, "_peaks"):
+        db._peaks = personal_bests(db.history)
+    pts = [(a, rt, k) for (a, rt, k, ld, sx) in db._peaks
+           if ld <= d and (not girls or sx == "F")]
     out, best = [], 0
     for a, rt, k in pts:
         if rt > best:
