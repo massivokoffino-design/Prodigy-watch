@@ -33,36 +33,61 @@ jobs:
       CF_PROJECT: ${{ vars.CLOUDFLARE_PROJECT || 'prodigy-index' }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 50
+      # The finished site from the last build. When a push only changes how the page
+      # looks or what it says, it is re-rendered from these tables in about a minute.
+      - name: Restore the last built site
+        id: cache
+        uses: actions/cache/restore@v4
+        with:
+          path: site
+          key: site-${{ github.run_id }}
+          restore-keys: site-
+      - name: Only the look of the page changed?
+        id: look
+        run: |
+          if [ "${{ github.event_name }}" = "push" ] && [ -f site/data/index.json ] && [ -f site/cc/data/index.json ] \
+             && git cat-file -e "${{ github.event.before }}" 2>/dev/null; then
+            changed=$(git diff --name-only "${{ github.event.before }}" "${{ github.sha }}")
+            echo "$changed"
+            if [ -n "$changed" ] && ! echo "$changed" | grep -qvE '^(pipeline/(template\.html|site\.py|og\.py|fonts/.*|assets/.*)|\.github/.*|tools/.*|tests/.*|README.*)$'; then
+              echo "only=true" >> "$GITHUB_OUTPUT"; echo "Layout/text change only: re-rendering without recomputing"
+            fi
+          fi
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Install pyarrow (reads the FIDE archive mirror)
         run: pip install pyarrow numpy pillow
       - name: Check connection to FIDE
+        if: steps.look.outputs.only != 'true'
         run: |
           for u in https://ratings.fide.com/download_lists.phtml http://ratings.fide.com/download_lists.phtml https://ratings1090.fide.com/download_lists.phtml https://olimpbase.org/Elo/summary.html; do
             curl -sS -o /dev/null -w "$u -> %{http_code} in %{time_total}s\n" --max-time 30 -A "Mozilla/5.0" "$u" || echo "$u -> no answer"
           done
       - name: Import historical lists 1971-2000 (first time only)
         id: hist
+        if: steps.look.outputs.only != 'true'
         run: |
           if [ ! -f data/lists/1989-01.csv.gz ]; then
             python -u run.py history && echo "new=true" >> "$GITHUB_OUTPUT"
           fi
       - name: Download new FIDE lists
         id: sync
+        if: steps.look.outputs.only != 'true'
         run: |
           python -u run.py sync | tee /tmp/sync.log
           if grep -qE ": [1-9][0-9]* new list" /tmp/sync.log; then echo "new=true" >> "$GITHUB_OUTPUT"; fi
       - name: Decide whether to rebuild
         id: go
         run: |
-          if [ "${{ github.event_name }}" != "schedule" ] || [ "${{ steps.sync.outputs.new }}" = "true" ] \
+          if [ "${{ steps.look.outputs.only }}" = "true" ] || [ "${{ github.event_name }}" != "schedule" ] || [ "${{ steps.sync.outputs.new }}" = "true" ] \
              || [ "${{ steps.hist.outputs.new }}" = "true" ] || [ "$(date -u +%d)" -le 05 -a "$(date -u +%H)" = "06" ]; then
             echo "build=true" >> "$GITHUB_OUTPUT"
           fi
       - name: Refresh birthdays from Wikidata
-        if: steps.go.outputs.build == 'true'
+        if: steps.look.outputs.only != 'true' && (steps.go.outputs.build == 'true')
         continue-on-error: true
         run: python -u run.py birthdays
       - name: Build
@@ -74,7 +99,13 @@ jobs:
           # links in share previews point to the main address of the site
           if [ -n "$CUSTOM_SITE_URL" ]; then export SITE_URL="$CUSTOM_SITE_URL";
           elif [ "$HAS_CF" = "true" ]; then export SITE_URL="https://$CF_PROJECT.pages.dev/"; fi
-          python -u run.py build
+          if [ "${{ steps.look.outputs.only }}" = "true" ]; then python -u run.py render; else python -u run.py build; fi
+      - name: Save the built site for next time
+        if: steps.go.outputs.build == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: site
+          key: site-${{ github.run_id }}
       - name: Commit data
         run: |
           git config user.name "prodigy-bot"

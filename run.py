@@ -2,6 +2,7 @@
 
   python run.py sync      download every FIDE list not stored yet (first run: all since 2001)
   python run.py build     compute tables for every month since 2015 and render the site
+  python run.py render    re-render the pages from the tables already in site/ (layout/text changes)
   python run.py update    sync + build latest month only (what the monthly job runs)
   python run.py history   import FIDE lists 1971-2000 from OlimpBase (once)
   python run.py birthdays refresh exact birthdays from Wikidata
@@ -58,6 +59,17 @@ def main(cmd: str):
                 print("site written to", site.render(SITE, kind))
             finally:
                 fide.KIND = "standard"
+
+
+    if cmd == "render":
+        # only the page itself changed (text, layout): reuse the tables built last time
+        print("site written to", site.render(SITE, "chesscom"))
+        print("site written to", site.render(SITE, "same-age"))
+        for kind in ("rapid", "blitz"):
+            if (SITE / kind / "data" / "index.json").exists():
+                print("site written to", site.render(SITE, kind))
+            else:
+                print("no", kind, "tables yet:", site.render_placeholder(SITE, kind))
 
 
 if __name__ == "__main__":

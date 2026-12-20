@@ -44,6 +44,8 @@ a{color:inherit}
 .method[hidden]{display:none}
 .method{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;margin-top:12px;font-size:14px}
 .method span{color:var(--muted)}
+.method .lbl{font-size:13px;cursor:default}
+.method a{text-decoration:none}
 .method a{color:var(--muted);text-decoration:none;border-bottom:2px solid transparent;padding-bottom:2px}
 .method a:hover{color:var(--ink)}
 .method a[aria-current]{color:var(--ink);font-weight:700;border-bottom-color:var(--ink)}
@@ -195,7 +197,7 @@ footer a{color:var(--muted)}
   <a href="__TC_BLITZ__" __CUR_BLITZ__>Blitz</a>
 </nav>
 <nav class="method" aria-label="Record line" __METHOD_HIDDEN__>
-  <span>Record line</span>
+  <span class="lbl">Show the record line as:</span>
   <a href="__LINK_SAME__" __CUR_SAME__>Rating held at each age</a>
   <a href="__LINK_CC__" __CUR_CC__>Best rating by each age</a>
 </nav>
