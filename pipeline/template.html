@@ -289,23 +289,23 @@ __TC_NOTE__
 </section>
 
 <section class="diff" id="vs-chesscom">
-  <h2>How this differs from Chess.com's Prodigy Watch</h2>
-  <p>The idea is the same, and so is the way the tables rank players, as far as we can tell from the lists Chess.com published. The numbers usually match within a few places. These are the differences.</p>
+  <h2>How this compares with Chess.com's Prodigy Watch</h2>
+  <p>Prodigy Watch was created by ChessNumbers and published on Chess.com. It is the original, and this site is an attempt to keep the same idea going after it stopped updating. We have tried to rank players the same way, and the numbers usually match within a few places. Where they differ, neither version is necessarily the right one.</p>
   <dl>
-    <div><dt>It keeps updating</dt><dd>Chess.com stopped after the October 2026 list. This site rebuilds itself every month as soon as FIDE publishes a new list, with no one needing to do anything.</dd></div>
-    <div><dt>FIDE's data errors are removed</dt><dd>FIDE's lists contain adults with a wrong birth year, which makes them look like record-breaking children. Some of these showed up in Chess.com's tables, such as a 2417 rating at age 7. We remove them using FIDE's own later corrections, checks for impossible rating histories and a hand-checked list. This is the main reason a rank can differ from Chess.com's by a few places.</dd></div>
-    <div><dt>One player, one entry</dt><dd>Players who appear under several FIDE IDs over the years, such as Judit Polgar, are merged into one person.</dd></div>
-    <div><dt>Exact birthdays where they are known</dt><dd>FIDE publishes only the birth year. For top players we add the exact birthday from Wikidata, so ages are right to the day. When it is unknown we use 1 January, which can make a rank worse but never better.</dd></div>
-    <div><dt>Two ways to draw the record line</dt><dd>“Best rating by each age” follows Chess.com: the line only goes up. “Rating held at each age” shows the highest rating anyone actually held at that exact age, so a record can drop when a player's rating falls. The tables are the same in both views.</dd></div>
-    <div><dt>More to explore</dt><dd>Girls' rankings, a comparison of up to four players at the same age, the youngest players to reach every rating from 2100 to 2700, a page for every player, a list of everyone rated higher at the same age, and soon rapid and blitz rankings from 2012 on.</dd></div>
-    <div><dt>Open and correctable</dt><dd>All code and data are public, and anyone can report a wrong birthday or rating. Fixes appear with the next update.</dd></div>
+    <div><dt>Prodigy Watch may have better data</dt><dd>ChessNumbers may have had exact birthdays, corrections or checks that we don't have. We rely only on public sources: FIDE's lists, older lists from OlimpBase, Wikidata and an archive of past FIDE files. Gaps or mistakes in those sources end up here.</dd></div>
+    <div><dt>Our method is a reconstruction</dt><dd>Chess.com did not publish exactly how Prodigy Watch was calculated. We worked it out by comparing our results with their lists, so some details may still be different from the original.</dd></div>
+    <div><dt>We remove some entries, and might be wrong</dt><dd>FIDE's lists contain adults with a wrong birth year, who look like record-breaking children. We remove entries like these using FIDE's later corrections, checks for impossible rating histories and a hand-checked list. A few of them appeared in Prodigy Watch's tables. Our checks could also remove a real player by mistake.</dd></div>
+    <div><dt>It keeps updating</dt><dd>Prodigy Watch stopped after the October 2026 list. This site rebuilds itself every month when FIDE publishes a new list.</dd></div>
+    <div><dt>Two ways to draw the record line</dt><dd>“Best rating by each age” follows Prodigy Watch: the line only goes up. “Rating held at each age” shows the highest rating anyone actually held at that exact age, so it can drop. The tables are the same in both views.</dd></div>
+    <div><dt>Some extra views</dt><dd>Girls' rankings, comparing players at the same age, the youngest players to reach each rating, player pages, and soon rapid and blitz from 2012 on.</dd></div>
+    <div><dt>Help us get it right</dt><dd>If something looks wrong, especially where we differ from Prodigy Watch, please report it. Fixes appear with the next update.</dd></div>
   </dl>
 </section>
 
 <footer>
   <p>Ratings: <a href="https://ratings.fide.com/download_lists.phtml">FIDE rating lists</a>. Lists 1971 to 2000: <a href="https://www.olimpbase.org/Elo/summary.html">OlimpBase</a>. Lists 2001 to 2012 and backup copies: <a href="https://github.com/ianrastall/fide-db-archive">FIDE database archive</a> by Ian Rastall. Birthdays: <a href="https://www.wikidata.org">Wikidata</a> and FIDE.</p>
   <p>Spotted a wrong birthday, a missing player or an odd rank? <a href="__REPORT_URL__">Report it here</a>. It takes a minute and no account beyond GitHub.</p>
-  <p>Inspired by Chess.com's Prodigy Watch, which stopped updating in October 2026. Not affiliated with FIDE or Chess.com. <span id="gen"></span></p>
+  <p>Inspired by Prodigy Watch by ChessNumbers on Chess.com, which stopped updating in October 2026. Not affiliated with FIDE or Chess.com. <span id="gen"></span></p>
 </footer>
 </div>
 
