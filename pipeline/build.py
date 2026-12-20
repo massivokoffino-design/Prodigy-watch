@@ -12,9 +12,10 @@ from .rank import Birthdays, Point, age_at, norm_name, prodigy_ranks
 OPEN_SIZE, GIRLS_SIZE = 100, 50
 JUNIOR_AGE = 18.0
 INCLUDE_INACTIVE = False
-MIN_AGE = 4.0
+MIN_AGE = 6.0
 MODERN_FROM = dt.date(2001, 1, 1)
 MARGIN = 150
+EARLY_AGE, EARLY_RATING = 10.0, 2000
 
 
 def display_name(name: str) -> str:
@@ -39,21 +40,20 @@ class Database:
         # exact birthdays found in any list (OlimpBase, FIDE 2002-05) apply to every list
         exact = {r["fide_id"]: dt.date.fromisoformat(r["bdate"])
                  for rows in loaded.values() for r in rows if r["bdate"]}
-        # lists without a birth column (Jan 2001) borrow the year from other lists
-        byear_of = {r["fide_id"]: r["byear"] for rows in loaded.values() for r in rows if r["byear"]}
         # (list_date, player_key, age, rating, sex)
         self.history: list[tuple[dt.date, str, float, int, str]] = []
         self.meta: dict[str, dict] = {}
         self.ident: dict[str, tuple] = {}
         self._rank_cache: dict = {}
+        self.curated: set[str] = set()
         for d in self.months:
             rows = []
             for r in loaded[d]:
                 if not r["byear"]:
-                    r["byear"] = byear_of.get(r["fide_id"], 0)
-                    if not r["byear"] or r["byear"] < d.year - 18:
-                        continue
+                    continue        # birth year unknown (e.g. Jan 2001 list)
                 birth, known = self.bdays.get(r["fide_id"], r["name"], r["byear"])
+                if known:
+                    self.curated.add(str(r["fide_id"]))
                 if not known and r["fide_id"] in exact and exact[r["fide_id"]].year == r["byear"]:
                     birth, known = exact[r["fide_id"]], True
                 r["age"] = age_at(birth, d)
@@ -140,10 +140,41 @@ class Database:
         for (ld, k, a, rt, _) in self.history:
             if ld < MODERN_FROM and rt > ceiling(a):
                 bad.add(k)
+        bad |= self._suspicious_prodigies()
         self.dropped = sorted(bad)
         self.history = [h for h in self.history if h[1] not in bad]
         for d, rows in self.lists.items():
             self.lists[d] = [r for r in rows if str(r["fide_id"]) not in bad]
+
+    def _suspicious_prodigies(self) -> set[str]:
+        """Players who look like strong prodigies only because of a wrong birth
+        year. Checked for anyone rated EARLY_RATING+ before EARLY_AGE whose
+        birthday is not in data/birthdays.csv:
+          A. watched for 3+ more years without gaining 100 points (real
+             prodigies keep rising fast), or
+          B. vanished from the junior lists before 16 more than a year before
+             the newest list (FIDE corrected the birth year)."""
+        newest = max(self.months)
+        pts: dict[str, list] = {}
+        for (ld, k, a, rt, _) in self.history:
+            pts.setdefault(k, []).append((a, rt, ld))
+        out = set()
+        for k, p in pts.items():
+            if k in self.curated:
+                continue
+            p.sort()
+            early = [(a, rt) for a, rt, _ in p if a < EARLY_AGE and rt >= EARLY_RATING]
+            if not early:
+                continue
+            a0, r0 = max(early, key=lambda x: x[1])
+            later = [rt for a, rt, _ in p if a >= a0 + 3]
+            if later and max(later) < r0 + 100:
+                out.add(k)
+                continue
+            last_age, last_date = p[-1][0], p[-1][2]
+            if last_age < 14 and (newest - last_date).days > 365:
+                out.add(k)
+        return out
 
     def nearest(self, target: dt.date) -> dt.date | None:
         c = [d for d in self.months if d <= target]

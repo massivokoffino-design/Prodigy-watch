@@ -184,15 +184,10 @@ def parse_txt(text: str, list_year: int | None = None):
 
 
 def junior_rows(rows, year: int) -> list[dict]:
-    rows = list(rows)
-    # Lists without any birth column (Jan 2001) keep rows without a birth year;
-    # the year is borrowed from other lists by FIDE id when building.
-    no_birth_list = sum(1 for r in rows if r["byear"]) < len(rows) / 2
-    rows = [r for r in rows if r["byear"] or no_birth_list]
     out = []
     for r in rows:
-        if r["fide_id"] and r["rating"] and r["rating"] >= MIN_RATING \
-                and (not r["byear"] or r["byear"] >= year - 18):
+        if r["fide_id"] and r["rating"] and r["byear"] \
+                and r["rating"] >= MIN_RATING and r["byear"] >= year - 18:
             out.append(r)
     return out
 
@@ -230,36 +225,57 @@ def stored_months(data_dir: Path) -> list[dt.date]:
     return out
 
 
+ARCHIVE_BEFORE = dt.date(2012, 8, 1)   # older FIDE TXT files: use the mirror
+
+
+def _from_archive(data_dir: Path, y: int, m: int, log) -> bool:
+    try:
+        from . import archive
+        return archive.fetch_month(data_dir, y, m, log=log)
+    except ImportError:
+        log("  ! pyarrow not installed - archive mirror unavailable")
+    except Exception as e:  # noqa: BLE001 - mirror is a best-effort fallback
+        log(f"  ! archive mirror failed for {y}-{m:02d}: {e}")
+    return False
+
+
 def sync(data_dir: Path, start=(2001, 1), end: dt.date | None = None,
          log=print) -> int:
-    """Download every month not stored yet. Returns number of new lists."""
+    """Store every month not stored yet, from FIDE or (for 2001 - Jul 2012,
+    and whenever FIDE does not answer) from the archive mirror.
+    Returns the number of new lists."""
     end = end or dt.date.today()
     have = set(stored_months(data_dir))
     version_file = data_dir / "lists" / "_parser_version.txt"
     old = not version_file.exists() or version_file.read_text().strip() < PARSER_VERSION
     if old:   # TXT-era lists (2001 - mid 2012) were read by an older parser
-        have = {d for d in have if not (dt.date(2001, 1, 1) <= d < dt.date(2012, 8, 1))}
+        have = {d for d in have if not (dt.date(2001, 1, 1) <= d < ARCHIVE_BEFORE)}
     missing_file = data_dir / "lists" / "_missing.txt"
     known_missing = set(missing_file.read_text().split()) if missing_file.exists() else set()
-    y, m, new = start[0], start[1], 0
+    y, m, new, fide_down = start[0], start[1], 0, False
     while (y, m) <= (end.year, end.month):
         key = f"{y:04d}-{m:02d}"
         is_recent = (end.year - y) * 12 + end.month - m <= 2
         if dt.date(y, m, 1) not in have and (key not in known_missing or is_recent):
-            try:
-                data = download_month(y, m)
-            except Unreachable as e:
-                missing_file.parent.mkdir(parents=True, exist_ok=True)
-                missing_file.write_text("\n".join(sorted(known_missing)) + "\n")
-                log(f"STOPPED at {key}: {e}")
-                if new:
-                    log(f"{new} list(s) were saved before the stop; run again to continue.")
-                    return new
-                raise SystemExit("FIDE could not be reached. See the connection check step.")
-            if data:
-                rows = junior_rows(parse_zip(data, y), y)
-                save_list(list_path(data_dir, y, m), rows)
-                log(f"{key}: {len(rows)} junior rows")
+            got = False
+            if dt.date(y, m, 1) < ARCHIVE_BEFORE:
+                got = _from_archive(data_dir, y, m, log)
+            else:
+                data = None
+                if not fide_down:
+                    try:
+                        data = download_month(y, m)
+                    except Unreachable as e:
+                        log(f"  ! FIDE not reachable ({e}); using the archive mirror instead")
+                        fide_down = True
+                if data:
+                    rows = junior_rows(parse_zip(data, y), y)
+                    save_list(list_path(data_dir, y, m), rows)
+                    log(f"{key}: {len(rows)} junior rows")
+                    got = True
+                elif fide_down:
+                    got = _from_archive(data_dir, y, m, log)
+            if got:
                 new += 1
             elif not is_recent:
                 known_missing.add(key)

@@ -32,6 +32,8 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
+      - name: Install pyarrow (reads the FIDE archive mirror)
+        run: pip install pyarrow
       - name: Check connection to FIDE
         run: |
           for u in https://ratings.fide.com/download_lists.phtml http://ratings.fide.com/download_lists.phtml https://ratings1090.fide.com/download_lists.phtml https://olimpbase.org/Elo/summary.html; do
