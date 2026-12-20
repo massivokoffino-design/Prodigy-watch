@@ -19,6 +19,8 @@ from dataclasses import dataclass
 from pathlib import Path
 
 MAX_RATING = 3200
+# Count the player's own higher rating at a younger age (as chess.com does)
+COUNT_OWN_PEAK = True
 
 
 @dataclass
@@ -68,7 +70,7 @@ def prodigy_ranks(points: list[Point], queries: list[tuple[str, float, int]],
             i += 1
         above = total - bit.prefix(min(rating, MAX_RATING))
         own = best.get(player)
-        if own is not None and own > rating:
+        if own is not None and own > rating and not COUNT_OWN_PEAK:
             above -= 1            # don't count the player's own earlier peak
         out[player] = above + 1
     return out

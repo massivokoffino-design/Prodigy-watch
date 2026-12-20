@@ -253,6 +253,7 @@ def sync(data_dir: Path, start=(2001, 1), end: dt.date | None = None,
     missing_file = data_dir / "lists" / "_missing.txt"
     known_missing = set(missing_file.read_text().split()) if missing_file.exists() else set()
     y, m, new, fide_down = start[0], start[1], 0, False
+    latest_full: list = [None]          # every row of the newest list fetched
     while (y, m) <= (end.year, end.month):
         key = f"{y:04d}-{m:02d}"
         is_recent = (end.year - y) * 12 + end.month - m <= 2
@@ -269,12 +270,17 @@ def sync(data_dir: Path, start=(2001, 1), end: dt.date | None = None,
                         log(f"  ! FIDE not reachable ({e}); using the archive mirror instead")
                         fide_down = True
                 if data:
-                    rows = junior_rows(parse_zip(data, y), y)
+                    full = parse_zip(data, y)
+                    rows = junior_rows(full, y)
                     save_list(list_path(data_dir, y, m), rows)
+                    latest_full[0] = full
                     log(f"{key}: {len(rows)} junior rows")
                     got = True
                 elif fide_down:
                     got = _from_archive(data_dir, y, m, log)
+                    if got:
+                        from . import archive
+                        latest_full[0] = archive.last_rows.get(key)
             if got:
                 new += 1
             elif not is_recent:
@@ -285,4 +291,29 @@ def sync(data_dir: Path, start=(2001, 1), end: dt.date | None = None,
     missing_file.parent.mkdir(parents=True, exist_ok=True)
     missing_file.write_text("\n".join(sorted(known_missing)) + "\n")
     version_file.write_text(PARSER_VERSION + "\n")
+    if latest_full[0]:
+        update_byear_fix(data_dir, latest_full[0], log)
     return new
+
+
+def update_byear_fix(data_dir: Path, current_rows: list[dict], log=print) -> None:
+    """FIDE corrects wrong birth years over time. Record the current year for
+    every stored player whose older lists show another one (data/byear_fix.csv)."""
+    current = {r["fide_id"]: r["byear"] for r in current_rows if r["fide_id"] and r["byear"]}
+    fix_path = data_dir / "byear_fix.csv"
+    fixes = {}
+    if fix_path.exists():
+        with open(fix_path, encoding="utf-8") as f:
+            fixes = {int(r["fide_id"]): int(r["byear"]) for r in csv.DictReader(f)}
+    for d in stored_months(data_dir):
+        if d.year < 2001:
+            continue
+        for r in load_list(list_path(data_dir, d.year, d.month)):
+            i = r["fide_id"]
+            if i in current and r["byear"] and r["byear"] != current[i]:
+                fixes[i] = current[i]
+    with open(fix_path, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["fide_id", "byear"])
+        w.writerows(sorted(fixes.items()))
+    log(f"{len(fixes)} birth-year corrections from FIDE recorded")

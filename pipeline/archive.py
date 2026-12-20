@@ -58,6 +58,7 @@ def _lists_in(path: Path) -> dict[str, list[dict]]:
 
 
 _cache: dict[str, dict] = {}
+last_rows: dict[str, list[dict]] = {}   # full rows of months imported, for byear fixes
 
 
 def _period(period: str) -> dict[str, list[dict]]:
@@ -80,6 +81,7 @@ def import_period(data_dir: Path, period: str, only: set[str] | None = None, log
             if only and month not in only:
                 continue
             y, m = map(int, month.split("-"))
+            last_rows[month] = rows
             juniors = fide.junior_rows(rows, y)
             fide.save_list(fide.list_path(data_dir, y, m), juniors)
             stored.append(month)

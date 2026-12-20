@@ -15,7 +15,8 @@ INCLUDE_INACTIVE = False
 MIN_AGE = 6.0
 MODERN_FROM = dt.date(2001, 1, 1)
 MARGIN = 150
-EARLY_AGE, EARLY_RATING = 10.0, 2000
+USE_HEURISTIC = True
+EARLY_AGE, EARLY_RATING = 9.5, 2100
 
 
 def display_name(name: str) -> str:
@@ -36,10 +37,18 @@ class Database:
         self.bdays = Birthdays(data_dir / "birthdays.csv")
         self.months = fide.stored_months(data_dir)
         self.lists: dict[dt.date, list[dict]] = {}
+        # FIDE corrects wrong birth years over time; data/byear_fix.csv holds the
+        # current year for players whose older lists show a different one
+        fix_path = data_dir / "byear_fix.csv"
+        byear_fix = {}
+        if fix_path.exists():
+            with open(fix_path, encoding="utf-8") as f:
+                byear_fix = {int(r["fide_id"]): int(r["byear"]) for r in csv.DictReader(f)}
         loaded = {d: fide.load_list(fide.list_path(data_dir, d.year, d.month)) for d in self.months}
         # exact birthdays found in any list (OlimpBase, FIDE 2002-05) apply to every list
         exact = {r["fide_id"]: dt.date.fromisoformat(r["bdate"])
-                 for rows in loaded.values() for r in rows if r["bdate"]}
+                 for rows in loaded.values() for r in rows
+                 if r["bdate"] and byear_fix.get(r["fide_id"], int(r["bdate"][:4])) == int(r["bdate"][:4])}
         # (list_date, player_key, age, rating, sex)
         self.history: list[tuple[dt.date, str, float, int, str]] = []
         self.meta: dict[str, dict] = {}
@@ -49,6 +58,8 @@ class Database:
         for d in self.months:
             rows = []
             for r in loaded[d]:
+                if r["fide_id"] in byear_fix and r["byear"] != byear_fix[r["fide_id"]]:
+                    r["byear"], r["bdate"] = byear_fix[r["fide_id"]], ""
                 if not r["byear"]:
                     continue        # birth year unknown (e.g. Jan 2001 list)
                 birth, known = self.bdays.get(r["fide_id"], r["name"], r["byear"])
@@ -117,13 +128,16 @@ class Database:
         self.merged = len(canon)
 
     def _drop_implausible(self):
-        """Source data has wrong birth years (adults shown as 5-year-olds,
-        a father linked to his son's birthday). Such players would create
-        fake age records, so they are removed:
+        """Source data has wrong birth years (adults shown as 6-year-olds, a
+        father linked to his son's birthday). Such players would create fake
+        age records, so they are removed, in this order:
           1. anyone ever listed younger than MIN_AGE;
-          2. pre-2001 players rated more than MARGIN above the best modern
+          2. suspicious early prodigies (see _suspicious_prodigies);
+          3. pre-2001 players rated more than MARGIN above the best modern
              (2001+) rating at the same age."""
         bad = {k for (_, k, a, _, _) in self.history if a < MIN_AGE}
+        if USE_HEURISTIC:
+            bad |= self._suspicious_prodigies(bad)
         modern = sorted((a, rt) for (ld, k, a, rt, _) in self.history
                         if ld >= MODERN_FROM and k not in bad)
         ages, best, m = [], [], 0
@@ -138,26 +152,26 @@ class Database:
             return (best[i] if i >= 0 else 1800) + MARGIN
 
         for (ld, k, a, rt, _) in self.history:
-            if ld < MODERN_FROM and rt > ceiling(a):
+            if ld < MODERN_FROM and rt > ceiling(a) and k not in self.curated:
                 bad.add(k)
-        bad |= self._suspicious_prodigies()
         self.dropped = sorted(bad)
         self.history = [h for h in self.history if h[1] not in bad]
         for d, rows in self.lists.items():
             self.lists[d] = [r for r in rows if str(r["fide_id"]) not in bad]
 
-    def _suspicious_prodigies(self) -> set[str]:
-        """Players who look like strong prodigies only because of a wrong birth
-        year. Checked for anyone rated EARLY_RATING+ before EARLY_AGE whose
-        birthday is not in data/birthdays.csv:
-          A. watched for 3+ more years without gaining 100 points (real
-             prodigies keep rising fast), or
-          B. vanished from the junior lists before 16 more than a year before
-             the newest list (FIDE corrected the birth year)."""
+    def _suspicious_prodigies(self, skip=frozenset()) -> set[str]:
+        """Players who look like strong early prodigies only because of a wrong
+        birth year. Checked for anyone rated EARLY_RATING+ before EARLY_AGE
+        whose birthday is not in data/birthdays.csv:
+          A. followed for 3+ more years without gaining 100 points - usually an
+             inactive adult whose rating never moves (real prodigies rise fast);
+          B. seen on at most 3 lists and gone for over a year - a one-off entry
+             that FIDE soon corrected."""
         newest = max(self.months)
         pts: dict[str, list] = {}
         for (ld, k, a, rt, _) in self.history:
-            pts.setdefault(k, []).append((a, rt, ld))
+            if k not in skip:
+                pts.setdefault(k, []).append((a, rt, ld))
         out = set()
         for k, p in pts.items():
             if k in self.curated:
@@ -170,9 +184,7 @@ class Database:
             later = [rt for a, rt, _ in p if a >= a0 + 3]
             if later and max(later) < r0 + 100:
                 out.add(k)
-                continue
-            last_age, last_date = p[-1][0], p[-1][2]
-            if last_age < 14 and (newest - last_date).days > 365:
+            elif len(p) <= 3 and (newest - p[-1][2]).days > 365:
                 out.add(k)
         return out
 
