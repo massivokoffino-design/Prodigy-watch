@@ -91,6 +91,26 @@ def test_end_to_end():
     assert "Kid Wonder" in html and "__LATEST__" not in html
 
 
+def test_olimpbase_parser_and_linking():
+    from pipeline import olimpbase
+    hdr = " pos Player_ID  Name                                  Title Fed  Rtng   +/-  gms   Birthday   Sex  Flag"
+    def line(pos, pid, name, t, fed, r, b, sx):
+        return f"{pos:>4} {pid:<10} {name:<37} {t:<5} {fed:<4} {r:<6} {'':<5} {'':<5} {b:<10} {sx:<4}"
+    old = "<pre>" + "\n".join([hdr, line(55, "", "<a href='x'>Polgar, Judit</a>".replace("<a href='x'>","").replace("</a>",""), "wg", "HUN", 2555, "", "w")]) + "</pre>"
+    new = "<pre>" + "\n".join([hdr, line(1, "700070", "Polgar, Judit", "g", "HUN", 2630, "1976-07-23", "w")]) + "</pre>"
+    rows = olimpbase.parse_page(old)
+    assert rows[0]["rating"] == 2555 and rows[0]["female"] and rows[0]["id"] is None
+    rows2 = olimpbase.parse_page(new)
+    assert rows2[0]["id"] == 700070 and rows2[0]["birth"] == (dt.date(1976, 7, 23), True)
+    tmp = Path(tempfile.mkdtemp()); data = tmp / "data"; cache = tmp / "cache"; cache.mkdir(parents=True); data.mkdir()
+    olimpbase.LIST_DATES[:] = [(1989, 1), (1992, 1)]
+    (cache / "1989-01.html").write_text(old); (cache / "1992-01.html").write_text(new)
+    olimpbase.import_history(data, cache, log=lambda *_: None)
+    r = fide.load_list(fide.list_path(data, 1989, 1))[0]
+    assert r["fide_id"] == 700070 and r["bdate"] == "1976-07-23" and r["sex"] == "F"
+    assert fide.load_list(fide.list_path(data, 1992, 1))[0]["rating"] == 2630  # age 15.4
+
+
 if __name__ == "__main__":
     for k, f in list(globals().items()):
         if k.startswith("test_"):

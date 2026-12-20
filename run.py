@@ -3,17 +3,21 @@
   python run.py sync      download every FIDE list not stored yet (first run: all since 2001)
   python run.py build     compute tables for every month since 2015 and render the site
   python run.py update    sync + build latest month only (what the monthly job runs)
+  python run.py history   import FIDE lists 1971-2000 from OlimpBase (once)
 """
 import sys
 from pathlib import Path
 
-from pipeline import build, fide, site
+from pipeline import build, fide, olimpbase, site
 
 ROOT = Path(__file__).parent
 DATA, SITE = ROOT / "data", ROOT / "site"
 
 
 def main(cmd: str):
+    if cmd == "history":
+        n = olimpbase.import_history(DATA, ROOT / ".cache" / "olimpbase")
+        print(f"{n} historical list(s) stored")
     if cmd in ("sync", "update"):
         n = fide.sync(DATA)
         print(f"{n} new list(s) downloaded")
