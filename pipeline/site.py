@@ -32,11 +32,12 @@ VARIANTS = {
         aside="A dot on the red line is a record. Point at the line to see who set the record.",
         rank_note="A junior's current rating is compared with the best rating every other player had reached "
                   "at or before the same age. This version follows Chess.com's Prodigy Watch as closely as we "
-                  "could reconstruct it: it matches their last published lists within about two places on "
+                  "could reconstruct it: it matches their last published lists within about four places on "
                   "average. The open list shows ranks 1 to 100; the girls list shows ranks 1 to 50.",
-        data_note="FIDE's monthly lists since 2001 as published, plus players from 1971 to 2000 who reached "
-                  "2400, as Chess.com's own database appears to do. Errors in FIDE's birth years are kept, "
-                  "which can make ranks for the youngest players stricter.",
+        data_note="FIDE's monthly lists since 2001, plus players from 1971 to 2000 who reached 2400, as "
+                  "Chess.com's own database appears to do. Entries with impossible birth years in FIDE's data "
+                  "(adults listed as small children) are removed; Chess.com seems to have kept some of them, "
+                  "so their ranks for 8 to 10 year olds were a little stricter.",
     ),
 }
 

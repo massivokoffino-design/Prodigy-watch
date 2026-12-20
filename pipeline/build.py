@@ -525,8 +525,8 @@ METHODS = {
     "same-age": dict(RULE="at_age", PRE2001_MIN_PEAK=0, USE_HEURISTIC=True, MIN_AGE=6.0,
                      MARGIN=150, USE_EXCLUDE=True, WIKI_MIN_RATING=2600),
     # reconstructed chess.com recipe (see tools/simulate*.py)
-    "chesscom": dict(RULE="best_by", PRE2001_MIN_PEAK=2400, USE_HEURISTIC=False, MIN_AGE=6.0,
-                     MARGIN=10**5, USE_EXCLUDE=False, WIKI_MIN_RATING=2600),
+    "chesscom": dict(RULE="best_by", PRE2001_MIN_PEAK=2400, USE_HEURISTIC=True, MIN_AGE=6.0,
+                     MARGIN=10**5, USE_EXCLUDE=True, WIKI_MIN_RATING=2600),
 }
 
 
