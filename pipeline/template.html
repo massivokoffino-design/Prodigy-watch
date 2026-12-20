@@ -525,11 +525,20 @@ async function openPlayer(id){
   const rk=pranks[id]||{}; const stats=[];
   for(const lab of ['open','girls']){
     const L=rk[lab]; if(!L||!L.length) continue;
-    const best=L.reduce((a,b)=>b[1]<a[1]?b:a); const last=L[L.length-1];
+    const pre=lab==='girls'?'Girls list, ':'';
+    const bestR=Math.min(...L.map(x=>x[1]));
+    const atBest=L.filter(x=>x[1]===bestR);
     const nowRow=(cur[lab]||[]).find(r=>String(r.fide_id)===id);
-    stats.push(`<div>${lab==='girls'?'Girls list, ':''}rank now<b class="${nowRow&&nowRow.rank===1?'rec1':''}">${nowRow?nowRow.rank:'not listed'}</b></div>`);
-    stats.push(`<div>${lab==='girls'?'Girls list, ':''}best rank<b class="${best[1]===1?'rec1':''}">${best[1]}</b>${fmtMonth(best[0]+'-01')}</div>`);
-    stats.push(`<div>${lab==='girls'?'Girls list, ':''}months in the top ${lab==='girls'?50:100}<b>${L.length}</b>since ${fmtMonth(L[0][0]+'-01')}</div>`);
+    const holdsNow=nowRow&&nowRow.rank===bestR;
+    const n=atBest.length, mo=n===1?'month':'months';
+    const bestNote=holdsNow
+      ? (n===1?'now, for the first time':`${n} ${mo} at rank ${bestR}, ${fmtMonth(atBest[0][0]+'-01')} to now`)
+      : (n===1?fmtMonth(atBest[0][0]+'-01'):`${n} ${mo} at rank ${bestR}, last in ${fmtMonth(atBest[n-1][0]+'-01')}`);
+    stats.push(`<div>${pre}rank now<b class="${nowRow&&nowRow.rank===1?'rec1':''}">${nowRow?nowRow.rank:'not listed'}</b></div>`);
+    stats.push(`<div>${pre}best rank<b class="${bestR===1?'rec1':''}">${bestR}</b>${bestNote}</div>`);
+    const tier=[3,10,lab==='girls'?50:100].find(t=>L.some(x=>x[1]<=t));
+    const inTier=L.filter(x=>x[1]<=tier);
+    stats.push(`<div>${pre}months in the top ${tier}<b>${inTier.length}</b>first in ${fmtMonth(inTier[0][0]+'-01')}</div>`);
   }
   if(p){const peak=p.pts.reduce((a,b)=>b[1]>a[1]?b:a); stats.push(`<div>best junior rating<b>${peak[1]}</b>at ${peak[0].toFixed(2)}</div>`)}
   $('#pStats').innerHTML=stats.join('')||'<div>No ranks on file yet.</div>';
