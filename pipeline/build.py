@@ -16,6 +16,8 @@ MIN_AGE = 6.0
 MODERN_FROM = dt.date(2001, 1, 1)
 MARGIN = 150
 USE_HEURISTIC = True
+WIKI_MIN_RATING = 2600
+EARLY_AGE2, EARLY_RATING2 = 0, 9999
 EARLY_AGE, EARLY_RATING = 9.5, 2100
 
 
@@ -45,10 +47,39 @@ class Database:
             with open(fix_path, encoding="utf-8") as f:
                 byear_fix = {int(r["fide_id"]): int(r["byear"]) for r in csv.DictReader(f)}
         loaded = {d: fide.load_list(fide.list_path(data_dir, d.year, d.month)) for d in self.months}
-        # exact birthdays found in any list (OlimpBase, FIDE 2002-05) apply to every list
-        exact = {r["fide_id"]: dt.date.fromisoformat(r["bdate"])
-                 for rows in loaded.values() for r in rows
-                 if r["bdate"] and byear_fix.get(r["fide_id"], int(r["bdate"][:4])) == int(r["bdate"][:4])}
+        # Lists before 2001 (OlimpBase) use FIDE's old id numbers, which today can
+        # belong to someone else. They are kept apart: their own exact birthdays,
+        # name-only birthday lookups, no FIDE birth-year fixes, and keys "o<id>".
+        # Players are joined across the two eras by name and birth year.
+        modern_ident: dict[int, tuple[set, set]] = {}
+        for d0, rows0 in loaded.items():
+            if d0 >= MODERN_FROM:
+                for r in rows0:
+                    names, years = modern_ident.setdefault(r["fide_id"], (set(), set()))
+                    names.add(norm_name(r["name"]))
+                    if r["byear"]:
+                        years.add(r["byear"])
+
+        def same_person(r) -> bool:
+            """Does an old-list id still belong to this player in 2001+ lists?"""
+            got = modern_ident.get(r["fide_id"])
+            return bool(got) and (norm_name(r["name"]) in got[0] or r["byear"] in got[1])
+
+        # Wikidata birthdays are used for players who reached WIKI_MIN_RATING:
+        # the strongest players' birthdays are well researched (also by
+        # chess.com), while lower-rated juniors keep the 1 January rule.
+        peak: dict[int, int] = {}
+        for rows0 in loaded.values():
+            for r in rows0:
+                peak[r["fide_id"]] = max(peak.get(r["fide_id"], 0), r["rating"])
+
+        exact = {False: {}, True: {}}
+        for d0, rows0 in loaded.items():
+            modern0 = d0 >= MODERN_FROM
+            for r in rows0:
+                y = int(r["bdate"][:4]) if r["bdate"] else 0
+                if y and (not modern0 or byear_fix.get(r["fide_id"], y) == y):
+                    exact[modern0][r["fide_id"]] = dt.date.fromisoformat(r["bdate"])
         # (list_date, player_key, age, rating, sex)
         self.history: list[tuple[dt.date, str, float, int, str]] = []
         self.meta: dict[str, dict] = {}
@@ -57,23 +88,28 @@ class Database:
         self.curated: set[str] = set()
         for d in self.months:
             rows = []
+            modern = d >= MODERN_FROM
             for r in loaded[d]:
-                if r["fide_id"] in byear_fix and r["byear"] != byear_fix[r["fide_id"]]:
+                if modern and r["fide_id"] in byear_fix and r["byear"] != byear_fix[r["fide_id"]]:
                     r["byear"], r["bdate"] = byear_fix[r["fide_id"]], ""
                 if not r["byear"]:
                     continue        # birth year unknown (e.g. Jan 2001 list)
-                birth, known = self.bdays.get(r["fide_id"], r["name"], r["byear"])
-                if known:
-                    self.curated.add(str(r["fide_id"]))
-                if not known and r["fide_id"] in exact and exact[r["fide_id"]].year == r["byear"]:
-                    birth, known = exact[r["fide_id"]], True
+                shared = modern or same_person(r)
+                key = str(r["fide_id"]) if shared else f"o{r['fide_id']}"
+                birth, known = self.bdays.get(r["fide_id"] if shared else None, r["name"], r["byear"],
+                                              use_wiki=peak.get(r["fide_id"], 0) >= WIKI_MIN_RATING)
+                if known and self.bdays.is_manual(r["fide_id"] if shared else None, r["name"], r["byear"]):
+                    self.curated.add(key)
+                ex = exact[modern].get(r["fide_id"]) or (exact[True].get(r["fide_id"]) if shared else None)
+                if not known and ex and ex.year == r["byear"]:
+                    birth, known = ex, True
                 r["age"] = age_at(birth, d)
                 r["bday_known"] = known
                 rows.append(r)
                 if r["age"] < JUNIOR_AGE:
-                    self.history.append((d, str(r["fide_id"]), r["age"], r["rating"], r["sex"]))
-                    self.ident[str(r["fide_id"])] = (norm_name(r["name"]), r["byear"], d)
-                    self.meta[str(r["fide_id"])] = {
+                    self.history.append((d, key, r["age"], r["rating"], r["sex"]))
+                    self.ident[key] = (norm_name(r["name"]), r["byear"], d)
+                    self.meta[key] = {
                         "id": r["fide_id"], "name": display_name(r["name"]), "fed": r["fed"],
                         "sex": r["sex"], "title": r["title"], "bk": r["bday_known"]}
             self.lists[d] = rows
@@ -122,6 +158,7 @@ class Database:
         if not canon:
             return
         self.history = [(ld, canon.get(k, k), a, rt, sx) for (ld, k, a, rt, sx) in self.history]
+        self.curated |= {canon[k] for k in self.curated if k in canon}
         for k, main in canon.items():
             if k != main:
                 self.meta.pop(k, None)
@@ -136,6 +173,12 @@ class Database:
           3. pre-2001 players rated more than MARGIN above the best modern
              (2001+) rating at the same age."""
         bad = {k for (_, k, a, _, _) in self.history if a < MIN_AGE}
+        # data/exclude.csv: players checked by hand and found to have a wrong
+        # birth year in FIDE's data (fide_id,name,reason)
+        ex = self.data_dir / "exclude.csv"
+        if ex.exists():
+            with open(ex, encoding="utf-8") as f:
+                bad |= {r["fide_id"].strip() for r in csv.DictReader(f) if r.get("fide_id")}
         if USE_HEURISTIC:
             bad |= self._suspicious_prodigies(bad)
         modern = sorted((a, rt) for (ld, k, a, rt, _) in self.history
@@ -177,7 +220,8 @@ class Database:
             if k in self.curated:
                 continue
             p.sort()
-            early = [(a, rt) for a, rt, _ in p if a < EARLY_AGE and rt >= EARLY_RATING]
+            early = [(a, rt) for a, rt, _ in p
+                     if (a < EARLY_AGE and rt >= EARLY_RATING) or (a < EARLY_AGE2 and rt >= EARLY_RATING2)]
             if not early:
                 continue
             a0, r0 = max(early, key=lambda x: x[1])

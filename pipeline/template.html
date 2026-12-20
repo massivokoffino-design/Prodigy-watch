@@ -29,6 +29,9 @@ a{color:inherit}
 /* the record line */
 .hero{margin:34px 0 8px;display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:32px}
 .hero .plot{position:relative;height:390px}
+.rectip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;line-height:1.35;padding:7px 10px;white-space:nowrap;transform:translate(-50%,calc(-100% - 12px))}
+.rectip b{font-weight:700}
+.rectip span{color:#c9cede}
 .hero aside{border-left:1px solid var(--rule);padding-left:24px;font-size:14px;color:var(--muted)}
 .hero aside h2{color:var(--ink);font-size:17px;font-weight:700;margin:0 0 8px;letter-spacing:-.01em}
 .hero aside p{margin:0 0 14px}
@@ -119,7 +122,10 @@ tr.above:hover td{background:var(--wash)}
 .notes p{margin:0;font-size:15px;color:var(--muted);max-width:44ch}
 footer{margin:48px 0 40px;font-size:13px;color:var(--muted)}
 
-@media (max-width:860px){.hero{grid-template-columns:1fr}.hero aside{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:16px}.notes{grid-template-columns:1fr}.tools{margin-left:0;width:100%}}
+@media (max-width:860px){.hero{grid-template-columns:1fr}.rectip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;line-height:1.35;padding:7px 10px;white-space:nowrap;transform:translate(-50%,calc(-100% - 12px))}
+.rectip b{font-weight:700}
+.rectip span{color:#c9cede}
+.hero aside{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:16px}.notes{grid-template-columns:1fr}.tools{margin-left:0;width:100%}}
 @media (max-width:640px){tr.above td{padding-left:14px}.hide-sm{display:none}td,th{padding:7px 7px}.mast{grid-template-columns:1fr}.issue{text-align:left}.hero .plot{height:300px}.ac{min-width:0;flex:1}.tools input{flex:1;min-width:0}.tools select{flex:none}.rec,.cmpbtn{display:none}.ttl{width:auto;margin-right:6px}td.rk,th.rk{width:40px}td.rk{font-size:17px}}
 </style>
 </head>
@@ -132,14 +138,14 @@ footer{margin:48px 0 40px;font-size:13px;color:var(--muted)}
 <p class="lede">Each month, every junior under 18 is compared with the best rating any player in history had reached by the same age. Rank 1 means no one has ever been rated higher at that age.</p>
 
 <section class="hero" aria-label="Record line">
-  <div class="plot"><canvas id="heroChart" aria-label="Rating by age: all-time record line and today's juniors"></canvas></div>
+  <div class="plot"><canvas id="heroChart" aria-label="Rating by age: all-time record line and today's juniors"></canvas><div id="recTip" class="rectip" hidden></div></div>
   <aside>
     <h2 id="heroTitle">The record line</h2>
     <ul class="legend">
       <li><span class="ln"></span>Highest rating ever held at that age</li>
       <li><span class="dt"></span>Juniors on this month's list</li>
     </ul>
-    <p>A dot on the red line is a record. The further below it, the more players in history were stronger at that age.</p>
+    <p>A dot on the red line is a record. The further below it, the more players in history were stronger at that age. Point at the red line to see who held the record.</p>
     <div class="holders" id="holders"></div>
   </aside>
 </section>
@@ -220,14 +226,34 @@ function drawHero(){
   const dots=rows.map(r=>({x:r.age,y:r.rating,n:r.name,rk:r.rank}));
   const lo=Math.max(6,Math.floor(Math.min(...dots.map(d=>d.x),18)));
   if(hero) hero.destroy();
+  let hoverAge=null;
+  const recordAt=a=>{let cur=null;for(const r of rec){if(r[0]<=a)cur=r;else break}return cur};
+  const since=(r)=>{const i=rec.indexOf(r);let j=i;while(j>0&&rec[j-1][2]===r[2])j--;return rec[j][0]};
+  const tip=$('#recTip');
+  const guide={id:'recguide',afterDraw(c){if(hoverAge===null)return;const r=recordAt(hoverAge);if(!r)return;
+    const x=c.scales.x.getPixelForValue(hoverAge),y=c.scales.y.getPixelForValue(r[1]),g=c.ctx;
+    g.save();g.strokeStyle=C('--record');g.fillStyle='#fff';g.lineWidth=2;g.beginPath();g.arc(x,y,5,0,Math.PI*2);g.fill();g.stroke();g.restore()}};
   hero=new Chart($('#heroChart'),{data:{datasets:[
       {type:'line',data:line,borderColor:C('--record'),borderWidth:2.5,stepped:'after',pointRadius:0,pointHoverRadius:0,order:2},
       {type:'scatter',data:dots,backgroundColor:dots.map(d=>d.rk===1?C('--record'):C('--blue')),pointRadius:dots.map(d=>d.rk===1?5:3.2),pointHoverRadius:6,order:1}]},
-    options:{maintainAspectRatio:false,animation:false,
+    plugins:[guide],
+    options:{maintainAspectRatio:false,animation:false,interaction:{mode:'nearest',intersect:true},
       scales:{x:{type:'linear',min:lo,max:18,title:{display:true,text:'Age',color:C('--muted')},ticks:{color:C('--muted'),stepSize:1},grid:{color:C('--rule')},border:{color:C('--ink')}},
               y:{title:{display:true,text:'FIDE rating',color:C('--muted')},ticks:{color:C('--muted')},grid:{color:C('--rule')},border:{display:false}}},
+      onHover:(e,active,c)=>{
+        const onDot=active.some(a=>a.datasetIndex===1);
+        const age=c.scales.x.getValueForPixel(e.x);
+        const r=(!onDot&&e.x>=c.chartArea.left&&e.x<=c.chartArea.right)?recordAt(age):null;
+        hoverAge=r?age:null;
+        if(r){const y=c.scales.y.getPixelForValue(r[1]);
+          tip.innerHTML=`<b>${r[1]}</b> ${esc(r[2])}<br><span>record at age ${age.toFixed(2)}, set at ${since(r).toFixed(2)}</span>`;
+          tip.style.left=e.x+'px';tip.style.top=y+'px';tip.hidden=false}
+        else tip.hidden=true;
+        c.draw();
+      },
       plugins:{legend:{display:false},tooltip:{backgroundColor:C('--ink'),displayColors:false,filter:i=>i.datasetIndex===1,
         callbacks:{label:c=>`${c.raw.n}: ${c.raw.y} at ${c.raw.x.toFixed(2)} (rank ${c.raw.rk})`}}}}});
+  $('#heroChart').onmouseleave=()=>{hoverAge=null;tip.hidden=true;hero.draw()};
   const holders=rows.filter(r=>r.rank===1);
   $('#holders').innerHTML=holders.length?holders.map(r=>`<div><span>${esc(r.name)}, ${r.age.toFixed(2)}</span><span>${r.rating}</span></div>`).join(''):'<div><span>No age records this month</span><span></span></div>';
 }

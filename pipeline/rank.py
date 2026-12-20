@@ -92,12 +92,14 @@ class Birthdays:
 
     def __init__(self, path: Path):
         self.by_id, self.by_name = {}, {}
+        self.manual_ids: set[int] = set()
+        self.wiki: dict[int, dt.date] = {}
         wiki = path.with_name("birthdays_wikidata.csv")
         if wiki.exists():
             with open(wiki, encoding="utf-8") as f:
                 for r in csv.DictReader(f):
                     try:
-                        self.by_id[int(r["fide_id"])] = dt.date.fromisoformat(r["birthdate"])
+                        self.wiki[int(r["fide_id"])] = dt.date.fromisoformat(r["birthdate"])
                     except (ValueError, KeyError):
                         pass
         if path.exists():
@@ -108,11 +110,21 @@ class Birthdays:
                     d = dt.date.fromisoformat(r["birthdate"].strip())
                     if r.get("fide_id", "").strip():
                         self.by_id[int(r["fide_id"])] = d
+                        self.manual_ids.add(int(r["fide_id"]))
                     if r.get("name", "").strip():
                         self.by_name[(norm_name(r["name"]), d.year)] = d
 
-    def get(self, fide_id, name, byear) -> tuple[dt.date, bool]:
+    def is_manual(self, fide_id, name, byear) -> bool:
+        """True when the birthday comes from the hand-kept data/birthdays.csv."""
+        if fide_id in self.manual_ids:
+            return True
+        d = self.by_name.get((norm_name(name), byear))
+        return bool(d and d.year == byear)
+
+    def get(self, fide_id, name, byear, use_wiki=True) -> tuple[dt.date, bool]:
         d = self.by_id.get(fide_id) or self.by_name.get((norm_name(name), byear))
+        if not d and use_wiki:
+            d = self.wiki.get(fide_id)
         if d and d.year == byear:
             return d, True
         # conservative default: 1 January of the birth year (oldest possible)
