@@ -13,6 +13,9 @@ OPEN_SIZE, GIRLS_SIZE = 100, 50
 JUNIOR_AGE = 18.0
 INCLUDE_INACTIVE = False
 MIN_AGE = 6.0
+HOLD_DAYS = 400            # a rating counts for at most this long without a new list
+MAX_DAYS = round(18 * 365.25)
+MAX_RATING_GRID = 3000
 MODERN_FROM = dt.date(2001, 1, 1)
 MARGIN = 150
 USE_HEURISTIC = True
@@ -241,16 +244,79 @@ class Database:
                 if r["age"] < JUNIOR_AGE and r["rating"] >= fide.MIN_RATING
                 and (INCLUDE_INACTIVE or "i" not in r["flag"].lower())]
 
+    # ---- "rating at an age" -------------------------------------------------
+    # A player's rating at age A is the rating on the latest list on which they
+    # were A or younger, as long as that list is less than HOLD_DAYS older (a
+    # longer gap means they were not on the lists, e.g. below 1800). Ranks,
+    # the record line and the players-above lists all use this, so a record
+    # can go down when its holder's rating drops.
+
+    def _intervals(self):
+        """One row per history point: when (in days of age) the rating starts
+        and when the player's next list takes over."""
+        import numpy as np
+        if hasattr(self, "_iv"):
+            return self._iv
+        pts = sorted(((k, a, ld, rt, sx) for (ld, k, a, rt, sx) in self.history))
+        n = len(pts)
+        keys = sorted({p[0] for p in pts})
+        kidx = {k: i for i, k in enumerate(keys)}
+        key = np.empty(n, np.int32); start = np.empty(n, np.int32); rating = np.empty(n, np.int16)
+        ld = np.empty(n, np.int32); fem = np.empty(n, bool)
+        nxt_start = np.full(n, 10**6, np.int32); nxt_ld = np.full(n, 10**9, np.int32)
+        for i, (k, a, d, rt, sx) in enumerate(pts):
+            key[i], start[i], rating[i] = kidx[k], round(a * 365.25), rt
+            ld[i], fem[i] = d.toordinal(), sx == "F"
+            if i and pts[i - 1][0] == k:
+                nxt_start[i - 1], nxt_ld[i - 1] = start[i], ld[i]
+        self._iv = dict(key=key, start=start, rating=rating, ld=ld, fem=fem,
+                        nxt_start=nxt_start, nxt_ld=nxt_ld, keys=keys,
+                        dates=[p[2] for p in pts])
+        return self._iv
+
+    def _active(self, d: dt.date, girls: bool):
+        """Rows usable on date d (and girls only), with each rating's end age."""
+        import numpy as np
+        iv = self._intervals()
+        o = d.toordinal()
+        sel = iv["ld"] <= o
+        if girls:
+            sel &= iv["fem"]
+        idx = np.nonzero(sel)[0]
+        start = iv["start"][idx]
+        end = np.where(iv["nxt_ld"][idx] <= o,
+                       np.minimum(iv["nxt_start"][idx], start + HOLD_DAYS), start + HOLD_DAYS)
+        return idx, start, end, iv["rating"][idx].astype(np.int32)
+
+    def _grid(self, d: dt.date, girls: bool):
+        """G[a, j] = number of players rated >= MIN + j at age a (in days)."""
+        import numpy as np
+        if getattr(self, "_grid_key", None) == (d, girls):
+            return self._grid_val
+        idx, start, end, rating = self._active(d, girls)
+        A, R = MAX_DAYS + 2, MAX_RATING_GRID - fide.MIN_RATING + 2
+        r = np.clip(rating - fide.MIN_RATING, 0, R - 1)
+        def hist(day):
+            day = np.clip(day, 0, A - 1)
+            return np.bincount(day * R + r, minlength=A * R).reshape(A, R)
+        G = hist(start) - hist(end)
+        G = np.cumsum(G, axis=0)                     # active at age a
+        G = np.cumsum(G[:, ::-1], axis=1)[:, ::-1]   # rating >= j
+        self._grid_key, self._grid_val = (d, girls), G
+        return G
+
     def ranks(self, d: dt.date, girls: bool) -> dict[str, int]:
         key = (d, girls)
         if key not in self._rank_cache:
-            if not hasattr(self, "_peaks"):
-                self._peaks = personal_bests(self.history)
-            pts = [Point(k, a, rt) for (a, rt, k, ld, sx) in self._peaks
-                   if ld <= d and (not girls or sx == "F")]
-            qs = [(str(r["fide_id"]), r["age"], r["rating"]) for r in self.eligible(d)
-                  if not girls or r["sex"] == "F"]
-            self._rank_cache[key] = prodigy_ranks(pts, qs, presorted=True)
+            G = self._grid(d, girls)
+            out = {}
+            for r in self.eligible(d):
+                if girls and r["sex"] != "F":
+                    continue
+                a = min(round(r["age"] * 365.25), MAX_DAYS)
+                j = r["rating"] + 1 - fide.MIN_RATING
+                out[str(r["fide_id"])] = 1 + (int(G[a, j]) if 0 <= j < G.shape[1] else 0)
+            self._rank_cache[key] = out
         return self._rank_cache[key]
 
 
@@ -275,62 +341,60 @@ def personal_bests(history) -> list[tuple]:
 
 def players_above(db: Database, d: dt.date, girls: bool, table: list[dict],
                   exact_age: dict[str, float] | None = None) -> dict:
-    """For each listed player ranked below 1: the other players who had a
-    higher rating at or before the same age, with their best such rating.
+    """For each listed player ranked below 1: the other players who held a
+    higher rating at the same age, with that rating and the list it was on.
     Returns {fide_id: [[name, fed, rating, age, "YYYY-MM"], ...]}."""
     import numpy as np
-    if not hasattr(db, "_peak_arr"):
-        if not hasattr(db, "_peaks"):
-            db._peaks = personal_bests(db.history)
-        P = db._peaks
-        keys = sorted({p[2] for p in P})
-        kidx = {k: i for i, k in enumerate(keys)}
-        db._peak_arr = (
-            np.array([p[0] for p in P]), np.array([p[1] for p in P]),
-            np.array([kidx[p[2]] for p in P]), np.array([p[3].toordinal() for p in P]),
-            np.array([p[4] == "F" for p in P]), keys, [p[3] for p in P])
-    age_a, rt_a, key_a, ld_a, fem_a, keys, lds = db._peak_arr
-    keep = ld_a <= d.toordinal()
-    if girls:
-        keep &= fem_a
-    sel = np.nonzero(keep)[0]
-    ages, rts, ks = age_a[sel], rt_a[sel], key_a[sel]
+    iv = db._intervals()
+    idx, start, end, rating = db._active(d, girls)
+    order = np.argsort(rating, kind="stable")
+    idx, start, end, rating = idx[order], start[order], end[order], rating[order]
     out = {}
     for r in table:
         if r["rank"] <= 1:
             continue
         me = str(r["fide_id"])
-        age = (exact_age or {}).get(me, r["age"])
-        n = np.searchsorted(ages, age + 1e-9, side="right")
-        hit = np.nonzero(rts[:n] > r["rating"])[0]
-        best: dict[int, int] = {}
+        a = round((exact_age or {}).get(me, r["age"]) * 365.25)
+        lo = np.searchsorted(rating, r["rating"], side="right")
+        s, e = start[lo:], end[lo:]
+        hit = np.nonzero((s <= a) & (e > a))[0] + lo
+        rows = {}
         for i in hit:
-            k = ks[i]
-            if k not in best or rts[i] > rts[best[k]]:
-                best[k] = i
-        rows = []
-        for k, i in best.items():
-            key = keys[k]
-            if key == me:
+            k = iv["keys"][iv["key"][idx[i]]]
+            if k == me:
                 continue
-            m = db.meta.get(key, {})
-            rows.append([m.get("name", "?"), m.get("fed", ""), int(rts[i]),
-                         round(float(ages[i]), 2), f"{lds[sel[i]]:%Y-%m}"])
-        out[me] = sorted(rows, key=lambda x: -x[2])
+            m = db.meta.get(k, {})
+            row = [m.get("name", "?"), m.get("fed", ""), int(rating[i]),
+                   round(float(start[i]) / 365.25, 2), f"{iv['dates'][idx[i]]:%Y-%m}"]
+            if k not in rows or row[2] > rows[k][2]:
+                rows[k] = row
+        out[me] = sorted(rows.values(), key=lambda x: -x[2])
     return out
 
 
 def record_line(db: Database, d: dt.date, girls: bool) -> list:
-    """Progression of the all-time best rating by age: [[age, rating, name], ...]."""
-    if not hasattr(db, "_peaks"):
-        db._peaks = personal_bests(db.history)
-    pts = [(a, rt, k) for (a, rt, k, ld, sx) in db._peaks
-           if ld <= d and (not girls or sx == "F")]
-    out, best = [], 0
-    for a, rt, k in pts:
-        if rt > best:
-            best = rt
-            out.append([round(a, 2), rt, db.meta.get(k, {}).get("name", "")])
+    """The highest rating held at each age (it can go down), as change points:
+    [[age, rating, holder], ...]."""
+    import numpy as np
+    G = db._grid(d, girls)
+    best = (G > 0).sum(axis=1) - 1 + fide.MIN_RATING       # per day of age
+    best[(G[:, 0] == 0)] = 0
+    iv = db._intervals()
+    idx, start, end, rating = db._active(d, girls)
+    out, prev = [], None
+    first = int(MIN_AGE * 365.25)
+    for day in range(first, MAX_DAYS + 1):
+        b = int(best[day])
+        if b <= 0:
+            continue
+        if prev is None or b != prev[1]:
+            cand = np.nonzero((rating == b) & (start <= day) & (end > day))[0]
+            holder = ""
+            if len(cand):
+                k = iv["keys"][iv["key"][idx[cand[0]]]]
+                holder = db.meta.get(k, {}).get("name", "")
+            prev = [round(day / 365.25, 2), b, holder]
+            out.append(prev)
     return out
 
 

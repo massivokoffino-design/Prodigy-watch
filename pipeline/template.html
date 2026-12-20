@@ -135,17 +135,17 @@ footer{margin:48px 0 40px;font-size:13px;color:var(--muted)}
   <h1>Prodigy Index</h1>
   <div class="issue"><strong id="issue"></strong>FIDE classical ratings</div>
 </header>
-<p class="lede">Each month, every junior under 18 is compared with the best rating any player in history had reached by the same age. Rank 1 means no one has ever been rated higher at that age.</p>
+<p class="lede">Each month, every junior under 18 is compared with the rating every player in history held at exactly the same age. Rank 1 means no one else has ever been rated higher at that age.</p>
 
 <section class="hero" aria-label="Record line">
   <div class="plot"><canvas id="heroChart" aria-label="Rating by age: all-time record line and today's juniors"></canvas><div id="recTip" class="rectip" hidden></div></div>
   <aside>
     <h2 id="heroTitle">The record line</h2>
     <ul class="legend">
-      <li><span class="ln"></span>Highest rating ever held at that age</li>
+      <li><span class="ln"></span>Highest rating anyone has held at that age</li>
       <li><span class="dt"></span>Juniors on this month's list</li>
     </ul>
-    <p>A dot on the red line is a record. The further below it, the more players in history were stronger at that age. Point at the red line to see who held the record.</p>
+    <p>A dot on the red line is a record. The line can dip when a record holder's rating fell. Point at it to see who held the record.</p>
     <div class="holders" id="holders"></div>
   </aside>
 </section>
@@ -189,7 +189,7 @@ footer{margin:48px 0 40px;font-size:13px;color:var(--muted)}
 </div>
 
 <section class="notes">
-  <div><h2>How the rank works</h2><p>A junior's current rating is compared with the best rating every other player had reached at or before the same age. The open list shows ranks 1 to 100. The girls list compares only with past female players and shows ranks 1 to 50. Several players can share a rank.</p></div>
+  <div><h2>How the rank works</h2><p>A junior's current rating is compared with the rating every other player held at exactly the same age, taken from the rating list in force at that moment. Earlier peaks that had already been lost do not count. The open list shows ranks 1 to 100. The girls list compares only with past female players and shows ranks 1 to 50. Several players can share a rank.</p></div>
   <div><h2>How age is measured</h2><p>Ages are taken on the first day of the list month. FIDE publishes only birth years, so when the birthday is unknown we use 1 January, the oldest possible age. That can make a rank worse, never better. These ages are marked with a dotted line.</p></div>
   <div><h2>Where the data comes from</h2><p>FIDE's monthly rating lists since 2001 and the historical FIDE lists from 1971 to 2000 collected by OlimpBase. Players who were juniors before 1971 had no FIDE rating at that age and are not included.</p></div>
 </section>
@@ -246,7 +246,7 @@ function drawHero(){
         const r=(!onDot&&e.x>=c.chartArea.left&&e.x<=c.chartArea.right)?recordAt(age):null;
         hoverAge=r?age:null;
         if(r){const y=c.scales.y.getPixelForValue(r[1]);
-          tip.innerHTML=`<b>${r[1]}</b> ${esc(r[2])}<br><span>record at age ${age.toFixed(2)}, set at ${since(r).toFixed(2)}</span>`;
+          tip.innerHTML=`<b>${r[1]}</b> ${esc(r[2])}<br><span>highest rating held at age ${age.toFixed(2)}</span>`;
           tip.style.left=e.x+'px';tip.style.top=y+'px';tip.hidden=false}
         else tip.hidden=true;
         c.draw();
@@ -297,7 +297,7 @@ async function toggleAbove(btn,id){
   const rows=((aboveCache[key][list]||{})[id])||[];
   const me=(cur[list]||[]).find(r=>String(r.fide_id)===String(id));
   const row=document.createElement('tr'); row.className='above';
-  row.innerHTML=`<td colspan="7"><h3>${rows.length} ${rows.length===1?'player was':'players were'} rated higher than ${me?me.rating:''} by age ${me?me.age.toFixed(2):''}${list==='girls'?' (girls only)':''}</h3>${rows.length?`<ol>${rows.map(p=>`<li><span class="fl">${flag(p[1])}</span><b>${esc(p[0])}</b> ${p[2]} <span>at ${p[3].toFixed(2)}, ${fmtMonth(p[4]+'-01')}</span></li>`).join('')}</ol>`:'<p>The list could not be loaded.</p>'}</td>`;
+  row.innerHTML=`<td colspan="7"><h3>${rows.length} ${rows.length===1?'player was':'players were'} rated higher than ${me?me.rating:''} at age ${me?me.age.toFixed(2):''}${list==='girls'?' (girls only)':''}</h3>${rows.length?`<ol>${rows.map(p=>`<li><span class="fl">${flag(p[1])}</span><b>${esc(p[0])}</b> ${p[2]} <span>from the ${fmtMonth(p[4]+'-01')} list, age ${p[3].toFixed(2)}</span></li>`).join('')}</ol>`:'<p>The list could not be loaded.</p>'}</td>`;
   tr.after(row);
 }
 async function loadMonth(key){
