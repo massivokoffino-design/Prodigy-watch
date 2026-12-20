@@ -25,10 +25,12 @@ def test_later_ratings_do_not_count_and_ties_share():
     assert r == {"x": 1, "y": 1}      # a's 2600 came after 13.0; tie with b shares 1
 
 
-def test_own_earlier_peak_counts():
-    # like chess.com: a player's own higher rating at a younger age counts
+def test_own_earlier_peak_not_counted():
+    # rank 1 = nobody else has been rated higher at that age, even if the
+    # player was higher themselves earlier
     pts = [Point("me", 10.0, 2300), Point("o", 10.5, 2250)]
-    assert prodigy_ranks(pts, [("me", 11.0, 2200)]) == {"me": 3}
+    assert prodigy_ranks(pts, [("me", 11.0, 2200)]) == {"me": 2}
+    assert prodigy_ranks(pts, [("me", 11.0, 2260)]) == {"me": 1}
 
 
 def _xml_zip(players):

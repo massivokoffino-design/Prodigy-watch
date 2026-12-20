@@ -229,6 +229,53 @@ def personal_bests(history) -> list[tuple]:
     return out
 
 
+def players_above(db: Database, d: dt.date, girls: bool, table: list[dict],
+                  exact_age: dict[str, float] | None = None) -> dict:
+    """For each listed player ranked below 1: the other players who had a
+    higher rating at or before the same age, with their best such rating.
+    Returns {fide_id: [[name, fed, rating, age, "YYYY-MM"], ...]}."""
+    import numpy as np
+    if not hasattr(db, "_peak_arr"):
+        if not hasattr(db, "_peaks"):
+            db._peaks = personal_bests(db.history)
+        P = db._peaks
+        keys = sorted({p[2] for p in P})
+        kidx = {k: i for i, k in enumerate(keys)}
+        db._peak_arr = (
+            np.array([p[0] for p in P]), np.array([p[1] for p in P]),
+            np.array([kidx[p[2]] for p in P]), np.array([p[3].toordinal() for p in P]),
+            np.array([p[4] == "F" for p in P]), keys, [p[3] for p in P])
+    age_a, rt_a, key_a, ld_a, fem_a, keys, lds = db._peak_arr
+    keep = ld_a <= d.toordinal()
+    if girls:
+        keep &= fem_a
+    sel = np.nonzero(keep)[0]
+    ages, rts, ks = age_a[sel], rt_a[sel], key_a[sel]
+    out = {}
+    for r in table:
+        if r["rank"] <= 1:
+            continue
+        me = str(r["fide_id"])
+        age = (exact_age or {}).get(me, r["age"])
+        n = np.searchsorted(ages, age + 1e-9, side="right")
+        hit = np.nonzero(rts[:n] > r["rating"])[0]
+        best: dict[int, int] = {}
+        for i in hit:
+            k = ks[i]
+            if k not in best or rts[i] > rts[best[k]]:
+                best[k] = i
+        rows = []
+        for k, i in best.items():
+            key = keys[k]
+            if key == me:
+                continue
+            m = db.meta.get(key, {})
+            rows.append([m.get("name", "?"), m.get("fed", ""), int(rts[i]),
+                         round(float(ages[i]), 2), f"{lds[sel[i]]:%Y-%m}"])
+        out[me] = sorted(rows, key=lambda x: -x[2])
+    return out
+
+
 def record_line(db: Database, d: dt.date, girls: bool) -> list:
     """Progression of the all-time best rating by age: [[age, rating, name], ...]."""
     if not hasattr(db, "_peaks"):
@@ -255,6 +302,7 @@ def build_month(db: Database, d: dt.date) -> dict:
     prev_m, prev_y = db.nearest(months_back(d, 1)), db.nearest(months_back(d, 12))
     out = {"date": d.isoformat(), "generated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
     rows = {str(r["fide_id"]): r for r in db.eligible(d)}
+    above = {}
     for label, girls, size in (("open", False, OPEN_SIZE), ("girls", True, GIRLS_SIZE)):
         now = db.ranks(d, girls)
         bm = db.ranks(prev_m, girls) if prev_m and prev_m != d else None
@@ -272,6 +320,9 @@ def build_month(db: Database, d: dt.date) -> dict:
             })
         out[label] = table
         out[label + "_record"] = record_line(db, d, girls)
+        above[label] = players_above(db, d, girls, table,
+                                     {k: v["age"] for k, v in rows.items()})
+    out["_above"] = above
     out["compared_to"] = {"month": prev_m.isoformat() if prev_m else None,
                           "year": prev_y.isoformat() if prev_y else None}
     return out
@@ -286,7 +337,11 @@ def build_all(data_dir: Path, site_dir: Path, only_latest=False, log=print) -> l
     targets = db.months[-1:] if only_latest else [m for m in db.months if m.year >= 2015]
     for d in targets:
         res = build_month(db, d)
+        above = res.pop("_above")
         (out_dir / f"{d:%Y-%m}.json").write_text(json.dumps(res, ensure_ascii=False))
+        (out_dir / "above").mkdir(exist_ok=True)
+        (out_dir / "above" / f"{d:%Y-%m}.json").write_text(
+            json.dumps(above, ensure_ascii=False, separators=(",", ":")))
         log(f"{d:%Y-%m}: {len(res['open'])} open, {len(res['girls'])} girls")
     index = sorted(p.stem for p in out_dir.glob("????-??.json"))
     (out_dir / "index.json").write_text(json.dumps(index))

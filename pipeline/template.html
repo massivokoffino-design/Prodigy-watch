@@ -77,6 +77,18 @@ tr:hover .cmpbtn,.cmpbtn:focus-visible{opacity:1}
 .cmpbtn:hover{text-decoration:underline}
 .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .nm .flag{margin-right:8px;vertical-align:-2px}
+.rkbtn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font:inherit}
+.rkbtn::after{content:"";width:6px;height:6px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg) translateY(-3px);transition:transform .15s}
+.rkbtn[aria-expanded=true]::after{transform:rotate(-135deg) translateY(-1px)}
+.rkbtn:hover,.rkbtn:focus-visible{color:var(--blue)}
+tr.above td{background:var(--wash);white-space:normal;text-align:left;padding:14px 16px 18px 72px}
+tr.above:hover td{background:var(--wash)}
+.above h3{font-size:14px;font-weight:600;color:var(--muted);margin:0 0 8px}
+.above ol{margin:0;padding:0 0 0 2.2em;columns:2 300px;column-gap:32px;font-size:14px}
+.above li{break-inside:avoid;padding:2px 0}
+.above li .fl{display:inline-flex;vertical-align:-2px;margin-right:6px}
+.above li b{font-weight:700}
+.above li span{color:var(--muted)}
 .empty{padding:36px 12px;text-align:left;color:var(--muted)}
 
 /* compare */
@@ -108,7 +120,7 @@ tr:hover .cmpbtn,.cmpbtn:focus-visible{opacity:1}
 footer{margin:48px 0 40px;font-size:13px;color:var(--muted)}
 
 @media (max-width:860px){.hero{grid-template-columns:1fr}.hero aside{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:16px}.notes{grid-template-columns:1fr}.tools{margin-left:0;width:100%}}
-@media (max-width:640px){.hide-sm{display:none}td,th{padding:7px 7px}.mast{grid-template-columns:1fr}.issue{text-align:left}.hero .plot{height:300px}.ac{min-width:0;flex:1}.tools input{flex:1;min-width:0}.tools select{flex:none}.rec,.cmpbtn{display:none}.ttl{width:auto;margin-right:6px}td.rk,th.rk{width:40px}td.rk{font-size:17px}}
+@media (max-width:640px){tr.above td{padding-left:14px}.hide-sm{display:none}td,th{padding:7px 7px}.mast{grid-template-columns:1fr}.issue{text-align:left}.hero .plot{height:300px}.ac{min-width:0;flex:1}.tools input{flex:1;min-width:0}.tools select{flex:none}.rec,.cmpbtn{display:none}.ttl{width:auto;margin-right:6px}td.rk,th.rk{width:40px}td.rk{font-size:17px}}
 </style>
 </head>
 <body>
@@ -229,7 +241,7 @@ function render(){
   $('#gen').textContent='Updated '+cur.generated.slice(0,10)+'.';
   $('#rows').innerHTML=rows.length?rows.map(r=>`
     <tr class="${r.rank===1?'r1':''}">
-      <td class="rk">${r.rank}</td>
+      <td class="rk">${r.rank>1?`<button class="rkbtn" aria-expanded="false" aria-label="Show the ${r.rank-1} players rated higher at this age" onclick="toggleAbove(this,'${r.fide_id}')">${r.rank}</button>`:r.rank}</td>
       <td class="nm"><span class="ttl">${esc(r.title||'')}</span><a href="https://ratings.fide.com/profile/${r.fide_id}" target="_blank" rel="noopener">${esc(r.name)}</a>${r.rank===1?'<span class="rec">age record</span>':''}<button class="cmpbtn" onclick="addCompare('${r.fide_id}',true)">Compare</button></td>
       <td class="rt">${r.rating}</td>
       <td>${r.bday_known?r.age.toFixed(2):`<span class="est" title="Birthday unknown, 1 January used">${r.age.toFixed(2)}</span>`}</td>
@@ -249,6 +261,19 @@ document.querySelectorAll('nav.sections button').forEach(b=>b.onclick=()=>{
   if(cmp)openCompare(); else render();
 });
 $('#q').oninput=render;
+const aboveCache={};
+async function toggleAbove(btn,id){
+  const tr=btn.closest('tr'), open=btn.getAttribute('aria-expanded')==='true';
+  if(open){btn.setAttribute('aria-expanded','false');tr.nextElementSibling?.classList.contains('above')&&tr.nextElementSibling.remove();return}
+  btn.setAttribute('aria-expanded','true');
+  const key=cur.date.slice(0,7);
+  if(!aboveCache[key]){try{aboveCache[key]=await (await fetch(`data/above/${key}.json`)).json()}catch(e){aboveCache[key]={}}}
+  const rows=((aboveCache[key][list]||{})[id])||[];
+  const me=(cur[list]||[]).find(r=>String(r.fide_id)===String(id));
+  const row=document.createElement('tr'); row.className='above';
+  row.innerHTML=`<td colspan="7"><h3>${rows.length} ${rows.length===1?'player was':'players were'} rated higher than ${me?me.rating:''} by age ${me?me.age.toFixed(2):''}${list==='girls'?' (girls only)':''}</h3>${rows.length?`<ol>${rows.map(p=>`<li><span class="fl">${flag(p[1])}</span><b>${esc(p[0])}</b> ${p[2]} <span>at ${p[3].toFixed(2)}, ${fmtMonth(p[4]+'-01')}</span></li>`).join('')}</ol>`:'<p>The list could not be loaded.</p>'}</td>`;
+  tr.after(row);
+}
 async function loadMonth(key){
   if(!cache[key]){try{cache[key]=await (await fetch(`data/${key}.json`)).json()}catch(e){return}}
   cur=cache[key];render();

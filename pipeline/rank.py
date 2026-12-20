@@ -19,8 +19,8 @@ from dataclasses import dataclass
 from pathlib import Path
 
 MAX_RATING = 3200
-# Count the player's own higher rating at a younger age (as chess.com does)
-COUNT_OWN_PEAK = True
+# Rank counts OTHER players only: own earlier, higher ratings never lower the rank
+COUNT_OWN_PEAK = False
 
 
 @dataclass
@@ -86,10 +86,20 @@ def norm_name(name: str) -> str:
 
 
 class Birthdays:
-    """data/birthdays.csv: fide_id,name,birthdate(YYYY-MM-DD),source"""
+    """data/birthdays.csv: fide_id,name,birthdate(YYYY-MM-DD),source  (hand-kept)
+    data/birthdays_wikidata.csv: fide_id,birthdate  (refreshed automatically)
+    Hand-kept entries win."""
 
     def __init__(self, path: Path):
         self.by_id, self.by_name = {}, {}
+        wiki = path.with_name("birthdays_wikidata.csv")
+        if wiki.exists():
+            with open(wiki, encoding="utf-8") as f:
+                for r in csv.DictReader(f):
+                    try:
+                        self.by_id[int(r["fide_id"])] = dt.date.fromisoformat(r["birthdate"])
+                    except (ValueError, KeyError):
+                        pass
         if path.exists():
             with open(path, encoding="utf-8") as f:
                 for r in csv.DictReader(f):

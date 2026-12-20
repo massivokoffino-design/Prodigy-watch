@@ -4,19 +4,20 @@
   python run.py build     compute tables for every month since 2015 and render the site
   python run.py update    sync + build latest month only (what the monthly job runs)
   python run.py history   import FIDE lists 1971-2000 from OlimpBase (once)
-
-Pushing changes to pipeline/ or run.py triggers a full rebuild on GitHub.
+  python run.py birthdays refresh exact birthdays from Wikidata
 """
 import sys
 from pathlib import Path
 
-from pipeline import build, fide, olimpbase, site
+from pipeline import build, fide, olimpbase, site, wikidata
 
 ROOT = Path(__file__).parent
 DATA, SITE = ROOT / "data", ROOT / "site"
 
 
 def main(cmd: str):
+    if cmd == "birthdays":
+        wikidata.refresh(DATA)
     if cmd == "history":
         n = olimpbase.import_history(DATA, ROOT / ".cache" / "olimpbase")
         print(f"{n} historical list(s) stored")
