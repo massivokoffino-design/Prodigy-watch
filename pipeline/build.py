@@ -286,6 +286,9 @@ class Database:
         start = iv["start"][idx]
         end = np.where(iv["nxt_ld"][idx] <= o,
                        np.minimum(iv["nxt_start"][idx], start + HOLD_DAYS), start + HOLD_DAYS)
+        # never beyond the age the player has actually reached on date d
+        # (+1: the rating counts on its own day)
+        end = np.minimum(end, start + (o - iv["ld"][idx]) + 1)
         return idx, start, end, iv["rating"][idx].astype(np.int32)
 
     def _grid(self, d: dt.date, girls: bool):
