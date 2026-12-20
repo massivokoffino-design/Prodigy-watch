@@ -32,6 +32,14 @@ HOSTS = [
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0 Safari/537.36")
 MIN_RATING = 1800
+# Which rating list: "standard" (classical), "rapid" or "blitz". FIDE publishes
+# rapid and blitz lists only since September 2012.
+KIND = "standard"
+RAPID_BLITZ_FROM = (2012, 9)
+
+
+def lists_dir(data_dir: Path) -> Path:
+    return data_dir / ("lists" if KIND == "standard" else f"lists_{KIND}")
 PARSER_VERSION = "2"
 MONTHS = ["jan", "feb", "mar", "apr", "may", "jun",
           "jul", "aug", "sep", "oct", "nov", "dec"]
@@ -44,6 +52,8 @@ class Unreachable(Exception):
 
 def candidate_files(year: int, month: int) -> list[str]:
     tag = f"{MONTHS[month - 1]}{year % 100:02d}frl"
+    if KIND != "standard":
+        return [f"{KIND}_{tag}_xml.zip", f"{KIND}_{tag}.zip"]
     return [f"standard_{tag}_xml.zip", f"standard_{tag}.zip",
             f"{tag}_xml.zip", f"{tag}.zip"]
 
@@ -195,7 +205,7 @@ def junior_rows(rows, year: int) -> list[dict]:
 # ---------------------------------------------------------------- storage
 
 def list_path(data_dir: Path, year: int, month: int) -> Path:
-    return data_dir / "lists" / f"{year:04d}-{month:02d}.csv.gz"
+    return lists_dir(data_dir) / f"{year:04d}-{month:02d}.csv.gz"
 
 
 def save_list(path: Path, rows: list[dict]) -> None:
@@ -219,7 +229,7 @@ def load_list(path: Path) -> list[dict]:
 
 def stored_months(data_dir: Path) -> list[dt.date]:
     out = []
-    for p in sorted((data_dir / "lists").glob("*.csv.gz")):
+    for p in sorted(lists_dir(data_dir).glob("*.csv.gz")):
         y, m = p.name[:7].split("-")
         out.append(dt.date(int(y), int(m), 1))
     return out
@@ -246,11 +256,14 @@ def sync(data_dir: Path, start=(2001, 1), end: dt.date | None = None,
     Returns the number of new lists."""
     end = end or dt.date.today()
     have = set(stored_months(data_dir))
-    version_file = data_dir / "lists" / "_parser_version.txt"
-    old = not version_file.exists() or version_file.read_text().strip() < PARSER_VERSION
+    standard = KIND == "standard"
+    if not standard:
+        start = max(tuple(start), RAPID_BLITZ_FROM)
+    version_file = lists_dir(data_dir) / "_parser_version.txt"
+    old = standard and (not version_file.exists() or version_file.read_text().strip() < PARSER_VERSION)
     if old:   # TXT-era lists (2001 - mid 2012) were read by an older parser
         have = {d for d in have if not (dt.date(2001, 1, 1) <= d < ARCHIVE_BEFORE)}
-    missing_file = data_dir / "lists" / "_missing.txt"
+    missing_file = lists_dir(data_dir) / "_missing.txt"
     known_missing = set(missing_file.read_text().split()) if missing_file.exists() else set()
     y, m, new, fide_down = start[0], start[1], 0, False
     latest_full: list = [None]          # every row of the newest list fetched
@@ -259,7 +272,7 @@ def sync(data_dir: Path, start=(2001, 1), end: dt.date | None = None,
         is_recent = (end.year - y) * 12 + end.month - m <= 2
         if dt.date(y, m, 1) not in have and (key not in known_missing or is_recent):
             got = False
-            if dt.date(y, m, 1) < ARCHIVE_BEFORE:
+            if standard and dt.date(y, m, 1) < ARCHIVE_BEFORE:
                 got = _from_archive(data_dir, y, m, log)
             else:
                 data = None
@@ -267,6 +280,9 @@ def sync(data_dir: Path, start=(2001, 1), end: dt.date | None = None,
                     try:
                         data = download_month(y, m)
                     except Unreachable as e:
+                        if not standard:      # no mirror for rapid/blitz: try again next run
+                            log(f"  ! FIDE not reachable ({e}); {KIND} lists stop at {key} this run")
+                            break
                         log(f"  ! FIDE not reachable ({e}); using the archive mirror instead")
                         fide_down = True
                 if data:
@@ -291,7 +307,7 @@ def sync(data_dir: Path, start=(2001, 1), end: dt.date | None = None,
     missing_file.parent.mkdir(parents=True, exist_ok=True)
     missing_file.write_text("\n".join(sorted(known_missing)) + "\n")
     version_file.write_text(PARSER_VERSION + "\n")
-    if latest_full[0]:
+    if latest_full[0] and standard:
         update_byear_fix(data_dir, latest_full[0], log)
     return new
 

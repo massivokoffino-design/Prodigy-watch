@@ -47,6 +47,24 @@ VARIANTS = {
 }
 
 
+_RB_NOTE = ('<p class="tcnote"><strong>{label} lists only start in September 2012.</strong> FIDE did not '
+            'publish {kind} ratings before then, so "in history" here means since 2012. Players who were '
+            'juniors earlier, such as Carlsen or Polgar, have no {kind} rating to compare with, and the '
+            'records are weaker than for classical chess.</p>')
+for _kind, _label in (("rapid", "Rapid"), ("blitz", "Blitz")):
+    VARIANTS[_kind] = dict(
+        VARIANTS["same-age"], subdir=_kind, assets="../assets/", link_same="./", link_cc="./",
+        tc_note=_RB_NOTE.format(label=_label, kind=_kind),
+        data_note=f"FIDE's monthly {_kind} rating lists, published since September 2012. Entries with "
+                  "impossible birth years in FIDE's data (adults listed as small children) are removed.",
+        rank_note=f"A junior's current {_kind} rating is compared with the best {_kind} rating every other "
+                  "player had reached at or before the same age, since FIDE's first rapid and blitz lists in "
+                  "2012. The open list shows ranks 1 to 100; the girls list compares only with past female "
+                  "players and shows ranks 1 to 50. Several players can share a rank.",
+    )
+TC_LABEL = {"rapid": "FIDE rapid ratings", "blitz": "FIDE blitz ratings"}
+
+
 def render(site_dir: Path, variant: str = "same-age") -> Path:
     v = VARIANTS[variant]
     page_dir = site_dir / v["subdir"] if v["subdir"] else site_dir
@@ -55,7 +73,15 @@ def render(site_dir: Path, variant: str = "same-age") -> Path:
     latest = (data / f"{index[-1]}.json").read_text()
     html = TEMPLATE.read_text(encoding="utf-8")
     cur = 'aria-current="page"'
+    up = "../" if v["subdir"] else ""
+    kind = variant if variant in ("rapid", "blitz") else "classical"
     for k, val in {
+        "__TC_LABEL__": TC_LABEL.get(variant, "FIDE classical ratings"),
+        "__TC_CLASSICAL__": up or "./", "__TC_RAPID__": up + "rapid/", "__TC_BLITZ__": up + "blitz/",
+        "__CUR_CLASSICAL__": cur if kind == "classical" else "", "__CUR_RAPID__": cur if kind == "rapid" else "",
+        "__CUR_BLITZ__": cur if kind == "blitz" else "",
+        "__METHOD_HIDDEN__": "hidden" if kind != "classical" else "",
+        "__TC_NOTE__": v.get("tc_note", ""),
         "__ASSETS__": v["assets"], "__LINK_SAME__": v["link_same"], "__LINK_CC__": v["link_cc"],
         "__CUR_SAME__": cur if variant == "same-age" else "", "__CUR_CC__": cur if variant == "chesscom" else "",
         "__LEDE__": v["lede"], "__LEGEND__": v["legend"], "__ASIDE__": v["aside"],
@@ -66,4 +92,21 @@ def render(site_dir: Path, variant: str = "same-age") -> Path:
     shutil.copytree(TEMPLATE.parent / "assets", site_dir / "assets", dirs_exist_ok=True)
     out = page_dir / "index.html"
     out.write_text(html, encoding="utf-8")
+    return out
+
+
+def render_placeholder(site_dir: Path, variant: str) -> Path:
+    """Shown until the first rapid/blitz lists have been downloaded."""
+    v = VARIANTS[variant]
+    page = site_dir / v["subdir"]
+    page.mkdir(parents=True, exist_ok=True)
+    label = variant.capitalize()
+    out = page / "index.html"
+    out.write_text(f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Prodigy Index: {label}</title>
+<style>body{{font:16px/1.5 Arial,sans-serif;max-width:640px;margin:60px auto;padding:0 20px;color:#141a2e}}</style>
+</head><body><h1>{label} lists are on their way</h1>
+<p>FIDE has published {variant} ratings since September 2012. The site is still downloading those lists
+from FIDE, which can take a few days. This page fills in automatically when they are in.</p>
+<p><a href="../">Back to the classical lists</a></p></body></html>""", encoding="utf-8")
     return out

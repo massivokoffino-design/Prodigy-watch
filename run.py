@@ -22,8 +22,16 @@ def main(cmd: str):
         n = olimpbase.import_history(DATA, ROOT / ".cache" / "olimpbase")
         print(f"{n} historical list(s) stored")
     if cmd in ("sync", "update"):
-        n = fide.sync(DATA)
-        print(f"{n} new list(s) downloaded")
+        for kind in ("standard", "rapid", "blitz"):
+            fide.KIND = kind
+            try:
+                n = fide.sync(DATA)
+                print(f"{kind}: {n} new list(s) downloaded")
+            except SystemExit as e:
+                if kind == "standard":
+                    raise
+                print(f"{kind}: {e}")
+        fide.KIND = "standard"
     if cmd in ("build", "update"):
         # Both pages share the tables (chess.com method, built first into site/cc/);
         # the main page only draws its own record line (rating held at each age).
@@ -33,6 +41,23 @@ def main(cmd: str):
         build.use_method("same-age")
         build.build_all(DATA, SITE, only_latest=(cmd == "update"), table_from=SITE / "cc" / "data")
         print("site written to", site.render(SITE, "same-age"))
+        # rapid and blitz (FIDE lists since Sep 2012): chess.com-method tables,
+        # record line of rating held at each age
+        for kind in ("rapid", "blitz"):
+            fide.KIND = kind
+            try:
+                if not fide.stored_months(DATA):
+                    print("no", kind, "lists yet:", site.render_placeholder(SITE, kind))
+                    continue
+                build.use_method("chesscom")
+                build.PRE2001_MIN_PEAK = 0
+                build.build_all(DATA, SITE / kind, only_latest=(cmd == "update"))
+                build.use_method("same-age")
+                build.build_all(DATA, SITE / kind, only_latest=(cmd == "update"),
+                                table_from=SITE / kind / "data")
+                print("site written to", site.render(SITE, kind))
+            finally:
+                fide.KIND = "standard"
 
 
 if __name__ == "__main__":

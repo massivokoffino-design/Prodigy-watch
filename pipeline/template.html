@@ -24,6 +24,12 @@ a{color:inherit}
 .mast h1{margin:0;font-weight:900;font-size:clamp(44px,8vw,92px);line-height:.88;letter-spacing:-.045em}
 .issue{text-align:right;font-size:14px;color:var(--muted);line-height:1.35}
 .issue strong{display:block;color:var(--ink);font-size:20px;font-weight:700;letter-spacing:-.01em}
+.tc{display:flex;gap:22px;margin-top:14px;font-weight:700;font-size:17px}
+.tc a{color:var(--muted);text-decoration:none;padding-bottom:3px;border-bottom:3px solid transparent}
+.tc a:hover{color:var(--ink)}
+.tc a[aria-current]{color:var(--ink);border-bottom-color:var(--record)}
+.tcnote{max-width:62ch;margin:14px 0 0;padding:10px 14px;border-left:4px solid var(--record);background:var(--wash);font-size:15px}
+.method[hidden]{display:none}
 .method{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;margin-top:12px;font-size:14px}
 .method span{color:var(--muted)}
 .method a{color:var(--muted);text-decoration:none;border-bottom:2px solid transparent;padding-bottom:2px}
@@ -140,14 +146,20 @@ footer a{color:var(--muted)}
 <div class="wrap">
 <header class="mast">
   <h1>Prodigy Index</h1>
-  <div class="issue"><strong id="issue"></strong>FIDE classical ratings</div>
+  <div class="issue"><strong id="issue"></strong>__TC_LABEL__</div>
 </header>
-<nav class="method" aria-label="Record line">
+<nav class="tc" aria-label="Time control">
+  <a href="__TC_CLASSICAL__" __CUR_CLASSICAL__>Classical</a>
+  <a href="__TC_RAPID__" __CUR_RAPID__>Rapid</a>
+  <a href="__TC_BLITZ__" __CUR_BLITZ__>Blitz</a>
+</nav>
+<nav class="method" aria-label="Record line" __METHOD_HIDDEN__>
   <span>Record line</span>
   <a href="__LINK_SAME__" __CUR_SAME__>Rating held at each age</a>
   <a href="__LINK_CC__" __CUR_CC__>Best rating by each age</a>
 </nav>
 <p class="lede">__LEDE__</p>
+__TC_NOTE__
 
 <section class="hero" aria-label="Record line">
   <div class="plot"><canvas id="heroChart" aria-label="Rating by age: all-time record line and today's juniors"></canvas><div id="recTip" class="rectip" hidden></div></div>

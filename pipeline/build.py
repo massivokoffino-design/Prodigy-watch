@@ -564,7 +564,7 @@ def build_all(data_dir: Path, site_dir: Path, only_latest=False, log=print,
         (out_dir / "above" / f"{d:%Y-%m}.json").write_text(
             json.dumps(above, ensure_ascii=False, separators=(",", ":")))
         log(f"{d:%Y-%m}: {len(res['open'])} open, {len(res['girls'])} girls")
-    if table_from is not None:
+    if table_from is not None and table_from.resolve() != out_dir.resolve():
         import shutil
         shutil.copytree(table_from / "above", out_dir / "above", dirs_exist_ok=True)
         shutil.copy(table_from / "players.json", out_dir / "players.json")
