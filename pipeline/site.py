@@ -11,17 +11,21 @@ TEMPLATE = Path(__file__).with_name("template.html")
 VARIANTS = {
     "same-age": dict(
         subdir="", assets="assets/", link_same="./", link_cc="cc/",
-        lede="Each month, every junior under 18 is compared with the rating every player in history "
-             "held at exactly the same age. Rank 1 means no one else has ever been rated higher at that age.",
-        legend="Highest rating anyone has held at that age",
-        aside="A dot on the red line is a record. The line can dip when a record holder's rating fell. "
-              "Point at it to see who held the record.",
-        rank_note="A junior's current rating is compared with the rating every other player held at exactly "
-                  "the same age, taken from the rating list in force at that moment. Earlier peaks that had "
-                  "already been lost do not count. The open list shows ranks 1 to 100; the girls list compares "
-                  "only with past female players and shows ranks 1 to 50. Several players can share a rank.",
-        data_note="FIDE's monthly lists since 2001 and the historical lists from 1971 to 2000. Entries with "
-                  "impossible birth years in FIDE's data (adults listed as small children) are removed.",
+        lede="Each month, every junior under 18 is compared with the best rating any player in history had "
+             "reached by the same age, the way Chess.com's Prodigy Watch counted. Rank 1 means no one else "
+             "had ever been rated higher by that age.",
+        legend="Highest rating anyone held at that age",
+        aside="The red line shows the rating players actually held at each age, so it dips when a record "
+              "holder's rating fell. Point at it to see who held the record. The table counts each player's "
+              "best rating by that age.",
+        rank_note="A junior's current rating is compared with the best rating every other player had reached "
+                  "at or before the same age. This follows Chess.com's Prodigy Watch as closely as we could "
+                  "reconstruct it. The open list shows ranks 1 to 100; the girls list compares only with past "
+                  "female players and shows ranks 1 to 50. Several players can share a rank.",
+        data_note="FIDE's monthly lists since 2001, plus players from 1971 to 2000 who reached 2400. Entries "
+                  "with impossible birth years in FIDE's data (adults listed as small children) are removed; "
+                  "Chess.com seems to have kept some of them, so their ranks for 8 to 10 year olds were a "
+                  "little stricter.",
     ),
     "chesscom": dict(
         subdir="cc", assets="../assets/", link_same="../", link_cc="./",
@@ -29,7 +33,8 @@ VARIANTS = {
              "reached by the same age, the way Chess.com's Prodigy Watch counted. Rank 1 means no one else "
              "had ever been rated higher by that age.",
         legend="Best rating anyone had reached by that age",
-        aside="A dot on the red line is a record. Point at the line to see who set the record.",
+        aside="The red line shows the best rating anyone had reached by each age, so it never goes down. A "
+              "dot on it is a record. Point at the line to see who set it.",
         rank_note="A junior's current rating is compared with the best rating every other player had reached "
                   "at or before the same age. This version follows Chess.com's Prodigy Watch as closely as we "
                   "could reconstruct it: it matches their last published lists within about four places on "

@@ -535,7 +535,11 @@ def use_method(name: str) -> None:
         globals()[k] = v
 
 
-def build_all(data_dir: Path, site_dir: Path, only_latest=False, log=print) -> list[dt.date]:
+def build_all(data_dir: Path, site_dir: Path, only_latest=False, log=print,
+              table_from: Path | None = None) -> list[dt.date]:
+    """table_from: a data folder built with another method. Its tables (ranks,
+    changes, players above, compare data) are reused, and only the record line
+    for the chart is computed with the current method."""
     db = Database(data_dir)
     if not db.months:
         raise SystemExit("No lists stored yet - run `python run.py sync` first.")
@@ -543,6 +547,16 @@ def build_all(data_dir: Path, site_dir: Path, only_latest=False, log=print) -> l
     out_dir.mkdir(parents=True, exist_ok=True)
     targets = db.months[-1:] if only_latest else [m for m in db.months if m.year >= 2015]
     for d in targets:
+        if table_from is not None:
+            src = table_from / f"{d:%Y-%m}.json"
+            if not src.exists():
+                continue
+            res = json.loads(src.read_text())
+            res["open_record"] = record_line(db, d, False)
+            res["girls_record"] = record_line(db, d, True)
+            (out_dir / f"{d:%Y-%m}.json").write_text(json.dumps(res, ensure_ascii=False))
+            log(f"{d:%Y-%m}: record lines")
+            continue
         res = build_month(db, d)
         above = res.pop("_above")
         (out_dir / f"{d:%Y-%m}.json").write_text(json.dumps(res, ensure_ascii=False))
@@ -550,9 +564,14 @@ def build_all(data_dir: Path, site_dir: Path, only_latest=False, log=print) -> l
         (out_dir / "above" / f"{d:%Y-%m}.json").write_text(
             json.dumps(above, ensure_ascii=False, separators=(",", ":")))
         log(f"{d:%Y-%m}: {len(res['open'])} open, {len(res['girls'])} girls")
+    if table_from is not None:
+        import shutil
+        shutil.copytree(table_from / "above", out_dir / "above", dirs_exist_ok=True)
+        shutil.copy(table_from / "players.json", out_dir / "players.json")
     index = sorted(p.stem for p in out_dir.glob("????-??.json"))
     (out_dir / "index.json").write_text(json.dumps(index))
-    export_players(db, out_dir, index)
+    if table_from is None:
+        export_players(db, out_dir, index)
     return targets
 
 

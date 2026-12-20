@@ -25,11 +25,14 @@ def main(cmd: str):
         n = fide.sync(DATA)
         print(f"{n} new list(s) downloaded")
     if cmd in ("build", "update"):
-        for method in build.METHODS:              # same-age -> site/, chesscom -> site/cc/
-            build.use_method(method)
-            sub = site.VARIANTS[method]["subdir"]
-            build.build_all(DATA, SITE / sub if sub else SITE, only_latest=(cmd == "update"))
-            print("site written to", site.render(SITE, method))
+        # Both pages share the tables (chess.com method, built first into site/cc/);
+        # the main page only draws its own record line (rating held at each age).
+        build.use_method("chesscom")
+        build.build_all(DATA, SITE / "cc", only_latest=(cmd == "update"))
+        print("site written to", site.render(SITE, "chesscom"))
+        build.use_method("same-age")
+        build.build_all(DATA, SITE, only_latest=(cmd == "update"), table_from=SITE / "cc" / "data")
+        print("site written to", site.render(SITE, "same-age"))
 
 
 if __name__ == "__main__":
