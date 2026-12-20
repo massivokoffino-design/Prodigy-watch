@@ -34,7 +34,7 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
 MIN_RATING = 1800
 MONTHS = ["jan", "feb", "mar", "apr", "may", "jun",
           "jul", "aug", "sep", "oct", "nov", "dec"]
-FIELDS = ["fide_id", "name", "fed", "sex", "title", "rating", "byear", "flag"]
+FIELDS = ["fide_id", "name", "fed", "sex", "title", "rating", "byear", "flag", "bdate"]
 
 
 class Unreachable(Exception):
@@ -205,7 +205,7 @@ def list_path(data_dir: Path, year: int, month: int) -> Path:
 def save_list(path: Path, rows: list[dict]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with gzip.open(path, "wt", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, FIELDS)
+        w = csv.DictWriter(f, FIELDS, restval="", extrasaction="ignore")
         w.writeheader()
         w.writerows(rows)
 
@@ -217,6 +217,7 @@ def load_list(path: Path) -> list[dict]:
         r["fide_id"] = int(r["fide_id"])
         r["rating"] = int(r["rating"])
         r["byear"] = int(r["byear"])
+        r["bdate"] = r.get("bdate") or ""
     return rows
 
 

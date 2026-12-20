@@ -32,16 +32,26 @@ class Database:
         self.bdays = Birthdays(data_dir / "birthdays.csv")
         self.months = fide.stored_months(data_dir)
         self.lists: dict[dt.date, list[dict]] = {}
+        loaded = {d: fide.load_list(fide.list_path(data_dir, d.year, d.month)) for d in self.months}
+        # exact birthdays found in any list (OlimpBase has many) apply to every list
+        exact = {r["fide_id"]: dt.date.fromisoformat(r["bdate"])
+                 for rows in loaded.values() for r in rows if r["bdate"]}
         # (list_date, player_key, age, rating, sex)
         self.history: list[tuple[dt.date, str, float, int, str]] = []
+        self.meta: dict[str, dict] = {}
         for d in self.months:
-            rows = fide.load_list(fide.list_path(data_dir, d.year, d.month))
+            rows = loaded[d]
             for r in rows:
                 birth, known = self.bdays.get(r["fide_id"], r["name"], r["byear"])
+                if not known and r["fide_id"] in exact and exact[r["fide_id"]].year == r["byear"]:
+                    birth, known = exact[r["fide_id"]], True
                 r["age"] = age_at(birth, d)
                 r["bday_known"] = known
                 if r["age"] < JUNIOR_AGE:
                     self.history.append((d, str(r["fide_id"]), r["age"], r["rating"], r["sex"]))
+                    self.meta[str(r["fide_id"])] = {
+                        "id": r["fide_id"], "name": display_name(r["name"]), "fed": r["fed"],
+                        "sex": r["sex"], "title": r["title"], "bk": r["bday_known"]}
             self.lists[d] = rows
         self._load_extra()
 
@@ -60,8 +70,12 @@ class Database:
                 age = age_at(birth, on)
                 if age < JUNIOR_AGE:
                     key = r["fide_id"].strip() or "x:" + r["name"].strip()
-                    self.history.append((on, key, age, int(r["rating"]),
-                                         "F" if r.get("sex", "").upper().startswith("F") else "M"))
+                    sex = "F" if r.get("sex", "").upper().startswith("F") else "M"
+                    self.history.append((on, key, age, int(r["rating"]), sex))
+                    self.meta.setdefault(key, {
+                        "id": int(r["fide_id"]) if r["fide_id"].strip().isdigit() else None,
+                        "name": display_name(r["name"]), "fed": r.get("fed", ""),
+                        "sex": sex, "title": r.get("title", ""), "bk": True})
 
     def nearest(self, target: dt.date) -> dt.date | None:
         c = [d for d in self.months if d <= target]
@@ -78,6 +92,18 @@ class Database:
         qs = [(str(r["fide_id"]), r["age"], r["rating"]) for r in self.eligible(d)
               if not girls or r["sex"] == "F"]
         return prodigy_ranks(pts, qs)
+
+
+def record_line(db: Database, d: dt.date, girls: bool) -> list:
+    """Progression of the all-time best rating by age: [[age, rating, name], ...]."""
+    pts = sorted((a, rt, k) for (ld, k, a, rt, sx) in db.history
+                 if ld <= d and (not girls or sx == "F"))
+    out, best = [], 0
+    for a, rt, k in pts:
+        if rt > best:
+            best = rt
+            out.append([round(a, 2), rt, db.meta.get(k, {}).get("name", "")])
+    return out
 
 
 def change(now: int, before: dict[str, int] | None, key: str):
@@ -108,6 +134,7 @@ def build_month(db: Database, d: dt.date) -> dict:
                 "rank": rk, "d_month": change(rk, bm, key), "d_year": change(rk, by, key),
             })
         out[label] = table
+        out[label + "_record"] = record_line(db, d, girls)
     out["compared_to"] = {"month": prev_m.isoformat() if prev_m else None,
                           "year": prev_y.isoformat() if prev_y else None}
     return out
@@ -126,4 +153,30 @@ def build_all(data_dir: Path, site_dir: Path, only_latest=False, log=print) -> l
         log(f"{d:%Y-%m}: {len(res['open'])} open, {len(res['girls'])} girls")
     index = sorted(p.stem for p in out_dir.glob("????-??.json"))
     (out_dir / "index.json").write_text(json.dumps(index))
+    export_players(db, out_dir, index)
     return targets
+
+
+# Players offered in the compare tool: everyone who has appeared in a published
+# table, plus anyone who reached these ratings as a junior (covers pre-2015 stars).
+NOTABLE_OPEN, NOTABLE_GIRLS = 2450, 2250
+
+
+def export_players(db: Database, out_dir: Path, months: list[str]) -> None:
+    keys = set()
+    for m in months:
+        res = json.loads((out_dir / f"{m}.json").read_text())
+        keys |= {str(r["fide_id"]) for r in res["open"] + res["girls"]}
+    curves: dict[str, list] = {}
+    for (ld, k, age, rating, sex) in db.history:
+        curves.setdefault(k, []).append((age, rating, ld))
+    for k, pts in curves.items():
+        best = max(r for _, r, _ in pts)
+        if best >= NOTABLE_OPEN or (db.meta[k]["sex"] == "F" and best >= NOTABLE_GIRLS):
+            keys.add(k)
+    players = []
+    for k in sorted(keys & curves.keys()):
+        pts = sorted(set(curves[k]))
+        players.append({**db.meta[k], "key": k,
+                        "pts": [[round(a, 2), r, f"{d:%Y-%m}"] for a, r, d in pts]})
+    (out_dir / "players.json").write_text(json.dumps(players, ensure_ascii=False, separators=(",", ":")))

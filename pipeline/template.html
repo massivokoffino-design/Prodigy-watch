@@ -3,126 +3,242 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Prodigy Index – the strongest juniors measured against chess history</title>
-<meta name="description" content="Monthly ranking of junior chess players by how their FIDE rating compares to every player in history at the same age.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<title>Prodigy Index: junior chess players against the all-time record at their age</title>
+<meta name="description" content="Every month: the junior chess players whose FIDE rating comes closest to the highest rating anyone has ever had at the same age.">
 <style>
-:root{--bg:#f6f3ec;--card:#fffdf8;--ink:#1d1b17;--muted:#6f685c;--line:#e6dfd1;--accent:#7a4b1d;--gold:#b8860b;--up:#2f7d46;--down:#b23a32;--row:#faf7f0}
-@media (prefers-color-scheme:dark){:root{--bg:#14130f;--card:#1c1a16;--ink:#efe9dc;--muted:#a39b8b;--line:#2e2a23;--accent:#e0a96d;--gold:#e6c15a;--up:#6ccf8a;--down:#f08277;--row:#211f1a}}
+@font-face{font-family:"Franklin";src:url(assets/fonts/libre-franklin-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+25B2,U+25BC}
+@font-face{font-family:"Franklin";src:url(assets/fonts/libre-franklin-latin-ext-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{
+  --paper:#ffffff; --ink:#141a2e; --blue:#1d3fa8; --record:#d2142d;
+  --muted:#5d6478; --rule:#d9dce4; --wash:#f2f4f9;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
-.wrap{max-width:1040px;margin:0 auto;padding:40px 20px 80px}
-header h1{font:800 clamp(34px,6vw,56px)/1.02 Fraunces,Georgia,serif;margin:0;letter-spacing:-.02em}
-header h1 span{color:var(--accent)}
-header p{color:var(--muted);max-width:640px;margin:14px 0 0;font-size:16px}
-.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:34px 0 14px}
-.tabs{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px}
-.tabs button{border:0;background:none;color:var(--muted);font:600 14px Inter,sans-serif;padding:8px 18px;border-radius:999px;cursor:pointer}
-.tabs button.on{background:var(--ink);color:var(--bg)}
-.ctl{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:13px}
-select,input{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.meta{display:flex;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line);color:var(--muted);font-size:13px}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 Franklin,"Libre Franklin","Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums lining-nums}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* masthead: a printed bulletin's title block */
+.mast{border-bottom:3px solid var(--ink);padding:28px 0 14px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end}
+.mast h1{margin:0;font-weight:900;font-size:clamp(44px,8vw,92px);line-height:.88;letter-spacing:-.045em}
+.issue{text-align:right;font-size:14px;color:var(--muted);line-height:1.35}
+.issue strong{display:block;color:var(--ink);font-size:20px;font-weight:700;letter-spacing:-.01em}
+.lede{max-width:62ch;font-size:18px;line-height:1.5;margin:18px 0 0}
+
+/* the record line */
+.hero{margin:34px 0 8px;display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:32px}
+.hero .plot{position:relative;height:390px}
+.hero aside{border-left:1px solid var(--rule);padding-left:24px;font-size:14px;color:var(--muted)}
+.hero aside h2{color:var(--ink);font-size:17px;font-weight:700;margin:0 0 8px;letter-spacing:-.01em}
+.hero aside p{margin:0 0 14px}
+.legend{list-style:none;padding:0;margin:0 0 16px}
+.legend li{display:flex;gap:10px;align-items:center;margin:6px 0;color:var(--ink)}
+.legend .ln{width:22px;height:0;border-top:2.5px solid var(--record)}
+.legend .dt{width:9px;height:9px;border-radius:50%;background:var(--blue);margin:0 6.5px}
+.holders{border-top:1px solid var(--rule);padding-top:12px}
+.holders div{display:flex;justify-content:space-between;gap:10px;padding:3px 0;color:var(--ink)}
+.holders span:last-child{color:var(--record);font-weight:700}
+
+/* section nav like newspaper sections */
+nav.sections{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:flex-end;border-bottom:1px solid var(--ink);margin-top:40px}
+nav.sections button{all:unset;cursor:pointer;font-weight:700;font-size:20px;letter-spacing:-.015em;padding:6px 0 9px;color:var(--muted);border-bottom:4px solid transparent;margin-bottom:-1px}
+nav.sections button.on{color:var(--ink);border-bottom-color:var(--ink)}
+nav.sections button:focus-visible{outline:2px solid var(--blue)}
+.tools{margin-left:auto;display:flex;gap:10px;padding-bottom:8px}
+input,select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:2px;padding:7px 10px}
+input:focus,select:focus{border-color:var(--blue);outline:none}
+.status{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:10px 0;font-size:14px;color:var(--muted)}
+
+/* crosstable */
 table{width:100%;border-collapse:collapse}
-th{font:600 11px Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:right;padding:10px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:13px;font-weight:600;color:var(--muted);text-align:right;padding:8px 12px;border-bottom:1px solid var(--ink);white-space:nowrap;vertical-align:bottom}
+td{padding:8px 12px;text-align:right;border-bottom:1px solid var(--rule);white-space:nowrap}
 th:nth-child(2),td:nth-child(2){text-align:left}
-td{padding:9px 14px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
-tr:last-child td{border-bottom:0}
-tbody tr:hover{background:var(--row)}
-.rk{width:64px;text-align:center!important}
-td.rk{font:700 17px Fraunces,Georgia,serif;color:var(--muted)}
-.r1 td.rk{color:var(--gold)}
-.r1 td.rk::before{content:"★ ";font-size:12px}
-.nm a{color:var(--ink);text-decoration:none;font-weight:500}
-.nm a:hover{color:var(--accent)}
-.ttl{display:inline-block;font:600 10px Inter;color:var(--accent);border:1px solid currentColor;border-radius:4px;padding:0 4px;margin-right:6px;vertical-align:1px}
-.fed{display:inline-flex;gap:6px;align-items:center;color:var(--muted);font-size:12px;font-weight:600}
-.est{color:var(--muted);cursor:help}
-.up{color:var(--up)}.down{color:var(--down)}.new{color:var(--accent);font-size:12px;font-weight:600}.flat{color:var(--muted)}
-.hide-sm{}
-@media (max-width:700px){.hide-sm{display:none}td,th{padding:8px 8px}}
-section.info{margin-top:56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px}
-section.info h2{font:700 20px Fraunces,Georgia,serif;margin:0 0 6px}
-section.info p{color:var(--muted);margin:0}
-footer{margin-top:56px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:18px}
-.empty{padding:40px;text-align:center;color:var(--muted)}
+td+td,th+th{border-left:1px solid var(--rule)}
+th+th{border-left-color:transparent}
+tbody tr:hover td{background:var(--wash)}
+td.rk,th.rk{width:72px;text-align:left}
+td.rk{font-weight:800;font-size:20px;letter-spacing:-.02em}
+tr.r1 td.rk{color:var(--record)}
+tr.r1 td:first-child{box-shadow:inset 4px 0 0 var(--record)}
+.rec{font-size:12px;font-weight:700;color:var(--record);margin-left:6px;letter-spacing:0;vertical-align:3px}
+.nm a{text-decoration:none;font-weight:600}
+.nm a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.ttl{display:inline-block;width:40px;font-size:12px;font-weight:700;color:var(--blue)}
+.rt{font-weight:700}
+.fed{display:inline-flex;gap:7px;align-items:center;font-size:14px}
+.flag{display:inline-block;flex:none;width:21px;height:15px;background:url(assets/flags.png) 0 0/336px auto no-repeat;outline:1px solid rgba(20,26,46,.15);outline-offset:-1px}
+.fidebadge{font-size:10px;font-weight:700;color:var(--blue)}
+.est{color:var(--muted);cursor:help;border-bottom:1px dotted var(--muted)}
+.up{color:var(--blue);font-weight:600}.down{color:var(--muted)}.new{color:var(--blue);font-style:italic}.flat{color:#a4a9b6}
+.cmpbtn{all:unset;cursor:pointer;margin-left:10px;font-size:13px;color:var(--blue);opacity:0}
+tr:hover .cmpbtn,.cmpbtn:focus-visible{opacity:1}
+.cmpbtn:hover{text-decoration:underline}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.nm .flag{margin-right:8px;vertical-align:-2px}
+.empty{padding:36px 12px;text-align:left;color:var(--muted)}
+
+/* compare */
+#compare{display:none;padding-top:18px}
+.picker{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.picker input{min-width:300px;flex:0 1 380px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ink);padding:4px 6px 4px 10px;font-weight:600;font-size:14px;border-radius:2px}
+.chip button{all:unset;cursor:pointer;color:var(--muted);font-size:18px;line-height:1;padding:0 2px}
+.chip button:hover{color:var(--record)}
+.key{display:inline-block;width:14px;height:4px}
+.chartbox{height:420px;margin:22px 0 8px}
+.agebar{display:flex;gap:16px;align-items:center;padding:6px 0 14px;color:var(--muted);font-size:14px}
+.agebar b{font-size:30px;font-weight:800;letter-spacing:-.03em;color:var(--ink);min-width:86px}
+.agebar input{flex:1;padding:0;border:0;accent-color:var(--blue)}
+#cmpTable td.rk{font-size:15px}
+.hint{padding:28px 0;color:var(--muted);max-width:60ch}
+.small{font-size:13px;color:var(--muted);margin-top:10px}
+
+/* notes */
+.notes{margin:64px 0 0;border-top:3px solid var(--ink);padding-top:20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.notes h2{font-size:17px;font-weight:700;margin:0 0 6px;letter-spacing:-.01em}
+.notes p{margin:0;font-size:15px;color:var(--muted);max-width:44ch}
+footer{margin:48px 0 40px;font-size:13px;color:var(--muted)}
+
+@media (max-width:860px){.hero{grid-template-columns:1fr}.hero aside{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:16px}.notes{grid-template-columns:1fr}.tools{margin-left:0;width:100%}}
+@media (max-width:640px){.hide-sm{display:none}td,th{padding:7px 7px}.mast{grid-template-columns:1fr}.issue{text-align:left}.hero .plot{height:300px}.picker input{min-width:0;flex:1}.tools input{flex:1;min-width:0}.tools select{flex:none}.rec,.cmpbtn{display:none}.ttl{width:auto;margin-right:6px}td.rk,th.rk{width:40px}td.rk{font-size:17px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header>
-  <h1>Prodigy <span>Index</span></h1>
-  <p>The world's strongest juniors, measured against every player in history at exactly the same age. A rank of 1 means nobody has ever been rated higher at that age.</p>
+<header class="mast">
+  <h1>Prodigy Index</h1>
+  <div class="issue"><strong id="issue"></strong>FIDE classical ratings</div>
 </header>
+<p class="lede">Each month, every junior under 18 is compared with the best rating any player in history had reached by the same age. Rank 1 means no one has ever been rated higher at that age.</p>
 
-<div class="bar">
-  <div class="tabs" role="tablist">
-    <button class="on" data-list="open">Open</button>
-    <button data-list="girls">Girls</button>
-  </div>
-  <div class="ctl">
-    <input id="q" type="search" placeholder="Search player or federation">
-    <select id="month" aria-label="Rating list"></select>
-  </div>
-</div>
-
-<div class="card">
-  <div class="meta"><span id="caption"></span><span id="cmp"></span></div>
-  <table>
-    <thead><tr>
-      <th class="rk">Rank</th><th>Player</th><th>Rating</th><th>Age</th><th>Fed</th>
-      <th class="hide-sm">vs. last month</th><th class="hide-sm">vs. last year</th>
-    </tr></thead>
-    <tbody id="rows"></tbody>
-  </table>
-</div>
-
-<section class="info">
-  <div><h2>What the rank means</h2><p>Every junior under 18 rated 1800+ is compared with the best rating every other player in history had reached at or before the same age. The open list shows ranks 1–100; the girls list compares girls only with past female players and shows ranks 1–50. Several players can share rank 1 in the same month.</p></div>
-  <div><h2>How age is calculated</h2><p>FIDE publishes only birth years. When the exact birthday is unknown we assume 1 January – the oldest possible age, which can only make a rank look worse, never better. Such ages are marked with <span class="est">~</span>. Ages are measured on the first day of the rating list month.</p></div>
-  <div><h2>Data</h2><p>Classical (standard) ratings from FIDE's official monthly rating lists, updated automatically when a new list is published. Historical records are only as complete as the lists we have; please report missing birthdays or errors.</p></div>
+<section class="hero" aria-label="Record line">
+  <div class="plot"><canvas id="heroChart" aria-label="Rating by age: all-time record line and today's juniors"></canvas></div>
+  <aside>
+    <h2 id="heroTitle">The record line</h2>
+    <ul class="legend">
+      <li><span class="ln"></span>Highest rating ever held at that age</li>
+      <li><span class="dt"></span>Juniors on this month's list</li>
+    </ul>
+    <p>A dot on the red line is a record. The further below it, the more players in history were stronger at that age.</p>
+    <div class="holders" id="holders"></div>
+  </aside>
 </section>
 
-<footer>Ratings © FIDE, used from the public rating list downloads. Not affiliated with FIDE. <span id="gen"></span></footer>
+<nav class="sections" aria-label="Lists">
+  <button class="on" data-list="open">Open</button>
+  <button data-list="girls">Girls</button>
+  <button data-list="compare">Compare players</button>
+  <div class="tools" id="listctl">
+    <input id="q" type="search" placeholder="Find a player or federation" aria-label="Find a player or federation">
+    <select id="month" aria-label="Rating list month"></select>
+  </div>
+</nav>
+
+<div id="tablecard">
+  <div class="status"><span id="caption"></span><span id="cmp"></span></div>
+  <div class="scroll"><table>
+    <thead><tr>
+      <th class="rk">Rank</th><th>Player</th><th>Rating</th><th>Age</th><th>Federation</th>
+      <th class="hide-sm">Since last month</th><th class="hide-sm">Since last year</th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
 </div>
 
+<div id="compare">
+  <div class="picker">
+    <input id="pq" list="plist" placeholder="Add a player (up to four)" autocomplete="off" aria-label="Add a player">
+    <datalist id="plist"></datalist>
+    <span id="chips"></span>
+  </div>
+  <p id="cmpEmpty" class="hint">Add two or more players to see their ratings side by side at the same age. You can also use Compare next to any name in the lists.</p>
+  <div id="cmpBody" style="display:none">
+    <div class="chartbox"><canvas id="chart"></canvas></div>
+    <div class="agebar"><label for="age">Age</label><b id="ageLbl"></b><input id="age" type="range" min="6" max="18" step="0.01"></div>
+    <div class="scroll"><table id="cmpTable"><thead><tr><th class="rk"></th><th>Player</th><th>Rating at this age</th><th>From the list of</th><th>Difference</th><th class="hide-sm">Best so far</th></tr></thead><tbody></tbody></table></div>
+    <p class="small">Under-18 classical ratings of 1800 and above. A rating counts from the list it appears on until the next list.</p>
+  </div>
+</div>
+
+<section class="notes">
+  <div><h2>How the rank works</h2><p>A junior's current rating is compared with the best rating every other player had reached at or before the same age. The open list shows ranks 1 to 100. The girls list compares only with past female players and shows ranks 1 to 50. Several players can share a rank.</p></div>
+  <div><h2>How age is measured</h2><p>Ages are taken on the first day of the list month. FIDE publishes only birth years, so when the birthday is unknown we use 1 January, the oldest possible age. That can make a rank worse, never better. These ages are marked with a dotted line.</p></div>
+  <div><h2>Where the data comes from</h2><p>FIDE's monthly rating lists since 2001 and the historical FIDE lists from 1971 to 2000 collected by OlimpBase. Players who were juniors before 1971 had no FIDE rating at that age and are not included.</p></div>
+</section>
+
+<footer>Ratings from FIDE's public rating lists. Not affiliated with FIDE. <span id="gen"></span></footer>
+</div>
+
+<script src="assets/chart.umd.js"></script>
 <script id="latest" type="application/json">__LATEST__</script>
 <script>
 const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
 const latest=JSON.parse(document.getElementById('latest').textContent);
 const cache={[latest.date.slice(0,7)]:latest};
-let cur=latest, list='open';
+let cur=latest, list='open', hero=null;
 const $=s=>document.querySelector(s);
 const fmtMonth=iso=>{const [y,m]=iso.split('-');return MONTHS[+m-1]+' '+y};
+const ISO={AFG:"af",ALB:"al",ALG:"dz",AND:"ad",ANG:"ao",ANT:"ag",ARG:"ar",ARM:"am",ARU:"aw",AUS:"au",AUT:"at",AZE:"az",BAH:"bs",BRN:"bh",BAN:"bd",BAR:"bb",BLR:"by",BEL:"be",BIZ:"bz",BEN:"bj",BER:"bm",BHU:"bt",BOL:"bo",BIH:"ba",BOT:"bw",BRA:"br",IVB:"vg",BRU:"bn",BUL:"bg",BUR:"bf",BDI:"bi",CAM:"kh",CMR:"cm",CAN:"ca",CPV:"cv",CAY:"ky",CAF:"cf",CHA:"td",CHI:"cl",CHN:"cn",TPE:"tw",COL:"co",COM:"km",CGO:"cg",COD:"cd",CRC:"cr",CIV:"ci",CRO:"hr",CUB:"cu",CYP:"cy",CZE:"cz",DEN:"dk",DJI:"dj",DMA:"dm",DOM:"do",ECU:"ec",EGY:"eg",ESA:"sv",ENG:"gb-eng",GEQ:"gq",ERI:"er",EST:"ee",ETH:"et",FAI:"fo",FIJ:"fj",FIN:"fi",FRA:"fr",GAB:"ga",GAM:"gm",GEO:"ge",GER:"de",GHA:"gh",GRE:"gr",GRN:"gd",GUM:"gu",GUA:"gt",GCI:"gg",GUY:"gy",HAI:"ht",HON:"hn",HKG:"hk",HUN:"hu",ISL:"is",IND:"in",INA:"id",IRI:"ir",IRQ:"iq",IRL:"ie",IOM:"im",ISR:"il",ITA:"it",JAM:"jm",JPN:"jp",JCI:"je",JOR:"jo",KAZ:"kz",KEN:"ke",KOS:"xk",KUW:"kw",KGZ:"kg",LAO:"la",LAT:"lv",LBN:"lb",LES:"ls",LBR:"lr",LBA:"ly",LIE:"li",LTU:"lt",LUX:"lu",MAC:"mo",MKD:"mk",MAD:"mg",MAW:"mw",MAS:"my",MDV:"mv",MLI:"ml",MLT:"mt",MTN:"mr",MRI:"mu",MEX:"mx",MDA:"md",MNC:"mc",MGL:"mn",MNE:"me",MAR:"ma",MOZ:"mz",MYA:"mm",NAM:"na",NRU:"nr",NEP:"np",NED:"nl",AHO:"cw",NZL:"nz",NCA:"ni",NIG:"ne",NGR:"ng",NOR:"no",OMA:"om",PAK:"pk",PLW:"pw",PLE:"ps",PAN:"pa",PNG:"pg",PAR:"py",PER:"pe",PHI:"ph",POL:"pl",POR:"pt",PUR:"pr",QAT:"qa",ROU:"ro",RUS:"ru",RWA:"rw",SKN:"kn",LCA:"lc",VIN:"vc",SMR:"sm",STP:"st",KSA:"sa",SCO:"gb-sct",SEN:"sn",SRB:"rs",SEY:"sc",SLE:"sl",SGP:"sg",SVK:"sk",SLO:"si",SOL:"sb",SOM:"so",RSA:"za",KOR:"kr",SSD:"ss",ESP:"es",SRI:"lk",SUD:"sd",SUR:"sr",SWZ:"sz",SWE:"se",SUI:"ch",SYR:"sy",TJK:"tj",TAN:"tz",THA:"th",TLS:"tl",TOG:"tg",TGA:"to",TTO:"tt",TUN:"tn",TUR:"tr",TKM:"tm",UGA:"ug",UKR:"ua",UAE:"ae",USA:"us",URU:"uy",ISV:"vi",UZB:"uz",VAN:"vu",VEN:"ve",VIE:"vn",WLS:"gb-wls",YEM:"ye",ZAM:"zm",ZIM:"zw",PRK:"kp"};
+const FLAGS='ad,ae,af,ag,al,am,ao,ar,at,au,aw,az,ba,bb,bd,be,bf,bg,bh,bi,bj,bm,bn,bo,br,bs,bt,bw,by,bz,ca,cd,cf,cg,ch,ci,cl,cm,cn,co,cr,cu,cv,cw,cy,cz,de,dj,dk,dm,do,dz,ec,ee,eg,er,es,et,fi,fj,fo,fr,ga,gb-eng,gb-sct,gb-wls,gd,ge,gg,gh,gm,gq,gr,gt,gu,gy,hk,hn,hr,ht,hu,id,ie,il,im,in,iq,ir,is,it,je,jm,jo,jp,ke,kg,kh,km,kn,kp,kr,kw,ky,kz,la,lb,lc,li,lk,lr,ls,lt,lu,lv,ly,ma,mc,md,me,mg,mk,ml,mm,mn,mo,mr,mt,mu,mv,mw,mx,my,mz,na,ne,ng,ni,nl,no,np,nr,nz,om,pa,pe,pg,ph,pk,pl,pr,ps,pt,pw,py,qa,ro,rs,ru,rw,sa,sb,sc,sd,se,sg,si,sk,sl,sm,sn,so,sr,ss,st,sv,sy,sz,td,tg,th,tj,tl,tm,tn,to,tr,tt,tw,tz,ua,ug,us,uy,uz,vc,ve,vg,vi,vn,vu,xk,ye,za,zm,zw'.split(',');
+const flag=f=>{const c=ISO[f],i=c?FLAGS.indexOf(c):-1;if(i>=0)return `<span class="flag" role="img" aria-label="${f}" style="background-position:${-(i%16)*21}px ${-Math.floor(i/16)*15}px"></span>`;if(f==='FID')return '<span class="fidebadge" title="Plays under the FIDE flag">FIDE</span>';return ''};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function delta(v){
-  if(v===null||v===undefined) return '<span class="flat">–</span>';
-  if(v==='new') return '<span class="new">NEW</span>';
-  if(v===0) return '<span class="flat">–</span>';
+  if(v===null||v===undefined||v===0) return '<span class="flat">–</span>';
+  if(v==='new') return '<span class="new">new</span>';
   return v>0?`<span class="up">▲ ${v}</span>`:`<span class="down">▼ ${-v}</span>`;
+}
+function drawHero(){
+  const which=list==='girls'?'girls':'open';
+  const rec=cur[which+'_record']||[], rows=cur[which]||[];
+  $('#heroTitle').textContent=which==='girls'?'The record line, girls':'The record line';
+  const css=getComputedStyle(document.documentElement);
+  const C=n=>css.getPropertyValue(n).trim();
+  const line=rec.filter(r=>r[0]>=6).map(r=>({x:r[0],y:r[1],n:r[2]}));
+  if(line.length) line.push({x:18,y:line[line.length-1].y,n:line[line.length-1].n});
+  const dots=rows.map(r=>({x:r.age,y:r.rating,n:r.name,rk:r.rank}));
+  const lo=Math.max(6,Math.floor(Math.min(...dots.map(d=>d.x),18)));
+  if(hero) hero.destroy();
+  hero=new Chart($('#heroChart'),{data:{datasets:[
+      {type:'line',data:line,borderColor:C('--record'),borderWidth:2.5,stepped:'after',pointRadius:0,pointHoverRadius:0,order:2},
+      {type:'scatter',data:dots,backgroundColor:dots.map(d=>d.rk===1?C('--record'):C('--blue')),pointRadius:dots.map(d=>d.rk===1?5:3.2),pointHoverRadius:6,order:1}]},
+    options:{maintainAspectRatio:false,animation:false,
+      scales:{x:{type:'linear',min:lo,max:18,title:{display:true,text:'Age',color:C('--muted')},ticks:{color:C('--muted'),stepSize:1},grid:{color:C('--rule')},border:{color:C('--ink')}},
+              y:{title:{display:true,text:'FIDE rating',color:C('--muted')},ticks:{color:C('--muted')},grid:{color:C('--rule')},border:{display:false}}},
+      plugins:{legend:{display:false},tooltip:{backgroundColor:C('--ink'),displayColors:false,filter:i=>i.datasetIndex===1,
+        callbacks:{label:c=>`${c.raw.n}: ${c.raw.y} at ${c.raw.x.toFixed(2)} (rank ${c.raw.rk})`}}}}});
+  const holders=rows.filter(r=>r.rank===1);
+  $('#holders').innerHTML=holders.length?holders.map(r=>`<div><span>${esc(r.name)}, ${r.age.toFixed(2)}</span><span>${r.rating}</span></div>`).join(''):'<div><span>No age records this month</span><span></span></div>';
 }
 function render(){
   const q=$('#q').value.trim().toLowerCase();
   const rows=(cur[list]||[]).filter(r=>!q||r.name.toLowerCase().includes(q)||r.fed.toLowerCase().includes(q));
-  $('#caption').textContent=`${list==='open'?'Open':'Girls'} · ${fmtMonth(cur.date)} FIDE list · ${rows.length} players`;
+  $('#issue').textContent=fmtMonth(cur.date);
+  $('#caption').textContent=`${rows.length} ${list==='open'?'players':'girls'} on the ${fmtMonth(cur.date)} list`;
   const c=cur.compared_to||{};
-  $('#cmp').textContent=c.month?`Changes vs. ${fmtMonth(c.month)}${c.year?' and '+fmtMonth(c.year):''}`:'';
-  $('#gen').textContent='Generated '+cur.generated.slice(0,10)+'.';
+  $('#cmp').textContent=c.month?`Changes compared with ${fmtMonth(c.month)}${c.year?' and '+fmtMonth(c.year):''}`:'';
+  $('#gen').textContent='Updated '+cur.generated.slice(0,10)+'.';
   $('#rows').innerHTML=rows.length?rows.map(r=>`
     <tr class="${r.rank===1?'r1':''}">
       <td class="rk">${r.rank}</td>
-      <td class="nm">${r.title?`<span class="ttl">${esc(r.title)}</span>`:''}<a href="https://ratings.fide.com/profile/${r.fide_id}" target="_blank" rel="noopener">${esc(r.name)}</a></td>
-      <td>${r.rating}</td>
-      <td>${r.bday_known?r.age.toFixed(2):`<span class="est" title="Exact birthday unknown – 1 January assumed">~${r.age.toFixed(2)}</span>`}</td>
-      <td><span class="fed">${esc(r.fed)}</span></td>
+      <td class="nm"><span class="ttl">${esc(r.title||'')}</span><a href="https://ratings.fide.com/profile/${r.fide_id}" target="_blank" rel="noopener">${esc(r.name)}</a>${r.rank===1?'<span class="rec">age record</span>':''}<button class="cmpbtn" onclick="addCompare('${r.fide_id}',true)">Compare</button></td>
+      <td class="rt">${r.rating}</td>
+      <td>${r.bday_known?r.age.toFixed(2):`<span class="est" title="Birthday unknown, 1 January used">${r.age.toFixed(2)}</span>`}</td>
+      <td><span class="fed">${flag(r.fed)}${esc(r.fed)}</span></td>
       <td class="hide-sm">${delta(r.d_month)}</td>
       <td class="hide-sm">${delta(r.d_year)}</td>
-    </tr>`).join(''):'<tr><td colspan="7" class="empty">No players match.</td></tr>';
+    </tr>`).join(''):'<tr><td colspan="7" class="empty">No player matches that search. Try a surname or a three-letter federation code such as NOR.</td></tr>';
+  if(list!=='compare') drawHero();
 }
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
-  list=b.dataset.list;render();
+document.querySelectorAll('nav.sections button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav.sections button').forEach(x=>x.classList.toggle('on',x===b));
+  list=b.dataset.list;
+  const cmp=list==='compare';
+  $('#compare').style.display=cmp?'block':'none';
+  $('#tablecard').style.display=cmp?'none':'block';
+  $('#listctl').style.visibility=cmp?'hidden':'visible';
+  if(cmp)openCompare(); else render();
 });
 $('#q').oninput=render;
 async function loadMonth(key){
@@ -137,6 +253,69 @@ $('#month').onchange=e=>loadMonth(e.target.value);
   $('#month').value=latest.date.slice(0,7);
 })();
 render();
+// ------------------------------------------------------------- compare
+const COLORS=['#1d3fa8','#d2142d','#0f7a6a','#c98a00'];
+let players=null, byKey={}, picked=[], chart=null;
+async function loadPlayers(){
+  if(players) return;
+  try{players=await (await fetch('data/players.json')).json()}catch(e){players=[]}
+  players.forEach(p=>{byKey[p.key]=p; p.by=p.pts.length?Math.round(p.pts[0][2].slice(0,4)-p.pts[0][0]):''});
+  $('#plist').innerHTML=players.map(p=>`<option value="${esc(p.name)} (${p.fed}${p.by?', b. '+p.by:''})">`).join('');
+}
+function showTab(name){document.querySelector(`nav.sections button[data-list="${name}"]`).click()}
+async function addCompare(key,go){
+  await loadPlayers();
+  key=String(key);
+  if(byKey[key]&&!picked.includes(key)&&picked.length<4) picked.push(key);
+  if(go&&list!=='compare') showTab('compare'); else drawCompare();
+}
+async function openCompare(){
+  await loadPlayers();
+  const h=location.hash.match(/compare=([^&]+)/);
+  if(h&&!picked.length) h[1].split(',').forEach(k=>byKey[k]&&picked.length<4&&picked.push(k));
+  drawCompare();
+}
+$('#pq').addEventListener('change',e=>{
+  const v=e.target.value; const p=players&&players.find(p=>v.startsWith(p.name+' ('+p.fed));
+  if(p) addCompare(p.key); e.target.value='';
+});
+function ratingAt(p,age){let best=null,cur=null;for(const pt of p.pts){if(pt[0]<=age+1e-9){cur=pt;if(!best||pt[1]>best[1])best=pt}else break}return {cur,best}}
+function drawCompare(){
+  $('#chips').innerHTML=picked.map((k,i)=>`<span class="chip"><i class="key" style="background:${COLORS[i]}"></i>${flag(byKey[k].fed)}${esc(byKey[k].name)}<button onclick="picked.splice(${i},1);drawCompare()" aria-label="Remove ${esc(byKey[k].name)}">×</button></span>`).join(' ');
+  history.replaceState(null,'',picked.length?'#compare='+picked.join(','):location.pathname);
+  const has=picked.length>0;
+  $('#cmpEmpty').style.display=has?'none':'block'; $('#cmpBody').style.display=has?'block':'none';
+  if(!has) return;
+  const ps=picked.map(k=>byKey[k]);
+  const lo=Math.floor(Math.min(...ps.map(p=>p.pts[0][0]))), hi=18;
+  const slider=$('#age'); slider.min=lo; slider.max=hi;
+  if(!slider.dataset.set){const a=Math.max(...ps.map(p=>p.pts[0][0])),b=Math.min(...ps.map(p=>p.pts[p.pts.length-1][0]));slider.value=(a<=b?b:a).toFixed(2)}
+  const css=getComputedStyle(document.documentElement), ink=css.getPropertyValue('--muted').trim(), grid=css.getPropertyValue('--rule').trim();
+  const ds=ps.map((p,i)=>({label:p.name,data:p.pts.map(([a,r,m])=>({x:a,y:r,m})),borderColor:COLORS[i],backgroundColor:COLORS[i],stepped:'after',pointRadius:0,pointHoverRadius:4,borderWidth:2}));
+  const agePlugin={id:'ageline',afterDraw(c){const x=c.scales.x.getPixelForValue(+slider.value);const {top,bottom}=c.chartArea;const g=c.ctx;g.save();g.strokeStyle=ink;g.setLineDash([4,4]);g.beginPath();g.moveTo(x,top);g.lineTo(x,bottom);g.stroke();g.restore()}};
+  if(chart) chart.destroy();
+  chart=new Chart($('#chart'),{type:'line',data:{datasets:ds},plugins:[agePlugin],options:{
+    maintainAspectRatio:false,animation:false,interaction:{mode:'nearest',intersect:false},
+    scales:{x:{type:'linear',min:lo,max:hi,title:{display:true,text:'Age',color:ink},ticks:{color:ink},grid:{color:grid}},
+            y:{title:{display:true,text:'FIDE rating',color:ink},ticks:{color:ink},grid:{color:grid}}},
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${c.raw.y} at ${c.raw.x.toFixed(2)} (${fmtMonth(c.raw.m+'-01')})`}}},
+    onClick:(e)=>{const v=chart.scales.x.getValueForPixel(e.x);slider.value=v.toFixed(2);slider.dataset.set=1;drawTable();chart.draw()}
+  }});
+  drawTable();
+}
+function drawTable(){
+  const age=+$('#age').value; $('#ageLbl').textContent=age.toFixed(2);
+  const ps=picked.map(k=>byKey[k]); const vals=ps.map(p=>ratingAt(p,age));
+  const refI=vals.findIndex(v=>v.cur); const ref=refI>=0?vals[refI].cur[1]:null;
+  $('#cmpTable tbody').innerHTML=ps.map((p,i)=>{const {cur,best}=vals[i];
+    const d=(i===refI||!cur||ref===null)?'':(cur[1]-ref>0?`<span class="up">+${cur[1]-ref}</span>`:cur[1]-ref<0?`<span class="down">${cur[1]-ref}</span>`:'<span class="flat">±0</span>');
+    return `<tr><td class="rk"><i class="key" style="background:${COLORS[i]}"></i></td>
+      <td class="nm"><span class="ttl">${esc(p.title||'')}</span>${flag(p.fed)}${esc(p.name)}</td>
+      <td>${cur?cur[1]:'<span class="flat">not yet rated 1800+</span>'}</td>
+      <td>${cur?fmtMonth(cur[2]+'-01'):''}</td><td>${d}</td><td class="hide-sm">${best?best[1]:''}</td></tr>`}).join('');
+}
+$('#age').addEventListener('input',()=>{$('#age').dataset.set=1;drawTable();chart&&chart.draw()});
+if(location.hash.includes('compare=')) showTab('compare');
 </script>
 </body>
 </html>
