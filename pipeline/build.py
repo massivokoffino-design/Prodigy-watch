@@ -19,6 +19,10 @@ MAX_RATING_GRID = 3000
 MODERN_FROM = dt.date(2001, 1, 1)
 MARGIN = 150
 USE_HEURISTIC = True
+# switches used by tools/simulate.py (defaults = the published site)
+USE_EXACT_FROM_LISTS = True   # exact birthdays printed in old lists (OlimpBase, FIDE 2002-05)
+USE_BYEAR_FIX = True          # FIDE's later birth-year corrections
+USE_EXCLUDE = True            # data/exclude.csv
 WIKI_MIN_RATING = 2600
 EARLY_AGE2, EARLY_RATING2 = 0, 9999
 EARLY_AGE, EARLY_RATING = 9.5, 2100
@@ -46,7 +50,7 @@ class Database:
         # current year for players whose older lists show a different one
         fix_path = data_dir / "byear_fix.csv"
         byear_fix = {}
-        if fix_path.exists():
+        if fix_path.exists() and USE_BYEAR_FIX:
             with open(fix_path, encoding="utf-8") as f:
                 byear_fix = {int(r["fide_id"]): int(r["byear"]) for r in csv.DictReader(f)}
         loaded = {d: fide.load_list(fide.list_path(data_dir, d.year, d.month)) for d in self.months}
@@ -104,7 +108,7 @@ class Database:
                 if known and self.bdays.is_manual(r["fide_id"] if shared else None, r["name"], r["byear"]):
                     self.curated.add(key)
                 ex = exact[modern].get(r["fide_id"]) or (exact[True].get(r["fide_id"]) if shared else None)
-                if not known and ex and ex.year == r["byear"]:
+                if not known and ex and ex.year == r["byear"] and USE_EXACT_FROM_LISTS:
                     birth, known = ex, True
                 r["age"] = age_at(birth, d)
                 r["bday_known"] = known
@@ -179,7 +183,7 @@ class Database:
         # data/exclude.csv: players checked by hand and found to have a wrong
         # birth year in FIDE's data (fide_id,name,reason)
         ex = self.data_dir / "exclude.csv"
-        if ex.exists():
+        if ex.exists() and USE_EXCLUDE:
             with open(ex, encoding="utf-8") as f:
                 bad |= {r["fide_id"].strip() for r in csv.DictReader(f) if r.get("fide_id")}
         if USE_HEURISTIC:
