@@ -2,7 +2,8 @@ name: Update Prodigy Index
 
 on:
   schedule:
-    - cron: "17 6 1-5 * *"
+    - cron: "17 6 1-5 * *"     # new FIDE list: full update
+    - cron: "41 */6 * * *"     # retry downloads FIDE refused earlier (rebuilds only if something new)
   push:
     branches: [main]
     paths: ["pipeline/**", "run.py", "data/birthdays.csv", "data/history_extra.csv", "data/exclude.csv"]
@@ -45,14 +46,26 @@ jobs:
           if [ ! -f data/lists/1989-01.csv.gz ]; then
             python -u run.py history && echo "new=true" >> "$GITHUB_OUTPUT"
           fi
+      - name: Download new FIDE lists
+        id: sync
+        run: |
+          python -u run.py sync | tee /tmp/sync.log
+          if grep -qE ": [1-9][0-9]* new list" /tmp/sync.log; then echo "new=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Decide whether to rebuild
+        id: go
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ] || [ "${{ steps.sync.outputs.new }}" = "true" ] \
+             || [ "${{ steps.hist.outputs.new }}" = "true" ] || [ "$(date -u +%d)" -le 05 -a "$(date -u +%H)" = "06" ]; then
+            echo "build=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: Refresh birthdays from Wikidata
+        if: steps.go.outputs.build == 'true'
         continue-on-error: true
         run: python -u run.py birthdays
-      - name: Download new FIDE lists and build
-        run: |
-          python -u run.py sync
-          # birthdays and FIDE's birth-year fixes can change every month's ranks
-          python -u run.py build
+      - name: Build
+        if: steps.go.outputs.build == 'true'
+        # birthdays and FIDE's birth-year fixes can change every month's ranks
+        run: python -u run.py build
       - name: Commit data
         run: |
           git config user.name "prodigy-bot"
@@ -62,6 +75,8 @@ jobs:
           git pull --rebase -X theirs
           git push
       - uses: actions/upload-pages-artifact@v3
+        if: steps.go.outputs.build == 'true'
         with:
           path: site
       - uses: actions/deploy-pages@v4
+        if: steps.go.outputs.build == 'true'
