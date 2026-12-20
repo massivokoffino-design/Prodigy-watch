@@ -3,7 +3,9 @@
   site/cc/     ranking method "chesscom"
 """
 import json
+import os
 import shutil
+import subprocess
 from pathlib import Path
 
 TEMPLATE = Path(__file__).with_name("template.html")
@@ -65,6 +67,41 @@ for _kind, _label in (("rapid", "Rapid"), ("blitz", "Blitz")):
 TC_LABEL = {"rapid": "FIDE rapid ratings", "blitz": "FIDE blitz ratings"}
 
 
+def _repo() -> str:
+    """owner/name of the GitHub repository (Actions sets GITHUB_REPOSITORY)."""
+    r = os.environ.get("GITHUB_REPOSITORY", "")
+    if not r:
+        try:
+            url = subprocess.run(["git", "config", "--get", "remote.origin.url"], capture_output=True,
+                                 text=True, cwd=Path(__file__).parent).stdout.strip()
+            r = url.split("github.com/")[-1].removesuffix(".git") if "github.com/" in url else ""
+        except OSError:
+            r = ""
+    return r
+
+
+def site_url() -> str:
+    """Public address of the site; SITE_URL overrides (e.g. a custom domain)."""
+    if os.environ.get("SITE_URL"):
+        return os.environ["SITE_URL"].rstrip("/") + "/"
+    r = _repo()
+    if "/" not in r:
+        return ""
+    owner, name = r.split("/", 1)
+    if name.lower() == f"{owner.lower()}.github.io":
+        return f"https://{name.lower()}/"
+    return f"https://{owner.lower()}.github.io/{name}/"
+
+
+def report_url() -> str:
+    r = _repo()
+    return f"https://github.com/{r}/issues/new?template=data-error.yml" if r else "#"
+
+
+MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August",
+          "September", "October", "November", "December"]
+
+
 def render(site_dir: Path, variant: str = "same-age") -> Path:
     v = VARIANTS[variant]
     page_dir = site_dir / v["subdir"] if v["subdir"] else site_dir
@@ -74,9 +111,25 @@ def render(site_dir: Path, variant: str = "same-age") -> Path:
     html = TEMPLATE.read_text(encoding="utf-8")
     cur = 'aria-current="page"'
     up = "../" if v["subdir"] else ""
+    month = json.loads(latest)
+    when = f"{MONTHS[int(month['date'][5:7]) - 1]} {month['date'][:4]}"
+    tc = {"rapid": " (rapid)", "blitz": " (blitz)"}.get(variant, "")
+    tops = [r["name"] for r in month.get("open", []) if r["rank"] == 1]
+    og_title = f"Prodigy Index{tc}: junior chess players against the all-time record at their age"
+    og_desc = (f"The world's strongest juniors measured against every player in history at the same age. "
+               f"{when}: " + (" and ".join(tops) + (" hold" if len(tops) > 1 else " holds") + " an age record."
+                              if tops else "no new age records this month."))
+    page_url = site_url() + (v["subdir"] + "/" if v["subdir"] else "")
+    try:
+        from . import og
+        og.render(month, page_dir / "og.png", TC_LABEL.get(variant, "FIDE classical ratings"))
+    except Exception as e:  # noqa: BLE001 - the share image is optional
+        print("share image skipped:", e)
     kind = variant if variant in ("rapid", "blitz") else "classical"
     for k, val in {
         "__TC_LABEL__": TC_LABEL.get(variant, "FIDE classical ratings"),
+        "__OG_TITLE__": og_title, "__OG_DESC__": og_desc, "__PAGE_URL__": page_url,
+        "__OG_IMAGE__": page_url + "og.png", "__REPORT_URL__": report_url(),
         "__TC_CLASSICAL__": up or "./", "__TC_RAPID__": up + "rapid/", "__TC_BLITZ__": up + "blitz/",
         "__CUR_CLASSICAL__": cur if kind == "classical" else "", "__CUR_RAPID__": cur if kind == "rapid" else "",
         "__CUR_BLITZ__": cur if kind == "blitz" else "",

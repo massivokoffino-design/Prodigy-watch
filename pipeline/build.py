@@ -567,11 +567,15 @@ def build_all(data_dir: Path, site_dir: Path, only_latest=False, log=print,
     if table_from is not None and table_from.resolve() != out_dir.resolve():
         import shutil
         shutil.copytree(table_from / "above", out_dir / "above", dirs_exist_ok=True)
-        shutil.copy(table_from / "players.json", out_dir / "players.json")
+        for name in ("players.json", "milestones.json", "player_ranks.json"):
+            if (table_from / name).exists():
+                shutil.copy(table_from / name, out_dir / name)
     index = sorted(p.stem for p in out_dir.glob("????-??.json"))
     (out_dir / "index.json").write_text(json.dumps(index))
     if table_from is None:
         export_players(db, out_dir, index)
+        export_milestones(db, out_dir)
+        export_player_ranks(out_dir, index)
     return targets
 
 
@@ -598,3 +602,39 @@ def export_players(db: Database, out_dir: Path, months: list[str]) -> None:
         players.append({**db.meta[k], "key": k,
                         "pts": [[round(a, 2), r, f"{d:%Y-%m}"] for a, r, d in pts]})
     (out_dir / "players.json").write_text(json.dumps(players, ensure_ascii=False, separators=(",", ":")))
+
+
+MILESTONES = list(range(2100, 2800, 100))
+MILESTONE_TOP = 15
+
+
+def export_milestones(db: Database, out_dir: Path) -> None:
+    """Youngest players ever to reach each rating (before turning 18)."""
+    first: dict[tuple, dict] = {}
+    for (ld, k, a, rt, sx) in sorted(db.history, key=lambda h: h[2]):
+        for t in MILESTONES:
+            if rt < t:
+                break
+            for girls in ((False, True) if sx == "F" else (False,)):
+                if (t, girls, k) not in first:
+                    first[(t, girls, k)] = (a, rt, ld)
+    out = {"thresholds": MILESTONES, "open": {}, "girls": {}}
+    for t in MILESTONES:
+        for girls in (False, True):
+            rows = sorted((v[0], k, v) for (tt, g, k), v in first.items() if tt == t and g == girls)
+            out["girls" if girls else "open"][str(t)] = [
+                [db.meta.get(k, {}).get("name", "?"), db.meta.get(k, {}).get("fed", ""), round(a, 2),
+                 rt, f"{ld:%Y-%m}", db.meta.get(k, {}).get("id")]
+                for a, k, (_, rt, ld) in rows[:MILESTONE_TOP]]
+    (out_dir / "milestones.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
+
+
+def export_player_ranks(out_dir: Path, months: list[str]) -> None:
+    """Prodigy rank month by month for everyone who appeared in a table."""
+    out: dict[str, dict] = {}
+    for m in months:
+        res = json.loads((out_dir / f"{m}.json").read_text())
+        for lab in ("open", "girls"):
+            for r in res[lab]:
+                out.setdefault(str(r["fide_id"]), {}).setdefault(lab, []).append([m, r["rank"], r["rating"]])
+    (out_dir / "player_ranks.json").write_text(json.dumps(out, separators=(",", ":")))

@@ -34,7 +34,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install pyarrow (reads the FIDE archive mirror)
-        run: pip install pyarrow numpy
+        run: pip install pyarrow numpy pillow
       - name: Check connection to FIDE
         run: |
           for u in https://ratings.fide.com/download_lists.phtml http://ratings.fide.com/download_lists.phtml https://ratings1090.fide.com/download_lists.phtml https://olimpbase.org/Elo/summary.html; do
@@ -70,8 +70,8 @@ jobs:
         run: |
           git config user.name "prodigy-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data site
-          git diff --cached --quiet || git commit -m "Update $(date -u +%Y-%m)"
+          git add data            # the built site is published directly, not stored in git
+          git diff --cached --quiet || git commit -m "Update data $(date -u +%Y-%m-%d)"
           git pull --rebase -X theirs
           git push
       - uses: actions/upload-pages-artifact@v3

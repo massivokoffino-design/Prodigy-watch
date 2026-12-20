@@ -4,7 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prodigy Index: junior chess players against the all-time record at their age</title>
-<meta name="description" content="Every month: the junior chess players whose FIDE rating comes closest to the highest rating anyone has ever had at the same age.">
+<meta name="description" content="__OG_DESC__">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Prodigy Index">
+<meta property="og:title" content="__OG_TITLE__">
+<meta property="og:description" content="__OG_DESC__">
+<meta property="og:url" content="__PAGE_URL__">
+<meta property="og:image" content="__OG_IMAGE__">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="__OG_TITLE__">
+<meta name="twitter:description" content="__OG_DESC__">
+<meta name="twitter:image" content="__OG_IMAGE__">
 <style>
 @font-face{font-family:"Franklin";src:url(__ASSETS__fonts/libre-franklin-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+25B2,U+25BC}
 @font-face{font-family:"Franklin";src:url(__ASSETS__fonts/libre-franklin-latin-ext-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -103,6 +115,27 @@ tr.above:hover td{background:var(--wash)}
 .above li .fl{display:inline-flex;vertical-align:-2px;margin-right:6px}
 .above li b{font-weight:700}
 .above li span{color:var(--muted)}
+#records,#player{padding-top:18px}
+.rec-top{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
+.seg{display:inline-flex;border:1px solid var(--ink);border-radius:2px}
+.seg button{all:unset;cursor:pointer;padding:6px 12px;font-weight:600;font-size:15px}
+.seg button+button{border-left:1px solid var(--ink)}
+.seg button.on{background:var(--ink);color:var(--paper)}
+.seg button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.back{all:unset;cursor:pointer;color:var(--blue);font-weight:600;font-size:15px}
+.back:hover{text-decoration:underline}
+.pname{font-weight:900;font-size:clamp(30px,5vw,48px);letter-spacing:-.03em;line-height:1.05;margin:14px 0 4px;display:flex;align-items:center;gap:14px}
+.pname .flag{transform:scale(1.75);transform-origin:left center;margin-right:16px}
+.pmeta{color:var(--muted);margin:0 0 16px}
+.pstats{display:flex;flex-wrap:wrap;gap:12px 40px;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);padding:12px 0;margin-bottom:22px}
+.pstats div{font-size:13px;color:var(--muted)}
+.pstats b{display:block;font-size:26px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.pstats b.rec1{color:var(--record)}
+.ph{font-size:17px;font-weight:700;margin:22px 0 4px}
+.chartbox.short{height:240px}
+.plinks{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:22px}
+.plinks a{color:var(--blue)}
+.nm a.pl{cursor:pointer}
 .empty{padding:36px 12px;text-align:left;color:var(--muted)}
 
 /* compare */
@@ -178,6 +211,7 @@ __TC_NOTE__
   <button class="on" data-list="open">Open</button>
   <button data-list="girls">Girls</button>
   <button data-list="compare">Compare players</button>
+  <button data-list="records">Youngest to each rating</button>
   <div class="tools" id="listctl">
     <input id="q" type="search" placeholder="Find a player or federation" aria-label="Find a player or federation">
     <select id="month" aria-label="Rating list month"></select>
@@ -212,6 +246,31 @@ __TC_NOTE__
   </div>
 </div>
 
+<div id="records" hidden>
+  <div class="rec-top">
+    <div class="seg" id="thr" role="group" aria-label="Rating"></div>
+    <div class="seg" id="recSex" role="group" aria-label="List">
+      <button data-sex="open" class="on">Open</button><button data-sex="girls">Girls</button>
+    </div>
+  </div>
+  <p class="small" id="recNote"></p>
+  <div class="scroll"><table id="recTable"><thead><tr><th class="rk">#</th><th>Player</th><th>Age reached</th><th>Rating</th><th class="hide-sm">List</th></tr></thead><tbody></tbody></table></div>
+</div>
+
+<div id="player" hidden>
+  <button class="back" id="pBack">Back to the list</button>
+  <h2 class="pname" id="pName"></h2>
+  <p class="pmeta" id="pMeta"></p>
+  <div class="pstats" id="pStats"></div>
+  <h3 class="ph">Rating by age</h3>
+  <div class="chartbox"><canvas id="pChart"></canvas></div>
+  <p class="small" id="pChartNote"></p>
+  <h3 class="ph">Prodigy rank by month</h3>
+  <div class="chartbox short"><canvas id="pRank"></canvas></div>
+  <p class="small" id="pRankNote"></p>
+  <p class="plinks"><a id="pFide" target="_blank" rel="noopener">FIDE profile</a><a id="pCompare" href="#">Compare with others</a><a id="pReport" target="_blank" rel="noopener">Report a wrong birthday or rating</a></p>
+</div>
+
 <section class="notes">
   <div><h2>How the rank works</h2><p>__RANK_NOTE__</p></div>
   <div><h2>How age is measured</h2><p>Ages are taken on the first day of the list month. FIDE publishes only birth years, so when the birthday is unknown we use 1 January, the oldest possible age. That can make a rank worse, never better. These ages are marked with a dotted line.</p></div>
@@ -220,6 +279,7 @@ __TC_NOTE__
 
 <footer>
   <p>Ratings: <a href="https://ratings.fide.com/download_lists.phtml">FIDE rating lists</a>. Lists 1971 to 2000: <a href="https://www.olimpbase.org/Elo/summary.html">OlimpBase</a>. Lists 2001 to 2012 and backup copies: <a href="https://github.com/ianrastall/fide-db-archive">FIDE database archive</a> by Ian Rastall. Birthdays: <a href="https://www.wikidata.org">Wikidata</a> and FIDE.</p>
+  <p>Spotted a wrong birthday, a missing player or an odd rank? <a href="__REPORT_URL__">Report it here</a>. It takes a minute and no account beyond GitHub.</p>
   <p>Inspired by Chess.com's Prodigy Watch, which stopped updating in October 2026. Not affiliated with FIDE or Chess.com. <span id="gen"></span></p>
 </footer>
 </div>
@@ -295,7 +355,7 @@ function render(){
   $('#rows').innerHTML=rows.length?rows.map(r=>`
     <tr class="${r.rank===1?'r1':''}">
       <td class="rk">${r.rank>1?`<button class="rkbtn" aria-expanded="false" aria-label="Show the ${r.rank-1} players rated higher at this age" onclick="toggleAbove(this,'${r.fide_id}')">${r.rank}</button>`:r.rank}</td>
-      <td class="nm"><span class="ttl">${esc(r.title||'')}</span><a href="https://ratings.fide.com/profile/${r.fide_id}" target="_blank" rel="noopener">${esc(r.name)}</a>${r.rank===1?'<span class="rec">age record</span>':''}<button class="cmpbtn" onclick="addCompare('${r.fide_id}',true)">Compare</button></td>
+      <td class="nm"><span class="ttl">${esc(r.title||'')}</span><a class="pl" href="#player=${r.fide_id}" onclick="openPlayer('${r.fide_id}');return false">${esc(r.name)}</a>${r.rank===1?'<span class="rec">age record</span>':''}<button class="cmpbtn" onclick="addCompare('${r.fide_id}',true)">Compare</button></td>
       <td class="rt">${r.rating}</td>
       <td>${r.bday_known?r.age.toFixed(2):`<span class="est" title="Birthday unknown, 1 January used">${r.age.toFixed(2)}</span>`}</td>
       <td><span class="fed">${flag(r.fed)}${esc(r.fed)}</span></td>
@@ -304,15 +364,21 @@ function render(){
     </tr>`).join(''):'<tr><td colspan="7" class="empty">No player matches that search. Try a surname or a three-letter federation code such as NOR.</td></tr>';
   if(list!=='compare') drawHero();
 }
-document.querySelectorAll('nav.sections button').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('nav.sections button').forEach(x=>x.classList.toggle('on',x===b));
-  list=b.dataset.list;
-  const cmp=list==='compare';
-  $('#compare').style.display=cmp?'block':'none';
-  $('#tablecard').style.display=cmp?'none':'block';
-  $('#listctl').style.visibility=cmp?'hidden':'visible';
-  if(cmp)openCompare(); else render();
-});
+let lastList='open';
+function setView(v){
+  document.querySelectorAll('nav.sections button').forEach(x=>x.classList.toggle('on',x.dataset.list===v));
+  list=v; if(v==='open'||v==='girls') lastList=v;
+  const table=v==='open'||v==='girls';
+  $('#tablecard').style.display=table?'block':'none';
+  $('#compare').style.display=v==='compare'?'block':'none';
+  $('#records').hidden=v!=='records';
+  $('#player').hidden=v!=='player';
+  $('#listctl').style.visibility=table?'visible':'hidden';
+  if(v==='compare') openCompare();
+  else if(v==='records') openRecords();
+  else if(table){ if(location.hash.match(/^#(player|records)/)) history.replaceState(null,'',location.pathname); render(); }
+}
+document.querySelectorAll('nav.sections button').forEach(b=>b.onclick=()=>setView(b.dataset.list));
 $('#q').oninput=render;
 const aboveCache={};
 async function toggleAbove(btn,id){
@@ -324,7 +390,7 @@ async function toggleAbove(btn,id){
   const rows=((aboveCache[key][list]||{})[id])||[];
   const me=(cur[list]||[]).find(r=>String(r.fide_id)===String(id));
   const row=document.createElement('tr'); row.className='above';
-  row.innerHTML=`<td colspan="7"><h3>${rows.length} ${rows.length===1?'player was':'players were'} rated higher than ${me?me.rating:''} at age ${me?me.age.toFixed(2):''}${list==='girls'?' (girls only)':''}</h3>${rows.length?`<ol>${rows.map(p=>`<li><span class="fl">${flag(p[1])}</span><b>${esc(p[0])}</b> ${p[2]} <span>from the ${fmtMonth(p[4]+'-01')} list, age ${p[3].toFixed(2)}</span></li>`).join('')}</ol>`:'<p>The list could not be loaded.</p>'}</td>`;
+  row.innerHTML=`<td colspan="7"><h3>${rows.length} ${rows.length===1?'player was':'players were'} rated higher than ${me?me.rating:''} by age ${me?me.age.toFixed(2):''}${list==='girls'?' (girls only)':''}</h3>${rows.length?`<ol>${rows.map(p=>`<li><span class="fl">${flag(p[1])}</span><b>${esc(p[0])}</b> ${p[2]} <span>from the ${fmtMonth(p[4]+'-01')} list, age ${p[3].toFixed(2)}</span></li>`).join('')}</ol>`:'<p>The list could not be loaded.</p>'}</td>`;
   tr.after(row);
 }
 async function loadMonth(key){
@@ -349,7 +415,7 @@ async function loadPlayers(){
   players.forEach(p=>{byKey[p.key]=p; p.by=p.pts.length?Math.floor(+p.pts[0][2].slice(0,4)+(+p.pts[0][2].slice(5,7)-1)/12-p.pts[0][0]):'';
     p.best=Math.max(...p.pts.map(x=>x[1])); p.q=fold(p.name+' '+p.fed)});
 }
-function showTab(name){document.querySelector(`nav.sections button[data-list="${name}"]`).click()}
+function showTab(name){setView(name)}
 async function addCompare(key,go){
   await loadPlayers();
   key=String(key);
@@ -423,7 +489,90 @@ function drawTable(){
       <td>${cur?fmtMonth(cur[2]+'-01'):''}</td><td>${d}</td><td class="hide-sm">${best?best[1]:''}</td></tr>`}).join('');
 }
 $('#age').addEventListener('input',()=>{$('#age').dataset.set=1;drawTable();chart&&chart.draw()});
-if(location.hash.includes('compare=')) showTab('compare');
+// ------------------------------------------------------------- records
+let ms=null, msT='2500', msSex='open';
+async function openRecords(){
+  if(!ms){try{ms=await (await fetch('data/milestones.json')).json()}catch(e){ms={thresholds:[],open:{},girls:{}}}
+    $('#thr').innerHTML=ms.thresholds.map(t=>`<button data-t="${t}">${t}</button>`).join('');
+    $('#thr').querySelectorAll('button').forEach(b=>b.onclick=()=>{msT=b.dataset.t;drawRecords()});
+    $('#recSex').querySelectorAll('button').forEach(b=>b.onclick=()=>{msSex=b.dataset.sex;drawRecords()});
+    if(!ms.thresholds.includes(+msT)&&ms.thresholds.length) msT=String(ms.thresholds[Math.floor(ms.thresholds.length/2)]);
+  }
+  history.replaceState(null,'','#records');
+  drawRecords();
+}
+function drawRecords(){
+  $('#thr').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===msT));
+  $('#recSex').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.sex===msSex));
+  const rows=(ms[msSex]||{})[msT]||[];
+  $('#recNote').textContent=`The ${rows.length} youngest ${msSex==='girls'?'girls':'players'} to reach a FIDE rating of ${msT} before turning 18, measured on the first day of the list where the rating first appeared.`;
+  $('#recTable tbody').innerHTML=rows.length?rows.map((r,i)=>`<tr${i===0?' class="r1"':''}><td class="rk">${i+1}</td>
+    <td class="nm"><span class="fed" style="margin-right:8px">${flag(r[1])}</span>${r[5]&&r[5]>0?`<a class="pl" href="#player=${r[5]}" onclick="openPlayer('${r[5]}');return false">${esc(r[0])}</a>`:esc(r[0])}</td>
+    <td>${r[2].toFixed(2)}</td><td class="rt">${r[3]}</td><td class="hide-sm">${fmtMonth(r[4]+'-01')}</td></tr>`).join(''):'<tr><td colspan="5" class="empty">No one has reached this rating before 18 yet.</td></tr>';
+}
+// ------------------------------------------------------------- player page
+let pranks=null, pChart=null, pRankChart=null;
+async function openPlayer(id){
+  id=String(id);
+  await loadPlayers();
+  if(!pranks){try{pranks=await (await fetch('data/player_ranks.json')).json()}catch(e){pranks={}}}
+  const p=byKey[id]; const rows=(cur.open||[]).concat(cur.girls||[]); const row=rows.find(r=>String(r.fide_id)===id);
+  const name=p?p.name:(row?row.name:'Unknown player'), fed=p?p.fed:(row?row.fed:''), title=p?p.title:(row?row.title:'');
+  setView('player'); history.replaceState(null,'','#player='+id);
+  $('#pName').innerHTML=`${flag(fed)}${esc(name)}`;
+  const born=p&&p.by?`born ${p.by}`:'';
+  $('#pMeta').textContent=[title||null,fed||null,born||null].filter(Boolean).join(', ');
+  const rk=pranks[id]||{}; const stats=[];
+  for(const lab of ['open','girls']){
+    const L=rk[lab]; if(!L||!L.length) continue;
+    const best=L.reduce((a,b)=>b[1]<a[1]?b:a); const last=L[L.length-1];
+    const nowRow=(cur[lab]||[]).find(r=>String(r.fide_id)===id);
+    stats.push(`<div>${lab==='girls'?'Girls list, ':''}rank now<b class="${nowRow&&nowRow.rank===1?'rec1':''}">${nowRow?nowRow.rank:'not listed'}</b></div>`);
+    stats.push(`<div>${lab==='girls'?'Girls list, ':''}best rank<b class="${best[1]===1?'rec1':''}">${best[1]}</b>${fmtMonth(best[0]+'-01')}</div>`);
+    stats.push(`<div>${lab==='girls'?'Girls list, ':''}months in the top ${lab==='girls'?50:100}<b>${L.length}</b>since ${fmtMonth(L[0][0]+'-01')}</div>`);
+  }
+  if(p){const peak=p.pts.reduce((a,b)=>b[1]>a[1]?b:a); stats.push(`<div>best junior rating<b>${peak[1]}</b>at ${peak[0].toFixed(2)}</div>`)}
+  $('#pStats').innerHTML=stats.join('')||'<div>No ranks on file yet.</div>';
+  const css=getComputedStyle(document.documentElement), C=n=>css.getPropertyValue(n).trim();
+  const girl=p&&p.sex==='F';
+  const recLine=(cur[girl?'girls_record':'open_record']||[]).map(r=>({x:r[0],y:r[1],n:r[2]}));
+  if(recLine.length) recLine.push({x:18,y:recLine[recLine.length-1].y,n:recLine[recLine.length-1].n});
+  if(pChart) pChart.destroy();
+  const pts=p?p.pts.map(([a,r,m])=>({x:a,y:r,m})):[];
+  const lo=pts.length?Math.max(6,Math.floor(pts[0].x)-1):6;
+  pChart=new Chart($('#pChart'),{type:'line',data:{datasets:[
+      {label:name,data:pts,borderColor:C('--blue'),backgroundColor:C('--blue'),stepped:'before',pointRadius:0,pointHoverRadius:4,borderWidth:2.5},
+      {label:girl?'Girls record':'Record',data:recLine,borderColor:C('--record'),borderWidth:1.5,borderDash:[5,4],stepped:'before',pointRadius:0,pointHoverRadius:0}]},
+    options:{maintainAspectRatio:false,animation:false,interaction:{mode:'nearest',intersect:false},
+      scales:{x:{type:'linear',min:lo,max:18,title:{display:true,text:'Age',color:C('--muted')},ticks:{color:C('--muted')},grid:{color:C('--rule')}},
+              y:{title:{display:true,text:'FIDE rating',color:C('--muted')},ticks:{color:C('--muted')},grid:{color:C('--rule')}}},
+      plugins:{legend:{display:false},tooltip:{backgroundColor:C('--ink'),displayColors:false,filter:i=>i.datasetIndex===0,
+        callbacks:{label:c=>`${c.raw.y} at ${c.raw.x.toFixed(2)} (${fmtMonth(c.raw.m+'-01')})`}}}}});
+  $('#pChartNote').textContent=pts.length?`Blue: ${name}'s rating on each list before turning 18. Dashed red: the ${girl?'girls ':''}record line from the ${fmtMonth(cur.date)} list.`:'No rating history on file for this player.';
+  if(pRankChart) pRankChart.destroy();
+  const ds=[]; if(rk.open) ds.push({label:'Open',data:rk.open.map(([m,r])=>({x:m,y:r})),borderColor:C('--blue'),backgroundColor:C('--blue'),pointRadius:2,borderWidth:2});
+  if(rk.girls) ds.push({label:'Girls',data:rk.girls.map(([m,r])=>({x:m,y:r})),borderColor:C('--record'),backgroundColor:C('--record'),pointRadius:2,borderWidth:2});
+  const months=[...new Set(ds.flatMap(d=>d.data.map(p=>p.x)))].sort();
+  pRankChart=new Chart($('#pRank'),{type:'line',data:{labels:months,datasets:ds.map(d=>({...d,data:months.map(m=>{const f=d.data.find(p=>p.x===m);return f?f.y:null}),spanGaps:false}))},
+    options:{maintainAspectRatio:false,animation:false,
+      scales:{x:{ticks:{color:C('--muted'),maxTicksLimit:8,callback:function(v){const m=this.getLabelForValue(v);return m?fmtMonth(m+'-01').replace(/^(\w{3})\w*/,'$1'):''}},grid:{display:false}},
+              y:{reverse:true,min:1,title:{display:true,text:'Prodigy rank',color:C('--muted')},ticks:{color:C('--muted'),precision:0},grid:{color:C('--rule')}}},
+      plugins:{legend:{display:ds.length>1,labels:{color:C('--muted'),boxWidth:12}},tooltip:{backgroundColor:C('--ink'),displayColors:false,
+        callbacks:{title:i=>fmtMonth(i[0].label+'-01'),label:c=>`${c.dataset.label} list: rank ${c.raw}`}}}}});
+  $('#pRankNote').textContent=months.length?'Only months in which the player was on the list (top 100 open, top 50 girls) are shown.':'This player has not appeared on the monthly lists.';
+  $('#pFide').href=`https://ratings.fide.com/profile/${id}`;
+  $('#pReport').href=`__REPORT_URL__&title=${encodeURIComponent('Data error: '+name+' ('+id+')')}`;
+  $('#pCompare').onclick=e=>{e.preventDefault();addCompare(id,true)};
+  window.scrollTo({top:$('#player').offsetTop-20});
+}
+$('#pBack').onclick=()=>setView(lastList);
+// ------------------------------------------------------------- routing
+function route(){const h=location.hash;
+ if(h.includes('compare=')) { if(list!=='compare') showTab('compare'); }
+ else if(h.startsWith('#records')) { if(list!=='records') setView('records'); }
+ else {const m=h.match(/^#player=([\w-]+)/); if(m) openPlayer(m[1]);}}
+window.addEventListener('hashchange',route);
+route();
 </script>
 </body>
 </html>

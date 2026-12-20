@@ -1,0 +1,36 @@
+name: Report a data error
+description: A wrong birthday, a missing player, a player who should not be listed, or an odd rank.
+title: "Data error: "
+labels: ["data"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping. Most errors come from FIDE's data (wrong birth years) or from birthdays we do not know yet.
+  - type: input
+    id: player
+    attributes:
+      label: Player
+      description: Name, and FIDE ID if you know it (the number in their FIDE profile link)
+      placeholder: "Oro, Faustino (20000197)"
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is wrong?
+      options:
+        - Wrong or missing birthday
+        - This player should not be on the list (wrong birth year in FIDE data)
+        - A player is missing
+        - The rank or rating looks wrong
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What it should be, and where you found it (a federation page, Wikipedia, a news article, the player themself)
+    validations:
+      required: true
