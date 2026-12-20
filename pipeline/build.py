@@ -18,6 +18,11 @@ MAX_DAYS = round(18 * 365.25)
 MAX_RATING_GRID = 3000
 MODERN_FROM = dt.date(2001, 1, 1)
 MARGIN = 150
+# Ranking method. "at_age": compare with the rating others held at exactly
+# the same age (records can go down). "best_by": compare with the best rating
+# others had reached at or before that age (chess.com's Prodigy Watch).
+RULE = "at_age"
+PRE2001_MIN_PEAK = 0          # keep pre-2001 players only if they reached this
 USE_HEURISTIC = True
 # switches used by tools/simulate.py (defaults = the published site)
 USE_EXACT_FROM_LISTS = True   # exact birthdays printed in old lists (OlimpBase, FIDE 2002-05)
@@ -204,6 +209,12 @@ class Database:
         for (ld, k, a, rt, _) in self.history:
             if ld < MODERN_FROM and rt > ceiling(a) and k not in self.curated:
                 bad.add(k)
+        if PRE2001_MIN_PEAK:
+            peak: dict[str, int] = {}
+            for (_, k, _, rt, _) in self.history:
+                peak[k] = max(peak.get(k, 0), rt)
+            self.history = [h for h in self.history
+                            if h[0] >= MODERN_FROM or peak.get(h[1], 0) >= PRE2001_MIN_PEAK]
         self.dropped = sorted(bad)
         self.history = [h for h in self.history if h[1] not in bad]
         for d, rows in self.lists.items():
@@ -314,6 +325,14 @@ class Database:
 
     def ranks(self, d: dt.date, girls: bool) -> dict[str, int]:
         key = (d, girls)
+        if key not in self._rank_cache and RULE == "best_by":
+            if not hasattr(self, "_peaks"):
+                self._peaks = personal_bests(self.history)
+            pts = [Point(k, a, rt) for (a, rt, k, ld, sx) in self._peaks
+                   if ld <= d and (not girls or sx == "F")]
+            qs = [(str(r["fide_id"]), r["age"], r["rating"]) for r in self.eligible(d)
+                  if not girls or r["sex"] == "F"]
+            self._rank_cache[key] = prodigy_ranks(pts, qs, presorted=True)
         if key not in self._rank_cache:
             G = self._grid(d, girls)
             out = {}
@@ -352,6 +371,8 @@ def players_above(db: Database, d: dt.date, girls: bool, table: list[dict],
     higher rating at the same age, with that rating and the list it was on.
     Returns {fide_id: [[name, fed, rating, age, "YYYY-MM"], ...]}."""
     import numpy as np
+    if RULE == "best_by":
+        return _players_above_best(db, d, girls, table, exact_age)
     iv = db._intervals()
     idx, start, end, rating = db._active(d, girls)
     order = np.argsort(rating, kind="stable")
@@ -379,10 +400,66 @@ def players_above(db: Database, d: dt.date, girls: bool, table: list[dict],
     return out
 
 
+def _players_above_best(db, d, girls, table, exact_age):
+    """best_by method: others whose best rating by the same age is higher."""
+    import numpy as np
+    if not hasattr(db, "_peak_arr"):
+        if not hasattr(db, "_peaks"):
+            db._peaks = personal_bests(db.history)
+        P = db._peaks
+        keys = sorted({p[2] for p in P})
+        kidx = {k: i for i, k in enumerate(keys)}
+        db._peak_arr = (np.array([p[0] for p in P]), np.array([p[1] for p in P]),
+                        np.array([kidx[p[2]] for p in P]), np.array([p[3].toordinal() for p in P]),
+                        np.array([p[4] == "F" for p in P]), keys, [p[3] for p in P])
+    age_a, rt_a, key_a, ld_a, fem_a, keys, lds = db._peak_arr
+    keep = ld_a <= d.toordinal()
+    if girls:
+        keep &= fem_a
+    sel = np.nonzero(keep)[0]
+    ages, rts, ks = age_a[sel], rt_a[sel], key_a[sel]
+    out = {}
+    for r in table:
+        if r["rank"] <= 1:
+            continue
+        me = str(r["fide_id"])
+        age = (exact_age or {}).get(me, r["age"])
+        n = np.searchsorted(ages, age + 1e-9, side="right")
+        hit = np.nonzero(rts[:n] > r["rating"])[0]
+        best: dict[int, int] = {}
+        for i in hit:
+            k = ks[i]
+            if k not in best or rts[i] > rts[best[k]]:
+                best[k] = i
+        rows = []
+        for k, i in best.items():
+            key = keys[k]
+            if key == me:
+                continue
+            m = db.meta.get(key, {})
+            rows.append([m.get("name", "?"), m.get("fed", ""), int(rts[i]),
+                         round(float(ages[i]), 2), f"{lds[sel[i]]:%Y-%m}"])
+        out[me] = sorted(rows, key=lambda x: -x[2])
+    return out
+
+
+def _record_line_best(db, d, girls):
+    if not hasattr(db, "_peaks"):
+        db._peaks = personal_bests(db.history)
+    out, best = [], 0
+    for (a, rt, k, ld, sx) in db._peaks:
+        if ld <= d and (not girls or sx == "F") and a >= MIN_AGE and rt > best:
+            best = rt
+            out.append([round(a, 2), rt, db.meta.get(k, {}).get("name", "")])
+    return out
+
+
 def record_line(db: Database, d: dt.date, girls: bool) -> list:
     """The highest rating held at each age (it can go down), as change points:
     [[age, rating, holder], ...]."""
     import numpy as np
+    if RULE == "best_by":
+        return _record_line_best(db, d, girls)
     G = db._grid(d, girls)
     best = (G > 0).sum(axis=1) - 1 + fide.MIN_RATING       # per day of age
     best[(G[:, 0] == 0)] = 0
@@ -441,6 +518,21 @@ def build_month(db: Database, d: dt.date) -> dict:
     out["compared_to"] = {"month": prev_m.isoformat() if prev_m else None,
                           "year": prev_y.isoformat() if prev_y else None}
     return out
+
+
+METHODS = {
+    # the default site: same-age rating, our own data cleaning
+    "same-age": dict(RULE="at_age", PRE2001_MIN_PEAK=0, USE_HEURISTIC=True, MIN_AGE=6.0,
+                     MARGIN=150, USE_EXCLUDE=True, WIKI_MIN_RATING=2600),
+    # reconstructed chess.com recipe (see tools/simulate*.py)
+    "chesscom": dict(RULE="best_by", PRE2001_MIN_PEAK=2400, USE_HEURISTIC=False, MIN_AGE=6.0,
+                     MARGIN=10**5, USE_EXCLUDE=False, WIKI_MIN_RATING=2600),
+}
+
+
+def use_method(name: str) -> None:
+    for k, v in METHODS[name].items():
+        globals()[k] = v
 
 
 def build_all(data_dir: Path, site_dir: Path, only_latest=False, log=print) -> list[dt.date]:

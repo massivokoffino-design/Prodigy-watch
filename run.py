@@ -24,12 +24,12 @@ def main(cmd: str):
     if cmd in ("sync", "update"):
         n = fide.sync(DATA)
         print(f"{n} new list(s) downloaded")
-    if cmd == "build":
-        build.build_all(DATA, SITE)
-    if cmd == "update":
-        build.build_all(DATA, SITE, only_latest=True)
     if cmd in ("build", "update"):
-        print("site written to", site.render(SITE))
+        for method in build.METHODS:              # same-age -> site/, chesscom -> site/cc/
+            build.use_method(method)
+            sub = site.VARIANTS[method]["subdir"]
+            build.build_all(DATA, SITE / sub if sub else SITE, only_latest=(cmd == "update"))
+            print("site written to", site.render(SITE, method))
 
 
 if __name__ == "__main__":
