@@ -30,6 +30,8 @@ USE_BYEAR_FIX = True          # FIDE's later birth-year corrections
 USE_EXCLUDE = True            # data/exclude.csv
 WIKI_MIN_RATING = 2600
 EARLY_AGE2, EARLY_RATING2 = 0, 9999
+DECLINE_AGE, DECLINE_RATING = 12.0, 2200
+DECLINE_BEFORE = dt.date(2012, 8, 1)
 EARLY_AGE, EARLY_RATING = 9.5, 2100
 
 
@@ -238,6 +240,19 @@ class Database:
             if k in self.curated:
                 continue
             p.sort()
+            # C. on a 2001-mid 2012 list (FIDE's quarterly TXT era, where most birth-year
+            #    errors sit) rated DECLINE_RATING+ before DECLINE_AGE, never higher
+            #    afterwards and falling for 3+ years while still playing: an adult with a
+            #    wrong birth year (a child who stops playing keeps a frozen rating instead)
+            strong = [(a, rt) for a, rt, ld in p
+                      if a < DECLINE_AGE and rt >= DECLINE_RATING and MODERN_FROM <= ld < DECLINE_BEFORE]
+            if strong:
+                a1, r1 = max(strong, key=lambda x: x[1])
+                after = [(a, rt) for a, rt, _ in p if a > a1]
+                if (len(after) >= 4 and after[-1][0] >= a1 + 3 and max(r for _, r in after) <= r1
+                        and min(r for _, r in after) <= r1 - 80):
+                    out.add(k)
+                    continue
             early = [(a, rt) for a, rt, _ in p
                      if (a < EARLY_AGE and rt >= EARLY_RATING) or (a < EARLY_AGE2 and rt >= EARLY_RATING2)]
             if not early:
@@ -573,8 +588,8 @@ def build_all(data_dir: Path, site_dir: Path, only_latest=False, log=print,
     index = sorted(p.stem for p in out_dir.glob("????-??.json"))
     (out_dir / "index.json").write_text(json.dumps(index))
     if table_from is None:
-        export_players(db, out_dir, index)
-        export_milestones(db, out_dir)
+        ms_keys = export_milestones(db, out_dir)
+        export_players(db, out_dir, index, extra=ms_keys)
         export_player_ranks(out_dir, index)
     return targets
 
@@ -584,11 +599,12 @@ def build_all(data_dir: Path, site_dir: Path, only_latest=False, log=print,
 NOTABLE_OPEN, NOTABLE_GIRLS = 2450, 2250
 
 
-def export_players(db: Database, out_dir: Path, months: list[str]) -> None:
+def export_players(db: Database, out_dir: Path, months: list[str], extra=frozenset()) -> None:
     keys = set()
     for m in months:
         res = json.loads((out_dir / f"{m}.json").read_text())
         keys |= {str(r["fide_id"]) for r in res["open"] + res["girls"]}
+    keys |= set(extra)
     curves: dict[str, list] = {}
     for (ld, k, age, rating, sex) in db.history:
         curves.setdefault(k, []).append((age, rating, ld))
@@ -608,7 +624,7 @@ MILESTONES = list(range(2100, 2800, 100))
 MILESTONE_TOP = 15
 
 
-def export_milestones(db: Database, out_dir: Path) -> None:
+def export_milestones(db: Database, out_dir: Path) -> set:
     """Youngest players ever to reach each rating (before turning 18)."""
     first: dict[tuple, dict] = {}
     for (ld, k, a, rt, sx) in sorted(db.history, key=lambda h: h[2]):
@@ -624,9 +640,10 @@ def export_milestones(db: Database, out_dir: Path) -> None:
             rows = sorted((v[0], k, v) for (tt, g, k), v in first.items() if tt == t and g == girls)
             out["girls" if girls else "open"][str(t)] = [
                 [db.meta.get(k, {}).get("name", "?"), db.meta.get(k, {}).get("fed", ""), round(a, 2),
-                 rt, f"{ld:%Y-%m}", db.meta.get(k, {}).get("id")]
+                 rt, f"{ld:%Y-%m}", k]            # k: the player's key in players.json
                 for a, k, (_, rt, ld) in rows[:MILESTONE_TOP]]
     (out_dir / "milestones.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
+    return {r[5] for lab in ("open", "girls") for rows in out[lab].values() for r in rows}
 
 
 def export_player_ranks(out_dir: Path, months: list[str]) -> None:

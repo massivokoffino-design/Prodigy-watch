@@ -376,7 +376,7 @@ function setView(v){
   $('#listctl').style.visibility=table?'visible':'hidden';
   if(v==='compare') openCompare();
   else if(v==='records') openRecords();
-  else if(table){ if(location.hash.match(/^#(player|records)/)) history.replaceState(null,'',location.pathname); render(); }
+  else if(table){ history.replaceState(history.state,'',v==='girls'?'#girls':location.pathname+location.search); render(); }
 }
 document.querySelectorAll('nav.sections button').forEach(b=>b.onclick=()=>setView(b.dataset.list));
 $('#q').oninput=render;
@@ -498,27 +498,34 @@ async function openRecords(){
     $('#recSex').querySelectorAll('button').forEach(b=>b.onclick=()=>{msSex=b.dataset.sex;drawRecords()});
     if(!ms.thresholds.includes(+msT)&&ms.thresholds.length) msT=String(ms.thresholds[Math.floor(ms.thresholds.length/2)]);
   }
-  history.replaceState(null,'','#records');
+  const h=location.hash.match(/^#records=(\d+)-(open|girls)/);
+  if(h){msT=h[1];msSex=h[2]}
   drawRecords();
 }
 function drawRecords(){
+  history.replaceState(history.state,'',`#records=${msT}-${msSex}`);
   $('#thr').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===msT));
   $('#recSex').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.sex===msSex));
   const rows=(ms[msSex]||{})[msT]||[];
   $('#recNote').textContent=`The ${rows.length} youngest ${msSex==='girls'?'girls':'players'} to reach a FIDE rating of ${msT} before turning 18, measured on the first day of the list where the rating first appeared.`;
   $('#recTable tbody').innerHTML=rows.length?rows.map((r,i)=>`<tr${i===0?' class="r1"':''}><td class="rk">${i+1}</td>
-    <td class="nm"><span class="fed" style="margin-right:8px">${flag(r[1])}</span>${r[5]&&r[5]>0?`<a class="pl" href="#player=${r[5]}" onclick="openPlayer('${r[5]}');return false">${esc(r[0])}</a>`:esc(r[0])}</td>
+    <td class="nm"><span class="fed" style="margin-right:8px">${flag(r[1])}</span>${r[5]?`<a class="pl" href="#player=${r[5]}" onclick="openPlayer('${r[5]}');return false">${esc(r[0])}</a>`:esc(r[0])}</td>
     <td>${r[2].toFixed(2)}</td><td class="rt">${r[3]}</td><td class="hide-sm">${fmtMonth(r[4]+'-01')}</td></tr>`).join(''):'<tr><td colspan="5" class="empty">No one has reached this rating before 18 yet.</td></tr>';
 }
 // ------------------------------------------------------------- player page
 let pranks=null, pChart=null, pRankChart=null;
-async function openPlayer(id){
+let pushedPlayer=false;
+async function openPlayer(id,push=true){
   id=String(id);
+  if(push){
+    history.replaceState({...(history.state||{}),scroll:scrollY},'',location.href);
+    history.pushState({player:id},'','#player='+id); pushedPlayer=true;
+  }
   await loadPlayers();
   if(!pranks){try{pranks=await (await fetch('data/player_ranks.json')).json()}catch(e){pranks={}}}
   const p=byKey[id]; const rows=(cur.open||[]).concat(cur.girls||[]); const row=rows.find(r=>String(r.fide_id)===id);
   const name=p?p.name:(row?row.name:'Unknown player'), fed=p?p.fed:(row?row.fed:''), title=p?p.title:(row?row.title:'');
-  setView('player'); history.replaceState(null,'','#player='+id);
+  setView('player');
   $('#pName').innerHTML=`${flag(fed)}${esc(name)}`;
   const born=p&&p.by?`born ${p.by}`:'';
   $('#pMeta').textContent=[title||null,fed||null,born||null].filter(Boolean).join(', ');
@@ -569,19 +576,27 @@ async function openPlayer(id){
       plugins:{legend:{display:ds.length>1,labels:{color:C('--muted'),boxWidth:12}},tooltip:{backgroundColor:C('--ink'),displayColors:false,
         callbacks:{title:i=>fmtMonth(i[0].label+'-01'),label:c=>`${c.dataset.label} list: rank ${c.raw}`}}}}});
   $('#pRankNote').textContent=months.length?'Only months in which the player was on the list (top 100 open, top 50 girls) are shown.':'This player has not appeared on the monthly lists.';
-  $('#pFide').href=`https://ratings.fide.com/profile/${id}`;
-  $('#pReport').href=`__REPORT_URL__&title=${encodeURIComponent('Data error: '+name+' ('+id+')')}`;
+  const fid=p&&p.id>0?p.id:(/^\d+$/.test(id)?id:null);
+  $('#pFide').hidden=!fid; if(fid) $('#pFide').href=`https://ratings.fide.com/profile/${fid}`;
+  $('#pReport').href=`__REPORT_URL__&title=${encodeURIComponent('Data error: '+name+(fid?' ('+fid+')':''))}`;
   $('#pCompare').onclick=e=>{e.preventDefault();addCompare(id,true)};
   window.scrollTo({top:$('#player').offsetTop-20});
 }
-$('#pBack').onclick=()=>setView(lastList);
+$('#pBack').onclick=()=>{ if(pushedPlayer) history.back(); else setView(lastList); };
 // ------------------------------------------------------------- routing
-function route(){const h=location.hash;
+async function route(){const h=location.hash;
+ const m=h.match(/^#player=([\w-]+)/);
+ if(m) { await openPlayer(m[1],false); return; }
  if(h.includes('compare=')) { if(list!=='compare') showTab('compare'); }
- else if(h.startsWith('#records')) { if(list!=='records') setView('records'); }
- else {const m=h.match(/^#player=([\w-]+)/); if(m) openPlayer(m[1]);}}
-window.addEventListener('hashchange',route);
-route();
+ else if(h.startsWith('#records')) { setView('records'); }
+ else if(h==='#girls') { if(list!=='girls') setView('girls'); }
+ else if(list!=='open') setView('open');}
+window.addEventListener('popstate',async e=>{
+  pushedPlayer=!!(e.state&&e.state.player);
+  await route();
+  if(e.state&&e.state.scroll!=null) requestAnimationFrame(()=>scrollTo(0,e.state.scroll));
+});
+if(location.hash) route();
 </script>
 </body>
 </html>
