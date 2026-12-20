@@ -101,7 +101,15 @@ tr.r1 td:first-child{box-shadow:inset 4px 0 0 var(--record)}
 .cmpbtn{all:unset;cursor:pointer;margin-left:10px;font-size:13px;color:var(--blue);opacity:0}
 tr:hover .cmpbtn,.cmpbtn:focus-visible{opacity:1}
 .cmpbtn:hover{text-decoration:underline}
-.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.swipe{display:none;font-size:13px;color:var(--muted);margin:0 0 6px}
+.diff{margin:48px 0 0;border-top:3px solid var(--ink);padding-top:20px}
+.diff h2{font-size:22px;font-weight:800;margin:0 0 6px;letter-spacing:-.02em}
+.diff>p{margin:0 0 18px;color:var(--muted);max-width:70ch}
+.diff dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 40px;margin:0}
+.diff dt{font-weight:700;font-size:16px;margin:0 0 4px}
+.diff dd{margin:0;font-size:15px;color:var(--muted);max-width:56ch}
+@media (max-width:860px){.diff dl{grid-template-columns:1fr}}
 .nm .flag{margin-right:8px;vertical-align:-2px}
 .rkbtn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font:inherit}
 .rkbtn::after{content:"";width:6px;height:6px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg) translateY(-3px);transition:transform .15s}
@@ -168,11 +176,11 @@ footer{margin:48px 0 40px;font-size:13px;color:var(--muted)}
 footer p{margin:0 0 6px;max-width:80ch}
 footer a{color:var(--muted)}
 
-@media (max-width:860px){.hero{grid-template-columns:1fr}.rectip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;line-height:1.35;padding:7px 10px;white-space:nowrap;transform:translate(-50%,calc(-100% - 12px))}
+@media (max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.rectip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;line-height:1.35;padding:7px 10px;white-space:nowrap;transform:translate(-50%,calc(-100% - 12px))}
 .rectip b{font-weight:700}
 .rectip span{color:#c9cede}
 .hero aside{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:16px}.notes{grid-template-columns:1fr}.tools{margin-left:0;width:100%}}
-@media (max-width:640px){tr.above td{padding-left:14px}.hide-sm{display:none}td,th{padding:7px 7px}.mast{grid-template-columns:1fr}.issue{text-align:left}.hero .plot{height:300px}.ac{min-width:0;flex:1}.tools input{flex:1;min-width:0}.tools select{flex:none}.rec,.cmpbtn{display:none}.ttl{width:auto;margin-right:6px}td.rk,th.rk{width:40px}td.rk{font-size:17px}}
+@media (max-width:640px){tr.above td{padding-left:14px}.scroll>table{min-width:640px}.scroll>table td,.scroll>table th{white-space:nowrap}.swipe{display:block}.cmpbtn{opacity:1}td,th{padding:7px 7px}.mast{grid-template-columns:1fr}.issue{text-align:left}.hero .plot{height:300px}.ac{min-width:0;flex:1}.tools input{flex:1;min-width:0}.tools select{flex:none}.ttl{width:auto;margin-right:6px}td.rk,th.rk{width:40px}td.rk{font-size:17px}}
 </style>
 </head>
 <body>
@@ -220,6 +228,7 @@ __TC_NOTE__
 
 <div id="tablecard">
   <div class="status"><span id="caption"></span><span id="cmp"></span></div>
+<p class="swipe">Swipe the table sideways to see all columns.</p>
   <div class="scroll"><table>
     <thead><tr>
       <th class="rk">Rank</th><th>Player</th><th>Rating</th><th>Age</th><th>Federation</th>
@@ -241,6 +250,7 @@ __TC_NOTE__
   <div id="cmpBody" style="display:none">
     <div class="chartbox"><canvas id="chart"></canvas></div>
     <div class="agebar"><label for="age">Age</label><b id="ageLbl"></b><input id="age" type="range" min="6" max="18" step="0.01"></div>
+<p class="swipe">Swipe the table sideways to see all columns.</p>
     <div class="scroll"><table id="cmpTable"><thead><tr><th class="rk"></th><th>Player</th><th>Rating at this age</th><th>From the list of</th><th>Difference</th><th class="hide-sm">Best so far</th></tr></thead><tbody></tbody></table></div>
     <p class="small">Under-18 classical ratings of 1800 and above. A rating counts from the list it appears on until the next list.</p>
   </div>
@@ -254,6 +264,7 @@ __TC_NOTE__
     </div>
   </div>
   <p class="small" id="recNote"></p>
+<p class="swipe">Swipe the table sideways to see all columns.</p>
   <div class="scroll"><table id="recTable"><thead><tr><th class="rk">#</th><th>Player</th><th>Age reached</th><th>Rating</th><th class="hide-sm">List</th></tr></thead><tbody></tbody></table></div>
 </div>
 
@@ -275,6 +286,20 @@ __TC_NOTE__
   <div><h2>How the rank works</h2><p>__RANK_NOTE__</p></div>
   <div><h2>How age is measured</h2><p>Ages are taken on the first day of the list month. FIDE publishes only birth years, so when the birthday is unknown we use 1 January, the oldest possible age. That can make a rank worse, never better. These ages are marked with a dotted line.</p></div>
   <div><h2>Where the data comes from</h2><p>__DATA_NOTE__</p></div>
+</section>
+
+<section class="diff" id="vs-chesscom">
+  <h2>How this differs from Chess.com's Prodigy Watch</h2>
+  <p>The idea is the same, and so is the way the tables rank players, as far as we can tell from the lists Chess.com published. The numbers usually match within a few places. These are the differences.</p>
+  <dl>
+    <div><dt>It keeps updating</dt><dd>Chess.com stopped after the October 2026 list. This site rebuilds itself every month as soon as FIDE publishes a new list, with no one needing to do anything.</dd></div>
+    <div><dt>FIDE's data errors are removed</dt><dd>FIDE's lists contain adults with a wrong birth year, which makes them look like record-breaking children. Some of these showed up in Chess.com's tables, such as a 2417 rating at age 7. We remove them using FIDE's own later corrections, checks for impossible rating histories and a hand-checked list. This is the main reason a rank can differ from Chess.com's by a few places.</dd></div>
+    <div><dt>One player, one entry</dt><dd>Players who appear under several FIDE IDs over the years, such as Judit Polgar, are merged into one person.</dd></div>
+    <div><dt>Exact birthdays where they are known</dt><dd>FIDE publishes only the birth year. For top players we add the exact birthday from Wikidata, so ages are right to the day. When it is unknown we use 1 January, which can make a rank worse but never better.</dd></div>
+    <div><dt>Two ways to draw the record line</dt><dd>“Best rating by each age” follows Chess.com: the line only goes up. “Rating held at each age” shows the highest rating anyone actually held at that exact age, so a record can drop when a player's rating falls. The tables are the same in both views.</dd></div>
+    <div><dt>More to explore</dt><dd>Girls' rankings, a comparison of up to four players at the same age, the youngest players to reach every rating from 2100 to 2700, a page for every player, a list of everyone rated higher at the same age, and soon rapid and blitz rankings from 2012 on.</dd></div>
+    <div><dt>Open and correctable</dt><dd>All code and data are public, and anyone can report a wrong birthday or rating. Fixes appear with the next update.</dd></div>
+  </dl>
 </section>
 
 <footer>
