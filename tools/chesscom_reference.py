@@ -136,3 +136,27 @@ REFERENCE = {
         ('Adinur Adilbek', 9.75, 100),
     ]),
 }
+
+# Girls list, October 2026: (name, age, prodigy rank)
+GIRLS_OCT = [
+    ('Bodhana Sivanandan', 11.57, 1),
+    ('Modipalli Deekshitha', 14.67, 6),
+    ('Anastasiia Hnatyshyn', 16.3, 7),
+    ('Pratitee Bordoloi', 13.47, 7),
+    ('Alice Lee', 16.97, 10),
+    ('Sriiyukthaa Marksim Karki Abirami', 10.85, 12),
+    ('Charvi Anilkumar', 12.58, 13),
+    ('Sharvaanica A S', 11.75, 17),
+    ('Abigail Zhou', 10.75, 19),
+    ('Afruza Khamdamova', 17.6, 22),
+    ('Anna Shukhman', 17.4, 26),
+    ('Dorsa Sadat Khalafvand', 12.75, 26),
+    ('Aamuktha Guntaka', 14.75, 30),
+    ('Elnaz Kaliakhmet', 16.04, 34),
+    ('Stella Xin', 10.5, 36),
+    ('Lu Miaoyi', 16.64, 38),
+    ('Kalyani Sirin', 16.75, 41),
+    ('Megan Althea Paragua', 13.81, 44),
+    ('Rachael Li', 16.66, 49),
+    ('Xue Tianhao', 13.75, 50),
+]

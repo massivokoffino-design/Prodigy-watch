@@ -10,11 +10,7 @@ peak={}
 for (_,k,_,rt,_) in db.history: peak[k]=max(peak.get(k,0),rt)
 full=db.history; modern=dt.date(2001,1,1)
 # girls oct reference from attachment
-txt=open('tools/chesscom_oct2026_girls.txt').read()
-G=[]
-for line in txt.splitlines()[66:86]:
-    p=[x.strip() for x in line.split('\t')]
-    if len(p)>4: G.append((p[0],float(p[2]),int(p[3])))
+from chesscom_reference import GIRLS_OCT as G
 def girls_mae():
     d=dt.date(2026,10,1)
     rk=db.ranks(d,True) if False else None
