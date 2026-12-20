@@ -117,7 +117,7 @@ def render(site_dir: Path, variant: str = "same-age") -> Path:
     tops = [r["name"] for r in month.get("open", []) if r["rank"] == 1]
     og_title = f"Prodigy Index{tc}: junior chess players against the all-time record at their age"
     og_desc = (f"The world's strongest juniors measured against every player in history at the same age. "
-               f"{when}: " + (" and ".join(tops) + (" hold" if len(tops) > 1 else " holds") + " an age record."
+               f"{when}: " + (" and ".join(tops) + (" hold age records." if len(tops) > 1 else " holds an age record.")
                               if tops else "no new age records this month."))
     page_url = site_url() + (v["subdir"] + "/" if v["subdir"] else "")
     try:
