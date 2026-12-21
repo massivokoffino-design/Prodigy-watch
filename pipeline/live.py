@@ -136,11 +136,18 @@ def fetch(since: dt.datetime, log=print) -> dict[str, dict]:
         if not (top.get("past") or {}).get("nextPage") or (last and last < since):
             break
         time.sleep(1)
+    # broadcasts added by hand (data/live_extra.txt): older ones Lichess no longer lists
+    for path in extra_ids():
+        got = _get(path)
+        t = (got or {}).get("tour")
+        if t and t.get("id") not in seen:
+            seen.add(t["id"]); tours.append(dict(tour=t, extra=True))
+        time.sleep(1)
     out = {}
     for b in tours:
         t = b.get("tour", {})
         end = ended(b)
-        if end is not None and end <= since:
+        if end is not None and end <= since and not b.get("extra"):
             continue
         players = _get(f"/broadcast/{t['id']}/players")
         time.sleep(1)                     # be gentle with Lichess
@@ -154,6 +161,28 @@ def fetch(since: dt.datetime, log=print) -> dict[str, dict]:
                     ev["players"].setdefault(kind, {})[str(fid)] = [float(diff), int(p.get("played") or 0)]
         out[t["id"]] = ev
     log(f"live: {len(out)} broadcasts fetched from Lichess")
+    return out
+
+
+def extra_ids() -> list[str]:
+    """Lichess broadcast links (tournament or round) or 8-letter tournament ids,
+    one per line, in data/live_extra.txt. Returns paths to ask Lichess about."""
+    import re
+    p = Path(__file__).resolve().parent.parent / "data" / "live_extra.txt"
+    if not p.exists():
+        return []
+    out = []
+    for line in p.read_text().splitlines():
+        line = line.split("#", 1)[0].strip()
+        if not line:
+            continue
+        parts = re.sub(r"^https?://(www\.)?lichess\.org", "", line).strip("/").split("/")
+        if parts and parts[0] == "broadcast" and len(parts) == 3:
+            out.append(f"/api/broadcast/{parts[2]}")                       # tournament link
+        elif parts and parts[0] == "broadcast" and len(parts) == 4:
+            out.append(f"/api/broadcast/{parts[1]}/{parts[2]}/{parts[3]}")  # round link
+        elif re.fullmatch(r"[A-Za-z0-9]{8}", line):
+            out.append(f"/api/broadcast/{line}")
     return out
 
 

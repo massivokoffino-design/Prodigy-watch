@@ -1,0 +1,4 @@
+# Lichess broadcasts to include in the live ratings even though Lichess no longer
+# lists them (for example a tournament FIDE has not rated yet). One per line:
+# the tournament's link, e.g. https://lichess.org/broadcast/some-open-2026/AbCd1234
+# Rounds are fine too; the tournament is what counts. Lines starting with # are ignored.
