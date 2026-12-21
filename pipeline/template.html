@@ -22,7 +22,7 @@
 @font-face{font-family:"Franklin";src:url(__ASSETS__fonts/libre-franklin-latin-ext-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 :root{
   --paper:#ffffff; --ink:#141a2e; --blue:#1d3fa8; --record:#d2142d;
-  --muted:#5d6478; --rule:#d9dce4; --wash:#f2f4f9;
+  --muted:#5d6478; --rule:#d9dce4; --wash:#f2f4f9; --holder:#e0a100;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -64,6 +64,7 @@ a{color:inherit}
 .legend li{display:flex;gap:10px;align-items:center;margin:6px 0;color:var(--ink)}
 .legend .ln{width:22px;height:0;border-top:2.5px solid var(--record)}
 .legend .dt{width:9px;height:9px;border-radius:50%;background:var(--blue);margin:0 6.5px}
+.legend .dt.hd{width:12px;height:12px;background:var(--holder);border:1.5px solid var(--ink);margin:0 5px}
 .holders{border-top:1px solid var(--rule);padding-top:12px}
 .holders div{display:flex;justify-content:space-between;gap:10px;padding:3px 0;color:var(--ink)}
 .holders span:last-child{color:var(--record);font-weight:700}
@@ -218,6 +219,7 @@ __TC_NOTE__
     <ul class="legend">
       <li><span class="ln"></span>__LEGEND__</li>
       <li><span class="dt"></span>Juniors on this month's list</li>
+      <li><span class="dt hd"></span>Current age record holders</li>
     </ul>
     <p>__ASIDE__</p>
     <div class="holders" id="holders"></div>
@@ -370,7 +372,7 @@ function drawHero(){
     g.save();g.strokeStyle=C('--record');g.fillStyle='#fff';g.lineWidth=2;g.beginPath();g.arc(x,y,5,0,Math.PI*2);g.fill();g.stroke();g.restore()}};
   hero=new Chart($('#heroChart'),{data:{datasets:[
       {type:'line',data:line,borderColor:C('--record'),borderWidth:2.5,stepped:'before',pointRadius:0,pointHoverRadius:0,order:2},
-      {type:'scatter',data:dots,backgroundColor:dots.map(d=>d.rk===1?C('--record'):C('--blue')),pointRadius:dots.map(d=>d.rk===1?5:3.2),pointHoverRadius:6,order:1}]},
+      {type:'scatter',data:dots,backgroundColor:dots.map(d=>d.rk===1?C('--holder'):C('--blue')),borderColor:dots.map(d=>d.rk===1?C('--ink'):C('--blue')),borderWidth:dots.map(d=>d.rk===1?1.5:0),pointRadius:dots.map(d=>d.rk===1?6:3.2),pointHoverRadius:6,order:1}]},
     plugins:[guide],
     options:{maintainAspectRatio:false,animation:false,interaction:{mode:'nearest',intersect:true},
       scales:{x:{type:'linear',min:lo,max:18,title:{display:true,text:'Age',color:C('--muted')},ticks:{color:C('--muted'),stepSize:1},grid:{color:C('--rule')},border:{color:C('--ink')}},
