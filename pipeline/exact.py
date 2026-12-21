@@ -29,13 +29,13 @@ DATES = re.compile(r"^(.*?)\s*(\d{4}-\d\d-\d\d)\s+(\d{4}-\d\d-\d\d)\s*$")
 GAME = re.compile(r"(-?\d+\.\d\d)\s*$")
 
 
-def fetch(fide_id: int, period: str, tries=2) -> str | None:
+def fetch(fide_id: int, period: str, tries=2, timeout=20) -> str | None:
     req = urllib.request.Request(URL.format(id=fide_id, period=period),
                                  headers={"User-Agent": UA, "X-Requested-With": "XMLHttpRequest",
                                           "Referer": "https://ratings.fide.com/calculations.phtml"})
     for i in range(tries):
         try:
-            with urllib.request.urlopen(req, timeout=40) as r:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
                 return r.read().decode("utf-8", "replace")
         except Exception:
             time.sleep(3)
@@ -112,6 +112,8 @@ def enrich(db, site_dirs: list[Path], data_dir: Path, log=print, budget=400) -> 
     rating_on = {(k, ld): rt for (ld, k, a, rt, sx) in db.history}
     months = sorted(db.months)
     fetched = 0
+    fails = 0                  # FIDE often stops answering GitHub: give up after a few misses
+    started = time.time()
     for lab in ("open", "girls"):
         for t, rows in ms[lab].items():
             for r in rows:
@@ -119,14 +121,16 @@ def enrich(db, site_dirs: list[Path], data_dir: Path, log=print, budget=400) -> 
                 if not str(k).isdigit():
                     continue
                 key = f"{k}|{month}|{t}"
-                if key not in cache and fetched < budget:
+                if key not in cache and fetched < budget and fails < 6 and time.time() - started < 900:
                     ld = dt.date.fromisoformat(month + "-01")
                     i = months.index(ld) if ld in months else -1
                     page = fetch(int(k), f"{ld:%Y-%m-%d}")
                     fetched += 1
                     time.sleep(1.5)
                     if page is None:
+                        fails += 1
                         continue                     # try again next time
+                    fails = 0
                     parsed = parse(page)
                     # start from the rating on the previous list (FIDE's own "Ro" can be
                     # an older one for tournaments that were sent in late)
@@ -149,7 +153,8 @@ def enrich(db, site_dirs: list[Path], data_dir: Path, log=print, budget=400) -> 
     for d in site_dirs:
         (d / "data" / "milestones.json").write_text(json.dumps(ms, ensure_ascii=False, separators=(",", ":")))
     n_exact = sum(len(r) > 6 for lab in ("open", "girls") for rows in ms[lab].values() for r in rows)
-    log(f"exact ages: {n_exact} records with an exact date ({fetched} FIDE pages fetched)")
+    log(f"exact ages: {n_exact} records with an exact date ({fetched} FIDE pages asked for"
+        + (", FIDE stopped answering" if fails >= 6 else "") + ")")
 
 
 def challengers(db, ms, top=6):
