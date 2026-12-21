@@ -107,6 +107,12 @@ tr.r1 td:first-child{box-shadow:inset 4px 0 0 var(--record)}
 .presets button:hover{border-color:var(--ink)}
 .presets button[disabled]{opacity:.35;cursor:default;border-color:var(--rule)}
 .presets button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.livebtn{font:inherit;font-size:14px;font-weight:600;padding:7px 12px;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+.livebtn[aria-pressed=true]{background:var(--ink);color:#fff}
+.livebtn[aria-pressed=true]::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:#e23b3b;margin-right:7px;vertical-align:1px}
+.livenote{margin:8px 0 10px;padding:8px 12px;background:var(--wash);border-left:4px solid var(--ink);font-size:14px;max-width:80ch}
+.ld{font-size:12px;font-weight:700;margin-left:6px}
+.ld.up{color:#0f7a3a}.ld.down{color:var(--record)}
 .cmpbtn{all:unset;cursor:pointer;margin-left:10px;font-size:13px;color:var(--blue);opacity:0}
 tr:hover .cmpbtn,.cmpbtn:focus-visible{opacity:1}
 .cmpbtn:hover{text-decoration:underline}
@@ -234,11 +240,13 @@ __TC_NOTE__
   <div class="tools" id="listctl">
     <input id="q" type="search" placeholder="Find a player or federation" aria-label="Find a player or federation">
     <select id="month" aria-label="Rating list month"></select>
+    <button id="liveBtn" class="livebtn" aria-pressed="false" hidden title="Include classical games broadcast on Lichess since this list">Live ratings</button>
   </div>
 </nav>
 
 <div id="tablecard">
   <div class="status"><span id="caption"></span><span id="cmp"></span></div>
+  <p id="livenote" class="livenote" hidden></p>
 <p class="swipe">Swipe the table sideways to see all columns.</p>
   <div class="scroll"><table>
     <thead><tr>
@@ -394,19 +402,29 @@ function drawHero(){
   const holders=rows.filter(r=>r.rank===1);
   $('#holders').innerHTML=holders.length?holders.map(r=>`<div><span>${esc(r.name)}, ${r.age.toFixed(2)}</span><span>${r.rating}</span></div>`).join(''):'<div><span>No age records this month</span><span></span></div>';
 }
+let LIVE=null, liveOn=false;
+function liveRows(rows){
+  if(!liveOn||!LIVE||LIVE.month!==cur.date.slice(0,7)) return null;
+  const m={}; (LIVE.lists[list]||[]).forEach(e=>m[e.id]=e);
+  return rows.map(r=>{const e=m[r.fide_id];return e?{...r,rating:e.live,rank:e.rank,live:true,diff:e.diff,games:e.games,events:e.events}:r})
+    .sort((a,b)=>a.rank-b.rank||b.rating-a.rating);
+}
 function render(){
   const q=$('#q').value.trim().toLowerCase();
   const rows=(cur[list]||[]).filter(r=>!q||r.name.toLowerCase().includes(q)||r.fed.toLowerCase().includes(q));
   $('#issue').textContent=fmtMonth(cur.date);
   $('#caption').textContent=`${rows.length} ${list==='open'?'players':'girls'} on the ${fmtMonth(cur.date)} list`;
+  const lv=liveRows(rows); const shown=lv||rows;
+  $('#livenote').hidden=!lv;
+  if(lv){const n=lv.filter(r=>r.live).length;$('#livenote').innerHTML=`<b>Live:</b> ${n} ${n===1?'player has':'players have'} played classical games broadcast on Lichess since the ${fmtMonth(cur.date)} list. Ranks and ratings below include them. Updated ${LIVE.updated.replace('T',' ').replace('Z',' UTC')}. Games that are not broadcast count only when FIDE publishes the next list.`}
   const c=cur.compared_to||{};
   $('#cmp').textContent=c.month?`Changes compared with ${fmtMonth(c.month)}${c.year?' and '+fmtMonth(c.year):''}`:'';
   $('#gen').textContent='Updated '+cur.generated.slice(0,10)+'.';
-  $('#rows').innerHTML=rows.length?rows.map(r=>`
+  $('#rows').innerHTML=shown.length?shown.map(r=>`
     <tr class="${r.rank===1?'r1':''}">
-      <td class="rk">${r.rank>1?`<button class="rkbtn" aria-expanded="false" aria-label="Show the ${r.rank-1} players rated higher at this age" onclick="toggleAbove(this,'${r.fide_id}')">${r.rank}</button>`:r.rank}</td>
+      <td class="rk">${r.rank>1&&!lv?`<button class="rkbtn" aria-expanded="false" aria-label="Show the ${r.rank-1} players rated higher at this age" onclick="toggleAbove(this,'${r.fide_id}')">${r.rank}</button>`:r.rank}</td>
       <td class="nm"><span class="ttl">${esc(r.title||'')}</span><a class="pl" href="#player=${r.fide_id}" onclick="openPlayer('${r.fide_id}');return false">${esc(r.name)}</a>${r.rank===1?'<span class="rec">age record</span>':''}<button class="cmpbtn" onclick="addCompare('${r.fide_id}',true)">Compare</button></td>
-      <td class="rt">${r.rating}</td>
+      <td class="rt">${r.live?`${r.rating.toFixed(1)}<span class="ld ${r.diff>=0?'up':'down'}" title="${r.games} game${r.games===1?'':'s'}: ${esc(r.events.map(e=>e[0]).join(', '))}">${r.diff>=0?'+':''}${r.diff.toFixed(1)}</span>`:r.rating}</td>
       <td>${r.bday_known?r.age.toFixed(2):`<span class="est" title="Birthday unknown, 1 January used">${r.age.toFixed(2)}</span>`}</td>
       <td><span class="fed">${flag(r.fed)}${esc(r.fed)}</span></td>
       <td class="hide-sm">${delta(r.d_month)}</td>
@@ -447,7 +465,13 @@ async function loadMonth(key){
   if(!cache[key]){try{cache[key]=await (await fetch(`data/${key}.json`)).json()}catch(e){return}}
   cur=cache[key];render();
 }
-$('#month').onchange=e=>loadMonth(e.target.value);
+$('#month').onchange=e=>loadMonth(e.target.value).then(liveButton);
+function liveButton(){
+  const ok=LIVE&&LIVE.month===cur.date.slice(0,7)&&(Date.now()-Date.parse(LIVE.updated))<3*864e5;
+  $('#liveBtn').hidden=!ok; if(!ok&&liveOn){liveOn=false;$('#liveBtn').setAttribute('aria-pressed','false');render()}
+}
+$('#liveBtn').onclick=()=>{liveOn=!liveOn;$('#liveBtn').setAttribute('aria-pressed',String(liveOn));render()};
+('__LIVE_URL__'?fetch('__LIVE_URL__',{cache:'no-store'}):Promise.reject()).then(r=>r.ok?r.json():null).then(d=>{LIVE=d;liveButton()}).catch(()=>{});
 (async()=>{
   let months=[latest.date.slice(0,7)];
   try{months=await (await fetch('data/index.json')).json()}catch(e){}

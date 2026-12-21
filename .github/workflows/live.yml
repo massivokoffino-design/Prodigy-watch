@@ -1,0 +1,48 @@
+name: Live ratings
+
+# Every hour: classical games juniors have played since the last FIDE list, from
+# Lichess broadcasts. Only live.json on the `live` branch changes; the site reads
+# it from there, so nothing has to be published.
+on:
+  schedule:
+    - cron: "7 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prodigy-live
+  cancel-in-progress: true
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install numpy pyarrow pillow
+      - name: Get this month's base
+        id: base
+        run: |
+          mkdir -p .cache/live
+          if git fetch -q --depth 1 origin live && git show origin/live:live_base.json > .cache/live/live_base.json; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No live branch yet (the monthly build makes it)"
+          fi
+      - name: Fetch live ratings
+        if: steps.base.outputs.ok == 'true'
+        run: python -u run.py live .cache/live
+      - name: Publish to the live branch
+        if: steps.base.outputs.ok == 'true'
+        run: |
+          cd .cache/live
+          git init -q && git checkout -q -b live && git add live_base.json live.json
+          git -c user.name="github-actions" -c user.email="actions@github.com" commit -qm "Live ratings"
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" live

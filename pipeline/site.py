@@ -102,6 +102,12 @@ MONTHS = ["January", "February", "March", "April", "May", "June", "July", "Augus
           "September", "October", "November", "December"]
 
 
+def live_url() -> str:
+    """Live ratings are kept on the repository's `live` branch (updated hourly)."""
+    repo = _repo() or "massivokoffino-design/Prodigy-watch"
+    return f"https://raw.githubusercontent.com/{repo}/live/live.json"
+
+
 def render(site_dir: Path, variant: str = "same-age") -> Path:
     v = VARIANTS[variant]
     page_dir = site_dir / v["subdir"] if v["subdir"] else site_dir
@@ -129,7 +135,7 @@ def render(site_dir: Path, variant: str = "same-age") -> Path:
     for k, val in {
         "__TC_LABEL__": TC_LABEL.get(variant, "FIDE classical ratings"),
         "__OG_TITLE__": og_title, "__OG_DESC__": og_desc, "__PAGE_URL__": page_url,
-        "__OG_IMAGE__": page_url + "og.png", "__REPORT_URL__": report_url(),
+        "__OG_IMAGE__": page_url + "og.png", "__REPORT_URL__": report_url(), "__LIVE_URL__": live_url() if kind == "classical" else "",
         "__TC_CLASSICAL__": up or "./", "__TC_RAPID__": up + "rapid/", "__TC_BLITZ__": up + "blitz/",
         "__CUR_CLASSICAL__": cur if kind == "classical" else "", "__CUR_RAPID__": cur if kind == "rapid" else "",
         "__CUR_BLITZ__": cur if kind == "blitz" else "",

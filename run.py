@@ -3,6 +3,7 @@
   python run.py sync      download every FIDE list not stored yet (first run: all since 2001)
   python run.py build     compute tables for every month since 2015 and render the site
   python run.py forecast  rating forecasts for today's juniors (site/forecast/, GitHub Pages only)
+  python run.py live [dir] live ratings from Lichess broadcasts (dir/live.json, default .cache/live)
   python run.py render    re-render the pages from the tables already in site/ (layout/text changes)
   python run.py update    sync + build latest month only (what the monthly job runs)
   python run.py history   import FIDE lists 1971-2000 from OlimpBase (once)
@@ -11,7 +12,7 @@
 import sys
 from pathlib import Path
 
-from pipeline import build, fide, forecast, olimpbase, site, wikidata, young
+from pipeline import build, fide, forecast, live, olimpbase, site, wikidata, young
 
 ROOT = Path(__file__).parent
 DATA, SITE = ROOT / "data", ROOT / "site"
@@ -68,6 +69,10 @@ def main(cmd: str):
             fide.KIND = "standard"
             build.use_method("chesscom")
             db = build.Database(DATA)
+            try:      # what the hourly live update needs to re-rank players
+                live.export_base(db, SITE / "cc", ROOT / ".cache" / "live")
+            except Exception as e:
+                print("live ratings skipped:", e)
             try:      # quarterly histories of all young players (from the archive mirror)
                 print("young players:", young.refresh(ROOT, log=lambda *a: None), "ratings")
             except Exception as e:
@@ -75,6 +80,10 @@ def main(cmd: str):
             print("site written to", forecast.build(db, SITE / "forecast", ROOT))
         except Exception as e:                    # never let it stop the main site
             print("forecast skipped:", e)
+
+    if cmd == "live":
+        # hourly: classical games juniors have played since the list (Lichess broadcasts)
+        live.update(Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / ".cache" / "live")
 
     if cmd == "render":
         # only the page itself changed (text, layout): reuse the tables built last time

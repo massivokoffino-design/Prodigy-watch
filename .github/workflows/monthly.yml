@@ -100,6 +100,16 @@ jobs:
           if [ -n "$CUSTOM_SITE_URL" ]; then export SITE_URL="$CUSTOM_SITE_URL";
           elif [ "$HAS_CF" = "true" ]; then export SITE_URL="https://$CF_PROJECT.pages.dev/"; fi
           if [ "${{ steps.look.outputs.only }}" = "true" ]; then python -u run.py render; else python -u run.py build; fi
+      # the base for the hourly live ratings (.github/workflows/live.yml) goes to the live branch
+      - name: Publish live data
+        if: steps.go.outputs.build == 'true'
+        run: |
+          if [ -f .cache/live/live_base.json ]; then
+            python -u run.py live .cache/live || echo "live ratings not fetched this time"
+            cd .cache/live && rm -rf .git && git init -q && git checkout -q -b live && git add .
+            git -c user.name="github-actions" -c user.email="actions@github.com" commit -qm "Live ratings"
+            git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" live
+          fi
       - name: Save the built site for next time
         if: steps.go.outputs.build == 'true'
         uses: actions/cache/save@v4
