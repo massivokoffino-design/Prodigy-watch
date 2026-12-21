@@ -26,8 +26,12 @@ import numpy as np
 STEP = 0.25                 # grid of ages for situations and forecasts (years)
 FROM = dt.date(2001, 1, 1)  # modern lists: every junior with a rating is listed
 MIN_RATING = 1600           # analogues must be at least this strong
-HORIZON_END = 17.99
-LEVELS = (2300, 2400, 2500, 2600, 2700)
+JUNIOR_END = 17.99         # rankings and age records stop at 18
+HORIZON_END = 25.99        # forecasts go on to 25 using how past juniors did as adults
+OUT_STEP = 0.5
+POOL = 2500                # nearest situations kept per query
+MIN_EFF = 40               # widen the search until about this many similar players count
+LEVELS = (2300, 2400, 2500, 2600, 2700, 2750, 2800)
 QS = (0.1, 0.25, 0.5, 0.75, 0.9)
 
 
@@ -36,12 +40,24 @@ def _year(d: dt.date) -> float:
 
 
 class Trajectories:
-    def __init__(self, db):
+    def __init__(self, db, adult=None):
         per = {}
         for (ld, k, a, rt, sx) in db.history:
             if ld >= FROM:
                 per.setdefault(k, []).append((a, rt, _year(ld)))
         self.last_year = _year(max(db.months))
+        self.adult_points = 0
+        for k, pts in (per.items() if adult else ()):
+            if not k.isdigit() or int(k) not in adult:
+                continue
+            pts.sort()
+            born = pts[0][2] - pts[0][0]
+            last_age = pts[-1][0]
+            for ym, rt in adult[int(k)]:
+                y = int(ym[:4]) + (int(ym[5:7]) - 1) / 12
+                a = y - born
+                if last_age + 0.01 < a <= HORIZON_END:
+                    pts.append((a, rt, y)); self.adult_points += 1
         self.keys, self.A, self.R, self.Y = [], [], [], []
         for k, pts in per.items():
             pts.sort()
@@ -57,17 +73,16 @@ class Trajectories:
         return np.where(j >= 0, self.R[i][np.maximum(j, 0)], np.nan)
 
 
-def situations(tr: Trajectories):
-    """Every (player, grid age) whose future up to 18 is fully in the lists."""
-    grid = np.round(np.arange(6.5, 17.5 + 1e-9, STEP), 2)
-    hs = np.round(np.arange(STEP, 11.5 + 1e-9, STEP), 2)
+def situations(tr: Trajectories, lo=6.5, hi=17.5, step=STEP, horizon=JUNIOR_END):
+    """Every (player, grid age), with what happened next up to `horizon`, as far
+    as the lists already show it (nan where it has not happened yet)."""
+    grid = np.round(np.arange(lo, hi + 1e-9, step), 2)
+    hs = np.round(np.arange(OUT_STEP, horizon - lo + 1e-9, OUT_STEP), 2)
     rows_k, rows_a, rows_r, rows_g, rows_y, outs = [], [], [], [], [], []
     for i, k in enumerate(tr.keys):
         A, Y = tr.A[i], tr.Y[i]
         born = Y[0] - A[0]
-        if born + 18 > tr.last_year:          # future not observed yet
-            continue
-        ok = grid[(grid >= A[0]) & (grid <= A[-1] + 0.5) & (born + grid >= _year(FROM) + 1)]
+        ok = grid[(grid >= A[0]) & (grid <= A[-1] + 0.25) & (born + grid >= _year(FROM) + 1)]
         if not len(ok):
             continue
         cur = tr.at(i, ok)
@@ -76,14 +91,18 @@ def situations(tr: Trajectories):
         if not len(ok):
             continue
         prev = tr.at(i, ok - 1.0)
-        fut_t = np.minimum(ok[:, None] + hs[None, :], HORIZON_END)
-        fut = tr.at(i, fut_t.ravel()).reshape(fut_t.shape)
-        fut[ok[:, None] + hs[None, :] > HORIZON_END + STEP] = np.nan
+        t = ok[:, None] + hs[None, :]
+        fut = tr.at(i, np.minimum(t, horizon).ravel()).reshape(t.shape)
+        fut[t > horizon + 1e-9] = np.nan
+        fut[born + t > tr.last_year + 0.05] = np.nan        # not happened yet
+        fut[t > A[-1] + 1.0] = np.nan                          # no longer on the lists
         rows_k += [i] * len(ok)
-        rows_a.append(ok); rows_y.append(born + ok); rows_r.append(cur); rows_g.append(cur - prev); outs.append(fut - cur[:, None])
+        rows_a.append(ok); rows_y.append(born + ok); rows_r.append(cur); rows_g.append(cur - prev)
+        outs.append((fut - cur[:, None]).astype(np.float32))
     S = dict(k=np.array(rows_k), a=np.concatenate(rows_a), r=np.concatenate(rows_r),
              g=np.concatenate(rows_g), y=np.concatenate(rows_y), d=np.vstack(outs), hs=hs)
     S["by_age"] = {a: np.nonzero(np.isclose(S["a"], a))[0] for a in grid}
+    S["lo"], S["hi"], S["step"], S["horizon"] = lo, hi, step, horizon
     return S
 
 
@@ -93,46 +112,121 @@ def _wq(x, w, qs):
     return np.interp(qs, c, x)
 
 
-def neighbours(S, age, rating, gain, k, wg, exclude=None, year=None, tau=None, bw=50.0):
-    a = round(round(age / STEP) * STEP, 2)
-    a = min(max(a, 6.5), 17.5)
+def _candidates(S, age, rating, gain, wg, exclude, year, tau, bw):
+    st = S["step"]
+    a = round(round(age / st) * st, 2)
+    a = min(max(a, S["lo"]), S["hi"])
     idx = S["by_age"].get(a)
     if idx is None or not len(idx):
         return None, a
     if exclude is not None:
         idx = idx[S["k"][idx] != exclude]
-    dr = (S["r"][idx] - rating) / bw
+    dr0 = S["r"][idx] - rating
     g = S["g"][idx]
     if gain is None or math.isnan(gain):
-        dg = np.zeros_like(dr)
+        dg0 = np.zeros_like(dr0)
     else:
-        dg = np.where(np.isnan(g), 2.0, (g - gain) / bw) * wg
-    dist = dr * dr + dg * dg
-    n = min(k, len(idx))
-    sel = np.argpartition(dist, n - 1)[:n]
-    w = np.exp(-0.5 * dist[sel]) + 1e-12
-    if tau and year is not None:
-        w = w * np.exp(-np.abs(S['y'][idx[sel]] - year) / tau)
-    return (idx[sel], w, dist[sel]), a
+        dg0 = np.where(np.isnan(g), 2.0 * bw, g - gain) * wg
+    base = dr0 * dr0 + dg0 * dg0
+    if len(base) > POOL:                         # only the closest few thousand can matter
+        keep = np.argpartition(base, POOL)[:POOL]
+        idx, base = idx[keep], base[keep]
+    o = np.argsort(base)
+    idx, base = idx[o], base[o]
+    era = np.exp(-np.abs(S["y"][idx] - year) / tau) if (tau and year is not None) else 1.0
+    width = bw
+    for _ in range(6):                           # rare players: look a bit wider
+        w = np.exp(-0.5 * base / (width * width)) * era + 1e-12
+        if w.sum() ** 2 / (w * w).sum() >= MIN_EFF:
+            break
+        width *= 1.4
+    return (idx, w), a
 
 
-def predict(S, age, rating, gain, k, wg, exclude=None, year=None, tau=None, bw=50.0):
-    nb, a = neighbours(S, age, rating, gain, k, wg, exclude, year, tau, bw)
-    if nb is None:
+def adjust(S, idx, d, w, rating):
+    """Correct each similar player's later change for how far their rating was
+    from this player's (weighted local regression), so a slightly weaker or
+    stronger comparison does not push the forecast up or down."""
+    x = S["r"][idx] - rating
+    sw = w.sum()
+    mx = (w * x).sum() / sw
+    vx = (w * (x - mx) ** 2).sum() / sw
+    if vx < 1.0:
+        return d
+    b = (w * (x - mx) * (d - (w * d).sum() / sw)).sum() / sw / vx
+    b = float(np.clip(b, -1.0, 0.0))     # never assume stronger players gain more
+    return d - b * x
+
+
+def predict(S, age, rating, gain, k, wg, exclude=None, year=None, tau=None, bw=50.0, upto=None):
+    """For each later age: the k most similar past situations whose outcome at
+    that age is known, and the weighted quantiles of what they did."""
+    c, a = _candidates(S, age, rating, gain, wg, exclude, year, tau, bw)
+    if c is None:
         return None
-    idx, w, _ = nb
+    idx, w = c
     D = S["d"][idx]
-    hs = S["hs"]
+    out, used = [], []
+    for j, h in enumerate(S["hs"]):
+        t = round(a + h, 2)
+        if t > S["horizon"] + 1e-9 or (upto is not None and h > upto + 1e-9):
+            break
+        m = np.nonzero(~np.isnan(D[:, j]))[0][:k]
+        if len(m) < 25:
+            break
+        vals = adjust(S, idx[m], D[m, j], w[m], rating)
+        out.append((t, [rating + float(v) for v in _wq(vals, w[m], QS)]))
+        used.append(m)
+        if t >= S["horizon"] - OUT_STEP + 1e-9:
+            break
+    return dict(a=a, idx=idx, w=w, D=D, used=used, path=out, S=S)
+
+
+def extend(S2, p, rating, k, wg, tau, bw, year, n=60):
+    """Second step: from the junior forecast at its last age, simulate on to 25.
+    Each likely outcome at that age (an earlier junior's real rating then, with
+    their gain over the year before) is carried forward by the young adults who
+    were most like it, so the uncertainty of both steps adds up."""
+    if not p["path"]:
+        return []
+    j1 = len(p["path"]) - 1
+    t1 = p["path"][j1][0]
+    sub = p["used"][j1]
+    D, w = p["D"], p["w"]
+    shift = D[sub, j1] - adjust(p["S"], p["idx"][sub], D[sub, j1], w[sub], rating)
+    r1 = rating + D[sub, j1] - shift
+    jprev = j1 - int(round(1.0 / OUT_STEP))
+    g1 = r1 - (rating + D[sub, jprev] - shift) if jprev >= 0 else np.full(len(sub), np.nan)
+    ww = w[sub] / w[sub].sum()
+    rng = np.random.default_rng(int(rating * 100 + t1 * 10))
+    pick = rng.choice(len(sub), size=n, p=ww)
+    samples = {}
+    for s_ in pick:
+        c, a = _candidates(S2, t1, float(r1[s_]), None if np.isnan(g1[s_]) else float(g1[s_]),
+                           wg, None, year + (t1 - p["a"]), tau, bw)
+        if c is None:
+            continue
+        idx, cw = c
+        Dd = S2["d"][idx]
+        for j, h in enumerate(S2["hs"]):
+            t = round(a + h, 2)
+            if t <= t1 + 1e-9:
+                continue
+            if t > HORIZON_END + 1e-9:
+                break
+            m = np.nonzero(~np.isnan(Dd[:, j]))[0][:k]
+            if len(m) < 25:
+                break
+            vals = float(r1[s_]) + adjust(S2, idx[m], Dd[m, j], cw[m], float(r1[s_]))
+            samples.setdefault(t, []).append((vals, cw[m] / cw[m].sum()))
     out = []
-    for j, h in enumerate(hs):
-        t = a + h
-        if t > HORIZON_END + 1e-9:
+    for t in sorted(samples):
+        parts = samples[t]
+        if len(parts) < n * 0.8:
             break
-        col = D[:, j]; m = ~np.isnan(col)
-        if m.sum() < 10:
-            break
-        out.append((round(t, 2), [rating + v for v in _wq(col[m], w[m], QS)]))
-    return dict(a=a, idx=idx, w=w, path=out)
+        vals = np.concatenate([v for v, _ in parts]); wts = np.concatenate([q for _, q in parts])
+        out.append((t, [float(v) for v in _wq(vals, wts, QS)], vals, wts))
+    return out
 
 
 def backtest(S, tr, k, wg, n=3000, seed=7, tau=None, bw=50.0):
@@ -140,14 +234,15 @@ def backtest(S, tr, k, wg, n=3000, seed=7, tau=None, bw=50.0):
     rng = np.random.default_rng(seed)
     cand = np.nonzero((S["r"] >= 2200) & (S["a"] <= 15.5))[0]
     pick = rng.choice(cand, size=min(n, len(cand)), replace=False)
-    hs = S["hs"]
-    want = [int(round(h / STEP)) - 1 for h in (1.0, 2.0)]
-    loss, err, cover = [], {1: [], 2: []}, {1: [], 2: []}
+    hs = list(np.round(S["hs"], 2))
+    loss, err, cover = [], {1: [], 2: [], 5: []}, {1: [], 2: [], 5: []}
     for s in pick:
-        p = predict(S, S["a"][s], S["r"][s], S["g"][s], k, wg, exclude=S["k"][s], year=S["y"][s], tau=tau, bw=bw)
+        p = predict(S, S["a"][s], S["r"][s], S["g"][s], k, wg, exclude=S["k"][s],
+                    year=S["y"][s], tau=tau, bw=bw, upto=5.0)
         if not p:
             continue
-        for h, j in zip((1, 2), want):
+        for h in (1, 2, 5):
+            j = hs.index(float(h))
             if j >= len(p["path"]):
                 continue
             truth = S["r"][s] + S["d"][s, j]
@@ -156,27 +251,30 @@ def backtest(S, tr, k, wg, n=3000, seed=7, tau=None, bw=50.0):
             q = p["path"][j][1]
             err[h].append(abs(q[2] - truth))
             cover[h].append(q[0] <= truth <= q[4])
-            loss.append(sum(max(qq * (truth - v), (qq - 1) * (truth - v)) for qq, v in zip(QS, q)))
+            if h <= 2:
+                loss.append(sum(max(qq * (truth - v), (qq - 1) * (truth - v)) for qq, v in zip(QS, q)))
     return dict(k=k, wg=wg, tau=tau, bw=bw, pinball=float(np.mean(loss)),
-                mae1=float(np.median(err[1])), mae2=float(np.median(err[2])),
-                cover1=float(np.mean(cover[1])), cover2=float(np.mean(cover[2])),
-                n=len(err[1]))
+                mae1=float(np.median(err[1])), mae2=float(np.median(err[2])), mae5=float(np.median(err[5])),
+                cover1=float(np.mean(cover[1])), cover2=float(np.mean(cover[2])), cover5=float(np.mean(cover[5])),
+                n=len(err[1]), n5=len(err[5]))
 
 
 def train(S, tr, log=print):
+    """Pick the settings that forecast past juniors best (one and two years ahead)."""
     best = None
     tried = []
-    for bw in (30.0, 60.0, 120.0):
-        for k in (200, 800):
+    for bw in (60.0, 120.0):
+        for k in (200, 500):
             for wg in (0.5, 1.0, 2.0):
                 for tau in (None, 4.0, 2.0):
-                    r = backtest(S, tr, k, wg, n=1500, tau=tau, bw=bw)
+                    r = backtest(S, tr, k, wg, n=800, tau=tau, bw=bw)
                     tried.append(r)
                     log(f"  width={bw:.0f} k={k} gain weight={wg} era={tau}: score {r['pinball']:.1f}, "
-                        f"median error 1y {r['mae1']:.0f} / 2y {r['mae2']:.0f}, 80% band hits {r['cover2']:.0%}")
+                        f"median error 1y {r['mae1']:.0f} / 2y {r['mae2']:.0f} / 5y {r['mae5']:.0f}, "
+                        f"80% band hits {r['cover2']:.0%} / {r['cover5']:.0%}")
                     if best is None or r["pinball"] < best["pinball"]:
                         best = r
-    final = backtest(S, tr, best["k"], best["wg"], n=5000, seed=11, tau=best["tau"], bw=best["bw"])
+    final = backtest(S, tr, best["k"], best["wg"], n=3000, seed=11, tau=best["tau"], bw=best["bw"])
     return final, tried
 
 
@@ -186,7 +284,7 @@ def record_by_others(db, girls):
     from .build import personal_bests, MIN_AGE
     if not hasattr(db, "_peaks"):
         db._peaks = personal_bests(db.history)
-    grid = np.round(np.arange(6.5, HORIZON_END + STEP, STEP), 2)
+    grid = np.round(np.arange(6.5, JUNIOR_END + STEP, STEP), 2)
     best = [(0, None), (0, None)]
     out = {}
     peaks = sorted(p for p in db._peaks if p[0] >= MIN_AGE and (not girls or p[4] == "F"))
@@ -207,66 +305,98 @@ def record_by_others(db, girls):
     return out
 
 
-def build(db, out_dir: Path, log=print):
+def build(db, out_dir: Path, data_dir: Path | None = None, log=print):
+    from . import adults
+    adult = adults.load(data_dir) if data_dir else {}
     log("forecast: collecting junior trajectories since 2001")
-    tr = Trajectories(db)
+    tr = Trajectories(db, adult)
+    log(f"forecast: {tr.adult_points} adult ratings of former juniors (age 18-25)")
     S = situations(tr)
     log(f"forecast: {len(S['a'])} past situations from {len(set(S['k'].tolist()))} players")
+    S2 = situations(tr, lo=15.0, hi=HORIZON_END - 1.0, step=0.5, horizon=HORIZON_END)
+    log(f"forecast: {len(S2['a'])} situations from age 15 on for the step to 25")
     model, tried = train(S, tr, log)
     log(f"forecast: chose width {model['bw']}, {model['k']} analogues, gain weight {model['wg']}, era {model['tau']}")
     k, wg, tau, bw = model["k"], model["wg"], model["tau"], model["bw"]
     newest = max(db.months)
     rec = {False: record_by_others(db, False), True: record_by_others(db, True)}
+    hs = list(np.round(S["hs"], 2))
+
+    def held(i, t):
+        """Rating at age t for a past player, if the lists show it."""
+        born = tr.Y[i][0] - tr.A[i][0]
+        if born + t > tr.last_year + 0.05 or t > tr.A[i][-1] + 1.0:
+            return None
+        v = tr.at(i, t)
+        return None if np.isnan(v) else int(v)
+
     players = []
     for i, key in enumerate(tr.keys):
         A, R, Y = tr.A[i], tr.R[i], tr.Y[i]
-        if abs(Y[-1] - _year(newest)) > 0.05:          # not on the newest list
+        if abs(Y[-1] - _year(newest)) > 0.05 or A[-1] > JUNIOR_END:   # not a junior on the newest list
             continue
         age, rating = float(A[-1]), float(R[-1])
         if rating < 2100 or age > 17.5:
             continue
         prev = tr.at(i, age - 1.0)
         gain = None if np.isnan(prev) else float(rating - prev)
-        p = predict(S, age, rating, gain, k, wg, year=float(Y[-1]), tau=tau, bw=bw)
+        p = predict(S, age, rating, gain, k, wg, exclude=i, year=float(Y[-1]), tau=tau, bw=bw)
         if not p or not p["path"]:
             continue
+        ext = extend(S2, p, rating, k, wg, tau, bw, float(Y[-1]))
         m = db.meta.get(key, {})
         girls = m.get("sex") == "F"
-        D = S["d"][p["idx"]]
-        w = p["w"] / p["w"].sum()
-        steps = len(p["path"])
-        paths = rating + D[:, :steps]
-        last = np.array([row[~np.isnan(row)][-1] if (~np.isnan(row)).any() else rating for row in paths])
-        peak18 = np.nanmax(np.c_[paths, np.full(len(paths), rating)], axis=1)
-        chances = {str(L): round(float(w[peak18 >= L].sum()), 3) for L in LEVELS if rating < L}
-        # chance of holding an age record (above everyone else's best by that age) later on
+        D, w = p["D"], p["w"]
         ages = [t for t, _ in p["path"]]
-        recs = np.array([(lambda r: r[0][0] if r[0][1] != key else r[1][0])(rec[girls][round(round(t / STEP) * STEP, 2)])
-                         for t in ages])
-        above = (paths > recs[None, :]) & ~np.isnan(paths)
-        p_rec = round(float(w[above.any(axis=1)].sum()), 3)
-        # the most similar past players, with how they did by 18
-        order = np.argsort(-p["w"])[:6]
+        def reach(j):
+            sub = p["used"][j]
+            peak = rating + np.nanmax(np.c_[np.zeros(len(sub)), D[sub, :j + 1]], axis=1)
+            ww = w[sub] / w[sub].sum()
+            return {str(L): round(float(ww[peak >= L].sum()), 3) for L in LEVELS if rating < L}
+        j18 = max((j for j, t in enumerate(ages) if t <= JUNIOR_END + 0.01), default=None)
+        chances18 = reach(j18) if j18 is not None else {}
+        path = [[t, q] for t, q in p["path"]] + [[t, q] for t, q, _, _ in ext]
+        if ext:
+            _, _, vals, wts = ext[-1]
+            # rated at least L at 25 (a good stand-in for having reached it by then)
+            chances_end = {str(L): round(float(wts[vals >= L].sum() / wts.sum()), 3) for L in LEVELS if rating < L}
+            chances_end = {L: max(v, chances18.get(L, 0)) for L, v in chances_end.items()}
+        else:
+            chances_end = {}
+        jend = len(path) - 1
+        # chance of holding an age record (above everyone else's best by that age) before 18
+        recs = [(lambda r: r[0][0] if r[0][1] != key else r[1][0])(rec[girls][round(round(t / STEP) * STEP, 2)])
+                for t in ages if t <= JUNIOR_END + 0.01]
+        p_rec = 0.0
+        if j18 is not None:
+            sub = p["used"][j18]
+            paths = rating + D[sub, :j18 + 1]
+            above = (paths > np.array(recs)[None, :]) & ~np.isnan(paths)
+            p_rec = round(float((w[sub] / w[sub].sum())[above.any(axis=1)].sum()), 3)
+        # the most similar past players, with how they did by 18 and 25
         analogues = []
-        for s in p["idx"][order]:
-            pk = tr.keys[S["k"][s]]
-            pm = db.meta.get(pk, {})
-            r18 = float(tr.at(S["k"][s], HORIZON_END))
-            analogues.append([pm.get("name", "?"), pm.get("fed", ""), float(S["a"][s]), int(S["r"][s]),
-                              None if np.isnan(S["g"][s]) else int(S["g"][s]), int(r18)])
+        for s_ in p["idx"][:6]:
+            pi = S["k"][s_]
+            pm = db.meta.get(tr.keys[pi], {})
+            analogues.append([pm.get("name", "?"), pm.get("fed", ""), float(S["a"][s_]), int(S["r"][s_]),
+                              None if np.isnan(S["g"][s_]) else int(S["g"][s_]),
+                              held(pi, JUNIOR_END), held(pi, HORIZON_END)])
         hist = [[round(float(a), 2), int(r)] for a, r in zip(A, R) if a >= 6][-60:]
+        n_eff = [int(round(float(w[u].sum() ** 2 / (w[u] ** 2).sum()))) for u in p["used"]]
         players.append(dict(key=key, name=m.get("name", "?"), fed=m.get("fed", ""), sex=m.get("sex", ""),
                             title=m.get("title", ""), age=round(age, 2), rating=int(rating),
                             gain=None if gain is None else int(gain), hist=hist,
-                            path=[[t, [int(round(v)) for v in q]] for t, q in p["path"]],
-                            at18=int(round(float(np.average(last, weights=w)))),
-                            chances=chances, record=p_rec, analogues=analogues,
-                            n_eff=int(round(float(p['w'].sum() ** 2 / (p['w'] ** 2).sum()))),
+                            path=[[t, [int(round(v)) for v in q]] for t, q in path],
+                            sim_from=ages[-1] if ext else None,
+                            at18=int(round(p["path"][j18][1][2])) if j18 is not None else None,
+                            atend=int(round(path[jend][1][2])), end=path[jend][0],
+                            chances18=chances18, chances=chances_end, record=p_rec, analogues=analogues,
+                            n_eff=n_eff[-1],
                             rec=[[t, int(r)] for t, r in zip(ages, recs)]))
     players.sort(key=lambda x: -x["rating"])
     out_dir.mkdir(parents=True, exist_ok=True)
     meta = dict(month=f"{newest:%Y-%m}", model=model, tried=tried, situations=int(len(S["a"])),
-                players_used=int(len(set(S["k"].tolist()))), levels=LEVELS)
+                players_used=int(len(set(S["k"].tolist()))), adult_points=tr.adult_points, levels=LEVELS)
     (out_dir / "data.json").write_text(json.dumps(dict(meta=meta, players=players), separators=(",", ":")))
     log(f"forecast: {len(players)} juniors forecast")
     return render(out_dir)
