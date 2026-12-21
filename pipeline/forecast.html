@@ -66,7 +66,7 @@ h3{font-size:18px;margin:0 0 8px}
       <p class="small" id="range"></p>
       <table id="chances"><thead><tr><th>Rating</th><th class="n">By 18</th><th class="n">By 25</th></tr></thead><tbody></tbody></table>
       <p class="small" id="rec"></p>
-      <p class="small"><span class="key" style="background:rgba(29,63,168,.18)"></span>8 in 10 similar players ended up inside the light band, half inside the darker one. <span class="key" style="background:var(--record);height:2px"></span>The red line is the best rating anyone else had by each age, up to 18. After 18 the forecast is a simulation in two steps, so it is less certain.</p>
+      <p class="small"><span class="key" style="background:rgba(29,63,168,.18)"></span>The dotted lines are the high and low forecasts: 8 in 10 similar players ended up between them, half inside the darker band. <span class="key" style="background:var(--record);height:2px"></span>The red line is the best rating anyone else had by each age, up to 18. After 18 the forecast is a simulation in two steps, so it is less certain.</p>
     </aside>
   </div>
   <div class="cols">
@@ -121,14 +121,14 @@ function show(p){
   const at18={id:'at18',afterDraw(c){const x=c.scales.x.getPixelForValue(18),a=c.chartArea,g=c.ctx;g.save();g.strokeStyle='#5d6478';g.setLineDash([3,3]);g.beginPath();g.moveTo(x,a.top);g.lineTo(x,a.bottom);g.stroke();g.fillStyle='#5d6478';g.font='12px Franklin, sans-serif';g.fillText('18: simulated beyond',x+6,a.top+14);g.restore()}};
   chart=new Chart($('#chart'),{type:'line',plugins:[at18],data:{datasets:[
     {label:'Rating so far',data:p.hist.map(([x,y])=>({x,y})),borderColor:'#141a2e',borderWidth:2.5,pointRadius:0,stepped:'before'},
-    {label:'90%',data:band(4),borderWidth:0,pointRadius:0,fill:false},
-    {label:'10% to 90%',data:band(0),borderWidth:0,pointRadius:0,backgroundColor:'rgba(29,63,168,.13)',fill:'-1'},
+    {label:'High',data:band(4),borderColor:'#6f86c9',borderWidth:1.5,borderDash:[2,3],pointRadius:0,fill:false},
+    {label:'Low',data:band(0),borderColor:'#6f86c9',borderWidth:1.5,borderDash:[2,3],pointRadius:0,backgroundColor:'rgba(29,63,168,.13)',fill:'-1'},
     {label:'75%',data:band(3),borderWidth:0,pointRadius:0,fill:false},
     {label:'25% to 75%',data:band(1),borderWidth:0,pointRadius:0,backgroundColor:'rgba(29,63,168,.22)',fill:'-1'},
     {label:'Middle',data:band(2),borderColor:'#1d3fa8',borderWidth:2,borderDash:[5,4],pointRadius:0},
     {label:'Record by others',data:p.rec.map(([x,y])=>({x,y})),borderColor:'#d2142d',borderWidth:1.5,pointRadius:0,stepped:'before'}
   ]},options:{animation:false,maintainAspectRatio:false,parsing:false,interaction:{mode:'nearest',axis:'x',intersect:false},
-    plugins:{legend:{display:false},tooltip:{filter:i=>['Rating so far','Middle','Record by others'].includes(i.dataset.label),
+    plugins:{legend:{display:false},tooltip:{filter:i=>['Rating so far','High','Middle','Low','Record by others'].includes(i.dataset.label),itemSort:(a,b)=>b.parsed.y-a.parsed.y,
       callbacks:{title:i=>'Age '+i[0].parsed.x.toFixed(2),label:i=>i.dataset.label+': '+Math.round(i.parsed.y)}}},
     scales:{x:{type:'linear',min:Math.max(6,Math.floor(p.hist[0][0])),max:26,title:{display:true,text:'Age'}},
       y:{title:{display:true,text:'FIDE rating'}}}}});
