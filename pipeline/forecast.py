@@ -356,7 +356,7 @@ def record_by_others(db, girls):
     return out
 
 
-MIN_SHOWN = 1700            # forecast everyone under 25 rated at least this
+MIN_SHOWN = 2100            # forecast everyone under 25 rated at least this (below it there is too little to go on)
 _JOB = None
 
 
@@ -484,9 +484,8 @@ def build(db, out_dir: Path, root: Path | None = None, log=print):
         shards.setdefault(shard(pl["key"]), {})[pl["key"]] = pl
     for sid, part in shards.items():
         (out_dir / "p" / f"{sid}.json").write_text(json.dumps(part, separators=(",", ":")))
-    index = [[pl["key"], pl["name"], pl["fed"], pl["rating"], pl["age"], pl["title"]] for pl in players]
     meta["shards"] = SHARDS
-    (out_dir / "index.json").write_text(json.dumps(dict(meta=meta, players=index), separators=(",", ":")))
+    (out_dir / "meta.json").write_text(json.dumps(meta, separators=(",", ":")))
     (out_dir / "data.json").unlink(missing_ok=True)
     log(f"forecast: {len(players)} juniors forecast")
     return render(out_dir)
@@ -500,6 +499,22 @@ def shard(key: str) -> int:
 
 
 def render(out_dir: Path):
+    """Write the page and the search index (built from the forecast shards, so a
+    change to who is listed or what can be filtered needs no new forecasts)."""
+    meta_p = out_dir / "meta.json"
+    if not meta_p.exists() and (out_dir / "index.json").exists():
+        meta_p.write_text(json.dumps(json.loads((out_dir / "index.json").read_text())["meta"]))
+    if meta_p.exists():
+        meta = json.loads(meta_p.read_text())
+        rows = []
+        for f in sorted((out_dir / "p").glob("*.json")):
+            for pl in json.loads(f.read_text()).values():
+                if pl["rating"] >= MIN_SHOWN:
+                    rows.append([pl["key"], pl["name"], pl["fed"], pl["rating"], pl["age"], pl["title"],
+                                 pl.get("sex", ""), pl.get("atend"), pl.get("at18")])
+        rows.sort(key=lambda r: -r[3])
+        meta["min_rating"] = MIN_SHOWN
+        (out_dir / "index.json").write_text(json.dumps(dict(meta=meta, players=rows), separators=(",", ":")))
     html = (Path(__file__).parent / "forecast.html").read_text()
     (out_dir / "index.html").write_text(html)
     return out_dir / "index.html"

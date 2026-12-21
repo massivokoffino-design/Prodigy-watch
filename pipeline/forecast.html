@@ -27,6 +27,16 @@ a{color:inherit}
 .ac li small{color:var(--muted)}
 .ac li[aria-selected=true],.ac li:hover{background:var(--wash)}
 .ac li.none{cursor:default;color:var(--muted)}
+.filt{margin:6px 0 10px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:10px 0}
+.filt summary{cursor:pointer;font-weight:700}
+.frow{display:flex;flex-wrap:wrap;gap:12px 16px;margin:12px 0 6px;align-items:flex-end}
+.frow label{display:flex;flex-direction:column;font-size:13px;color:var(--muted);gap:3px}
+.frow input,.frow select{font:inherit;font-size:15px;color:var(--ink);padding:6px 8px;border:1px solid var(--rule);background:#fff}
+.frow input{width:90px}
+#fTable tbody tr{cursor:pointer}
+#fTable tbody tr:hover{background:var(--wash)}
+.scroll{overflow-x:auto}
+.more{font:inherit;margin-top:10px;padding:6px 12px;border:1px solid var(--ink);background:#fff;cursor:pointer}
 .pick select{font:inherit;padding:8px 10px;border:1px solid var(--rule);max-width:100%}
 h2{font-size:30px;font-weight:800;letter-spacing:-.02em;margin:22px 0 2px}
 .sub{color:var(--muted);margin:0 0 12px}
@@ -55,7 +65,7 @@ h3{font-size:18px;margin:0 0 8px}
 <body>
 <div class="wrap">
 <header class="mast"><h1>Prodigy forecasts</h1><p><strong id="month"></strong>Experimental, not part of the main site</p></header>
-<p class="lede">Where might today's young players be at 18, and at 25? All <span id="ncount"></span> players under 25 rated 1700 or more can be looked up. Each forecast looks at the past players whose situation was most like this player's (same age, similar rating, similar progress over the last year) and shows what happened to them next.</p>
+<p class="lede">Where might today's young players be at 18, and at 25? All <span id="ncount"></span> players under 25 rated 2100 or more can be looked up. Each forecast looks at the past players whose situation was most like this player's (same age, similar rating, similar progress over the last year) and shows what happened to them next.</p>
 <p class="warn">These are estimates from history, not predictions about any one person. Players who are not on our junior lists, and everyone after 18, come from FIDE's lists once a quarter, so their rating may be a month or two old. A junior's rating depends on how much they play, coaching, health and luck, none of which the model knows.</p>
 
 <div class="pick">
@@ -63,6 +73,22 @@ h3{font-size:18px;margin:0 0 8px}
   <ul id="acl" role="listbox" hidden></ul></div>
   <select id="top" aria-label="Or pick one of the strongest juniors"></select>
 </div>
+
+<details class="filt" id="filt">
+  <summary>Browse and filter players</summary>
+  <div class="frow">
+    <label>Federation<select id="fFed"><option value="">All</option></select></label>
+    <label>Gender<select id="fSex"><option value="">All</option><option value="M">Men and boys</option><option value="F">Women and girls</option></select></label>
+    <label>Rating from<input id="fRmin" type="number" min="2100" max="2900" step="50" placeholder="2100"></label>
+    <label>to<input id="fRmax" type="number" min="2100" max="2900" step="50" placeholder="2900"></label>
+    <label>Age from<input id="fAmin" type="number" min="6" max="25" step="1" placeholder="6"></label>
+    <label>to<input id="fAmax" type="number" min="6" max="25" step="1" placeholder="25"></label>
+    <label>Sort by<select id="fSort"><option value="rating">Rating now</option><option value="f25">Forecast at 25</option><option value="young">Youngest first</option></select></label>
+  </div>
+  <p class="small" id="fCount"></p>
+  <div class="scroll"><table id="fTable"><thead><tr><th>Player</th><th>Fed</th><th class="n">Age</th><th class="n">Rating</th><th class="n">Forecast at 25</th></tr></thead><tbody></tbody></table></div>
+  <button id="fMore" class="more" hidden>Show more</button>
+</details>
 
 <section id="out" hidden>
   <h2 id="pname"></h2>
@@ -170,7 +196,10 @@ async function load(key){
 async function open_(key){const p=await load(key); if(p) show(p);}
 fetch('index.json').then(r=>r.json()).then(d=>{
   const m=d.meta;
-  D={meta:m,players:d.players.map(([key,name,fed,rating,age,title])=>({key,name,fed,rating,age,title}))};
+  D={meta:m,players:d.players.map(([key,name,fed,rating,age,title,sex,f25])=>({key,name,fed,rating,age,title,sex,f25}))};
+  const feds={};D.players.forEach(p=>feds[p.fed]=(feds[p.fed]||0)+1);
+  $('#fFed').innerHTML='<option value="">All</option>'+Object.entries(feds).sort((a,b)=>b[1]-a[1]).map(([f,n])=>`<option value="${esc(f)}">${esc(f)} (${n})</option>`).join('');
+  filter();
   $('#month').textContent=fmtMonth(m.month);
   $('#nsit').textContent=m.situations.toLocaleString('en');
   $('#nplayers').textContent=m.players_used.toLocaleString('en');
@@ -184,6 +213,22 @@ fetch('index.json').then(r=>r.json()).then(d=>{
   open_(start.key);
 });
 $('#top').addEventListener('change',()=>{if($('#top').value) open_($('#top').value)});
+let shown=25;
+function filter(reset){
+  if(!D) return; if(reset) shown=25;
+  const v=id=>$(id).value, num=id=>v(id)===''?null:+v(id);
+  const fed=v('#fFed'), sx=v('#fSex'), rmin=num('#fRmin'), rmax=num('#fRmax'), amin=num('#fAmin'), amax=num('#fAmax');
+  let L=D.players.filter(p=>(!fed||p.fed===fed)&&(!sx||p.sex===sx)&&(rmin==null||p.rating>=rmin)&&(rmax==null||p.rating<=rmax)
+    &&(amin==null||p.age>=amin)&&(amax==null||p.age<amax+1));
+  const so=v('#fSort');
+  L.sort(so==='f25'?(a,b)=>(b.f25||0)-(a.f25||0):so==='young'?(a,b)=>a.age-b.age:(a,b)=>b.rating-a.rating);
+  $('#fCount').textContent=`${L.length.toLocaleString('en')} player${L.length===1?'':'s'} match.`;
+  $('#fTable tbody').innerHTML=L.slice(0,shown).map(p=>`<tr data-k="${p.key}"><td>${esc((p.title?p.title+' ':'')+p.name)}</td><td>${esc(p.fed)}</td><td class="n">${p.age.toFixed(1)}</td><td class="n">${p.rating}</td><td class="n">${p.f25??'–'}</td></tr>`).join('');
+  $('#fMore').hidden=L.length<=shown;
+}
+['#fFed','#fSex','#fRmin','#fRmax','#fAmin','#fAmax','#fSort'].forEach(id=>$(id).addEventListener('input',()=>filter(true)));
+$('#fMore').addEventListener('click',()=>{shown+=25;filter()});
+$('#fTable').addEventListener('click',e=>{const tr=e.target.closest('tr[data-k]');if(tr){open_(tr.dataset.k).then(()=>$('#out').scrollIntoView({behavior:'smooth'}))}});
 let hits=[],sel=-1;
 function lev(a,b){if(Math.abs(a.length-b.length)>2)return 9;const m=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let prev=m[0];m[0]=i;for(let j=1;j<=b.length;j++){const t=m[j];m[j]=Math.min(m[j]+1,m[j-1]+1,prev+(a[i-1]===b[j-1]?0:1));prev=t}}return m[b.length]}
 function score(p,words){let sc=0;const toks=p.q.split(/[\s,.\-']+/).filter(Boolean);
@@ -201,7 +246,7 @@ function search(){
     .sort((a,b)=>b[0]-a[0]||b[1].rating-a[1].rating).slice(0,12).map(x=>x[1]);
   sel=hits.length?0:-1;
   list.innerHTML=hits.length?hits.map((p,i)=>`<li role="option" id="h${i}" aria-selected="${i===sel}" data-k="${p.key}">${esc(p.name)} <small>${esc(p.fed)}, ${p.rating}, age ${p.age.toFixed(1)}</small></li>`).join('')
-    :'<li class="none">No player under 25 rated 1700 or more matches that.</li>';
+    :'<li class="none">No player under 25 rated 2100 or more matches that.</li>';
   list.hidden=false;$('#q').setAttribute('aria-expanded','true');
 }
 function pickHit(k){$('#q').value='';$('#acl').hidden=true;open_(k)}
