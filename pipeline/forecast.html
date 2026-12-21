@@ -150,7 +150,7 @@ function show(p){
   $('#out').hidden=false; history.replaceState(null,'','#'+p.key);
   $('#pname').textContent=(p.title?p.title+' ':'')+p.name;
   $('#pinfo').textContent=`${p.fed}, age ${p.age.toFixed(2)}, rated ${p.rating}`+(p.gain==null?'':` (${p.gain>=0?'+':''}${p.gain} in the past year)`)+(p.asof&&p.asof!==D.meta.month?`, on the ${fmtMonth(p.asof)} list`:'');
-  const grown=p.age>17.5;
+  const grown=p.age>17.3;
   $('#l25').textContent=grown?'Middle forecast, 25':'25';
   document.querySelectorAll('.only18').forEach(e=>e.style.display=grown?'none':'');
   $('#at18').textContent=p.at18??'–'; $('#at25').textContent=p.end>=25?p.atend:'–';
@@ -172,7 +172,7 @@ function show(p){
   $('#path tbody').innerHTML=near.map(([t,q])=>`<tr><td>${t.toFixed(2)}</td><td class="n">${q[0]}</td><td class="n"><b>${q[2]}</b></td><td class="n">${q[4]}</td></tr>`).join('');
   const band=(i)=>[[p.age,p.rating],...p.path.map(([t,q])=>[t,q[i]])].map(([x,y])=>({x,y}));
   if(chart) chart.destroy();
-  const at18={id:'at18',afterDraw(c){if(p.age>17.5)return;const x=c.scales.x.getPixelForValue(18),a=c.chartArea,g=c.ctx;g.save();g.strokeStyle='#5d6478';g.setLineDash([3,3]);g.beginPath();g.moveTo(x,a.top);g.lineTo(x,a.bottom);g.stroke();g.fillStyle='#5d6478';g.font='12px Franklin, sans-serif';g.fillText('18: simulated beyond',x+6,a.top+14);g.restore()}};
+  const at18={id:'at18',afterDraw(c){if(p.age>17.3)return;const x=c.scales.x.getPixelForValue(18),a=c.chartArea,g=c.ctx;g.save();g.strokeStyle='#5d6478';g.setLineDash([3,3]);g.beginPath();g.moveTo(x,a.top);g.lineTo(x,a.bottom);g.stroke();g.fillStyle='#5d6478';g.font='12px Franklin, sans-serif';g.fillText('18: simulated beyond',x+6,a.top+14);g.restore()}};
   chart=new Chart($('#chart'),{type:'line',plugins:[at18],data:{datasets:[
     {label:'Rating so far',data:p.hist.map(([x,y])=>({x,y})),borderColor:'#141a2e',borderWidth:2.5,pointRadius:0,stepped:'before'},
     {label:'High',data:band(4),borderColor:'#6f86c9',borderWidth:1.5,borderDash:[2,3],pointRadius:0,fill:false},

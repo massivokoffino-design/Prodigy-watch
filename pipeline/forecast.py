@@ -407,7 +407,7 @@ def build(db, out_dir: Path, root: Path | None = None, log=print):
             return None
         prev = tr.at(i, age - 1.0)
         gain = None if np.isnan(prev) else float(rating - prev)
-        grown = age > 17.5            # forecast straight from young adults like them
+        grown = age > 17.3            # forecast straight from young adults like them (the junior step needs half a year before 18)
         p = predict(S2 if grown else S, age, rating, gain, k, wg, exclude=i, year=float(Y[-1]), tau=tau, bw=bw)
         if not p or not p["path"]:
             return None
