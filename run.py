@@ -4,6 +4,7 @@
   python run.py build     compute tables for every month since 2015 and render the site
   python run.py forecast  rating forecasts for today's juniors (site/forecast/, GitHub Pages only)
   python run.py live [dir] live ratings from Lichess broadcasts (dir/live.json, default .cache/live)
+  python run.py exact     fetch missing exact ages for Youngest to each rating (data/exact_dates.json)
   python run.py render    re-render the pages from the tables already in site/ (layout/text changes)
   python run.py update    sync + build latest month only (what the monthly job runs)
   python run.py history   import FIDE lists 1971-2000 from OlimpBase (once)
@@ -90,6 +91,12 @@ def main(cmd: str):
             print("site written to", forecast.build(db, SITE / "forecast", ROOT))
         except Exception as e:                    # never let it stop the main site
             print("forecast skipped:", e)
+
+    if cmd == "exact":
+        # daily: exact ages FIDE did not answer for at the monthly build
+        fide.KIND = "standard"
+        build.use_method("chesscom")
+        exact.enrich(build.Database(DATA), [SITE / "cc", SITE], DATA)
 
     if cmd == "live":
         # hourly: classical games juniors have played since the list (Lichess broadcasts)
