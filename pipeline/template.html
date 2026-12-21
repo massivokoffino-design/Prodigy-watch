@@ -107,6 +107,10 @@ tr.r1 td:first-child{box-shadow:inset 4px 0 0 var(--record)}
 .presets button:hover{border-color:var(--ink)}
 .presets button[disabled]{opacity:.35;cursor:default;border-color:var(--rule)}
 .presets button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.exact{font-size:11px;font-weight:700;color:#0f7a3a;border:1px solid #0f7a3a;padding:0 4px;border-radius:3px;margin-left:4px;vertical-align:1px;cursor:help}
+.chall{margin-top:28px}
+.chall h3{font-size:18px;margin:0 0 4px}
+.chtab td,.chtab th{white-space:nowrap}
 .livebtn{font:inherit;font-size:14px;font-weight:600;padding:7px 12px;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
 .livebtn[aria-pressed=true]{background:var(--ink);color:#fff}
 .livebtn[aria-pressed=true]::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:#e23b3b;margin-right:7px;vertical-align:1px}
@@ -298,10 +302,12 @@ __TC_NOTE__
     <div class="seg" id="recSex" role="group" aria-label="List">
       <button data-sex="open" class="on">Open</button><button data-sex="girls">Girls</button>
     </div>
+    <button class="livebtn livetoggle" aria-pressed="false" hidden title="Use live ratings in Who could beat it">Live ratings</button>
   </div>
   <p class="small" id="recNote"></p>
 <p class="swipe">Swipe the table sideways to see all columns.</p>
-  <div class="scroll"><table id="recTable"><thead><tr><th class="rk">#</th><th>Player</th><th>Age reached</th><th>Rating</th><th class="hide-sm">List</th></tr></thead><tbody></tbody></table></div>
+  <div class="scroll"><table id="recTable"><thead><tr><th class="rk">#</th><th>Player</th><th>Age reached</th><th>Rating</th><th class="hide-sm">Date</th></tr></thead><tbody></tbody></table></div>
+  <div id="chall" class="chall"></div>
 </div>
 
 <div id="player" hidden>
@@ -490,7 +496,7 @@ function liveButton(){
 }
 document.querySelectorAll('.livetoggle').forEach(b=>b.onclick=()=>{
   liveOn=!liveOn; liveButton();
-  if(list==='compare') drawCompare(); else if(list==='player'&&curPlayer) openPlayer(curPlayer,false); else render();
+  if(list==='compare') drawCompare(); else if(list==='records') drawRecords(); else if(list==='player'&&curPlayer) openPlayer(curPlayer,false); else render();
 });
 ('__LIVE_URL__'?fetch('__LIVE_URL__',{cache:'no-store'}):Promise.reject()).then(r=>r.ok?r.json():null).then(d=>{LIVE=d;liveButton()}).catch(()=>{});
 (async()=>{
@@ -599,15 +605,42 @@ async function openRecords(){
   if(h){msT=h[1];msSex=h[2]}
   drawRecords();
 }
+const fmtDay=d=>new Date(d+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+function drawChallengers(){
+  const C=((ms.challengers||{})[msSex]||{})[msT];
+  const box=$('#chall');
+  if(!C||!C.players.length){box.innerHTML=C?`<h3>Who could beat it</h3><p class="small">No junior on the current list is both younger than ${esc(C.holder)} was (${C.record_age.toFixed(2)}) and within 400 points of ${msT}.</p>`:'';return}
+  const listDay=Date.parse((ms.list_date||latest.date)+'T00:00:00Z'), now=Date.now();
+  const rows=C.players.map(p=>{
+    const lv=liveFor(p[5]); const rating=lv&&lv.live?lv.live:p[3];
+    const ageNow=p[2]+(now-listDay)/864e5/365.25;
+    const days=Math.floor((C.record_age-ageNow)*365.25);
+    return {name:p[0],fed:p[1],key:p[5],rating,live:!!(lv&&lv.live),need:+msT-rating,ageNow,days,exact:p[6],by:new Date(now+days*864e5)};
+  }).filter(r=>r.days>0);
+  box.innerHTML=`<h3>Who could beat it</h3>
+    <p class="small">${esc(C.holder)} was ${C.record_age.toFixed(2)}. These juniors are younger today and have not reached ${msT} yet. Most likely first: fewest points needed per day left${liveOn?'; ratings include live games':''}.</p>
+    <div class="scroll"><table class="chtab"><thead><tr><th>Player</th><th>Age today</th><th>Rating</th><th>Needs</th><th>Days left</th><th>Deadline</th></tr></thead><tbody>${rows.map(r=>`
+      <tr><td class="nm"><span class="fed" style="margin-right:8px">${flag(r.fed)}</span><a class="pl" href="#player=${r.key}" onclick="openPlayer('${r.key}');return false">${esc(r.name)}</a></td>
+      <td>${r.ageNow.toFixed(2)}</td><td class="rt">${r.live?r.rating.toFixed(1):r.rating}</td>
+      <td>${r.need<=0?'<b class="up">reached it live</b>':'+'+Math.ceil(r.need)}</td><td>${r.days}</td>
+      <td>${r.exact?'':'about '}${r.by.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}</td></tr>`).join('')}</tbody></table></div>
+    <p class="small">The deadline is the day they will be as old as ${esc(C.holder)} was. "About" means FIDE has only their birth year.</p>`;
+}
 function drawRecords(){
   history.replaceState(history.state,'',`#records=${msT}-${msSex}`);
   $('#thr').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===msT));
   $('#recSex').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.sex===msSex));
   const rows=(ms[msSex]||{})[msT]||[];
-  $('#recNote').textContent=`The ${rows.length} youngest ${msSex==='girls'?'girls':'players'} to reach a FIDE rating of ${msT} before turning 18, measured on the first day of the list where the rating first appeared.`;
-  $('#recTable tbody').innerHTML=rows.length?rows.map((r,i)=>`<tr${i===0?' class="r1"':''}><td class="rk">${i+1}</td>
+  const anyExact=rows.some(r=>r.length>6);
+  $('#recNote').textContent=`The ${rows.length} youngest ${msSex==='girls'?'girls':'players'} to reach a FIDE rating of ${msT} before turning 18. `+
+    (anyExact?'Ages marked exact are on the day the rating was first reached, worked out game by game from FIDE\'s rating calculations and the player\'s exact birthday; the others are on the first day of the list where the rating first appeared.':'Ages are on the first day of the list where the rating first appeared.');
+  $('#recTable tbody').innerHTML=rows.length?rows.map((r,i)=>{
+    const ex=r.length>6, age=ex?r[6]:r[2];
+    const tip=ex?`Reached in game ${r[9]} of ${r[10]} at ${r[8]}, on about ${fmtDay(r[7])}. On the ${fmtMonth(r[4]+'-01')} list the age was ${r[2].toFixed(2)}.`:'';
+    return `<tr${i===0?' class="r1"':''}><td class="rk">${i+1}</td>
     <td class="nm"><span class="fed" style="margin-right:8px">${flag(r[1])}</span>${r[5]?`<a class="pl" href="#player=${r[5]}" onclick="openPlayer('${r[5]}');return false">${esc(r[0])}</a>`:esc(r[0])}</td>
-    <td>${r[2].toFixed(2)}</td><td class="rt">${r[3]}</td><td class="hide-sm">${fmtMonth(r[4]+'-01')}</td></tr>`).join(''):'<tr><td colspan="5" class="empty">No one has reached this rating before 18 yet.</td></tr>';
+    <td>${age.toFixed(2)}${ex?` <span class="exact" title="${esc(tip)}">exact</span>`:''}</td><td class="rt">${r[3]}</td><td class="hide-sm">${ex?fmtDay(r[7]):fmtMonth(r[4]+'-01')}</td></tr>`}).join(''):'<tr><td colspan="5" class="empty">No one has reached this rating before 18 yet.</td></tr>';
+  drawChallengers();
 }
 // ------------------------------------------------------------- player page
 let pranks=null, pChart=null, pRankChart=null;

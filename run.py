@@ -12,7 +12,7 @@
 import sys
 from pathlib import Path
 
-from pipeline import build, fide, forecast, live, olimpbase, site, wikidata, young
+from pipeline import build, exact, fide, forecast, live, olimpbase, site, wikidata, young
 
 ROOT = Path(__file__).parent
 DATA, SITE = ROOT / "data", ROOT / "site"
@@ -79,6 +79,10 @@ def main(cmd: str):
                 live.export_base(db, SITE / "cc", ROOT / ".cache" / "live", kind="standard")
             except Exception as e:
                 print("live ratings skipped:", e)
+            try:      # exact ages for "Youngest to each rating" (FIDE's game-by-game pages)
+                exact.enrich(db, [SITE / "cc", SITE], DATA)
+            except Exception as e:
+                print("exact ages skipped:", e)
             try:      # quarterly histories of all young players (from the archive mirror)
                 print("young players:", young.refresh(ROOT, log=lambda *a: None), "ratings")
             except Exception as e:
