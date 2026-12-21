@@ -105,6 +105,8 @@ jobs:
         if: steps.go.outputs.build == 'true'
         run: |
           if [ -f .cache/live/live_base.json ]; then
+            # keep the broadcasts remembered so far (events.json) from the live branch
+            git fetch -q --depth 1 origin live 2>/dev/null && git show origin/live:events.json > .cache/live/events.json 2>/dev/null || rm -f .cache/live/events.json
             python -u run.py live .cache/live || echo "live ratings not fetched this time"
             cd .cache/live && rm -rf .git && git init -q && git checkout -q -b live && git add .
             git -c user.name="github-actions" -c user.email="actions@github.com" commit -qm "Live ratings"

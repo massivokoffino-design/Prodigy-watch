@@ -111,16 +111,14 @@ def _get(path: str, tries=3):
             time.sleep(5)
 
 
-def fetch(list_date: dt.date, log=print) -> dict[str, dict[int, dict]]:
-    """kind -> fide id -> {"cur": [...], "late": [...]} with one [name, url, diff, games]
-    per event. "cur": events that end after the current list's closing date
-    (they belong on the next list). "late": events of the current list's own rating
-    period, which FIDE may not have rated yet because they were sent in late."""
-    def closing_of(d):
-        return dt.datetime.combine(d - dt.timedelta(days=3), dt.time(23, 59), dt.timezone.utc)
-    closing = closing_of(list_date)
-    prev_closing = closing_of((list_date.replace(day=1) - dt.timedelta(days=1)).replace(day=1))
+def closing_of(d: dt.date) -> dt.datetime:
+    """FIDE rates a tournament on a list if it ended by 3 days before it."""
+    return dt.datetime.combine(d - dt.timedelta(days=3), dt.time(23, 59), dt.timezone.utc)
 
+
+def fetch(since: dt.datetime, log=print) -> dict[str, dict]:
+    """Broadcasts that are live or ended after `since`:
+    tour id -> {name, url, end (ISO or None), players: {kind: {fide id: [change, games]}}}."""
     def ended(b):
         d = (b.get("tour") or {}).get("dates") or []
         return dt.datetime.fromtimestamp(d[-1] / 1000, dt.timezone.utc) if d else None
@@ -135,33 +133,58 @@ def fetch(list_date: dt.date, log=print) -> dict[str, dict[int, dict]]:
             if tid and tid not in seen:
                 seen.add(tid); tours.append(b)
         last = ended(past[-1]) if past else None
-        if not (top.get("past") or {}).get("nextPage") or (last and last < prev_closing):
+        if not (top.get("past") or {}).get("nextPage") or (last and last < since):
             break
         time.sleep(1)
-    out = {k: {} for k in KINDS}
-    used = {"cur": 0, "late": 0}
+    out = {}
     for b in tours:
         t = b.get("tour", {})
         end = ended(b)
-        if end is not None and end <= prev_closing:
-            continue                      # rated on an earlier list
-        part = "cur" if end is None or end > closing else "late"
+        if end is not None and end <= since:
+            continue
         players = _get(f"/broadcast/{t['id']}/players")
         time.sleep(1)                     # be gentle with Lichess
         if not players:
             continue
-        used[part] += 1
+        ev = dict(name=t.get("name", ""), url=t.get("url", ""), end=end.isoformat() if end else None, players={})
         for p in players:
             fid = p.get("fideId")
-            if not fid:
-                continue
-            for kind, diff in (p.get("ratingDiffs") or {}).items():
-                if kind not in out or diff is None:
-                    continue
-                e = out[kind].setdefault(int(fid), {"cur": [], "late": []})
-                e[part].append([t.get("name", ""), t.get("url", ""), float(diff), int(p.get("played") or 0)])
-    log(f"live: {used['cur']} broadcasts since {closing:%Y-%m-%d}, {used['late']} from the rating period before; "
-        + ", ".join(f"{k} {len(v)} players" for k, v in out.items()))
+            for kind, diff in (p.get("ratingDiffs") or {}).items() if fid else ():
+                if kind in KINDS and diff is not None:
+                    ev["players"].setdefault(kind, {})[str(fid)] = [float(diff), int(p.get("played") or 0)]
+        out[t["id"]] = ev
+    log(f"live: {len(out)} broadcasts fetched from Lichess")
+    return out
+
+
+def remember(folder: Path, fresh: dict, keep_days=100) -> dict:
+    """events.json keeps every broadcast seen, so events from the previous rating
+    period are still known when the next list comes out (Lichess only shows
+    the most recent ones)."""
+    p = folder / "events.json"
+    store = json.loads(p.read_text()) if p.exists() else {}
+    store.update(fresh)
+    cut = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=keep_days)
+    store = {k: v for k, v in store.items() if not v.get("end") or dt.datetime.fromisoformat(v["end"]) > cut}
+    p.write_text(json.dumps(store, separators=(",", ":")))
+    return store
+
+
+def by_player(store: dict, kind: str, list_date: dt.date) -> dict[int, dict]:
+    """fide id -> {"cur": [...], "late": [...]}, each [name, url, change, games].
+    "cur": events ending after the list's closing date (they belong on the next
+    list); "late": events of the list's own rating period, which FIDE may not
+    have rated yet because they were sent in late."""
+    closing = closing_of(list_date)
+    prev_closing = closing_of((list_date.replace(day=1) - dt.timedelta(days=1)).replace(day=1))
+    out: dict[int, dict] = {}
+    for ev in store.values():
+        end = dt.datetime.fromisoformat(ev["end"]) if ev.get("end") else None
+        if end is not None and end <= prev_closing:
+            continue
+        part = "cur" if end is None or end > closing else "late"
+        for fid, (diff, games) in ev["players"].get(kind, {}).items():
+            out.setdefault(int(fid), {"cur": [], "late": []})[part].append([ev["name"], ev["url"], diff, games])
     return out
 
 
@@ -196,7 +219,7 @@ def _above(near, age, rating):
     return n
 
 
-def update(folder: Path, today: dt.date | None = None, log=print) -> bool:
+def update(folder: Path, today: dt.date | None = None, log=print, fetch_now=True) -> bool:
     """folder holds live_base.json (from the monthly build); writes live.json there."""
     bp = folder / "live_base.json"
     if not bp.exists():
@@ -207,13 +230,13 @@ def update(folder: Path, today: dt.date | None = None, log=print) -> bool:
         log("live: base is in an old format; waiting for the next monthly build")
         return False
     today = today or dt.datetime.now(dt.timezone.utc).date()
-    fetched: dict[str, dict] = {}
+    earliest = min(dt.date.fromisoformat(p_["month"] + "-01") for p_ in base["kinds"].values())
+    since = closing_of((earliest.replace(day=1) - dt.timedelta(days=1)).replace(day=1))
+    store = remember(folder, fetch(since, log) if fetch_now else {})
     kinds = {}
     for kind, part in base["kinds"].items():
         list_date = dt.date.fromisoformat(part["month"] + "-01")
-        if part["month"] not in fetched:
-            fetched[part["month"]] = fetch(list_date, log)
-        games = fetched[part["month"]].get(kind, {})
+        games = by_player(store, kind, list_date)
         grown = min(max((today - list_date).days, 0) / 365.25, AHEAD)
         kinds[kind] = {"month": part["month"], "lists": {}}
         for which, rows in part["lists"].items():

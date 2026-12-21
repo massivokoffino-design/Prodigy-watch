@@ -32,6 +32,7 @@ jobs:
         run: |
           mkdir -p .cache/live
           if git fetch -q --depth 1 origin live && git show origin/live:live_base.json > .cache/live/live_base.json; then
+            git show origin/live:events.json > .cache/live/events.json 2>/dev/null || rm -f .cache/live/events.json
             echo "ok=true" >> "$GITHUB_OUTPUT"
           else
             echo "No live branch yet (the monthly build makes it)"
@@ -43,6 +44,6 @@ jobs:
         if: steps.base.outputs.ok == 'true'
         run: |
           cd .cache/live
-          git init -q && git checkout -q -b live && git add live_base.json live.json
+          git init -q && git checkout -q -b live && git add live_base.json live.json events.json
           git -c user.name="github-actions" -c user.email="actions@github.com" commit -qm "Live ratings"
           git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" live
