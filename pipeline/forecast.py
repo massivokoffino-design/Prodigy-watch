@@ -28,7 +28,8 @@ STEP = 0.25                 # grid of ages for situations and forecasts (years)
 FROM = dt.date(2001, 1, 1)  # modern lists: every junior with a rating is listed
 MIN_RATING = 1500           # analogues must be at least this strong
 JUNIOR_END = 17.99         # rankings and age records stop at 18
-HORIZON_END = 25.99        # forecasts go on to 25 using how past juniors did as adults
+HORIZON_END = 30.99        # forecasts go on to 30 using how past juniors did as adults
+MAX_AGE_SHOWN = 24.5       # who can be looked up
 OUT_STEP = 0.5
 POOL = 2500                # nearest situations kept per query
 MIN_EFF = 40               # widen the search until about this many similar players count
@@ -99,9 +100,18 @@ class Trajectories:
 
     def meta(self, db, k):
         m = db.meta.get(k)
+        now = self.info.get(k)
         if m:
+            # db.meta is from the player's last junior list; title and federation
+            # can have changed since, so take them from the newest list when we have it
+            if now:
+                m = dict(m)
+                if now[3]:
+                    m["title"] = now[3]
+                if now[1]:
+                    m["fed"] = now[1]
             return m
-        nm, fd, sx, ti = self.info.get(k, ("?", "", "", ""))
+        nm, fd, sx, ti = now or ("?", "", "", "")
         from .build import display_name
         return {"name": display_name(nm), "fed": fd, "sex": sx, "title": ti}
 
@@ -238,7 +248,7 @@ def predict(S, age, rating, gain, k, wg, exclude=None, year=None, tau=None, bw=5
 
 
 def extend(S2, p, rating, k, wg, tau, bw, year, n=60):
-    """Second step: from the junior forecast at its last age, simulate on to 25.
+    """Second step: from the junior forecast at its last age, simulate on to 30.
     Each likely outcome at that age (an earlier junior's real rating then, with
     their gain over the year before) is carried forward by the young adults who
     were most like it, so the uncertainty of both steps adds up."""
@@ -377,7 +387,7 @@ def build(db, out_dir: Path, root: Path | None = None, log=print):
     S = situations(tr)
     log(f"forecast: {len(S['a'])} past situations from {len(set(S['k'].tolist()))} players")
     S2 = situations(tr, lo=15.0, hi=HORIZON_END - 1.0, step=0.5, horizon=HORIZON_END)
-    log(f"forecast: {len(S2['a'])} situations from age 15 on for the step to 25")
+    log(f"forecast: {len(S2['a'])} situations from age 15 on for the step to 30")
     model, tried = train(S, tr, log)
     log(f"forecast: chose width {model['bw']}, {model['k']} analogues, gain weight {model['wg']}, era {model['tau']}")
     k, wg, tau, bw = model["k"], model["wg"], model["tau"], model["bw"]
@@ -403,7 +413,7 @@ def build(db, out_dir: Path, root: Path | None = None, log=print):
         if not (on_newest or on_quarter):
             return None
         age, rating = float(A[-1]), float(R[-1])
-        if rating < MIN_SHOWN or age > 24.5 or age < 6.5:
+        if rating < MIN_SHOWN or age > MAX_AGE_SHOWN or age < 6.5:
             return None
         prev = tr.at(i, age - 1.0)
         gain = None if np.isnan(prev) else float(rating - prev)
@@ -424,15 +434,20 @@ def build(db, out_dir: Path, root: Path | None = None, log=print):
         j18 = max((j for j, t in enumerate(ages) if t <= JUNIOR_END + 0.01), default=None)
         chances18 = reach(j18) if j18 is not None else {}
         path = [[t, q] for t, q in p["path"]] + [[t, q] for t, q, _, _ in ext]
-        if grown:
-            chances_end = reach(len(ages) - 1)
-        elif ext:
-            _, _, vals, wts = ext[-1]
-            # rated at least L at 25 (a good stand-in for having reached it by then)
-            chances_end = {str(L): round(float(wts[vals >= L].sum() / wts.sum()), 3) for L in LEVELS if rating < L}
-            chances_end = {L: max(v, chances18.get(L, 0)) for L, v in chances_end.items()}
-        else:
-            chances_end = {}
+        def chances_at(T):
+            if grown:
+                js = [j for j, t in enumerate(ages) if t <= T + 0.01]
+                return reach(js[-1]) if js else {}
+            e = [x for x in ext if x[0] <= T + 0.01]
+            if not e:
+                return {}
+            _, _, vals, wts = e[-1]
+            # rated at least L at that age (a good stand-in for having reached it by then)
+            c = {str(L): round(float(wts[vals >= L].sum() / wts.sum()), 3) for L in LEVELS if rating < L}
+            return {L: max(v, chances18.get(L, 0)) for L, v in c.items()}
+        chances25 = chances_at(25.5)
+        chances_end = chances_at(HORIZON_END)
+        j25 = max((j for j, (t, _) in enumerate(path) if t <= 25.5 + 0.01), default=None)
         jend = len(path) - 1
         # chance of holding an age record (above everyone else's best by that age) before 18
         recs = [(lambda r: r[0][0] if r[0][1] != key else r[1][0])(rec[girls][round(round(t / STEP) * STEP, 2)])
@@ -451,7 +466,7 @@ def build(db, out_dir: Path, root: Path | None = None, log=print):
             pm = tr.meta(db, tr.keys[pi])
             analogues.append([pm.get("name", "?"), pm.get("fed", ""), float(SS["a"][s_]), int(SS["r"][s_]),
                               None if np.isnan(SS["g"][s_]) else int(SS["g"][s_]),
-                              held(pi, JUNIOR_END), held(pi, HORIZON_END)])
+                              held(pi, JUNIOR_END), held(pi, 25.99), held(pi, HORIZON_END)])
         hist = [[round(float(a), 2), int(r)] for a, r in zip(A, R) if a >= 6][-60:]
         n_eff = [int(round(float(w[u].sum() ** 2 / (w[u] ** 2).sum()))) for u in p["used"]]
         return dict(key=key, name=m.get("name", "?"), fed=m.get("fed", ""), sex=m.get("sex", ""),
@@ -462,14 +477,15 @@ def build(db, out_dir: Path, root: Path | None = None, log=print):
                             path=[[t, [int(round(v)) for v in q]] for t, q in path],
                             sim_from=ages[-1] if ext else None,
                             at18=int(round(p["path"][j18][1][2])) if j18 is not None else None,
+                            at25=int(round(path[j25][1][2])) if j25 is not None and path[j25][0] >= 25 else None,
                             atend=int(round(path[jend][1][2])), end=path[jend][0],
-                            chances18=chances18, chances=chances_end, analogues=analogues,
+                            chances18=chances18, chances25=chances25, chances=chances_end, analogues=analogues,
                             n_eff=n_eff[-1],
                             rec=[[t, int(r)] for t, r in zip(ages, recs)])
     global _JOB
     _JOB = one
     newest_y = _year(newest)
-    cand = [i for i in range(len(tr.keys)) if tr.R[i][-1] >= MIN_SHOWN and tr.A[i][-1] <= 24.5
+    cand = [i for i in range(len(tr.keys)) if tr.R[i][-1] >= MIN_SHOWN and tr.A[i][-1] <= MAX_AGE_SHOWN
             and (abs(tr.Y[i][-1] - newest_y) <= 0.05 or (yd is not None and abs(tr.Y[i][-1] - tr.young_last) <= 0.01))]
     log(f"forecast: {len(cand)} players to forecast")
     import multiprocessing as mp, os
@@ -515,7 +531,7 @@ def render(out_dir: Path):
             for pl in json.loads(f.read_text()).values():
                 if pl["rating"] >= MIN_SHOWN:
                     rows.append([pl["key"], pl["name"], pl["fed"], pl["rating"], pl["age"], pl["title"],
-                                 pl.get("sex", ""), pl.get("atend"), pl.get("at18")])
+                                 pl.get("sex", ""), pl.get("at25"), pl.get("atend")])
         rows.sort(key=lambda r: -r[3])
         meta["min_rating"] = MIN_SHOWN
         (out_dir / "index.json").write_text(json.dumps(dict(meta=meta, players=rows), separators=(",", ":")))

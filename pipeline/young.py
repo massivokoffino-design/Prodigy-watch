@@ -1,4 +1,4 @@
-"""Quarterly rating histories of every young player (about 5 to 26 years old)
+"""Quarterly rating histories of every young player (about 5 to 31 years old)
 from the archive mirror (github.com/ianrastall/fide-db-archive).
 
 Our stored FIDE lists keep only juniors rated 1800 or more (that is all the
@@ -17,7 +17,7 @@ import numpy as np
 from . import archive
 
 MONTHS = (1, 4, 7, 10)
-MIN_AGE, MAX_AGE = 5, 26        # by birth year
+MIN_AGE, MAX_AGE = 5, 31        # by birth year
 MIN_RATING = 1000
 
 

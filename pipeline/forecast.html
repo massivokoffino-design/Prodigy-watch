@@ -65,7 +65,7 @@ h3{font-size:18px;margin:0 0 8px}
 <body>
 <div class="wrap">
 <header class="mast"><h1>Prodigy forecasts</h1><p><strong id="month"></strong>Experimental, not part of the main site</p></header>
-<p class="lede">Where might today's young players be at 18, and at 25? All <span id="ncount"></span> players under 25 rated 2100 or more can be looked up. Each forecast looks at the past players whose situation was most like this player's (same age, similar rating, similar progress over the last year) and shows what happened to them next.</p>
+<p class="lede">Where might today's young players be at 18, 25 and 30? All <span id="ncount"></span> players under 25 rated 2100 or more can be looked up. Each forecast looks at the past players whose situation was most like this player's (same age, similar rating, similar progress over the last year) and shows what happened to them next.</p>
 <p class="warn">These are estimates from history, not predictions about any one person. Players who are not on our junior lists, and everyone after 18, come from FIDE's lists once a quarter, so their rating may be a month or two old. A junior's rating depends on how much they play, coaching, health and luck, none of which the model knows.</p>
 
 <div class="pick">
@@ -83,10 +83,10 @@ h3{font-size:18px;margin:0 0 8px}
     <label>to<input id="fRmax" type="number" min="2100" max="2900" step="50" placeholder="2900"></label>
     <label>Age from<input id="fAmin" type="number" min="6" max="25" step="1" placeholder="6"></label>
     <label>to<input id="fAmax" type="number" min="6" max="25" step="1" placeholder="25"></label>
-    <label>Sort by<select id="fSort"><option value="rating">Rating now</option><option value="f25">Forecast at 25</option><option value="young">Youngest first</option></select></label>
+    <label>Sort by<select id="fSort"><option value="rating">Rating now</option><option value="f25">Forecast at 25</option><option value="f30">Forecast at 30</option><option value="young">Youngest first</option></select></label>
   </div>
   <p class="small" id="fCount"></p>
-  <div class="scroll"><table id="fTable"><thead><tr><th>Player</th><th>Fed</th><th class="n">Age</th><th class="n">Rating</th><th class="n">Forecast at 25</th></tr></thead><tbody></tbody></table></div>
+  <div class="scroll"><table id="fTable"><thead><tr><th>Player</th><th>Fed</th><th class="n">Age</th><th class="n">Rating</th><th class="n">Forecast at 25</th><th class="n">At 30</th></tr></thead><tbody></tbody></table></div>
   <button id="fMore" class="more" hidden>Show more</button>
 </details>
 
@@ -102,9 +102,10 @@ h3{font-size:18px;margin:0 0 8px}
     <div class="plot"><canvas id="chart" aria-label="Rating history and forecast band"></canvas></div></div>
     <aside>
       <div class="duo"><div class="only18"><div class="small">Middle forecast, 18</div><div class="big" id="at18"></div></div>
-      <div><div class="small" id="l25">25</div><div class="big" id="at25"></div></div></div>
+      <div><div class="small" id="l25">25</div><div class="big" id="at25"></div></div>
+      <div><div class="small">30</div><div class="big" id="at30"></div></div></div>
       <p class="small" id="range"></p>
-      <table id="chances"><thead><tr><th>Rating</th><th class="n only18">By 18</th><th class="n">By 25</th></tr></thead><tbody></tbody></table>
+      <table id="chances"><thead><tr><th>Rating</th><th class="n only18">By 18</th><th class="n">By 25</th><th class="n">By 30</th></tr></thead><tbody></tbody></table>
       <p class="small only18" id="rec"></p>
       <p class="small"><span class="key" style="background:rgba(29,63,168,.18)"></span>8 in 10 outcomes fall between the high and low lines, half inside the darker band. <span class="only18"><span class="key" style="background:var(--record);height:2px"></span>The red line is the best rating anyone else had by each age, up to 18. After 18 the forecast is a simulation in two steps, so it is less certain.</span></p>
     </aside>
@@ -112,7 +113,7 @@ h3{font-size:18px;margin:0 0 8px}
   <div class="cols">
     <div>
       <h3>Most similar players from the past</h3>
-      <table id="ana"><thead><tr><th>Player</th><th class="n">Age</th><th class="n">Rating then</th><th class="n">Past year</th><th class="n">At 18</th><th class="n">At 25</th></tr></thead><tbody></tbody></table>
+      <table id="ana"><thead><tr><th>Player</th><th class="n">Age</th><th class="n">Rating then</th><th class="n">Past year</th><th class="n">At 18</th><th class="n">At 25</th><th class="n">At 30</th></tr></thead><tbody></tbody></table>
       <p class="small" id="neff"></p>
     </div>
     <div>
@@ -126,8 +127,8 @@ h3{font-size:18px;margin:0 0 8px}
 <section class="how">
   <h3>How the forecast works and how good it is</h3>
   <p>The model has looked at every junior in FIDE's lists since 2001: <span id="nsit"></span> moments in the careers of <span id="nplayers"></span> players, and <span id="nadult"></span> of their later ratings as adults. To forecast someone, it gives the most weight to past juniors of the same age with a similar rating and a similar gain over the previous year, and more weight to recent years, since juniors today tend to improve faster than they did twenty years ago. Only players whose rating at a given age is already known count for that age.</p>
-  <p>The forecast runs in two steps. First it estimates the rating at about 18 from similar juniors. Then, for each likely outcome at 18, it looks at young adults who were at that level and simulates what came next, up to 25. The second step adds its own uncertainty, which is why the band gets wider after 18. When only a few players in history were as strong at the same age, the search is widened a little, and each comparison is corrected for how much stronger or weaker that player was.</p>
-  <p>How strongly each of these counts was not guessed. The model was tested by forecasting thousands of past juniors rated 2200 or more, as if it were back at that time, and comparing with what really happened. The settings that forecast best were kept. <span id="score"></span> Few of the strongest juniors are old enough yet to check forecasts all the way to 25, so the years after 18 have been tested much less.</p>
+  <p>The forecast runs in two steps. First it estimates the rating at about 18 from similar juniors. Then, for each likely outcome at 18, it looks at young adults who were at that level and simulates what came next, up to 30. The second step adds its own uncertainty, which is why the band gets wider after 18. When only a few players in history were as strong at the same age, the search is widened a little, and each comparison is corrected for how much stronger or weaker that player was.</p>
+  <p>How strongly each of these counts was not guessed. The model was tested by forecasting thousands of past juniors rated 2200 or more, as if it were back at that time, and comparing with what really happened. The settings that forecast best were kept. <span id="score"></span> Few of the strongest juniors are old enough yet to check forecasts all the way to 25 or 30, so the years after 18 have been tested much less.</p>
   <p>The forecast is weakest for the very best juniors, because few players in history were as strong at the same age. The number of similar players behind each forecast is shown under the table.</p>
   <p><a href="../">Back to the Prodigy Index</a></p>
 </section>
@@ -153,20 +154,20 @@ function show(p){
   const grown=p.age>17.3;
   $('#l25').textContent=grown?'Middle forecast, 25':'25';
   document.querySelectorAll('.only18').forEach(e=>e.style.display=grown?'none':'');
-  $('#at18').textContent=p.at18??'–'; $('#at25').textContent=p.end>=25?p.atend:'–';
+  $('#at18').textContent=p.at18??'–'; $('#at25').textContent=p.at25??'–'; $('#at30').textContent=p.end>=30?p.atend:'–';
   const last=p.path[p.path.length-1];
   const p18=p.path.filter(x=>x[0]<=18).pop();
   $('#range').textContent=(p18&&!grown?`8 in 10 simulated outcomes were between ${p18[1][0]} and ${p18[1][4]} at 18`:'')+
-    (p.end>=25?`${p18&&!grown?', and':'8 in 10 simulated outcomes were'} between ${last[1][0]} and ${last[1][4]} at 25.`:'.');
-  const lv=[...new Set([...Object.keys(p.chances18||{}),...Object.keys(p.chances||{})])].sort()
+    (p.end>=30?`${p18&&!grown?', and':'8 in 10 simulated outcomes were'} between ${last[1][0]} and ${last[1][4]} at 30.`:'.');
+  const lv=[...new Set([...Object.keys(p.chances18||{}),...Object.keys(p.chances25||{}),...Object.keys(p.chances||{})])].sort()
     .filter((l,i)=>i===0||(p.chances?.[l]||0)>=0.01||(p.chances18?.[l]||0)>=0.01).slice(0,7);
   const pc=v=>v==null?'–':`<span class="bar" style="width:${Math.round(v*50)}px"></span>${Math.round(v*100)}%`;
-  $('#chances tbody').innerHTML=lv.length?lv.map(l=>`<tr><td>${l}</td><td class="n only18">${pc(p.chances18?.[l])}</td><td class="n">${pc(p.chances?.[l])}</td></tr>`).join('')
-    :'<tr><td colspan="3">Already rated above 2800.</td></tr>';
+  $('#chances tbody').innerHTML=lv.length?lv.map(l=>`<tr><td>${l}</td><td class="n only18">${pc(p.chances18?.[l])}</td><td class="n">${pc(p.chances25?.[l])}</td><td class="n">${pc(p.chances?.[l])}</td></tr>`).join('')
+    :'<tr><td colspan="4">Already rated above 2800.</td></tr>';
   document.querySelectorAll('.only18').forEach(e=>e.style.display=grown?'none':'');
   $('#rec').style.visibility=p.record>=0.01?'':'hidden';
   $('#rec').textContent=`Chance of being rated higher than anyone else ever was at the same age, at some point before 18: ${Math.round(p.record*100)}%.`;
-  $('#ana tbody').innerHTML=p.analogues.map(a=>`<tr><td>${esc(a[0])} <span class="small">${esc(a[1])}</span></td><td class="n">${a[2].toFixed(2)}</td><td class="n">${a[3]}</td><td class="n">${a[4]==null?'–':(a[4]>=0?'+':'')+a[4]}</td><td class="n"><b>${a[5]??'–'}</b></td><td class="n"><b>${a[6]??'–'}</b></td></tr>`).join('');
+  $('#ana tbody').innerHTML=p.analogues.map(a=>`<tr><td>${esc(a[0])} <span class="small">${esc(a[1])}</span></td><td class="n">${a[2].toFixed(2)}</td><td class="n">${a[3]}</td><td class="n">${a[4]==null?'–':(a[4]>=0?'+':'')+a[4]}</td><td class="n"><b>${a[5]??'–'}</b></td><td class="n"><b>${a[6]??'–'}</b></td><td class="n"><b>${a[7]??'–'}</b></td></tr>`).join('');
   $('#neff').textContent=`The forecast ${grown?'':'up to 18 '}rests on about ${p.n_eff} similar past players. A dash means that age has not been reached yet.`;
   const near=[];for(let n=Math.ceil(p.age+0.3);n<=26;n++){let b=null;for(const x of p.path)if(Math.abs(x[0]-n)<0.3&&(!b||Math.abs(x[0]-n)<Math.abs(b[0]-n)))b=x;if(b)near.push(b)}
   $('#path tbody').innerHTML=near.map(([t,q])=>`<tr><td>${t.toFixed(2)}</td><td class="n">${q[0]}</td><td class="n"><b>${q[2]}</b></td><td class="n">${q[4]}</td></tr>`).join('');
@@ -184,7 +185,7 @@ function show(p){
   ]},options:{animation:false,maintainAspectRatio:false,parsing:false,interaction:{mode:'nearest',axis:'x',intersect:false},
     plugins:{legend:{display:false},tooltip:{filter:i=>['Rating so far','High','Middle','Low','Record by others'].includes(i.dataset.label),itemSort:(a,b)=>b.parsed.y-a.parsed.y,
       callbacks:{title:i=>'Age '+i[0].parsed.x.toFixed(2),label:i=>i.dataset.label+': '+Math.round(i.parsed.y)}}},
-    scales:{x:{type:'linear',min:Math.max(6,Math.floor(p.hist[0][0])),max:26,title:{display:true,text:'Age'}},
+    scales:{x:{type:'linear',min:Math.max(6,Math.floor(p.hist[0][0])),max:31,title:{display:true,text:'Age'}},
       y:{title:{display:true,text:'FIDE rating'}}}}});
 }
 const shardCache={};
@@ -196,7 +197,7 @@ async function load(key){
 async function open_(key){const p=await load(key); if(p) show(p);}
 fetch('index.json').then(r=>r.json()).then(d=>{
   const m=d.meta;
-  D={meta:m,players:d.players.map(([key,name,fed,rating,age,title,sex,f25])=>({key,name,fed,rating,age,title,sex,f25}))};
+  D={meta:m,players:d.players.map(([key,name,fed,rating,age,title,sex,f25,f30])=>({key,name,fed,rating,age,title,sex,f25,f30}))};
   const feds={};D.players.forEach(p=>feds[p.fed]=(feds[p.fed]||0)+1);
   $('#fFed').innerHTML='<option value="">All</option>'+Object.entries(feds).sort((a,b)=>b[1]-a[1]).map(([f,n])=>`<option value="${esc(f)}">${esc(f)} (${n})</option>`).join('');
   filter();
@@ -221,9 +222,9 @@ function filter(reset){
   let L=D.players.filter(p=>(!fed||p.fed===fed)&&(!sx||p.sex===sx)&&(rmin==null||p.rating>=rmin)&&(rmax==null||p.rating<=rmax)
     &&(amin==null||p.age>=amin)&&(amax==null||p.age<amax+1));
   const so=v('#fSort');
-  L.sort(so==='f25'?(a,b)=>(b.f25||0)-(a.f25||0):so==='young'?(a,b)=>a.age-b.age:(a,b)=>b.rating-a.rating);
+  L.sort(so==='f25'?(a,b)=>(b.f25||0)-(a.f25||0):so==='f30'?(a,b)=>(b.f30||0)-(a.f30||0):so==='young'?(a,b)=>a.age-b.age:(a,b)=>b.rating-a.rating);
   $('#fCount').textContent=`${L.length.toLocaleString('en')} player${L.length===1?'':'s'} match.`;
-  $('#fTable tbody').innerHTML=L.slice(0,shown).map(p=>`<tr data-k="${p.key}"><td>${esc((p.title?p.title+' ':'')+p.name)}</td><td>${esc(p.fed)}</td><td class="n">${p.age.toFixed(1)}</td><td class="n">${p.rating}</td><td class="n">${p.f25??'–'}</td></tr>`).join('');
+  $('#fTable tbody').innerHTML=L.slice(0,shown).map(p=>`<tr data-k="${p.key}"><td>${esc((p.title?p.title+' ':'')+p.name)}</td><td>${esc(p.fed)}</td><td class="n">${p.age.toFixed(1)}</td><td class="n">${p.rating}</td><td class="n">${p.f25??'–'}</td><td class="n">${p.f30??'–'}</td></tr>`).join('');
   $('#fMore').hidden=L.length<=shown;
 }
 ['#fFed','#fSex','#fRmin','#fRmax','#fAmin','#fAmax','#fSort'].forEach(id=>$(id).addEventListener('input',()=>filter(true)));
