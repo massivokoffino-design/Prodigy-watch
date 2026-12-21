@@ -1,1 +1,42 @@
-{}
+{
+"25059530|2023-08|2700": {
+"date": "2023-07-12",
+"game": 2,
+"games": 9,
+"off": 0,
+"source": "Lichess",
+"tour": "V. Geza Hetenyi Memorial | GM"
+},
+"44599790|2024-10|2600": {
+"date": "2024-09-14",
+"game": 4,
+"games": 10,
+"off": 0,
+"source": "Lichess",
+"tour": "45th Chess Olympiad Budapest 2024 | Open I"
+},
+"44599790|2026-05|2700": {
+"date": "2026-03-29",
+"game": 4,
+"games": 5,
+"off": 0,
+"source": "Lichess",
+"tour": "Clash of Generations III: Veselin Topalov vs Yağız Kaan Erdoğmuş"
+},
+"497592|2026-11|2400": {
+"date": "2026-10-19",
+"game": 3,
+"games": 7,
+"off": 0,
+"source": "Lichess",
+"tour": "41st European Chess Club Cup 2026 | Women"
+},
+"523009918|2026-06|2200": {
+"date": "2026-05-10",
+"game": 2,
+"games": 2,
+"off": 0,
+"source": "Lichess",
+"tour": "Championship of Catalonia 2026 | Individual Absolute | 1st Eliminatory"
+}
+}

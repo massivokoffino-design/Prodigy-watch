@@ -1,0 +1,3786 @@
+{
+"2020-02": {
+"asked": [
+"8618020"
+],
+"games": {}
+},
+"2020-03": {
+"asked": [
+"8618020"
+],
+"games": {}
+},
+"2020-06": {
+"asked": [
+"23718293"
+],
+"games": {}
+},
+"2020-07": {
+"asked": [
+"23718293"
+],
+"games": {}
+},
+"2021-05": {
+"asked": [
+"30920019"
+],
+"games": {}
+},
+"2021-06": {
+"asked": [
+"30920019"
+],
+"games": {}
+},
+"2021-07": {
+"asked": [
+"23718293"
+],
+"games": {}
+},
+"2021-08": {
+"asked": [
+"23718293",
+"46616543"
+],
+"games": {}
+},
+"2021-09": {
+"asked": [
+"46616543"
+],
+"games": {}
+},
+"2022-01": {
+"asked": [
+"30941822"
+],
+"games": {}
+},
+"2022-02": {
+"asked": [
+"30941822"
+],
+"games": {}
+},
+"2022-04": {
+"asked": [
+"8618020"
+],
+"games": {}
+},
+"2022-05": {
+"asked": [
+"20000197",
+"8618020"
+],
+"games": {}
+},
+"2022-06": {
+"asked": [
+"20000197",
+"44599790"
+],
+"games": {}
+},
+"2022-07": {
+"asked": [
+"14204118",
+"44599790",
+"46616543"
+],
+"games": {}
+},
+"2022-08": {
+"asked": [
+"12940690",
+"14204118",
+"46616543"
+],
+"games": {}
+},
+"2022-09": {
+"asked": [
+"12940690"
+],
+"games": {}
+},
+"2022-12": {
+"asked": [
+"20000197"
+],
+"games": {}
+},
+"2023-01": {
+"asked": [
+"20000197"
+],
+"games": {}
+},
+"2023-04": {
+"asked": [
+"20000197",
+"651044269"
+],
+"games": {}
+},
+"2023-05": {
+"asked": [
+"20000197",
+"651044269"
+],
+"games": {}
+},
+"2023-06": {
+"asked": [
+"25059530"
+],
+"games": {}
+},
+"2023-07": {
+"asked": [
+"25059530"
+],
+"games": {
+"25059530": [
+[
+"2023-07-01",
+"Javokhir Sindarov",
+2596,
+0.5,
+"Tech Mahindra Global Chess League",
+"10",
+2587
+],
+[
+"2023-07-12",
+"Sjugirov, Sanan",
+2699,
+1.0,
+"V. Geza Hetenyi Memorial | GM",
+"01",
+2690
+],
+[
+"2023-07-12",
+"Maghsoodloo, Parham",
+2719,
+1.0,
+"V. Geza Hetenyi Memorial | GM",
+"02",
+2690
+],
+[
+"2023-07-13",
+"Kozak, Adam",
+2571,
+1.0,
+"V. Geza Hetenyi Memorial | GM",
+"03",
+2690
+],
+[
+"2023-07-14",
+"Shevchenko, Kirill",
+2694,
+1.0,
+"V. Geza Hetenyi Memorial | GM",
+"04",
+2690
+],
+[
+"2023-07-15",
+"Tabatabaei, M. Amin",
+2689,
+0.0,
+"V. Geza Hetenyi Memorial | GM",
+"05",
+2690
+],
+[
+"2023-07-16",
+"Prohaszka, Peter",
+2585,
+1.0,
+"V. Geza Hetenyi Memorial | GM",
+"06",
+2690
+],
+[
+"2023-07-17",
+"Eljanov, Pavel",
+2694,
+0.5,
+"V. Geza Hetenyi Memorial | GM",
+"07",
+2690
+],
+[
+"2023-07-18",
+"Matlakov, Maxim",
+2673,
+0.5,
+"V. Geza Hetenyi Memorial | GM",
+"08",
+2690
+],
+[
+"2023-07-19",
+"Wojtaszek, Radoslaw",
+2676,
+0.5,
+"V. Geza Hetenyi Memorial | GM",
+"09",
+2690
+]
+]
+}
+},
+"2023-09": {
+"asked": [
+"30920019",
+"30941822"
+],
+"games": {}
+},
+"2023-10": {
+"asked": [
+"14205483",
+"30920019",
+"30941822"
+],
+"games": {
+"14205483": [
+[
+"2023-10-11",
+"Viani Antonio Dcunha",
+2410,
+1.0,
+"Qatar Masters 2023",
+"1",
+2658
+],
+[
+"2023-10-12",
+"Nogerbek, Kazybek",
+2471,
+1.0,
+"Qatar Masters 2023",
+"2",
+2658
+],
+[
+"2023-10-13",
+"Kaidanov, Gregory",
+2554,
+1.0,
+"Qatar Masters 2023",
+"3",
+2658
+],
+[
+"2023-10-14",
+"Jumabayev, Rinat",
+2585,
+0.5,
+"Qatar Masters 2023",
+"4",
+2658
+],
+[
+"2023-10-15",
+"Nakamura, Hikaru",
+2780,
+0.5,
+"Qatar Masters 2023",
+"5",
+2658
+],
+[
+"2023-10-17",
+"Aditya Mittal",
+2572,
+1.0,
+"Qatar Masters 2023",
+"6",
+2658
+],
+[
+"2023-10-18",
+"Narayanan.S.L",
+2651,
+0.5,
+"Qatar Masters 2023",
+"7",
+2658
+],
+[
+"2023-10-19",
+"Yakubboev, Nodirbek",
+2616,
+0.5,
+"Qatar Masters 2023",
+"8",
+2658
+],
+[
+"2023-10-20",
+"Giri, Anish",
+2760,
+0.5,
+"Qatar Masters 2023",
+"9",
+2658
+],
+[
+"2023-10-25",
+"Maurizzi, Marc`andria",
+2555,
+0.5,
+"FIDE Grand Swiss 2023",
+"1.46",
+2658
+],
+[
+"2023-10-26",
+"Samunenkov, Ihor",
+2531,
+1.0,
+"FIDE Grand Swiss 2023",
+"2.39",
+2658
+],
+[
+"2023-10-27",
+"Aronian, Levon",
+2742,
+1.0,
+"FIDE Grand Swiss 2023",
+"3.7",
+2658
+],
+[
+"2023-10-28",
+"Caruana, Fabiano",
+2786,
+0.5,
+"FIDE Grand Swiss 2023",
+"4.1",
+2658
+],
+[
+"2023-10-29",
+"Yu, Yangyi",
+2720,
+0.5,
+"FIDE Grand Swiss 2023",
+"5.4",
+2658
+],
+[
+"2023-10-30",
+"Sevian, Samuel",
+2698,
+1.0,
+"FIDE Grand Swiss 2023",
+"6.7",
+2658
+]
+],
+"30920019": [
+[
+"2023-10-25",
+"Sarana, Alexey",
+2682,
+0.0,
+"FIDE Grand Swiss 2023",
+"1.33",
+2592
+],
+[
+"2023-10-26",
+"Santos Latasa, Jaime",
+2650,
+0.5,
+"FIDE Grand Swiss 2023",
+"2.47",
+2592
+],
+[
+"2023-10-27",
+"Svane, Rasmus",
+2646,
+0.5,
+"FIDE Grand Swiss 2023",
+"3.46",
+2592
+],
+[
+"2023-10-28",
+"Idani, Pouya",
+2633,
+0.5,
+"FIDE Grand Swiss 2023",
+"4.46",
+2592
+],
+[
+"2023-10-29",
+"Donchenko, Alexander",
+2676,
+1.0,
+"FIDE Grand Swiss 2023",
+"5.41",
+2592
+],
+[
+"2023-10-30",
+"Ponomariov, Ruslan",
+2641,
+0.5,
+"FIDE Grand Swiss 2023",
+"6.35",
+2592
+]
+],
+"30941822": [
+[
+"2023-10-25",
+"Paehtz, Elisabeth",
+2484,
+0.0,
+"FIDE Women's Grand Swiss 2023",
+"1.8",
+2388
+],
+[
+"2023-10-26",
+"Shuvalova, Polina",
+2506,
+0.0,
+"FIDE Women's Grand Swiss 2023",
+"2.19",
+2388
+],
+[
+"2023-10-27",
+"Nassr, Lina",
+2066,
+1.0,
+"FIDE Women's Grand Swiss 2023",
+"3.23",
+2388
+],
+[
+"2023-10-28",
+"Terbe, Julianna",
+2266,
+0.0,
+"FIDE Women's Grand Swiss 2023",
+"4.23",
+2388
+],
+[
+"2023-10-29",
+"Cramling, Pia",
+2446,
+0.0,
+"FIDE Women's Grand Swiss 2023",
+"5.22",
+2388
+],
+[
+"2023-10-30",
+"Divya, Deshmukh",
+2408,
+0.5,
+"FIDE Women's Grand Swiss 2023",
+"6.23",
+2388
+]
+]
+}
+},
+"2023-11": {
+"asked": [
+"14205483",
+"44599790"
+],
+"games": {
+"14205483": [
+[
+"2023-11-01",
+"Vidit, Santosh Gujrathi",
+2716,
+0.0,
+"FIDE Grand Swiss 2023",
+"7.3",
+2658
+],
+[
+"2023-11-02",
+"Vitiugov, Nikita",
+2711,
+0.5,
+"FIDE Grand Swiss 2023",
+"8.11",
+2658
+],
+[
+"2023-11-03",
+"Vachier-Lagrave, Maxime",
+2727,
+0.5,
+"FIDE Grand Swiss 2023",
+"9.9",
+2658
+],
+[
+"2023-11-04",
+"Abdusattorov, Nodirbek",
+2716,
+0.5,
+"FIDE Grand Swiss 2023",
+"10.12",
+2658
+],
+[
+"2023-11-05",
+"Artemiev, Vladislav",
+2697,
+1.0,
+"FIDE Grand Swiss 2023",
+"11.12",
+2658
+]
+]
+}
+},
+"2023-12": {
+"asked": [
+"44599790"
+],
+"games": {}
+},
+"2024-02": {
+"asked": [
+"8618020"
+],
+"games": {
+"8618020": [
+[
+"2024-02-17",
+"Wilks, Simon",
+2053,
+1.0,
+"Portimão Chess Festival 2024",
+"",
+2369
+],
+[
+"2024-02-18",
+"Tabuenca Mendataurigoitia, Daniel",
+2344,
+0.0,
+"Portimão Chess Festival 2024",
+"",
+2369
+],
+[
+"2024-02-21",
+"Nasuta, Grzegorz",
+2558,
+1.0,
+"Kragerø Resort Chess 2024 | DGT",
+"2",
+2369
+],
+[
+"2024-02-22",
+"Lie, Kjetil A.",
+2512,
+0.5,
+"Kragerø Resort Chess 2024 | DGT",
+"3",
+2369
+],
+[
+"2024-02-22",
+"Grigoryan, Karen H.",
+2629,
+0.5,
+"Kragerø Resort Chess 2024 | DGT",
+"4",
+2369
+],
+[
+"2024-02-23",
+"Gharibyan, Mamikon",
+2508,
+0.5,
+"Kragerø Resort Chess 2024 | DGT",
+"5",
+2369
+],
+[
+"2024-02-23",
+"Basso, Pier Luigi",
+2505,
+0.5,
+"Kragerø Resort Chess 2024 | DGT",
+"6",
+2369
+],
+[
+"2024-02-24",
+"Hamitevici, Vladimir",
+2470,
+0.5,
+"Kragerø Resort Chess 2024 | DGT",
+"7",
+2369
+],
+[
+"2024-02-24",
+"Kaasen, Tor Fredrik",
+2437,
+0.0,
+"Kragerø Resort Chess 2024 | DGT",
+"8",
+2369
+],
+[
+"2024-02-25",
+"Xu, Yuanyuan",
+2292,
+1.0,
+"Kragerø Resort Chess 2024 | DGT",
+"9",
+2369
+]
+]
+}
+},
+"2024-03": {
+"asked": [
+"8618020",
+"9214512"
+],
+"games": {
+"8618020": [
+[
+"2024-03-02",
+"Xu, Yuanyuan",
+2288,
+1.0,
+"55th International Ladies Grandmaster Belgrade",
+"",
+2392
+],
+[
+"2024-03-03",
+"Kubicka, Anna",
+2278,
+0.5,
+"55th International Ladies Grandmaster Belgrade",
+"",
+2392
+],
+[
+"2024-03-04",
+"Djukic, Sandra",
+2127,
+1.0,
+"55th International Ladies Grandmaster Belgrade",
+"",
+2392
+],
+[
+"2024-03-05",
+"Doluhanova, Evgeniya",
+2261,
+1.0,
+"55th International Ladies Grandmaster Belgrade",
+"",
+2392
+],
+[
+"2024-03-06",
+"Kulkarni Bhakti",
+2372,
+0.5,
+"55th International Ladies Grandmaster Belgrade",
+"",
+2392
+],
+[
+"2024-03-07",
+"Maltsevskaya, Aleksandra",
+2374,
+0.5,
+"55th International Ladies Grandmaster Belgrade",
+"",
+2392
+],
+[
+"2024-03-08",
+"Vujovic, Vera",
+2175,
+1.0,
+"55th International Ladies Grandmaster Belgrade",
+"",
+2392
+],
+[
+"2024-03-09",
+"Mehmed, Elif",
+2194,
+0.5,
+"55th International Ladies Grandmaster Belgrade",
+"",
+2392
+],
+[
+"2024-03-10",
+"Pogorelskikh, Sofia",
+2214,
+1.0,
+"55th International Ladies Grandmaster Belgrade",
+"",
+2392
+],
+[
+"2024-03-15",
+"Saine, Zachary",
+2010,
+1.0,
+"Reykjavik Open 2024",
+"1.40",
+2392
+],
+[
+"2024-03-16",
+"Baldursson, Rani",
+1989,
+1.0,
+"Reykjavik Open 2024",
+"2.36",
+2392
+],
+[
+"2024-03-16",
+"Kjartansson, Gudmundur",
+2465,
+0.5,
+"Reykjavik Open 2024",
+"3.7",
+2392
+],
+[
+"2024-03-17",
+"Suleymenov, Alisher",
+2506,
+0.5,
+"Reykjavik Open 2024",
+"4.15",
+2392
+],
+[
+"2024-03-18",
+"Ivanchuk, Vasyl",
+2625,
+0.5,
+"Reykjavik Open 2024",
+"5.11",
+2392
+],
+[
+"2024-03-18",
+"Bergsson, Stefan",
+2144,
+1.0,
+"Reykjavik Open 2024",
+"6.25",
+2392
+],
+[
+"2024-03-19",
+"Fernandez, Daniel Howard",
+2532,
+1.0,
+"Reykjavik Open 2024",
+"7.11",
+2392
+],
+[
+"2024-03-20",
+"Yilmazyerli, Mert",
+2526,
+0.5,
+"Reykjavik Open 2024",
+"8.9",
+2392
+],
+[
+"2024-03-21",
+"Steingrimsson, Hedinn",
+2477,
+0.0,
+"Reykjavik Open 2024",
+"9.10",
+2392
+]
+],
+"9214512": [
+[
+"2024-03-30",
+"Belke, Frank, Dr.",
+2163,
+0.0,
+"Battle for Caribrod 2024",
+"03",
+1991
+],
+[
+"2024-03-31",
+"Stoychev, Ognian",
+2061,
+1.0,
+"Battle for Caribrod 2024",
+"06",
+1991
+],
+[
+"2024-03-31",
+"Leftheriotis, Alexandros",
+2071,
+0.0,
+"Battle for Caribrod 2024",
+"07",
+1991
+]
+]
+}
+},
+"2024-04": {
+"asked": [
+"497592",
+"9214512"
+],
+"games": {
+"497592": [
+[
+"2024-04-19",
+"Mkrtchian, Lilit",
+2366,
+0.5,
+"European Women's Chess Championship 2024 | Boards 1 - 64",
+"",
+2065
+],
+[
+"2024-04-20",
+"Mkrtchyan, Mariam",
+2354,
+1.0,
+"European Women's Chess Championship 2024 | Boards 1 - 64",
+"",
+2065
+],
+[
+"2024-04-21",
+"Mammadova, Gulnar",
+2352,
+0.5,
+"European Women's Chess Championship 2024 | Boards 1 - 64",
+"3",
+2065
+],
+[
+"2024-04-22",
+"Savina, Anastasia",
+2330,
+0.0,
+"European Women's Chess Championship 2024 | Boards 1 - 64",
+"",
+2065
+],
+[
+"2024-04-23",
+"Houska, Jovanka",
+2340,
+0.0,
+"European Women's Chess Championship 2024 | Boards 1 - 64",
+"",
+2065
+],
+[
+"2024-04-25",
+"Stefanidi, Maria-Anna",
+1944,
+1.0,
+"European Women's Chess Championship 2024 | Boards 65+",
+"6",
+2065
+],
+[
+"2024-04-26",
+"Starosta, Martyna",
+2254,
+0.5,
+"European Women's Chess Championship 2024 | Boards 1 - 64",
+"",
+2065
+],
+[
+"2024-04-27",
+"Berend, Elvira",
+2260,
+0.5,
+"European Women's Chess Championship 2024 | Boards 1 - 64",
+"",
+2065
+],
+[
+"2024-04-28",
+"Ciolacu, Alessia-Mihaela",
+2188,
+0.5,
+"European Women's Chess Championship 2024 | Boards 1 - 64",
+"9",
+2065
+],
+[
+"2024-04-29",
+"Markantonaki, Haritomeni",
+2167,
+0.0,
+"European Women's Chess Championship 2024 | Boards 1 - 64",
+"",
+2065
+]
+]
+}
+},
+"2024-05": {
+"asked": [
+"20000197",
+"496995",
+"497592"
+],
+"games": {
+"20000197": [
+[
+"2024-05-27",
+"Lopez Fuentes, Wilberth Sebastian",
+1838,
+1.0,
+"Continental Americas Championship 2024 | Open (Boards 1-45)",
+"",
+2351
+],
+[
+"2024-05-27",
+"Lopez Rayo, Isabella",
+1980,
+1.0,
+"Continental Americas Championship 2024 | Open (Boards 1-45)",
+"",
+2351
+],
+[
+"2024-05-27",
+"Londono Lopez, Donaldo",
+2103,
+1.0,
+"Continental Americas Championship 2024 | Open (Boards 1-45)",
+"",
+2351
+],
+[
+"2024-05-27",
+"Salinas Herrera, Pablo",
+2485,
+0.5,
+"Continental Americas Championship 2024 | Open (Boards 1-45)",
+"",
+2351
+],
+[
+"2024-05-27",
+"Almeida Quintana, Omar",
+2514,
+0.5,
+"Continental Americas Championship 2024 | Open (Boards 1-45)",
+"",
+2351
+],
+[
+"2024-05-27",
+"Gallego, Julian Andres",
+2179,
+1.0,
+"Continental Americas Championship 2024 | Open (Boards 1-45)",
+"",
+2351
+],
+[
+"2024-05-28",
+"Ghazarian, Kirk",
+2459,
+0.5,
+"Continental Americas Championship 2024 | Open (Boards 1-45)",
+"",
+2351
+],
+[
+"2024-05-29",
+"Valderrama Quiceno, Esteban Alb",
+2437,
+0.5,
+"Continental Americas Championship 2024 | Open (Boards 1-45)",
+"",
+2351
+],
+[
+"2024-05-30",
+"Flores Quillas, Diego Saul Rodri",
+2431,
+0.5,
+"Continental Americas Championship 2024 | Open (Boards 1-45)",
+"",
+2351
+],
+[
+"2024-05-31",
+"Rueda Rojas, Richard Alejandro",
+2076,
+1.0,
+"Continental Americas Championship 2024 | Open (Boards 1-45)",
+"",
+2351
+]
+],
+"497592": [
+[
+"2024-05-04",
+"Blackburn, Jonathan L B",
+2203,
+0.0,
+"4NCL 2023 - 2024 | Division 2",
+"",
+2065
+],
+[
+"2024-05-06",
+"Thorarinsson, Pall A.",
+2160,
+0.5,
+"4NCL 2023 - 2024 | Division 2",
+"",
+2065
+]
+]
+}
+},
+"2024-06": {
+"asked": [
+"20000197",
+"496995"
+],
+"games": {
+"20000197": [
+[
+"2024-06-02",
+"Meier, Georg",
+2607,
+1.0,
+"Continental Americas Championship 2024 | Open (Boards 1-45)",
+"",
+2351
+],
+[
+"2024-06-10",
+"Ruiz Buendia, Miguel",
+2304,
+0.5,
+"Madrid Chess Festival | Closed B",
+"",
+2351
+],
+[
+"2024-06-11",
+"Gascon Del Nogal, Jose Rafael",
+2474,
+0.5,
+"Madrid Chess Festival | Closed B",
+"",
+2351
+],
+[
+"2024-06-11",
+"Ostrovskiy, Aleksandr",
+2400,
+0.5,
+"Madrid Chess Festival | Closed B",
+"",
+2351
+],
+[
+"2024-06-12",
+"Vega Gutierrez, Sabrina",
+2368,
+0.5,
+"Madrid Chess Festival | Closed B",
+"",
+2351
+],
+[
+"2024-06-12",
+"Alvarez Pedraza, Aramis",
+2452,
+0.5,
+"Madrid Chess Festival | Closed B",
+"",
+2351
+],
+[
+"2024-06-13",
+"Larino Nieto, David",
+2388,
+1.0,
+"Madrid Chess Festival | Closed B",
+"",
+2351
+],
+[
+"2024-06-14",
+"Martinez Reyes, Pedro Ramon",
+2325,
+0.5,
+"Madrid Chess Festival | Closed B",
+"",
+2351
+],
+[
+"2024-06-14",
+"Rosen, Eric",
+2361,
+0.5,
+"Madrid Chess Festival | Closed B",
+"",
+2351
+],
+[
+"2024-06-15",
+"Garrido Outon, Alex",
+2406,
+0.5,
+"Madrid Chess Festival | Closed B",
+"",
+2351
+],
+[
+"2024-06-24",
+"Asis Gargatagli, Hipolito",
+2472,
+1.0,
+"Cerrado IM Barcelona Junio 2024",
+"1.3",
+2351
+],
+[
+"2024-06-25",
+"Martin Barcelo, Carles",
+2234,
+1.0,
+"Cerrado IM Barcelona Junio 2024",
+"2.4",
+2351
+],
+[
+"2024-06-25",
+"Malka, Samuel",
+2211,
+1.0,
+"Cerrado IM Barcelona Junio 2024",
+"3.2",
+2351
+],
+[
+"2024-06-25",
+"Masague Artero, Guerau",
+2345,
+0.5,
+"Cerrado IM Barcelona Junio 2024",
+"4.5",
+2351
+],
+[
+"2024-06-19",
+"Hernandez, Cristian Andres",
+2350,
+0.5,
+"Cerrado IM Barcelona Junio 2024",
+"5.1",
+2351
+],
+[
+"2024-06-25",
+"Villa Tornero, Alex",
+2321,
+1.0,
+"Cerrado IM Barcelona Junio 2024",
+"6.4",
+2351
+],
+[
+"2024-06-25",
+"Mompel Ferruz, Xavier",
+2279,
+0.5,
+"Cerrado IM Barcelona Junio 2024",
+"7.2",
+2351
+],
+[
+"2024-06-25",
+"Alcala Gonzalez, Cesar",
+2274,
+0.5,
+"Cerrado IM Barcelona Junio 2024",
+"8.1",
+2351
+],
+[
+"2024-06-25",
+"Valenzuela Gomez, Fernando",
+2358,
+0.5,
+"Cerrado IM Barcelona Junio 2024",
+"9.1",
+2351
+]
+]
+}
+},
+"2024-08": {
+"asked": [
+"44599790"
+],
+"games": {
+"44599790": [
+[
+"2024-08-15",
+"Ritviz, Parab",
+2375,
+0.5,
+"30th Abu Dhabi Chess Festival 2024 | Masters",
+"1",
+2599
+],
+[
+"2024-08-16",
+"Khayrullin, Denis",
+2377,
+1.0,
+"30th Abu Dhabi Chess Festival 2024 | Masters",
+"2",
+2599
+],
+[
+"2024-08-18",
+"Begmuratov, Khumoyun",
+2416,
+1.0,
+"30th Abu Dhabi Chess Festival 2024 | Masters",
+"3.18",
+2599
+],
+[
+"2024-08-19",
+"Divya Deshmukh",
+2472,
+0.5,
+"30th Abu Dhabi Chess Festival 2024 | Masters",
+"4.12",
+2599
+],
+[
+"2024-08-20",
+"Zhu, Jiner",
+2479,
+0.0,
+"30th Abu Dhabi Chess Festival 2024 | Masters",
+"5.13",
+2599
+],
+[
+"2024-08-21",
+"Jani Kushal R",
+2106,
+1.0,
+"30th Abu Dhabi Chess Festival 2024 | Masters",
+"6.24",
+2599
+],
+[
+"2024-08-22",
+"Harikrishnan.A.Ra",
+2468,
+0.0,
+"30th Abu Dhabi Chess Festival 2024 | Masters",
+"7.15",
+2599
+],
+[
+"2024-08-23",
+"Cubas, Jose Fernando",
+2420,
+1.0,
+"30th Abu Dhabi Chess Festival 2024 | Masters",
+"8.27",
+2599
+],
+[
+"2024-08-24",
+"Goutham Krishna H",
+2446,
+1.0,
+"30th Abu Dhabi Chess Festival 2024 | Masters",
+"9.16",
+2599
+]
+]
+}
+},
+"2024-09": {
+"asked": [
+"44599790",
+"496995",
+"55653537"
+],
+"games": {
+"44599790": [
+[
+"2024-09-11",
+"Zilleruelo Irizarry, Diego",
+2041,
+1.0,
+"45th Chess Olympiad Budapest 2024 | Open I",
+"1.87",
+2592
+],
+[
+"2024-09-12",
+"Egilstoft, Rogvi",
+2278,
+1.0,
+"45th Chess Olympiad Budapest 2024 | Open I",
+"2.87",
+2592
+],
+[
+"2024-09-13",
+"Druska, Juraj",
+2441,
+1.0,
+"45th Chess Olympiad Budapest 2024 | Open I",
+"3.75",
+2592
+],
+[
+"2024-09-14",
+"Meshkovs, Nikita",
+2534,
+1.0,
+"45th Chess Olympiad Budapest 2024 | Open I",
+"4.46",
+2592
+],
+[
+"2024-09-15",
+"Tari, Aryan",
+2642,
+0.0,
+"45th Chess Olympiad Budapest 2024 | Open I",
+"5.19",
+2592
+],
+[
+"2024-09-16",
+"Preotu, Razvan",
+2451,
+0.0,
+"45th Chess Olympiad Budapest 2024 | Open I",
+"6.63",
+2592
+],
+[
+"2024-09-18",
+"Vasquez Schroeder, Rodrigo",
+2457,
+1.0,
+"45th Chess Olympiad Budapest 2024 | Open I",
+"7.62",
+2592
+],
+[
+"2024-09-19",
+"Djukic, Nikola",
+2515,
+1.0,
+"45th Chess Olympiad Budapest 2024 | Open II",
+"8.59",
+2592
+],
+[
+"2024-09-20",
+"Pichot, Alan",
+2628,
+0.5,
+"45th Chess Olympiad Budapest 2024 | Open I",
+"9.27",
+2592
+],
+[
+"2024-09-21",
+"Piorun, Kacper",
+2599,
+1.0,
+"45th Chess Olympiad Budapest 2024 | Open I",
+"10.31",
+2592
+],
+[
+"2024-09-22",
+"Suleymenov, Alisher",
+2484,
+0.5,
+"45th Chess Olympiad Budapest 2024 | Open I",
+"11.43",
+2592
+]
+]
+}
+},
+"2024-10": {
+"asked": [
+"496995",
+"55653537"
+],
+"games": {}
+},
+"2024-11": {
+"asked": [
+"55653537"
+],
+"games": {
+"55653537": [
+[
+"2024-11-15",
+"Sahin, Yusuf Kerem",
+1720,
+1.0,
+"FIDE World Cadet Chess Championships 2024 | Open U10",
+"1.2",
+2202
+],
+[
+"2024-11-16",
+"Dayal, Samar",
+1818,
+1.0,
+"FIDE World Cadet Chess Championships 2024 | Open U10",
+"2.2",
+2202
+],
+[
+"2024-11-17",
+"Zabelin, Platon",
+1870,
+1.0,
+"FIDE World Cadet Chess Championships 2024 | Open U10",
+"3.2",
+2202
+],
+[
+"2024-11-18",
+"Mulay, Vivan Prakash",
+1823,
+1.0,
+"FIDE World Cadet Chess Championships 2024 | Open U10",
+"4.2",
+2202
+],
+[
+"2024-11-19",
+"Anand, Tsogtbileg",
+1974,
+1.0,
+"FIDE World Cadet Chess Championships 2024 | Open U10",
+"5.2",
+2202
+],
+[
+"2024-11-20",
+"Sameh Mohamed, Abdalrahman",
+2238,
+1.0,
+"FIDE World Cadet Chess Championships 2024 | Open U10",
+"6.1",
+2202
+],
+[
+"2024-11-22",
+"Kolodziejczyk, Boris",
+2115,
+1.0,
+"FIDE World Cadet Chess Championships 2024 | Open U10",
+"7.1",
+2202
+],
+[
+"2024-11-23",
+"Llari, Marc",
+2201,
+0.0,
+"FIDE World Cadet Chess Championships 2024 | Open U10",
+"8.1",
+2202
+],
+[
+"2024-11-24",
+"Advik Amit Agrawal",
+1982,
+1.0,
+"FIDE World Cadet Chess Championships 2024 | Open U10",
+"9.1",
+2202
+],
+[
+"2024-11-25",
+"Nguyen Quang Anh",
+1889,
+1.0,
+"FIDE World Cadet Chess Championships 2024 | Open U10",
+"10.1",
+2202
+],
+[
+"2024-11-26",
+"Mirzhanov, Arlan",
+1721,
+1.0,
+"FIDE World Cadet Chess Championships 2024 | Open U10",
+"11.1",
+2202
+]
+]
+}
+},
+"2024-12": {
+"asked": [
+"55653537"
+],
+"games": {}
+},
+"2025-01": {
+"asked": [
+"25165518"
+],
+"games": {
+"25165518": [
+[
+"2025-01-12",
+"Vaz, Ethan",
+2412,
+0.5,
+"Late Shri Manohar Parrikar Goa International Open Grand Master Chess Tournament",
+"2.12",
+2087
+]
+]
+}
+},
+"2025-02": {
+"asked": [
+"25165518",
+"651088894"
+],
+"games": {}
+},
+"2025-03": {
+"asked": [
+"651088894"
+],
+"games": {}
+},
+"2025-04": {
+"asked": [
+"55653537"
+],
+"games": {
+"55653537": [
+[
+"2025-04-28",
+"Suleymanli, Aydin",
+2617,
+0.0,
+"Baku Open 2025 | Group A",
+"1.3",
+2329
+],
+[
+"2025-04-29",
+"Karavade, Eesha",
+2263,
+1.0,
+"Baku Open 2025 | Group A",
+"2.22",
+2329
+],
+[
+"2025-04-30",
+"Ismayil, Malak",
+2113,
+1.0,
+"Baku Open 2025 | Group A",
+"3.20",
+2329
+]
+]
+}
+},
+"2025-05": {
+"asked": [
+"55653537"
+],
+"games": {
+"55653537": [
+[
+"2025-05-01",
+"Aditya Mittal",
+2547,
+0.5,
+"Baku Open 2025 | Group A",
+"4.4",
+2329
+],
+[
+"2025-05-02",
+"Nemsadze, Daviti",
+2361,
+1.0,
+"Baku Open 2025 | Group A",
+"5.12",
+2329
+],
+[
+"2025-05-03",
+"Bernadskiy, Vitaliy",
+2523,
+0.5,
+"Baku Open 2025 | Group A",
+"6.6",
+2329
+],
+[
+"2025-05-04",
+"Muradli, Mahammad",
+2603,
+0.0,
+"Baku Open 2025 | Group A",
+"7.6",
+2329
+],
+[
+"2025-05-05",
+"Senthil Maran K",
+2355,
+1.0,
+"Baku Open 2025 | Group A",
+"8.14",
+2329
+],
+[
+"2025-05-06",
+"Samadov, Read",
+2521,
+0.5,
+"Baku Open 2025 | Group A",
+"9.6",
+2329
+]
+]
+}
+},
+"2025-06": {
+"asked": [
+"30973007",
+"497592"
+],
+"games": {
+"30973007": [
+[
+"2025-06-09",
+"Karelina, Polina",
+1878,
+1.0,
+"Hotel Stockholm North by First hotels young talents | 3rd IM tournament",
+"1.5",
+2278
+],
+[
+"2025-06-06",
+"Cernov, Henrik",
+2325,
+0.5,
+"Hotel Stockholm North by First hotels young talents | 3rd IM tournament",
+"2.1",
+2278
+],
+[
+"2025-06-10",
+"Cederstam, Carl",
+2316,
+0.5,
+"Hotel Stockholm North by First hotels young talents | 3rd IM tournament",
+"3.5",
+2278
+],
+[
+"2025-06-10",
+"Cernov, Vadim",
+2296,
+1.0,
+"Hotel Stockholm North by First hotels young talents | 3rd IM tournament",
+"4.2",
+2278
+],
+[
+"2025-06-11",
+"Seiger, Vidar",
+2224,
+0.0,
+"Hotel Stockholm North by First hotels young talents | 3rd IM tournament",
+"5.4",
+2278
+],
+[
+"2025-06-11",
+"Bazilius, Augustinas",
+2277,
+0.5,
+"Hotel Stockholm North by First hotels young talents | 3rd IM tournament",
+"6.3",
+2278
+],
+[
+"2025-06-12",
+"Rasti, Arvin",
+2233,
+0.5,
+"Hotel Stockholm North by First hotels young talents | 3rd IM tournament",
+"7.3",
+2278
+],
+[
+"2025-06-12",
+"Heimisson, Hilmir Freyr",
+2349,
+0.5,
+"Hotel Stockholm North by First hotels young talents | 3rd IM tournament",
+"8.4",
+2278
+],
+[
+"2025-06-13",
+"Storme, Isak",
+2466,
+0.0,
+"Hotel Stockholm North by First hotels young talents | 3rd IM tournament",
+"9.2",
+2278
+],
+[
+"2025-06-17",
+"Pham Tran Gia Phuc",
+2424,
+0.0,
+"Teplice Open 2025",
+"3.6",
+2278
+],
+[
+"2025-06-17",
+"Pham Tran Gia Phuc",
+2424,
+0.0,
+"Teplice Open 2025",
+"3.6",
+2278
+],
+[
+"2025-06-17",
+"Pham Tran Gia Phuc",
+2424,
+0.0,
+"Teplice Open 2025",
+"3.6",
+2278
+],
+[
+"2025-06-21",
+"Prishita Gupta",
+1938,
+0.0,
+"Teplice Open 2025",
+"8.18",
+2278
+],
+[
+"2025-06-28",
+"Brodowski, Piotr",
+2452,
+0.0,
+"Lince Andújar Chess Open 2025",
+"3.7",
+2278
+],
+[
+"2025-06-29",
+"Martinez Ramirez, Lennis",
+2442,
+0.0,
+"Lince Andújar Chess Open 2025",
+"5.10",
+2278
+]
+]
+}
+},
+"2025-07": {
+"asked": [
+"13780719",
+"30973007",
+"497592"
+],
+"games": {}
+},
+"2025-08": {
+"asked": [
+"13780719",
+"20000197",
+"33387230",
+"523009918"
+],
+"games": {
+"13780719": [
+[
+"",
+"Liu, Yan",
+2531,
+0.0,
+"Sparkassen Chess Trophy 2025 | A-Open",
+"1.10",
+2162
+]
+],
+"20000197": [
+[
+"",
+"Del Rio De Angelis, Salvador G.",
+2413,
+1.0,
+"Campeonato de España por equipos de club - Spanish Club Ch. | División de Honor",
+"1.10",
+2465
+],
+[
+"",
+"Perez Candelario, Manuel",
+2572,
+0.0,
+"Campeonato de España por equipos de club - Spanish Club Ch. | División de Honor",
+"2.4",
+2465
+],
+[
+"",
+"Sjugirov, Sanan",
+2636,
+0.0,
+"Campeonato de España por equipos de club - Spanish Club Ch. | División de Honor",
+"3.15",
+2465
+],
+[
+"",
+"Cuenca Jimenez, Jose Fernando",
+2477,
+0.5,
+"Campeonato de España por equipos de club - Spanish Club Ch. | División de Honor",
+"4.22",
+2465
+],
+[
+"",
+"Alonso Rosell, Alvar",
+2536,
+1.0,
+"Campeonato de España por equipos de club - Spanish Club Ch. | División de Honor",
+"5.4",
+2465
+],
+[
+"",
+"Suleymanli, Aydin",
+2609,
+0.0,
+"Campeonato de España por equipos de club - Spanish Club Ch. | División de Honor",
+"6.3",
+2465
+],
+[
+"",
+"Korneev, Oleg",
+2452,
+0.5,
+"Campeonato de España por equipos de club - Spanish Club Ch. | División de Honor",
+"7.21",
+2465
+],
+[
+"",
+"Lyutsinger, Iren",
+2308,
+1.0,
+"Fujairah Global 2025 | Masters | Boards 1-100",
+"1.32",
+2465
+],
+[
+"",
+"John Veny Akkarakaran",
+2351,
+1.0,
+"Fujairah Global 2025 | Masters | Boards 1-100",
+"2.20",
+2465
+],
+[
+"",
+"Shogdzhiev, Roman",
+2408,
+1.0,
+"Fujairah Global 2025 | Masters | Boards 1-100",
+"3.6",
+2465
+],
+[
+"",
+"Piliposyan, Robert",
+2415,
+0.5,
+"Fujairah Global 2025 | Masters | Boards 1-100",
+"4.3",
+2465
+],
+[
+"",
+"Sapenov, Daniyal",
+2429,
+1.0,
+"Fujairah Global 2025 | Masters | Boards 1-100",
+"5.3",
+2465
+],
+[
+"",
+"Chasin, Nico",
+2458,
+0.5,
+"Fujairah Global 2025 | Masters | Boards 1-100",
+"6.2",
+2465
+],
+[
+"",
+"Akbas, Umut Ata",
+2425,
+0.5,
+"Fujairah Global 2025 | Masters | Boards 1-100",
+"7.4",
+2465
+],
+[
+"",
+"Aaditya Dhingra",
+2394,
+0.5,
+"Fujairah Global 2025 | Masters | Boards 1-100",
+"8.6",
+2465
+]
+],
+"523009918": [
+[
+"",
+"Stoettner, Moritz",
+2282,
+0.5,
+"XXVI Open Internacional de Sants - Ciutat de Barcelona | Grup A",
+"3.26",
+2077
+],
+[
+"",
+"Valenzuela Gomez, Fernando",
+2314,
+0.0,
+"XXVI Open Internacional de Sants - Ciutat de Barcelona | Grup A",
+"10.25",
+2077
+]
+]
+}
+},
+"2025-09": {
+"asked": [
+"20000197",
+"33387230",
+"523009918"
+],
+"games": {
+"20000197": [
+[
+"2025-09-01",
+"Song, Yuxin",
+2409,
+0.5,
+"Fujairah Global 2025 | Masters | Boards 1-100",
+"9.6",
+2464
+],
+[
+"2025-09-17",
+"Cuenca Jimenez, Jose Fernando",
+2475,
+1.0,
+"Leyendas & Prodigios 2025 (Legends and Prodigies)",
+"1.2",
+2464
+],
+[
+"2025-09-18",
+"Larino Nieto, David",
+2451,
+1.0,
+"Leyendas & Prodigios 2025 (Legends and Prodigies)",
+"2.2",
+2464
+],
+[
+"2025-09-19",
+"Lu, Miaoyi",
+2449,
+1.0,
+"Leyendas & Prodigios 2025 (Legends and Prodigies)",
+"3.2",
+2464
+],
+[
+"2025-09-20",
+"Macias Pino, Diego",
+2503,
+1.0,
+"Leyendas & Prodigios 2025 (Legends and Prodigies)",
+"4.2",
+2464
+],
+[
+"2025-09-21",
+"Schnaider, Ilan",
+2409,
+0.5,
+"Leyendas & Prodigios 2025 (Legends and Prodigies)",
+"5.2",
+2464
+],
+[
+"2025-09-22",
+"Pichot, Alan",
+2588,
+1.0,
+"Leyendas & Prodigios 2025 (Legends and Prodigies)",
+"6.2",
+2464
+],
+[
+"2025-09-23",
+"Almeida Quintana, Omar",
+2494,
+0.5,
+"Leyendas & Prodigios 2025 (Legends and Prodigies)",
+"7.2",
+2464
+],
+[
+"2025-09-24",
+"Martinez Reyes, Pedro Ramon",
+2376,
+1.0,
+"Leyendas & Prodigios 2025 (Legends and Prodigies)",
+"8.2",
+2464
+],
+[
+"2025-09-25",
+"Granda Zuniga, Julio E",
+2628,
+0.5,
+"Leyendas & Prodigios 2025 (Legends and Prodigies)",
+"9.2",
+2464
+]
+],
+"33387230": [
+[
+"2025-09-09",
+"Popovics, Adam",
+2355,
+0.5,
+"Golden Horse 2025 | IM",
+"6.1",
+2264
+],
+[
+"2025-09-09",
+"Varadi, Viktor",
+2339,
+0.5,
+"Golden Horse 2025 | IM",
+"7.2",
+2264
+],
+[
+"2025-09-09",
+"Pribelszky, Bence",
+2411,
+0.0,
+"Golden Horse 2025 | IM",
+"1.3",
+2264
+],
+[
+"2025-09-09",
+"Kovalskyi, Roman",
+2206,
+1.0,
+"Golden Horse 2025 | IM",
+"2.3",
+2264
+],
+[
+"2025-09-09",
+"Chakrabarty, Reyaansh",
+2260,
+0.5,
+"Golden Horse 2025 | IM",
+"3.4",
+2264
+],
+[
+"2025-09-09",
+"Sahithi Varshini M",
+2266,
+0.5,
+"Golden Horse 2025 | IM",
+"4.2",
+2264
+],
+[
+"2025-09-09",
+"Gathi, Donat",
+2340,
+1.0,
+"Golden Horse 2025 | IM",
+"5.5",
+2264
+],
+[
+"2025-09-09",
+"Sanjay, Vasu",
+2116,
+0.5,
+"Golden Horse 2025 | IM",
+"8.2",
+2264
+],
+[
+"2025-09-10",
+"Turcsanyi, Vince Gergo",
+2283,
+0.0,
+"Golden Horse 2025 | IM",
+"9.5",
+2264
+],
+[
+"2025-09-12",
+"Csonka, Balazs",
+2470,
+0.5,
+"SixDays Budapest September 2025",
+"1.7",
+2264
+],
+[
+"2025-09-13",
+"Coenen, Michael",
+2304,
+1.0,
+"SixDays Budapest September 2025",
+"2.18",
+2264
+],
+[
+"2025-09-13",
+"Aczel, Gergely",
+2435,
+0.0,
+"SixDays Budapest September 2025",
+"3.9",
+2264
+],
+[
+"2025-09-14",
+"Karacsonyi, Kata",
+2168,
+1.0,
+"SixDays Budapest September 2025",
+"4.15",
+2264
+],
+[
+"2025-09-14",
+"Polyik, Peter",
+2323,
+1.0,
+"SixDays Budapest September 2025",
+"5.13",
+2264
+],
+[
+"2025-09-15",
+"Raja Harshit",
+2453,
+0.0,
+"SixDays Budapest September 2025",
+"6.6",
+2264
+],
+[
+"2025-09-16",
+"Rozentalis, Eduardas",
+2473,
+1.0,
+"SixDays Budapest September 2025",
+"7.8",
+2264
+],
+[
+"2025-09-16",
+"Bodrogi, Bendeguz",
+2443,
+0.0,
+"SixDays Budapest September 2025",
+"8.5",
+2264
+],
+[
+"2025-09-17",
+"Sherman, Raem",
+2357,
+0.5,
+"SixDays Budapest September 2025",
+"9.11",
+2264
+]
+]
+}
+},
+"2025-10": {
+"asked": [
+"25165518"
+],
+"games": {
+"25165518": [
+[
+"2025-10-05",
+"Muthaiah AL",
+2446,
+0.0,
+"Fagernes International Autumn 2025 | GM",
+"1.14",
+2076
+],
+[
+"2025-10-06",
+"Gryte, Jonas",
+1922,
+1.0,
+"Fagernes International Autumn 2025 | GM",
+"2.27",
+2076
+],
+[
+"2025-10-07",
+"Nitin, S.",
+2316,
+0.0,
+"Fagernes International Autumn 2025 | GM",
+"3.16",
+2076
+],
+[
+"2025-10-08",
+"Fikh, Anthony",
+1942,
+0.5,
+"Fagernes International Autumn 2025 | GM",
+"4.26",
+2076
+],
+[
+"2025-10-08",
+"Sushanth Kamabathula",
+2184,
+0.5,
+"Fagernes International Autumn 2025 | GM",
+"5.19",
+2076
+],
+[
+"2025-10-09",
+"Rahul Kumar, Pune",
+2209,
+1.0,
+"Fagernes International Autumn 2025 | GM",
+"6.19",
+2076
+],
+[
+"2025-10-10",
+"Khoo-Thwe, Louis",
+2275,
+1.0,
+"Fagernes International Autumn 2025 | GM",
+"7.16",
+2076
+],
+[
+"2025-10-11",
+"Hillarp Persson, Tiger",
+2442,
+1.0,
+"Fagernes International Autumn 2025 | GM",
+"8.12",
+2076
+],
+[
+"2025-10-12",
+"Csonka, Balazs",
+2472,
+0.5,
+"Fagernes International Autumn 2025 | GM",
+"9.7",
+2076
+]
+]
+}
+},
+"2025-11": {
+"asked": [
+"25165518"
+],
+"games": {
+"25165518": [
+[
+"2025-11-28",
+"Castellanos Rodriguez, Renier",
+2475,
+0.5,
+"Group A - Open",
+"2.11",
+2174
+],
+[
+"2025-11-30",
+"Rathanvel, V S",
+2483,
+0.0,
+"Group A - Open",
+"4.10",
+2174
+]
+]
+}
+},
+"2026-02": {
+"asked": [
+"33408947",
+"497592"
+],
+"games": {
+"33408947": [
+[
+"2026-02-27",
+"Begmuratov, Khumoyun",
+2429,
+0.0,
+"Budapest Spring Festival 2026",
+"1.22",
+2271
+],
+[
+"2026-02-28",
+"Yilmaz, Baver",
+2329,
+1.0,
+"Budapest Spring Festival 2026",
+"2.43",
+2271
+]
+],
+"497592": [
+[
+"2026-02-07",
+"Kovalskyi, Roman",
+2174,
+0.5,
+"4NCL Division 2 2025-2026",
+"5.17",
+2163
+],
+[
+"2026-02-08",
+"Bin-Suhayl, Ieysaa",
+2207,
+0.5,
+"4NCL Division 2 2025-2026",
+"6.25",
+2163
+],
+[
+"2026-02-14",
+"Balint, Peter",
+2444,
+1.0,
+"International Chessopen Graz 2026",
+"1.14",
+2163
+],
+[
+"2026-02-28",
+"Laurent-Paoli, Pierre",
+2537,
+0.0,
+"Cannes Open 2026 | 39eme Festival International des Jeux de Cannes",
+"8.6",
+2163
+]
+]
+}
+},
+"2026-03": {
+"asked": [
+"33408947",
+"366112022",
+"44599790",
+"497592"
+],
+"games": {
+"33408947": [
+[
+"2026-03-01",
+"Bai, Adelard",
+2442,
+0.0,
+"Budapest Spring Festival 2026",
+"3.24",
+2271
+],
+[
+"2026-03-02",
+"Novosel, Lovro",
+2312,
+0.5,
+"Budapest Spring Festival 2026",
+"4.39",
+2271
+],
+[
+"2026-03-03",
+"Dubnevych, Maksym",
+2320,
+1.0,
+"Budapest Spring Festival 2026",
+"5.39",
+2271
+],
+[
+"2026-03-04",
+"Pacher, Milan",
+2338,
+0.5,
+"Budapest Spring Festival 2026",
+"6.29",
+2271
+],
+[
+"2026-03-05",
+"Otsuka, Shou",
+2339,
+1.0,
+"Budapest Spring Festival 2026",
+"7.27",
+2271
+],
+[
+"2026-03-06",
+"Juhasz, Agoston",
+2411,
+0.0,
+"Budapest Spring Festival 2026",
+"8.18",
+2271
+],
+[
+"2026-03-07",
+"Kaliakhmet, Elnaz",
+2321,
+1.0,
+"Budapest Spring Festival 2026",
+"9.30",
+2271
+],
+[
+"2026-03-11",
+"Plat, Vojtech",
+2457,
+0.0,
+"Budapest One Week March 2026 | GM A",
+"1.5",
+2271
+],
+[
+"2026-03-12",
+"Damjanovic, Vuk",
+2411,
+0.0,
+"Budapest One Week March 2026 | GM A",
+"2.2",
+2271
+],
+[
+"2026-03-13",
+"Tudor, Henry Edward",
+2453,
+0.0,
+"Budapest One Week March 2026 | GM A",
+"3.4",
+2271
+],
+[
+"2026-03-13",
+"Berczes, David",
+2387,
+0.5,
+"Budapest One Week March 2026 | GM A",
+"4.3",
+2271
+],
+[
+"2026-03-14",
+"Kraus, Tomas",
+2388,
+0.0,
+"Budapest One Week March 2026 | GM A",
+"5.3",
+2271
+],
+[
+"2026-03-15",
+"Assylov, Miras",
+2405,
+0.5,
+"Budapest One Week March 2026 | GM A",
+"6.4",
+2271
+],
+[
+"2026-03-15",
+"Petrovskiy, Vadym",
+2434,
+0.5,
+"Budapest One Week March 2026 | GM A",
+"7.2",
+2271
+],
+[
+"2026-03-16",
+"Popovics, Adam",
+2335,
+0.0,
+"Budapest One Week March 2026 | GM A",
+"8.5",
+2271
+],
+[
+"2026-03-10",
+"Lou, Yiping",
+2429,
+0.0,
+"Budapest One Week March 2026 | GM A",
+"9.1",
+2271
+],
+[
+"2026-03-19",
+"Stany, G.A.",
+2441,
+0.5,
+"SixDays Budapest March 2026 | GM B",
+"1.3",
+2271
+],
+[
+"2026-03-20",
+"Siddharth, Jagadeesh",
+2509,
+0.5,
+"SixDays Budapest March 2026 | GM B",
+"2.4",
+2271
+],
+[
+"2026-03-20",
+"Kairbekova, Amina",
+2379,
+1.0,
+"SixDays Budapest March 2026 | GM B",
+"3.2",
+2271
+],
+[
+"2026-03-21",
+"Tudor, Henry Edward",
+2453,
+0.0,
+"SixDays Budapest March 2026 | GM B",
+"4.5",
+2271
+],
+[
+"2026-03-16",
+"Kraus, Tomas",
+2388,
+0.5,
+"SixDays Budapest March 2026 | GM B",
+"5.1",
+2271
+],
+[
+"2026-03-22",
+"Lou, Yiping",
+2429,
+0.5,
+"SixDays Budapest March 2026 | GM B",
+"6.5",
+2271
+],
+[
+"2026-03-23",
+"Ivana Maria, Furtado",
+2109,
+0.5,
+"SixDays Budapest March 2026 | GM B",
+"7.2",
+2271
+],
+[
+"2026-03-23",
+"Povshednyi, Ivan",
+2378,
+0.5,
+"SixDays Budapest March 2026 | GM B",
+"8.4",
+2271
+],
+[
+"2026-03-24",
+"Travadon, Loic",
+2503,
+0.0,
+"SixDays Budapest March 2026 | GM B",
+"9.3",
+2271
+]
+],
+"497592": [
+[
+"2026-03-26",
+"Chen, Qi b",
+2484,
+0.5,
+"Reykjavik Open 2026",
+"2.23",
+2268
+],
+[
+"2026-03-26",
+"Balakrishnan, Praveen",
+2496,
+0.0,
+"Reykjavik Open 2026",
+"3.33",
+2268
+],
+[
+"2026-03-27",
+"Sayce, Hannah",
+1889,
+1.0,
+"Reykjavik Open 2026",
+"4.39",
+2268
+],
+[
+"2026-03-28",
+"Lu, Karson",
+1827,
+1.0,
+"Reykjavik Open 2026",
+"5.27",
+2268
+],
+[
+"2026-03-28",
+"Williams, Simon K",
+2443,
+0.0,
+"Reykjavik Open 2026",
+"6.41",
+2268
+]
+]
+}
+},
+"2026-04": {
+"asked": [
+"366112022",
+"44599790",
+"523009918"
+],
+"games": {
+"366112022": [
+[
+"2026-04-03",
+"Vitier Vazquez, Cristian",
+2370,
+0.0,
+"Group A - Open",
+"4.40",
+2177
+],
+[
+"2026-04-07",
+"Edouard, Romain",
+2540,
+0.0,
+"V Open Chess Menorca 2026 | Open A",
+"1.24",
+2177
+],
+[
+"2026-04-12",
+"Xiang, Zeyu",
+2454,
+0.0,
+"V Open Chess Menorca 2026 | Open A",
+"9.24",
+2177
+]
+],
+"44599790": [
+[
+"2026-03-19",
+"Topalov, Veselin",
+2717,
+0.5,
+"Clash of Generations III: Veselin Topalov vs Yağız Kaan Erdoğmuş",
+"1.1",
+2687
+],
+[
+"2026-03-29",
+"Topalov, Veselin",
+2717,
+1.0,
+"Clash of Generations III: Veselin Topalov vs Yağız Kaan Erdoğmuş",
+"2.1",
+2687
+],
+[
+"2026-03-29",
+"Topalov, Veselin",
+2717,
+1.0,
+"Clash of Generations III: Veselin Topalov vs Yağız Kaan Erdoğmuş",
+"3.1",
+2687
+],
+[
+"2026-03-29",
+"Topalov, Veselin",
+2717,
+0.5,
+"Clash of Generations III: Veselin Topalov vs Yağız Kaan Erdoğmuş",
+"4.1",
+2687
+],
+[
+"2026-03-29",
+"Topalov, Veselin",
+2717,
+1.0,
+"Clash of Generations III: Veselin Topalov vs Yağız Kaan Erdoğmuş",
+"5.1",
+2687
+],
+[
+"2026-03-29",
+"Topalov, Veselin",
+2717,
+1.0,
+"Clash of Generations III: Veselin Topalov vs Yağız Kaan Erdoğmuş",
+"6.1",
+2687
+],
+[
+"2026-04-24",
+"Kuzubov, Yuriy",
+2606,
+0.5,
+"German Bundesliga 2025/26",
+"13.20",
+2687
+],
+[
+"2026-04-25",
+"Kasimdzhanov, Rustam",
+2662,
+0.5,
+"German Bundesliga 2025/26",
+"14.4",
+2687
+]
+],
+"523009918": [
+[
+"2026-03-22",
+"Gernjak Farre, Maxim Alexander",
+1681,
+1.0,
+"Catalonia Championship Individual for Ages | Sub 10",
+"7.1",
+2152
+],
+[
+"2026-03-22",
+"Torres Korkozha, Alex",
+1700,
+1.0,
+"Catalonia Championship Individual for Ages | Sub 10",
+"8.1",
+2152
+],
+[
+"2026-03-22",
+"Colom Mateo, Gael",
+1722,
+1.0,
+"Catalonia Championship Individual for Ages | Sub 10",
+"9.1",
+2152
+]
+]
+}
+},
+"2026-05": {
+"asked": [
+"523009918"
+],
+"games": {
+"523009918": [
+[
+"2026-05-09",
+"Asis Gargatagli, Hipolito",
+2475,
+0.5,
+"Championship of Catalonia 2026 | Individual Absolute | 1st Eliminatory",
+"1.3",
+2158
+],
+[
+"2026-05-10",
+"Asis Gargatagli, Hipolito",
+2475,
+1.0,
+"Championship of Catalonia 2026 | Individual Absolute | 1st Eliminatory",
+"2.1",
+2158
+],
+[
+"2026-05-08",
+"Daniel Garcia Ramos",
+2442,
+0.5,
+"Championship of Catalonia 2026 | Individual Absolute | 2nd Eliminatory",
+"5.1",
+2158
+],
+[
+"2026-05-08",
+"Daniel Garcia Ramos",
+2442,
+0.0,
+"Championship of Catalonia 2026 | Individual Absolute | 2nd Eliminatory",
+"6.1",
+2158
+]
+]
+}
+},
+"2026-06": {
+"asked": [
+"25165518",
+"48786322"
+],
+"games": {}
+},
+"2026-07": {
+"asked": [
+"25165518",
+"33389454",
+"33399506",
+"33419531",
+"48786322"
+],
+"games": {
+"25165518": [
+[
+"2026-07-04",
+"Petrov, Nikita",
+2555,
+0.0,
+"Montenegro Open - Mediterranean Championship 2026 | OPEN A",
+"1.3",
+2204
+],
+[
+"2026-07-05",
+"Georgiev, Kiril",
+2525,
+0.5,
+"Montenegro Open - Mediterranean Championship 2026 | OPEN A",
+"3.27",
+2204
+],
+[
+"2026-07-07",
+"Kracht, Raphael",
+2329,
+0.0,
+"Montenegro Open - Mediterranean Championship 2026 | OPEN A",
+"5.27",
+2204
+],
+[
+"2026-07-09",
+"Arsovic, Zoran",
+2317,
+0.5,
+"Montenegro Open - Mediterranean Championship 2026 | OPEN A",
+"7.29",
+2204
+],
+[
+"2026-07-10",
+"Kacprzak, Kacper",
+2361,
+0.5,
+"Montenegro Open - Mediterranean Championship 2026 | OPEN A",
+"8.28",
+2204
+],
+[
+"2026-07-11",
+"Kovacevic, Blazimir",
+2380,
+1.0,
+"Montenegro Open - Mediterranean Championship 2026 | OPEN A",
+"9.25",
+2204
+]
+],
+"33419531": [
+[
+"2026-07-05",
+"Sahib Singh",
+2347,
+0.5,
+"Montenegro Open - Mediterranean Championship 2026 | OPEN A",
+"2.26",
+2050
+],
+[
+"2026-07-05",
+"Hulka, Valentyn",
+2344,
+0.0,
+"Montenegro Open - Mediterranean Championship 2026 | OPEN A",
+"3.25",
+2050
+]
+],
+"48786322": [
+[
+"2026-07-01",
+"Vorlik, Jachym",
+1779,
+0.5,
+"FIDE Open Šachové univerzity QCC ČB",
+"2.9",
+1976
+],
+[
+"2026-07-02",
+"Weiss, Pavel",
+1746,
+1.0,
+"FIDE Open Šachové univerzity QCC ČB",
+"3.12",
+1976
+],
+[
+"2026-07-03",
+"Novak, Jiri",
+1759,
+1.0,
+"FIDE Open Šachové univerzity QCC ČB",
+"4.5",
+1976
+],
+[
+"2026-07-04",
+"Tesar, Daniel",
+1740,
+1.0,
+"FIDE Open Šachové univerzity QCC ČB",
+"5.3",
+1976
+],
+[
+"2026-07-05",
+"Hurtuk, Radovan",
+1984,
+1.0,
+"FIDE Open Šachové univerzity QCC ČB",
+"6.2",
+1976
+],
+[
+"2026-07-06",
+"Kavanova, Anezka",
+1764,
+1.0,
+"FIDE Open Šachové univerzity QCC ČB",
+"7.1",
+1976
+],
+[
+"2026-06-29",
+"Fiala, Tomas",
+1695,
+0.5,
+"FIDE Open Šachové univerzity QCC ČB",
+"8.1",
+1976
+],
+[
+"2026-07-07",
+"Kavanova, Anezka",
+1764,
+1.0,
+"FIDE Open Šachové univerzity QCC ČB",
+"7.1",
+1976
+],
+[
+"2026-06-29",
+"Pakina, Varvara",
+1839,
+1.0,
+"FIDE Open Šachové univerzity QCC ČB",
+"9.1",
+1976
+]
+]
+}
+},
+"2026-08": {
+"asked": [
+"33389454",
+"33399506",
+"33419531",
+"39922081"
+],
+"games": {
+"33389454": [
+[
+"2026-08-01",
+"Lenaerts, Lennert",
+2373,
+1.0,
+"Leça Chess Open 2026",
+"2.17",
+1985
+],
+[
+"2026-08-01",
+"Vazquez, Facundo",
+2402,
+0.0,
+"Leça Chess Open 2026",
+"3.4",
+1985
+],
+[
+"2026-08-02",
+"Casalaspro, Mathias Andre",
+2340,
+0.0,
+"Leça Chess Open 2026",
+"4.21",
+1985
+],
+[
+"2026-08-03",
+"Goncalves, Samuel Jesus P",
+2252,
+1.0,
+"Leça Chess Open 2026",
+"6.26",
+2157
+],
+[
+"2026-08-04",
+"Sismeiro, Miguel",
+2311,
+0.5,
+"Leça Chess Open 2026",
+"7.15",
+2157
+],
+[
+"2026-08-06",
+"Hiermann, Dietmar",
+2189,
+0.0,
+"Leça Chess Open 2026",
+"9.26",
+2157
+],
+[
+"2026-08-25",
+"Rostami, Hossein",
+2271,
+0.0,
+"9th Istanbul International Open | A Category",
+"2.11",
+2157
+],
+[
+"2026-08-26",
+"Manish Anto Cristiano F",
+2376,
+0.0,
+"9th Istanbul International Open | A Category",
+"4.17",
+2157
+]
+],
+"33399506": [
+[
+"2026-08-01",
+"Polak, Tomas",
+2443,
+0.0,
+"Czech Open 2026 | A",
+"9.11",
+2020
+],
+[
+"2026-08-16",
+"Mysha Perwez",
+1881,
+1.0,
+"Asian Junior Chess Championship 2026 |  Girls Classical",
+"1.1",
+2252
+],
+[
+"2026-08-16",
+"Sanudula, K M Dahamdi",
+1950,
+1.0,
+"Asian Junior Chess Championship 2026 |  Girls Classical",
+"2.1",
+2252
+],
+[
+"2026-08-16",
+"Kashthuri Bhai R",
+1978,
+1.0,
+"Asian Junior Chess Championship 2026 |  Girls Classical",
+"3.1",
+2252
+],
+[
+"2026-08-16",
+"Shivamshika G",
+2053,
+1.0,
+"Asian Junior Chess Championship 2026 |  Girls Classical",
+"4.1",
+2252
+],
+[
+"2026-08-22",
+"Shohradova, Leyla",
+2086,
+0.5,
+"Asian Junior Chess Championship 2026 |  Girls Classical",
+"5.1",
+2252
+],
+[
+"2026-08-16",
+"Kholyavko, Mariya",
+2217,
+0.5,
+"Asian Junior Chess Championship 2026 |  Girls Classical",
+"6.1",
+2252
+],
+[
+"2026-08-16",
+"Aadya Gowda",
+1857,
+1.0,
+"Asian Junior Chess Championship 2026 |  Girls Classical",
+"7.1",
+2252
+],
+[
+"2026-08-16",
+"Prishita Gupta",
+2112,
+1.0,
+"Asian Junior Chess Championship 2026 |  Girls Classical",
+"8.1",
+2252
+],
+[
+"2026-08-25",
+"Sravyasree Bheemarasetty",
+1954,
+0.5,
+"Asian Junior Chess Championship 2026 |  Girls Classical",
+"9.1",
+2252
+]
+]
+}
+},
+"2026-09": {
+"asked": [
+"39922081",
+"497592"
+],
+"games": {
+"497592": [
+[
+"2026-09-16",
+"Wilson, Hannah",
+1835,
+1.0,
+"46th FIDE Chess Olympiad Samarkand 2026 | Women | Matches 1-25",
+"1.121",
+2354
+],
+[
+"2026-09-17",
+"QUICKPEN, Deborah Ebimobo-ere",
+2174,
+1.0,
+"46th FIDE Chess Olympiad Samarkand 2026 | Women | Matches 1-25",
+"2.121",
+2354
+],
+[
+"2026-09-18",
+"Terao, Juliana Sayumi",
+2200,
+1.0,
+"46th FIDE Chess Olympiad Samarkand 2026 | Women | Matches 1-25",
+"3.117",
+2354
+],
+[
+"2026-09-19",
+"Fataliyeva, Ulviyya",
+2402,
+0.5,
+"46th FIDE Chess Olympiad Samarkand 2026 | Women | Matches 1-25",
+"4.49",
+2354
+],
+[
+"2026-09-21",
+"Shen, Zhiyuan",
+2146,
+1.0,
+"46th FIDE Chess Olympiad Samarkand 2026 | Women | Matches 1-25",
+"5.37",
+2354
+],
+[
+"2026-09-21",
+"Hnatyshyn, Anastasiia",
+2463,
+0.5,
+"46th FIDE Chess Olympiad Samarkand 2026 | Women | Matches 1-25",
+"6.45",
+2354
+],
+[
+"2026-09-23",
+"Shohradova, Lala",
+2147,
+1.0,
+"46th FIDE Chess Olympiad Samarkand 2026 | Women | Matches 1-25",
+"7.37",
+2354
+],
+[
+"2026-09-24",
+"Cori T., Deysi",
+2316,
+0.0,
+"46th FIDE Chess Olympiad Samarkand 2026 | Women | Matches 1-25",
+"8.41",
+2354
+],
+[
+"2026-09-25",
+"Narva, Mai",
+2411,
+0.5,
+"46th FIDE Chess Olympiad Samarkand 2026 | Women | Matches 1-25",
+"9.33",
+2354
+],
+[
+"2026-09-26",
+"Dzagnidze, Nana",
+2478,
+0.5,
+"46th FIDE Chess Olympiad Samarkand 2026 | Women | Matches 1-25",
+"10.53",
+2354
+],
+[
+"2026-09-27",
+"Frayna, Janelle Mae",
+2260,
+1.0,
+"46th FIDE Chess Olympiad Samarkand 2026 | Women | Matches 1-25",
+"11.65",
+2354
+]
+]
+}
+},
+"2026-10": {
+"asked": [
+"497592",
+"9214512"
+],
+"games": {
+"497592": [
+[
+"2026-10-16",
+"Goryachkina, Aleksandra",
+2536,
+0.0,
+"41st European Chess Club Cup 2026 | Women",
+"1.1",
+2382
+],
+[
+"2026-10-18",
+"Sri Darshini T",
+2191,
+1.0,
+"41st European Chess Club Cup 2026 | Women",
+"2.25",
+2382
+],
+[
+"2026-10-19",
+"Badelka, Olga",
+2408,
+1.0,
+"41st European Chess Club Cup 2026 | Women",
+"3.17",
+2382
+],
+[
+"2026-10-20",
+"Batsiashvili, Nino",
+2459,
+0.5,
+"41st European Chess Club Cup 2026 | Women",
+"4.21",
+2382
+],
+[
+"2026-10-21",
+"Cvitan, Ena",
+2308,
+1.0,
+"41st European Chess Club Cup 2026 | Women",
+"5.29",
+2382
+],
+[
+"2026-10-22",
+"Budiak, Arina",
+1709,
+1.0,
+"41st European Chess Club Cup 2026 | Women",
+"6.33",
+2382
+],
+[
+"2026-10-23",
+"Johansson, Viktoria",
+2034,
+1.0,
+"41st European Chess Club Cup 2026 | Women",
+"7.29",
+2382
+]
+],
+"9214512": [
+[
+"2026-10-04",
+"Lukovic, Vladimir",
+2414,
+0.0,
+"Serbian Super League 2026 | Open",
+"1.24",
+2270
+],
+[
+"2026-10-05",
+"Jovanovic, Dusan D",
+2365,
+1.0,
+"Serbian Super League 2026 | Open",
+"2.24",
+2270
+],
+[
+"2026-10-06",
+"Zlatanovic, Boroljub",
+2269,
+1.0,
+"Serbian Super League 2026 | Open",
+"3.18",
+2270
+],
+[
+"2026-10-07",
+"Marcetic, Nikola",
+2272,
+1.0,
+"Serbian Super League 2026 | Open",
+"4.30",
+2270
+],
+[
+"2026-10-08",
+"Milanovic, Slavisa",
+2269,
+1.0,
+"Serbian Super League 2026 | Open",
+"5.12",
+2270
+],
+[
+"2026-10-09",
+"Ristic, Luka",
+2341,
+0.0,
+"Serbian Super League 2026 | Open",
+"6.36",
+2270
+],
+[
+"2026-10-10",
+"Rajkovic, Dusan",
+2218,
+1.0,
+"Serbian Super League 2026 | Open",
+"7.6",
+2270
+],
+[
+"2026-10-11",
+"Arsovic, Zoran",
+2307,
+1.0,
+"Serbian Super League 2026 | Open",
+"8.36",
+2270
+],
+[
+"2026-10-12",
+"Stojanovic, Dalibor",
+2402,
+0.0,
+"Serbian Super League 2026 | Open",
+"9.12",
+2270
+],
+[
+"2026-10-13",
+"Hajder, Nedeljko",
+1890,
+1.0,
+"Serbian Super League 2026 | Open",
+"10.30",
+2270
+],
+[
+"2026-10-14",
+"Ristic, Nebojsa B",
+2280,
+0.5,
+"Serbian Super League 2026 | Open",
+"11.18",
+2270
+],
+[
+"2026-10-24",
+"Farkas, Tibor",
+2127,
+1.0,
+"2026 Serbian Second League group Voivodina",
+"1.10",
+2270
+],
+[
+"2026-10-25",
+"Nestorovic, Lazar",
+2300,
+1.0,
+"2026 Serbian Second League group Voivodina",
+"2.11",
+2270
+],
+[
+"2026-10-26",
+"Krstic, Petar",
+2297,
+1.0,
+"2026 Serbian Second League group Voivodina",
+"3.23",
+2270
+],
+[
+"2026-10-27",
+"Milanovic, Marko",
+2273,
+1.0,
+"2026 Serbian Second League group Voivodina",
+"5.17",
+2270
+],
+[
+"2026-10-28",
+"Usacheva, Glafira",
+2134,
+1.0,
+"2026 Serbian Second League group Voivodina",
+"6.5",
+2270
+],
+[
+"2026-10-28",
+"Girgis, Lazar",
+2167,
+0.5,
+"2026 Serbian Second League group Voivodina",
+"7.23",
+2270
+],
+[
+"2026-10-29",
+"Laketic, Gojko",
+2243,
+1.0,
+"2026 Serbian Second League group Voivodina",
+"8.5",
+2270
+],
+[
+"2026-10-30",
+"Desnica, Vladan",
+2286,
+1.0,
+"2026 Serbian Second League group Voivodina",
+"9.23",
+2270
+],
+[
+"2026-10-31",
+"Marjanusic, Vladimir",
+2155,
+0.5,
+"2026 Serbian Second League group Voivodina",
+"10.5",
+2270
+]
+]
+}
+},
+"2026-11": {
+"asked": [
+"9214512"
+],
+"games": {
+"9214512": [
+[
+"2026-11-01",
+"Popovic, Milan S",
+2379,
+0.0,
+"2026 Serbian Second League group Voivodina",
+"11.17",
+2270
+],
+[
+"2026-11-03",
+"Verbeke, Basiel",
+1896,
+1.0,
+"European Youth Chess Championship 2026 | O12",
+"1.3",
+2357
+],
+[
+"2026-11-04",
+"Meitzner, Jonathan Franz",
+1988,
+0.5,
+"European Youth Chess Championship 2026 | O12",
+"2.3",
+2357
+],
+[
+"2026-11-05",
+"Friscic, Jakov",
+1983,
+1.0,
+"European Youth Chess Championship 2026 | O12",
+"3.9",
+2357
+],
+[
+"2026-11-06",
+"Pasula, Milos",
+2069,
+1.0,
+"European Youth Chess Championship 2026 | O12",
+"4.6",
+2357
+],
+[
+"2026-11-07",
+"Bartash, Saveli",
+1779,
+0.5,
+"European Youth Chess Championship 2026 | O12",
+"5.4",
+2357
+],
+[
+"2026-11-09",
+"Llari, Marc",
+2358,
+1.0,
+"European Youth Chess Championship 2026 | O12",
+"6.2",
+2357
+],
+[
+"2026-11-10",
+"Andre, Tomas",
+2319,
+1.0,
+"European Youth Chess Championship 2026 | O12",
+"7.3",
+2357
+],
+[
+"2026-11-11",
+"Zhang, Yiming",
+2120,
+0.0,
+"European Youth Chess Championship 2026 | O12",
+"8.1",
+2357
+],
+[
+"2026-11-12",
+"Buklaho, Ignacy",
+2104,
+1.0,
+"European Youth Chess Championship 2026 | O12",
+"9.4",
+2357
+]
+]
+}
+}
+}
