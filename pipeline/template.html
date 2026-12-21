@@ -627,7 +627,7 @@ function drawChallengers(){
     if(rating>=+msT) ch=1;
     const lab=ch==null?null:labels.find(([lim])=>ch>=lim)[1];
     return {name:p[0],fed:p[1],key:p[5],rating,live:!!(lv&&lv.live),need:+msT-rating,ageNow,days,exact:p[6],by:new Date(now+days*864e5),ch,lab};
-  }).filter(r=>r.days>0).sort((a,b)=>(b.ch??-1)-(a.ch??-1)).slice(0,10);
+  }).filter(r=>r.days>0).sort((a,b)=>(b.ch??-1)-(a.ch??-1)||a.need-b.need).filter((r,i)=>i<10||r.need<=60);
   const cls={'Very likely':'vl','Likely':'l','Unlikely':'u','Very unlikely':'vu'};
   box.innerHTML=`<h3>Who could beat it</h3>
     <p class="small">${esc(C.holder)} was ${C.record_age.toFixed(2)}. These juniors are younger today and have not reached ${msT} yet, most likely first${liveOn?'. Ratings and chances include live games':''}.</p>

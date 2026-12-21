@@ -429,5 +429,5 @@ def challengers(db, ms, top=40, skip=("2100",)):
                           k, bool(m.get("bk"))])
             # most likely first: fewest points needed per year left
             c.sort(key=lambda x: x[4] / max(rec_age - x[2], 0.02))
-            out[lab][t] = dict(record_age=rec_age, holder=rec[0], players=c[:top])
+            out[lab][t] = dict(record_age=rec_age, holder=rec[0], players=[x for i, x in enumerate(c) if i < top or x[4] <= 100])
     return out

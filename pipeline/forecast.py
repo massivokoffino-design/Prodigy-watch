@@ -499,16 +499,25 @@ def chance_by(S, tr, P, i, target, by_age, offset=0.0):
     left = by_age - age                     # real time left (not the rounded age)
     if left <= 0:
         return 0.0
-    j = max((n for n, h in enumerate(hs) if h <= left + 1e-9), default=0)
     D = S["d"][idx]
-    known = np.nonzero(~np.isnan(D[:, j]))[0][:P["k"]]
-    if len(known) < 25:
-        return None
-    gain = np.nanmax(np.c_[np.zeros(len(known)), D[known, :j + 1]], axis=1)
-    if left < hs[j]:                        # less than half a year: a share of their gain
-        gain = gain * left / hs[j]
-    ww = w[known] / w[known].sum()
-    return float(ww[q["r"] + gain >= target - 0.5].sum())
+
+    def share(j, part=1.0):
+        """Share who got there within hs[j] years (part: of that gain, when less time is left)."""
+        known = np.nonzero(~np.isnan(D[:, j]))[0][:P["k"]]
+        if len(known) < 25:
+            return None
+        gain = np.nanmax(np.c_[np.zeros(len(known)), D[known, :j + 1]], axis=1) * part
+        ww = w[known] / w[known].sum()
+        return float(ww[q["r"] + gain >= target - 0.5].sum())
+    if left < hs[0]:
+        return share(0, left / hs[0])
+    # outcomes are known at half-year steps: weigh the steps on either side
+    j = max(n for n, h in enumerate(hs) if h <= left + 1e-9)
+    p0 = share(j)
+    p1 = share(j + 1) if j + 1 < len(hs) else None
+    if p0 is None or p1 is None:
+        return p0
+    return p0 + (max(p1, p0) - p0) * (left - hs[j]) / (hs[j + 1] - hs[j])
 
 
 def add_challenger_chances(S, tr, P, site_dirs, log=print):
@@ -532,7 +541,8 @@ def add_challenger_chances(S, tr, P, site_dirs, log=print):
                               None if p is None else next(lbl for lim, lbl in LIKELY if p >= lim), curve]
                     n += p is not None
                 C["players"].sort(key=lambda x: -(x[7] if len(x) > 7 and x[7] is not None else -1))
-                C["players"] = C["players"][:25]      # the page shows 10, re-sorted with live ratings
+                # always keep those close to the rating: a good month live changes their chance a lot
+                C["players"] = [x for n_, x in enumerate(C["players"]) if n_ < 25 or x[4] <= 100]      # the page shows 10, re-sorted with live ratings
                 C["labels"] = [[lim, lbl] for lim, lbl in LIKELY]
         f.write_text(json.dumps(ms, ensure_ascii=False, separators=(",", ":")))
     log(f"forecast: chances for {n} record challengers")
