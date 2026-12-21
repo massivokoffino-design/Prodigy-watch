@@ -102,7 +102,7 @@ def _get(path: str, tries=3):
             if e.code == 429:              # Lichess asks to wait a minute
                 time.sleep(61)
                 continue
-            if e.code == 404:
+            if e.code in (400, 404):     # e.g. a page past the last one
                 return None
             raise
         except Exception:
