@@ -2,6 +2,7 @@
 
   python run.py sync      download every FIDE list not stored yet (first run: all since 2001)
   python run.py build     compute tables for every month since 2015 and render the site
+  python run.py forecast  rating forecasts for today's juniors (site/forecast/, GitHub Pages only)
   python run.py render    re-render the pages from the tables already in site/ (layout/text changes)
   python run.py update    sync + build latest month only (what the monthly job runs)
   python run.py history   import FIDE lists 1971-2000 from OlimpBase (once)
@@ -10,7 +11,7 @@
 import sys
 from pathlib import Path
 
-from pipeline import build, fide, olimpbase, site, wikidata
+from pipeline import build, fide, forecast, olimpbase, site, wikidata
 
 ROOT = Path(__file__).parent
 DATA, SITE = ROOT / "data", ROOT / "site"
@@ -61,6 +62,15 @@ def main(cmd: str):
                 fide.KIND = "standard"
 
 
+    if cmd in ("build", "update", "forecast"):
+        # experimental rating forecasts, GitHub Pages only (left out of the Cloudflare upload)
+        try:
+            fide.KIND = "standard"
+            build.use_method("chesscom")
+            print("site written to", forecast.build(build.Database(DATA), SITE / "forecast"))
+        except Exception as e:                    # never let it stop the main site
+            print("forecast skipped:", e)
+
     if cmd == "render":
         # only the page itself changed (text, layout): reuse the tables built last time
         print("site written to", site.render(SITE, "chesscom"))
@@ -70,6 +80,8 @@ def main(cmd: str):
                 print("site written to", site.render(SITE, kind))
             else:
                 print("no", kind, "tables yet:", site.render_placeholder(SITE, kind))
+        if (SITE / "forecast" / "data.json").exists():
+            print("site written to", forecast.render(SITE / "forecast"))
 
 
 if __name__ == "__main__":

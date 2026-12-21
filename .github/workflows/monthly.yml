@@ -133,8 +133,10 @@ jobs:
             wrangler pages project create "$CF_PROJECT" --production-branch=main || true
             sleep 20
           fi
+          # the experimental forecast page stays on GitHub Pages only
+          rm -rf /tmp/cf && mkdir /tmp/cf && rsync -a --exclude forecast site/ /tmp/cf/
           for i in 1 2 3 4; do
-            wrangler pages deploy site --project-name="$CF_PROJECT" --branch=main --commit-dirty=true && exit 0
+            wrangler pages deploy /tmp/cf --project-name="$CF_PROJECT" --branch=main --commit-dirty=true && exit 0
             echo "Cloudflare refused (attempt $i), waiting before retrying"; sleep $((60*i))
           done
           exit 1
