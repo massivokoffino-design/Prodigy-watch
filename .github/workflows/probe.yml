@@ -1,0 +1,16 @@
+name: Probe FIDE calculations
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for u in "https://ratings.fide.com/a_indv_calculations.php?id_number=30920019&rating_period=2021-07-01&t=0" \
+                   "https://ratings.fide.com/a_indv_calculations.php?id_number=20000197&rating_period=2025-07-01&t=0"; do
+            echo "=== $u"
+            curl -s -m 60 -A "Mozilla/5.0" -H "X-Requested-With: XMLHttpRequest" -H "Referer: https://ratings.fide.com/calculations.phtml" "$u" | sed 's/<[^>]*>/ /g' | tr -s ' \n' | head -c 6000
+            echo
+            echo "=== raw"
+            curl -s -m 60 -A "Mozilla/5.0" -H "X-Requested-With: XMLHttpRequest" "$u" | head -c 3000
+            echo
+          done
