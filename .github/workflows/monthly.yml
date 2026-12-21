@@ -51,7 +51,7 @@ jobs:
              && git cat-file -e "${{ github.event.before }}" 2>/dev/null; then
             changed=$(git diff --name-only "${{ github.event.before }}" "${{ github.sha }}")
             echo "$changed"
-            if [ -n "$changed" ] && ! echo "$changed" | grep -qvE '^(pipeline/(template\.html|site\.py|og\.py|fonts/.*|assets/.*)|\.github/.*|tools/.*|tests/.*|README.*)$'; then
+            if [ -n "$changed" ] && ! echo "$changed" | grep -qvE '^(pipeline/(template\.html|forecast\.html|site\.py|og\.py|fonts/.*|assets/.*)|\.github/.*|tools/.*|tests/.*|README.*)$'; then
               echo "only=true" >> "$GITHUB_OUTPUT"; echo "Layout/text change only: re-rendering without recomputing"
             fi
           fi
