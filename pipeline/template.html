@@ -433,7 +433,7 @@ function render(){
   $('#caption').textContent=`${rows.length} ${list==='open'?'players':'girls'} on the ${fmtMonth(cur.date)} list`;
   const lv=liveRows(rows); const shown=lv||rows;
   $('#livenote').hidden=!lv;
-  if(lv){const n=lv.filter(r=>r.live).length;$('#livenote').innerHTML=`<b>Live:</b> ${n} ${n===1?'player has':'players have'} played ${LIVE_KIND==='standard'?'classical':LIVE_KIND} games broadcast on Lichess since the ${fmtMonth(cur.date)} list. Ratings, ages and ranks below are as of today. Updated ${LIVE.updated.replace('T',' ').replace('Z',' UTC')}. Games that are not broadcast count only when FIDE publishes the next list.`}
+  if(lv){const n=lv.filter(r=>r.live).length;$('#livenote').innerHTML=`<b>Live:</b> ${n} ${n===1?'player has':'players have'} played ${LIVE_KIND==='standard'?'classical':LIVE_KIND} games broadcast on Lichess since the ${fmtMonth(cur.date)} list. Ratings, ages and ranks below are as of today. Events from before the list that FIDE has not rated yet are included too. Updated ${LIVE.updated.replace('T',' ').replace('Z',' UTC')}. Games that are not broadcast count only when FIDE publishes the next list.`}
   const c=cur.compared_to||{};
   $('#cmp').textContent=c.month?`Changes compared with ${fmtMonth(c.month)}${c.year?' and '+fmtMonth(c.year):''}`:'';
   $('#gen').textContent='Updated '+cur.generated.slice(0,10)+'.';
@@ -441,7 +441,7 @@ function render(){
     <tr class="${r.rank===1?'r1':''}">
       <td class="rk">${r.rank>1&&!lv?`<button class="rkbtn" aria-expanded="false" aria-label="Show the ${r.rank-1} players rated higher at this age" onclick="toggleAbove(this,'${r.fide_id}')">${r.rank}</button>`:r.rank}</td>
       <td class="nm"><span class="ttl">${esc(r.title||'')}</span><a class="pl" href="#player=${r.fide_id}" onclick="openPlayer('${r.fide_id}');return false">${esc(r.name)}</a>${r.rank===1?'<span class="rec">age record</span>':''}<button class="cmpbtn" onclick="addCompare('${r.fide_id}',true)">Compare</button></td>
-      <td class="rt">${r.live?`${r.rating.toFixed(1)}<span class="ld ${r.diff>=0?'up':'down'}" title="${r.games} game${r.games===1?'':'s'}: ${esc(r.events.map(e=>e[0]).join(', '))}">${r.diff>=0?'+':''}${r.diff.toFixed(1)}</span>`:r.rating}</td>
+      <td class="rt">${r.live?`${r.rating.toFixed(1)}<span class="ld ${r.diff>=0?'up':'down'}" title="${r.games} game${r.games===1?'':'s'}: ${esc(r.events.map(e=>e[0]+(e[4]?' (played before the list, not rated by FIDE yet)':'')).join('; '))}">${r.diff>=0?'+':''}${r.diff.toFixed(1)}</span>`:r.rating}</td>
       <td>${r.bday_known?r.age.toFixed(2):`<span class="est" title="Birthday unknown, 1 January used">${r.age.toFixed(2)}</span>`}</td>
       <td><span class="fed">${flag(r.fed)}${esc(r.fed)}</span></td>
       <td class="hide-sm">${delta(r.d_month)}</td>

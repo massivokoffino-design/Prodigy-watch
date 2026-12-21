@@ -50,6 +50,9 @@ def export_base(db, site_dir: Path, out: Path, kind: str = "standard", log=print
     keys = [p[2] for p in pk]; girl = np.array([p[4] == "F" for p in pk])
     kid = {k: i for i, k in enumerate(dict.fromkeys(keys))}
     kix = np.array([kid[k] for k in keys])
+    months = sorted(db.months)
+    prev_month = months[-2] if len(months) > 1 else None
+    prev = {k: rt for (ld, k, a, rt, sx) in db.history if ld == prev_month}
     lists = {}
     for which in ("open", "girls"):
         rows = []
@@ -73,14 +76,16 @@ def export_base(db, site_dir: Path, out: Path, kind: str = "standard", log=print
                 if top <= r["rating"] - WINDOW or b0 > r["rating"] + WINDOW:
                     continue
                 near.append([int(b0)] + [v for x in later for v in x])
-            rows.append(dict(id=r["fide_id"], rank=r["rank"], rating=r["rating"], age=r["age"], near=near))
+            rows.append(dict(id=r["fide_id"], rank=r["rank"], rating=r["rating"], age=r["age"], near=near,
+                             prev=prev.get(str(r["fide_id"]))))
         lists[which] = rows
     out.mkdir(parents=True, exist_ok=True)
     p = out / "live_base.json"
     base = json.loads(p.read_text()) if p.exists() else {}
     if "kinds" not in base:
         base = {"kinds": {}}
-    base["kinds"][kind] = {"month": f"{newest:%Y-%m}", "lists": lists}
+    base["kinds"][kind] = {"month": f"{newest:%Y-%m}", "prev_month": f"{prev_month:%Y-%m}" if prev_month else None,
+                           "lists": lists}
     p.write_text(json.dumps(base, separators=(",", ":")))
     log(f"live: {kind} base written for {newest:%Y-%m}")
 
@@ -107,8 +112,14 @@ def _get(path: str, tries=3):
 
 
 def fetch(list_date: dt.date, log=print) -> dict[str, dict[int, dict]]:
-    """kind -> fide id -> {diff, games, events}, from broadcasts since the list."""
-    closing = dt.datetime.combine(list_date - dt.timedelta(days=3), dt.time(23, 59), dt.timezone.utc)
+    """kind -> fide id -> {"cur": [...], "late": [...]} with one [name, url, diff, games]
+    per event. "cur": events that end after the current list's closing date
+    (they belong on the next list). "late": events of the current list's own rating
+    period, which FIDE may not have rated yet because they were sent in late."""
+    def closing_of(d):
+        return dt.datetime.combine(d - dt.timedelta(days=3), dt.time(23, 59), dt.timezone.utc)
+    closing = closing_of(list_date)
+    prev_closing = closing_of((list_date.replace(day=1) - dt.timedelta(days=1)).replace(day=1))
 
     def ended(b):
         d = (b.get("tour") or {}).get("dates") or []
@@ -124,21 +135,22 @@ def fetch(list_date: dt.date, log=print) -> dict[str, dict[int, dict]]:
             if tid and tid not in seen:
                 seen.add(tid); tours.append(b)
         last = ended(past[-1]) if past else None
-        if not (top.get("past") or {}).get("nextPage") or (last and last < closing):
+        if not (top.get("past") or {}).get("nextPage") or (last and last < prev_closing):
             break
         time.sleep(1)
     out = {k: {} for k in KINDS}
-    used = 0
+    used = {"cur": 0, "late": 0}
     for b in tours:
         t = b.get("tour", {})
         end = ended(b)
-        if end is not None and end <= closing:
-            continue                      # already on the current list
+        if end is not None and end <= prev_closing:
+            continue                      # rated on an earlier list
+        part = "cur" if end is None or end > closing else "late"
         players = _get(f"/broadcast/{t['id']}/players")
         time.sleep(1)                     # be gentle with Lichess
         if not players:
             continue
-        used += 1
+        used[part] += 1
         for p in players:
             fid = p.get("fideId")
             if not fid:
@@ -146,13 +158,30 @@ def fetch(list_date: dt.date, log=print) -> dict[str, dict[int, dict]]:
             for kind, diff in (p.get("ratingDiffs") or {}).items():
                 if kind not in out or diff is None:
                     continue
-                e = out[kind].setdefault(int(fid), dict(diff=0.0, games=0, events=[]))
-                e["diff"] += float(diff)
-                e["games"] += int(p.get("played") or 0)
-                e["events"].append([t.get("name", ""), t.get("url", "")])
-    log(f"live: {used} broadcasts since {closing:%Y-%m-%d}; "
+                e = out[kind].setdefault(int(fid), {"cur": [], "late": []})
+                e[part].append([t.get("name", ""), t.get("url", ""), float(diff), int(p.get("played") or 0)])
+    log(f"live: {used['cur']} broadcasts since {closing:%Y-%m-%d}, {used['late']} from the rating period before; "
         + ", ".join(f"{k} {len(v)} players" for k, v in out.items()))
     return out
+
+
+def not_yet_rated(events, rating, prev):
+    """Which events of the last rating period are not in the newest list yet.
+    The list moved the rating by (rating - prev); the events that explain that
+    change were rated, the rest were not. Returns [] when it is unclear (for
+    example when games that were not broadcast also changed the rating)."""
+    if prev is None or not events or len(events) > 12:
+        return []
+    moved = rating - prev
+    best, err = None, None
+    for mask in range(1 << len(events)):
+        tot = sum(e[2] for i, e in enumerate(events) if mask >> i & 1)
+        d = abs(tot - moved)
+        if err is None or d < err - 1e-9:
+            best, err = mask, d
+    if err > 1.5 + 0.5 * len(events):
+        return []
+    return [e for i, e in enumerate(events) if not best >> i & 1 and abs(e[2]) >= 0.05]
 
 
 def _above(near, age, rating):
@@ -190,13 +219,19 @@ def update(folder: Path, today: dt.date | None = None, log=print) -> bool:
         for which, rows in part["lists"].items():
             out = []
             for r in rows:
-                g = games.get(int(r["id"]))
-                diff = g["diff"] if g and abs(g["diff"]) >= 0.05 else 0.0
+                g = games.get(int(r["id"])) or {"cur": [], "late": []}
+                evs = [x + [False] for x in g["cur"]] + \
+                      [x + [True] for x in not_yet_rated(g["late"], r["rating"], r.get("prev"))]
+                diff = sum(x[2] for x in evs)
+                if abs(diff) < 0.05:
+                    diff, evs = 0.0, []
                 live, age = r["rating"] + diff, r["age"] + grown
                 rank = r["rank"] - _above(r["near"], r["age"], r["rating"]) + _above(r["near"], age, live)
                 e = dict(id=r["id"], age=round(age, 2), rank=max(1, rank))
-                if diff:
-                    e.update(live=round(live, 1), diff=round(diff, 1), games=g["games"], events=g["events"][:4])
+                if evs:
+                    # events: [name, url, change, games, rated late]
+                    e.update(live=round(live, 1), diff=round(diff, 1), games=sum(x[3] for x in evs),
+                             events=[[x[0], x[1], round(x[2], 1), x[3], x[4]] for x in evs[:6]])
                 out.append(e)
             kinds[kind]["lists"][which] = out
     doc = dict(updated=dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
