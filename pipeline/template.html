@@ -104,6 +104,7 @@ tr.r1 td:first-child{box-shadow:inset 4px 0 0 var(--record)}
 .presets span{color:var(--muted)}
 .presets button{all:unset;cursor:pointer;padding:5px 10px;border:1px solid var(--rule);border-radius:3px;color:var(--ink)}
 .presets button:hover{border-color:var(--ink)}
+.presets button[disabled]{opacity:.35;cursor:default;border-color:var(--rule)}
 .presets button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .cmpbtn{all:unset;cursor:pointer;margin-left:10px;font-size:13px;color:var(--blue);opacity:0}
 tr:hover .cmpbtn,.cmpbtn:focus-visible{opacity:1}
@@ -254,12 +255,18 @@ __TC_NOTE__
     </div>
     <span id="chips"></span>
   </div>
-  <div class="presets"><span>Try:</span>
-    <button data-p="1503014,12573981,46616543,44599790">Carlsen, Firouzja, Gukesh and Erdogmus</button>
-    <button data-p="20000197,44599790,30920019">Today's stars: Oro, Erdogmus and Mishra</button>
-    <button data-p="o700070,8602980">Judit Polgar and Hou Yifan</button>
-    <button data-p="46616543,25059530">Gukesh and Praggnanandhaa</button>
-    <button data-p="1503014,14109603,8603405">Carlsen, Karjakin and Wei Yi</button>
+  <div class="presets"><span>Add a well-known prodigy:</span>
+    <button data-k="1503014">Magnus Carlsen</button>
+    <button data-k="o700070">Judit Polgar</button>
+    <button data-k="46616543">Gukesh D</button>
+    <button data-k="25059530">Praggnanandhaa</button>
+    <button data-k="12573981">Alireza Firouzja</button>
+    <button data-k="44599790">Yagiz Kaan Erdogmus</button>
+    <button data-k="20000197">Faustino Oro</button>
+    <button data-k="30920019">Abhimanyu Mishra</button>
+    <button data-k="8603405">Wei Yi</button>
+    <button data-k="8602980">Hou Yifan</button>
+    <button data-k="14109603">Sergey Karjakin</button>
   </div>
   <p id="cmpEmpty" class="hint">Add two or more players to see their ratings side by side at the same age. You can also use Compare next to any name in the lists.</p>
   <div id="cmpBody" style="display:none">
@@ -307,7 +314,7 @@ __TC_NOTE__
   <h2>How this compares with Chess.com's Prodigy Watch</h2>
   <p>Prodigy Watch was created by ChessNumbers and published on Chess.com. It is the original, and this site is an attempt to keep the same idea going after it stopped updating. We have tried to rank players the same way, and the numbers usually match within a few places. Where they differ, neither version is necessarily the right one.</p>
   <dl>
-    <div><dt>Prodigy Watch may have better data</dt><dd>ChessNumbers may have had exact birthdays, corrections or checks that we don't have. We rely only on public sources: FIDE's lists, older lists from OlimpBase, Wikidata and an archive of past FIDE files. Gaps or mistakes in those sources end up here.</dd></div>
+    <div><dt>Prodigy Watch may have better data</dt><dd>ChessNumbers may have had exact birthdays, corrections or checks that we don't have. We rely only on public sources: FIDE's lists, older lists from OlimpBase, Wikidata and an archive of past FIDE files. Gaps or mistakes in those sources end up here. Our lists also only go back to 1971, so players like Bobby Fischer and Garry Kasparov are missing or only appear from their late teens.</dd></div>
     <div><dt>Our method is a reconstruction</dt><dd>Chess.com did not publish exactly how Prodigy Watch was calculated. We worked it out by comparing our results with their lists, so some details may still be different from the original.</dd></div>
     <div><dt>We remove some entries, and might be wrong</dt><dd>FIDE's lists contain adults with a wrong birth year, who look like record-breaking children. We remove entries like these using FIDE's later corrections, checks for impossible rating histories and a hand-checked list. A few of them appeared in Prodigy Watch's tables. Our checks could also remove a real player by mistake.</dd></div>
     <div><dt>It keeps updating</dt><dd>Prodigy Watch stopped after the October 2026 list. This site rebuilds itself every month when FIDE publishes a new list.</dd></div>
@@ -481,9 +488,7 @@ function acRender(){
     :'<li class="none">No junior with that name in the records. Only players rated 2450+ as juniors, or who have appeared on a list, can be compared.</li>';
   list.hidden=false;$('#pq').setAttribute('aria-expanded','true');
 }
-document.querySelectorAll('.presets button').forEach(b=>b.addEventListener('click',async()=>{
-  await loadPlayers(); picked=b.dataset.p.split(',').filter(k=>byKey[k]).slice(0,4); drawCompare();
-}));
+document.querySelectorAll('.presets button').forEach(b=>b.addEventListener('click',()=>addCompare(b.dataset.k)));
 function acPick(k){ if(!k) return; $('#pq').value=''; $('#acList').hidden=true; addCompare(k); }
 $('#pq').addEventListener('input',async()=>{await loadPlayers();acRender()});
 $('#pq').addEventListener('keydown',e=>{
@@ -499,6 +504,7 @@ $('#pq').addEventListener('blur',()=>setTimeout(()=>$('#acList').hidden=true,100
 function ratingAt(p,age){let best=null,cur=null;for(const pt of p.pts){if(pt[0]<=age+1e-9){cur=pt;if(!best||pt[1]>best[1])best=pt}else break}return {cur,best}}
 function drawCompare(){
   $('#chips').innerHTML=picked.map((k,i)=>`<span class="chip"><i class="key" style="background:${COLORS[i]}"></i>${flag(byKey[k].fed)}${esc(byKey[k].name)}<button onclick="picked.splice(${i},1);drawCompare()" aria-label="Remove ${esc(byKey[k].name)}">×</button></span>`).join(' ');
+  document.querySelectorAll('.presets button').forEach(b=>b.disabled=picked.includes(b.dataset.k)||picked.length>=4);
   history.replaceState(null,'',picked.length?'#compare='+picked.join(','):location.pathname);
   const has=picked.length>0;
   $('#cmpEmpty').style.display=has?'none':'block'; $('#cmpBody').style.display=has?'block':'none';
