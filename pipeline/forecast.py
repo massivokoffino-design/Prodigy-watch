@@ -13,7 +13,8 @@ Method (nearest historical analogues):
     how many analogues to use) are chosen by backtesting: forecasting players
     from the past and checking against what actually happened.
 
-Output: site/forecast/data.json and site/forecast/index.html. It is published on
+Output: site/forecast/index.json (search index), site/forecast/p/<n>.json
+(forecasts, in shards) and site/forecast/index.html. It is published on
 GitHub Pages only (the Cloudflare upload leaves the forecast/ folder out).
 """
 import datetime as dt
@@ -25,13 +26,14 @@ import numpy as np
 
 STEP = 0.25                 # grid of ages for situations and forecasts (years)
 FROM = dt.date(2001, 1, 1)  # modern lists: every junior with a rating is listed
-MIN_RATING = 1600           # analogues must be at least this strong
+MIN_RATING = 1500           # analogues must be at least this strong
 JUNIOR_END = 17.99         # rankings and age records stop at 18
 HORIZON_END = 25.99        # forecasts go on to 25 using how past juniors did as adults
 OUT_STEP = 0.5
 POOL = 2500                # nearest situations kept per query
 MIN_EFF = 40               # widen the search until about this many similar players count
-LEVELS = (2300, 2400, 2500, 2600, 2700, 2750, 2800)
+LEVELS = (1800, 1900, 2000, 2100, 2200, 2300, 2400, 2500, 2600, 2700, 2750, 2800)
+RESCALE_FROM = 2024 + 2 / 12   # March 2024 list
 QS = (0.1, 0.25, 0.5, 0.75, 0.9)
 
 
@@ -40,32 +42,64 @@ def _year(d: dt.date) -> float:
 
 
 class Trajectories:
-    def __init__(self, db, adult=None):
+    def __init__(self, db, young=None):
         per = {}
         for (ld, k, a, rt, sx) in db.history:
             if ld >= FROM:
                 per.setdefault(k, []).append((a, rt, _year(ld)))
         self.last_year = _year(max(db.months))
         self.adult_points = 0
-        for k, pts in (per.items() if adult else ()):
-            if not k.isdigit() or int(k) not in adult:
-                continue
-            pts.sort()
-            born = pts[0][2] - pts[0][0]
-            last_age = pts[-1][0]
-            for ym, rt in adult[int(k)]:
-                y = int(ym[:4]) + (int(ym[5:7]) - 1) / 12
-                a = y - born
-                if last_age + 0.01 < a <= HORIZON_END:
-                    pts.append((a, rt, y)); self.adult_points += 1
+        self.extra_players = 0
+        self.info = {}
+        if young is not None:
+            self.info = young["names"]
+            ids, ts, rs, bys = young["id"], young["t"], young["rating"], young["byear"]
+            self.young_last = float(ts.max())
+            cut = np.flatnonzero(np.diff(ids)) + 1
+            starts = np.r_[0, cut]; ends = np.r_[cut, len(ids)]
+            for st, en in zip(starts, ends):
+                k = str(int(ids[st]))
+                t = ts[st:en].astype(float); r = rs[st:en].astype(float)
+                pts = per.get(k)
+                if pts is not None:
+                    # a junior we already know month by month (with exact birthday where known):
+                    # add what the quarterly lists show before and after
+                    pts.sort()
+                    born = pts[0][2] - pts[0][0]
+                    a = t - born
+                    first, last = pts[0][0], pts[-1][0]
+                    sel = ((a < first - 0.01) | (a > last + 0.01)) & (a <= HORIZON_END) & (a >= 5)
+                    pts.extend(zip(a[sel].tolist(), r[sel].tolist(), t[sel].tolist()))
+                    self.adult_points += int(((a > last + 0.01) & sel).sum())
+                elif r.max() >= MIN_RATING:
+                    born = float(bys[st]) + 0.5           # birth year only: assume mid-year
+                    a = t - born
+                    sel = (a >= 5) & (a <= HORIZON_END)
+                    if sel.any():
+                        per[k] = list(zip(a[sel].tolist(), r[sel].tolist(), t[sel].tolist()))
+                        self.extra_players += 1
         self.keys, self.A, self.R, self.Y = [], [], [], []
         for k, pts in per.items():
             pts.sort()
             self.keys.append(k)
             self.A.append(np.array([p[0] for p in pts]))
-            self.R.append(np.array([p[1] for p in pts], dtype=float))
-            self.Y.append(np.array([p[2] for p in pts]))
+            R = np.array([p[1] for p in pts], dtype=float)
+            Y = np.array([p[2] for p in pts])
+            # FIDE raised every rating below 2000 by 0.4 x (2000 - rating) in March 2024.
+            # Put older ratings on today's scale so that one-off jump is not mistaken for progress.
+            old = (Y < RESCALE_FROM - 1e-6) & (R < 2000)
+            R[old] = R[old] + 0.4 * (2000 - R[old])
+            self.R.append(R)
+            self.Y.append(Y)
         self.index = {k: i for i, k in enumerate(self.keys)}
+
+    def meta(self, db, k):
+        m = db.meta.get(k)
+        if m:
+            return m
+        nm, fd, sx, ti = self.info.get(k, ("?", "", "", ""))
+        from .build import display_name
+        return {"name": display_name(nm), "fed": fd, "sex": sx, "title": ti}
 
     def at(self, i, t):
         """Rating held at age t (from the last list before t), nan if none yet."""
@@ -101,7 +135,12 @@ def situations(tr: Trajectories, lo=6.5, hi=17.5, step=STEP, horizon=JUNIOR_END)
         outs.append((fut - cur[:, None]).astype(np.float32))
     S = dict(k=np.array(rows_k), a=np.concatenate(rows_a), r=np.concatenate(rows_r),
              g=np.concatenate(rows_g), y=np.concatenate(rows_y), d=np.vstack(outs), hs=hs)
-    S["by_age"] = {a: np.nonzero(np.isclose(S["a"], a))[0] for a in grid}
+    by = {}
+    for a in grid:                      # each age's situations, sorted by rating
+        ix = np.nonzero(np.isclose(S["a"], a))[0]
+        o = np.argsort(S["r"][ix], kind="stable")
+        by[a] = (ix[o], S["r"][ix[o]])
+    S["by_age"] = by
     S["lo"], S["hi"], S["step"], S["horizon"] = lo, hi, step, horizon
     return S
 
@@ -116,9 +155,12 @@ def _candidates(S, age, rating, gain, wg, exclude, year, tau, bw):
     st = S["step"]
     a = round(round(age / st) * st, 2)
     a = min(max(a, S["lo"]), S["hi"])
-    idx = S["by_age"].get(a)
-    if idx is None or not len(idx):
+    got = S["by_age"].get(a)
+    if got is None or not len(got[0]):
         return None, a
+    allix, rsorted = got
+    pos = int(np.searchsorted(rsorted, rating))
+    idx = allix[max(0, pos - POOL):pos + POOL]       # nearest in rating first
     if exclude is not None:
         idx = idx[S["k"][idx] != exclude]
     dr0 = S["r"][idx] - rating
@@ -166,19 +208,28 @@ def predict(S, age, rating, gain, k, wg, exclude=None, year=None, tau=None, bw=5
         return None
     idx, w = c
     D = S["d"][idx]
+    # the last age to forecast, and the k most similar players whose rating at that
+    # age is known; the same players are used for every age in between, so the
+    # path is one consistent group's story rather than a different group per year
+    hs = S["hs"]
+    last = [j for j, h in enumerate(hs) if a + h <= S["horizon"] + 1e-9 and (upto is None or h <= upto + 1e-9)]
+    m = None
+    for j in reversed(last):
+        cand = np.nonzero(~np.isnan(D[:, j]))[0][:k]
+        if len(cand) >= 25:
+            m, jmax = cand, j
+            break
     out, used = [], []
-    for j, h in enumerate(S["hs"]):
-        t = round(a + h, 2)
-        if t > S["horizon"] + 1e-9 or (upto is not None and h > upto + 1e-9):
-            break
-        m = np.nonzero(~np.isnan(D[:, j]))[0][:k]
-        if len(m) < 25:
-            break
-        vals = adjust(S, idx[m], D[m, j], w[m], rating)
-        out.append((t, [rating + float(v) for v in _wq(vals, w[m], QS)]))
-        used.append(m)
-        if t >= S["horizon"] - OUT_STEP + 1e-9:
-            break
+    if m is None:
+        return dict(a=a, idx=idx, w=w, D=D, used=used, path=out, S=S)
+    for j in range(jmax + 1):
+        t = round(a + hs[j], 2)
+        col = D[m, j]
+        ok = ~np.isnan(col)
+        mm = m[ok]
+        vals = adjust(S, idx[mm], col[ok], w[mm], rating)
+        out.append((t, [rating + float(v) for v in _wq(vals, w[mm], QS)]))
+        used.append(mm)
     return dict(a=a, idx=idx, w=w, D=D, used=used, path=out, S=S)
 
 
@@ -199,9 +250,9 @@ def extend(S2, p, rating, k, wg, tau, bw, year, n=60):
     g1 = r1 - (rating + D[sub, jprev] - shift) if jprev >= 0 else np.full(len(sub), np.nan)
     ww = w[sub] / w[sub].sum()
     rng = np.random.default_rng(int(rating * 100 + t1 * 10))
-    pick = rng.choice(len(sub), size=n, p=ww)
+    pick, times = np.unique(rng.choice(len(sub), size=n, p=ww), return_counts=True)
     samples = {}
-    for s_ in pick:
+    for s_, cnt in zip(pick, times):
         c, a = _candidates(S2, t1, float(r1[s_]), None if np.isnan(g1[s_]) else float(g1[s_]),
                            wg, None, year + (t1 - p["a"]), tau, bw)
         if c is None:
@@ -218,13 +269,13 @@ def extend(S2, p, rating, k, wg, tau, bw, year, n=60):
             if len(m) < 25:
                 break
             vals = float(r1[s_]) + adjust(S2, idx[m], Dd[m, j], cw[m], float(r1[s_]))
-            samples.setdefault(t, []).append((vals, cw[m] / cw[m].sum()))
+            samples.setdefault(t, []).append((vals, cnt * cw[m] / cw[m].sum(), cnt))
     out = []
     for t in sorted(samples):
         parts = samples[t]
-        if len(parts) < n * 0.8:
+        if sum(c for _, _, c in parts) < n * 0.8:
             break
-        vals = np.concatenate([v for v, _ in parts]); wts = np.concatenate([q for _, q in parts])
+        vals = np.concatenate([v for v, _, _ in parts]); wts = np.concatenate([q for _, q, _ in parts])
         out.append((t, [float(v) for v in _wq(vals, wts, QS)], vals, wts))
     return out
 
@@ -305,12 +356,20 @@ def record_by_others(db, girls):
     return out
 
 
-def build(db, out_dir: Path, data_dir: Path | None = None, log=print):
-    from . import adults
-    adult = adults.load(data_dir) if data_dir else {}
-    log("forecast: collecting junior trajectories since 2001")
-    tr = Trajectories(db, adult)
-    log(f"forecast: {tr.adult_points} adult ratings of former juniors (age 18-25)")
+MIN_SHOWN = 1700            # forecast everyone under 25 rated at least this
+_JOB = None
+
+
+def _run(i):
+    return _JOB(i)
+
+
+def build(db, out_dir: Path, root: Path | None = None, log=print):
+    from . import young
+    yd = young.load(root) if root else None
+    log("forecast: collecting rating histories since 2001")
+    tr = Trajectories(db, yd)
+    log(f"forecast: {tr.adult_points} later ratings of juniors, {tr.extra_players} more young players from the archive")
     S = situations(tr)
     log(f"forecast: {len(S['a'])} past situations from {len(set(S['k'].tolist()))} players")
     S2 = situations(tr, lo=15.0, hi=HORIZON_END - 1.0, step=0.5, horizon=HORIZON_END)
@@ -330,26 +389,26 @@ def build(db, out_dir: Path, data_dir: Path | None = None, log=print):
         v = tr.at(i, t)
         return None if np.isnan(v) else int(v)
 
-    players = []
-    for i, key in enumerate(tr.keys):
+    def one(i):
+        key = tr.keys[i]
         A, R, Y = tr.A[i], tr.R[i], tr.Y[i]
         # juniors on the newest list, and former juniors up to 25 on the newest
         # quarterly list of the archive (their adult ratings are kept per quarter)
-        junior_now = abs(Y[-1] - _year(newest)) <= 0.05 and A[-1] <= JUNIOR_END
-        adult_now = A[-1] > JUNIOR_END and _year(newest) - Y[-1] <= 0.34
-        if not (junior_now or adult_now):
-            continue
+        on_newest = abs(Y[-1] - _year(newest)) <= 0.05
+        on_quarter = yd is not None and abs(Y[-1] - tr.young_last) <= 0.01
+        if not (on_newest or on_quarter):
+            return None
         age, rating = float(A[-1]), float(R[-1])
-        if rating < 2100 or age > 24.5:
-            continue
+        if rating < MIN_SHOWN or age > 24.5 or age < 6.5:
+            return None
         prev = tr.at(i, age - 1.0)
         gain = None if np.isnan(prev) else float(rating - prev)
         grown = age > 17.5            # forecast straight from young adults like them
         p = predict(S2 if grown else S, age, rating, gain, k, wg, exclude=i, year=float(Y[-1]), tau=tau, bw=bw)
         if not p or not p["path"]:
-            continue
+            return None
         ext = [] if grown else extend(S2, p, rating, k, wg, tau, bw, float(Y[-1]))
-        m = db.meta.get(key, {})
+        m = tr.meta(db, key)
         girls = m.get("sex") == "F"
         D, w = p["D"], p["w"]
         ages = [t for t, _ in p["path"]]
@@ -385,13 +444,13 @@ def build(db, out_dir: Path, data_dir: Path | None = None, log=print):
         for s_ in p["idx"][:6]:
             SS = p["S"]
             pi = SS["k"][s_]
-            pm = db.meta.get(tr.keys[pi], {})
+            pm = tr.meta(db, tr.keys[pi])
             analogues.append([pm.get("name", "?"), pm.get("fed", ""), float(SS["a"][s_]), int(SS["r"][s_]),
                               None if np.isnan(SS["g"][s_]) else int(SS["g"][s_]),
                               held(pi, JUNIOR_END), held(pi, HORIZON_END)])
         hist = [[round(float(a), 2), int(r)] for a, r in zip(A, R) if a >= 6][-60:]
         n_eff = [int(round(float(w[u].sum() ** 2 / (w[u] ** 2).sum()))) for u in p["used"]]
-        players.append(dict(key=key, name=m.get("name", "?"), fed=m.get("fed", ""), sex=m.get("sex", ""),
+        return dict(key=key, name=m.get("name", "?"), fed=m.get("fed", ""), sex=m.get("sex", ""),
                             title=m.get("title", ""), age=round(age, 2), rating=int(rating),
                             asof=f"{int(Y[-1])}-{int(round((Y[-1] % 1) * 12)) + 1:02d}",
                             record=None if grown else p_rec,
@@ -402,14 +461,42 @@ def build(db, out_dir: Path, data_dir: Path | None = None, log=print):
                             atend=int(round(path[jend][1][2])), end=path[jend][0],
                             chances18=chances18, chances=chances_end, analogues=analogues,
                             n_eff=n_eff[-1],
-                            rec=[[t, int(r)] for t, r in zip(ages, recs)]))
+                            rec=[[t, int(r)] for t, r in zip(ages, recs)])
+    global _JOB
+    _JOB = one
+    newest_y = _year(newest)
+    cand = [i for i in range(len(tr.keys)) if tr.R[i][-1] >= MIN_SHOWN and tr.A[i][-1] <= 24.5
+            and (abs(tr.Y[i][-1] - newest_y) <= 0.05 or (yd is not None and abs(tr.Y[i][-1] - tr.young_last) <= 0.01))]
+    log(f"forecast: {len(cand)} players to forecast")
+    import multiprocessing as mp, os
+    with mp.get_context("fork").Pool(os.cpu_count() or 1) as pool:
+        players = [r for r in pool.map(_run, cand, chunksize=100) if r]
     players.sort(key=lambda x: -x["rating"])
     out_dir.mkdir(parents=True, exist_ok=True)
     meta = dict(month=f"{newest:%Y-%m}", model=model, tried=tried, situations=int(len(S["a"])),
                 players_used=int(len(set(S["k"].tolist()))), adult_points=tr.adult_points, levels=LEVELS)
-    (out_dir / "data.json").write_text(json.dumps(dict(meta=meta, players=players), separators=(",", ":")))
+    # a small search index, and the forecasts themselves in shards fetched on demand
+    import shutil
+    shutil.rmtree(out_dir / "p", ignore_errors=True)
+    (out_dir / "p").mkdir()
+    shards: dict[int, dict] = {}
+    for pl in players:
+        shards.setdefault(shard(pl["key"]), {})[pl["key"]] = pl
+    for sid, part in shards.items():
+        (out_dir / "p" / f"{sid}.json").write_text(json.dumps(part, separators=(",", ":")))
+    index = [[pl["key"], pl["name"], pl["fed"], pl["rating"], pl["age"], pl["title"]] for pl in players]
+    meta["shards"] = SHARDS
+    (out_dir / "index.json").write_text(json.dumps(dict(meta=meta, players=index), separators=(",", ":")))
+    (out_dir / "data.json").unlink(missing_ok=True)
     log(f"forecast: {len(players)} juniors forecast")
     return render(out_dir)
+
+
+SHARDS = 256
+
+
+def shard(key: str) -> int:
+    return int(key) % SHARDS if key.isdigit() else 0
 
 
 def render(out_dir: Path):

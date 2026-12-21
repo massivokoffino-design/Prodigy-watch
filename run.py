@@ -11,7 +11,7 @@
 import sys
 from pathlib import Path
 
-from pipeline import adults, build, fide, forecast, olimpbase, site, wikidata
+from pipeline import build, fide, forecast, olimpbase, site, wikidata, young
 
 ROOT = Path(__file__).parent
 DATA, SITE = ROOT / "data", ROOT / "site"
@@ -68,12 +68,11 @@ def main(cmd: str):
             fide.KIND = "standard"
             build.use_method("chesscom")
             db = build.Database(DATA)
-            try:      # how earlier juniors did as adults (from the archive mirror)
-                ids = {int(k) for (_, k, _, _, _) in db.history if k.isdigit()}
-                print("adult ratings:", adults.refresh(DATA, ids, log=lambda *a: None))
+            try:      # quarterly histories of all young players (from the archive mirror)
+                print("young players:", young.refresh(ROOT, log=lambda *a: None), "ratings")
             except Exception as e:
-                print("adult ratings not refreshed:", e)
-            print("site written to", forecast.build(db, SITE / "forecast", DATA))
+                print("young players not refreshed:", e)
+            print("site written to", forecast.build(db, SITE / "forecast", ROOT))
         except Exception as e:                    # never let it stop the main site
             print("forecast skipped:", e)
 
@@ -86,7 +85,7 @@ def main(cmd: str):
                 print("site written to", site.render(SITE, kind))
             else:
                 print("no", kind, "tables yet:", site.render_placeholder(SITE, kind))
-        if (SITE / "forecast" / "data.json").exists():
+        if (SITE / "forecast" / "index.json").exists():
             print("site written to", forecast.render(SITE / "forecast"))
 
 
