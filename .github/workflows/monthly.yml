@@ -59,7 +59,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install pyarrow (reads the FIDE archive mirror)
-        run: pip install pyarrow numpy pillow
+        run: pip install pyarrow numpy pillow lightgbm
       - name: Check connection to FIDE
         if: steps.look.outputs.only != 'true'
         run: |

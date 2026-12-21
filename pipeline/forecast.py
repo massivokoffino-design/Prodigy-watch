@@ -419,6 +419,63 @@ def train(S, log=print, ages=(6.5, 15.5), name="juniors"):
     return final, tried
 
 
+ML_COLS = ("a", "r", "g", "g2", "dp", "act", "y")
+
+
+def train_ml(S, hmax, log=print, rows=600_000, seed=3):
+    """Gradient-boosted quantile models (LightGBM) for the change in rating
+    h years ahead, from the same features as the analogue model. Tested on players
+    it had not seen, averaging it with the analogue model cut the typical 5-year
+    error for juniors rated 2200+ from 71 to 58 points (tools/ml_experiment.py)."""
+    import lightgbm as lgb
+    rng = np.random.default_rng(seed)
+    sel = np.nonzero(S["r"] >= 1700)[0]
+    hs = S["hs"]
+    nh = min(len(hs), int(round(hmax / OUT_STEP)))
+    X, y = [], []
+    for _ in range(6):
+        j = rng.integers(0, nh, size=len(sel))
+        t = S["d"][sel, j]
+        ok = ~np.isnan(t)
+        s_, jj = sel[ok], j[ok]
+        X.append(np.c_[np.stack([S[c][s_] for c in ML_COLS], axis=1), hs[jj]])
+        y.append(t[ok])
+    X = np.vstack(X).astype(np.float32); y = np.concatenate(y).astype(np.float32)
+    if len(y) > rows:
+        keep = rng.choice(len(y), rows, replace=False)
+        X, y = X[keep], y[keep]
+    w = np.where(X[:, 1] >= 2200, 3.0, 1.0).astype(np.float32)
+    models = []
+    for q in QS:
+        m = lgb.LGBMRegressor(objective="quantile", alpha=q, n_estimators=350, learning_rate=0.08,
+                              num_leaves=31, min_child_samples=300, subsample=0.8, subsample_freq=1,
+                              colsample_bytree=0.9, verbose=-1, n_jobs=-1, random_state=seed)
+        m.fit(X, y, sample_weight=w)
+        models.append(m)
+    log(f"forecast: machine-learning model trained on {len(y):,} examples")
+    return models
+
+
+def ml_paths(models, S, items):
+    """items: list of (key, grid age, feature dict). Returns key -> (ages, quantiles)."""
+    hs = S["hs"]
+    rows_, meta = [], []
+    for key, a, f in items:
+        js = [j for j, h in enumerate(hs) if a + h <= S["horizon"] + 1e-9]
+        for j in js:
+            rows_.append([a, f["r"], f["g"], f["g2"], f["dp"], f["act"], f["y"], hs[j]])
+        meta.append((key, a, len(js)))
+    if not rows_:
+        return {}
+    X = np.array(rows_, dtype=np.float32)
+    Q = np.sort(np.stack([m.predict(X) for m in models], axis=1), axis=1)
+    out, pos = {}, 0
+    for key, a, n in meta:
+        out[key] = ({round(a + float(h), 2): Q[pos + j] for j, h in enumerate(hs[:n])})
+        pos += n
+    return out
+
+
 def record_by_others(db, girls):
     """Best rating anyone had by each grid age, keeping the top two holders so a
     player can be compared with everyone except themselves."""
@@ -448,6 +505,7 @@ def record_by_others(db, girls):
 
 MIN_SHOWN = 2100            # forecast everyone under 25 rated at least this (below it there is too little to go on)
 _JOB = None
+ML: dict = {}          # key -> {age: change quantiles} from the machine-learning model
 
 
 def _run(i):
@@ -469,6 +527,11 @@ def build(db, out_dir: Path, root: Path | None = None, log=print):
     P1 = {k_: model[k_] for k_ in DEFAULT}
     P2 = {k_: model2[k_] for k_ in DEFAULT}
     log(f"forecast: juniors {P1}; young adults {P2}")
+    try:
+        ML1, ML2 = train_ml(S, 11.5, log), train_ml(S2, 12.0, log)
+    except Exception as e:                       # lightgbm missing: analogues only
+        log(f"forecast: machine-learning model skipped ({e})")
+        ML1 = ML2 = None
     newest = max(db.months)
     rec = {False: record_by_others(db, False), True: record_by_others(db, True)}
     hs = list(np.round(S["hs"], 2))
@@ -501,13 +564,28 @@ def build(db, out_dir: Path, root: Path | None = None, log=print):
         if not p or not p["path"]:
             return None
         ext = [] if grown else extend(S2, p, q, P2, float(Y[-1]))
+        # average with the machine-learning forecast where it has one; shift the
+        # simulation after 18 (and the chances) by how much that moved the middle
+        shift = {}
+        mlp = ML.get(key)
+        if mlp:
+            for n_, (t, qv) in enumerate(p["path"]):
+                mq = mlp.get(round(t, 2))
+                if mq is None:
+                    continue
+                b = sorted((np.array(qv) + rating + mq) / 2)
+                shift[n_] = b[2] - qv[2]
+                p["path"][n_] = (t, [float(v) for v in b])
+            if ext and shift:
+                d_end = shift[max(shift)]
+                ext = [(t, [v + d_end for v in qv], vals + d_end, wts) for t, qv, vals, wts in ext]
         m = tr.meta(db, key)
         girls = m.get("sex") == "F"
         D, w = p["D"], p["w"]
         ages = [t for t, _ in p["path"]]
         def reach(j):
             sub = p["used"][j]
-            peak = rating + np.nanmax(np.c_[np.zeros(len(sub)), D[sub, :j + 1]], axis=1)
+            peak = rating + np.nanmax(np.c_[np.zeros(len(sub)), D[sub, :j + 1]], axis=1) + shift.get(j, 0.0)
             ww = w[sub] / w[sub].sum()
             return {str(L): round(float(ww[peak >= L].sum()), 3) for L in LEVELS if rating < L}
         j18 = max((j for j, t in enumerate(ages) if t <= JUNIOR_END + 0.01), default=None)
@@ -568,6 +646,20 @@ def build(db, out_dir: Path, root: Path | None = None, log=print):
     cand = [i for i in range(len(tr.keys)) if tr.R[i][-1] >= MIN_SHOWN and tr.A[i][-1] <= MAX_AGE_SHOWN
             and (abs(tr.Y[i][-1] - newest_y) <= 0.05 or (yd is not None and abs(tr.Y[i][-1] - tr.young_last) <= 0.01))]
     log(f"forecast: {len(cand)} players to forecast")
+    ML.clear()
+    if ML1 is not None:
+        it1, it2 = [], []
+        for i in cand:
+            age = float(tr.A[i][-1])
+            F = features(tr, i, [age])
+            f = dict(r=float(tr.R[i][-1]), y=float(tr.Y[i][-1]), **{k_: float(F[k_][0]) for k_ in FEATS})
+            if age > 17.3:
+                a = min(max(round(round(age / S2["step"]) * S2["step"], 2), S2["lo"]), S2["hi"])
+                it2.append((tr.keys[i], a, f))
+            else:
+                a = min(max(round(round(age / S["step"]) * S["step"], 2), S["lo"]), S["hi"])
+                it1.append((tr.keys[i], a, f))
+        ML.update(ml_paths(ML1, S, it1)); ML.update(ml_paths(ML2, S2, it2))
     import multiprocessing as mp, os
     with mp.get_context("fork").Pool(os.cpu_count() or 1) as pool:
         players = [r for r in pool.map(_run, cand, chunksize=100) if r]
