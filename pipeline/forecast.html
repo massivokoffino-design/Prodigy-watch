@@ -43,6 +43,9 @@ td.n,th.n{text-align:right}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:28px}
 h3{font-size:18px;margin:0 0 8px}
 .duo{display:flex;gap:28px}
+.legend{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;color:var(--muted)}
+.legend b{color:var(--ink);font-weight:600;margin-right:4px}
+.legend i{display:inline-block;width:22px;vertical-align:middle;margin-right:7px}
 .key{display:inline-block;width:14px;height:10px;margin-right:6px;vertical-align:middle}
 .how{margin-top:44px;border-top:3px solid var(--ink);padding-top:18px;max-width:72ch}
 .how p{margin:0 0 12px}
@@ -52,8 +55,8 @@ h3{font-size:18px;margin:0 0 8px}
 <body>
 <div class="wrap">
 <header class="mast"><h1>Prodigy forecasts</h1><p><strong id="month"></strong>Experimental, not part of the main site</p></header>
-<p class="lede">Where might today's juniors be at 18, and at 25? Each forecast looks at the past juniors whose situation was most like this player's (same age, similar rating, similar progress over the last year) and shows what happened to them next.</p>
-<p class="warn">These are estimates from history, not predictions about any one person. A junior's rating depends on how much they play, coaching, health and luck, none of which the model knows.</p>
+<p class="lede">Where might today's young players be at 18, and at 25? Each forecast looks at the past players whose situation was most like this player's (same age, similar rating, similar progress over the last year) and shows what happened to them next.</p>
+<p class="warn">These are estimates from history, not predictions about any one person. Ratings after 18 come from FIDE's lists once a quarter, so an adult's rating may be a month or two old. A junior's rating depends on how much they play, coaching, health and luck, none of which the model knows.</p>
 
 <div class="pick">
   <div class="ac"><input id="q" placeholder="Search for a player or federation" autocomplete="off" aria-label="Find a player" role="combobox" aria-expanded="false" aria-controls="acl">
@@ -65,14 +68,19 @@ h3{font-size:18px;margin:0 0 8px}
   <h2 id="pname"></h2>
   <p class="sub" id="pinfo"></p>
   <div class="grid">
-    <div class="plot"><canvas id="chart" aria-label="Rating history and forecast band"></canvas></div>
+    <div><ul class="legend">
+      <li><i style="border-top:2px dotted #6f86c9"></i><b>High</b> 1 in 10 chance of ending higher</li>
+      <li><i style="border-top:2px dashed #1d3fa8"></i><b>Middle</b> as likely above as below</li>
+      <li><i style="border-top:2px dotted #6f86c9"></i><b>Low</b> 9 in 10 chance of ending higher</li>
+    </ul>
+    <div class="plot"><canvas id="chart" aria-label="Rating history and forecast band"></canvas></div></div>
     <aside>
-      <div class="duo"><div><div class="small">Middle forecast, 18</div><div class="big" id="at18"></div></div>
-      <div><div class="small">25</div><div class="big" id="at25"></div></div></div>
+      <div class="duo"><div class="only18"><div class="small">Middle forecast, 18</div><div class="big" id="at18"></div></div>
+      <div><div class="small" id="l25">25</div><div class="big" id="at25"></div></div></div>
       <p class="small" id="range"></p>
-      <table id="chances"><thead><tr><th>Rating</th><th class="n">By 18</th><th class="n">By 25</th></tr></thead><tbody></tbody></table>
-      <p class="small" id="rec"></p>
-      <p class="small"><span class="key" style="background:rgba(29,63,168,.18)"></span>The dotted lines are the high and low forecasts. There is a 1 in 10 chance of ending above the high line, a 1 in 10 chance of ending below the low line, and an even chance either side of the middle. Half of the outcomes fall inside the darker band. <span class="key" style="background:var(--record);height:2px"></span>The red line is the best rating anyone else had by each age, up to 18. After 18 the forecast is a simulation in two steps, so it is less certain.</p>
+      <table id="chances"><thead><tr><th>Rating</th><th class="n only18">By 18</th><th class="n">By 25</th></tr></thead><tbody></tbody></table>
+      <p class="small only18" id="rec"></p>
+      <p class="small"><span class="key" style="background:rgba(29,63,168,.18)"></span>8 in 10 outcomes fall between the high and low lines, half inside the darker band. <span class="only18"><span class="key" style="background:var(--record);height:2px"></span>The red line is the best rating anyone else had by each age, up to 18. After 18 the forecast is a simulation in two steps, so it is less certain.</span></p>
     </aside>
   </div>
   <div class="cols">
@@ -115,24 +123,28 @@ function show(p){
   smooth(p);
   $('#out').hidden=false; history.replaceState(null,'','#'+p.key);
   $('#pname').textContent=(p.title?p.title+' ':'')+p.name;
-  $('#pinfo').textContent=`${p.fed}, age ${p.age.toFixed(2)}, rated ${p.rating}`+(p.gain==null?'':` (${p.gain>=0?'+':''}${p.gain} in the past year)`);
+  $('#pinfo').textContent=`${p.fed}, age ${p.age.toFixed(2)}, rated ${p.rating}`+(p.gain==null?'':` (${p.gain>=0?'+':''}${p.gain} in the past year)`)+(p.asof&&p.asof!==D.meta.month?`, on the ${fmtMonth(p.asof)} list`:'');
+  const grown=p.age>17.5;
+  $('#l25').textContent=grown?'Middle forecast, 25':'25';
+  document.querySelectorAll('.only18').forEach(e=>e.style.display=grown?'none':'');
   $('#at18').textContent=p.at18??'–'; $('#at25').textContent=p.end>=25?p.atend:'–';
   const last=p.path[p.path.length-1];
   const p18=p.path.filter(x=>x[0]<=18).pop();
-  $('#range').textContent=(p18?`8 in 10 simulated outcomes were between ${p18[1][0]} and ${p18[1][4]} at 18`:'')+
-    (p.end>=25?`, and between ${last[1][0]} and ${last[1][4]} at 25.`:'.');
+  $('#range').textContent=(p18&&!grown?`8 in 10 simulated outcomes were between ${p18[1][0]} and ${p18[1][4]} at 18`:'')+
+    (p.end>=25?`${p18&&!grown?', and':'8 in 10 simulated outcomes were'} between ${last[1][0]} and ${last[1][4]} at 25.`:'.');
   const lv=[...new Set([...Object.keys(p.chances18||{}),...Object.keys(p.chances||{})])].sort();
   const pc=v=>v==null?'–':`<span class="bar" style="width:${Math.round(v*50)}px"></span>${Math.round(v*100)}%`;
-  $('#chances tbody').innerHTML=lv.length?lv.map(l=>`<tr><td>${l}</td><td class="n">${pc(p.chances18?.[l])}</td><td class="n">${pc(p.chances?.[l])}</td></tr>`).join('')
+  $('#chances tbody').innerHTML=lv.length?lv.map(l=>`<tr><td>${l}</td><td class="n only18">${pc(p.chances18?.[l])}</td><td class="n">${pc(p.chances?.[l])}</td></tr>`).join('')
     :'<tr><td colspan="3">Already rated above 2800.</td></tr>';
+  document.querySelectorAll('.only18').forEach(e=>e.style.display=grown?'none':'');
   $('#rec').textContent=`Chance of being rated higher than anyone else ever was at the same age, at some point before 18: ${Math.round(p.record*100)}%.`;
   $('#ana tbody').innerHTML=p.analogues.map(a=>`<tr><td>${esc(a[0])} <span class="small">${esc(a[1])}</span></td><td class="n">${a[2].toFixed(2)}</td><td class="n">${a[3]}</td><td class="n">${a[4]==null?'–':(a[4]>=0?'+':'')+a[4]}</td><td class="n"><b>${a[5]??'–'}</b></td><td class="n"><b>${a[6]??'–'}</b></td></tr>`).join('');
-  $('#neff').textContent=`The forecast up to 18 rests on about ${p.n_eff} similar past players. A dash means that age has not been reached yet.`;
+  $('#neff').textContent=`The forecast ${grown?'':'up to 18 '}rests on about ${p.n_eff} similar past players. A dash means that age has not been reached yet.`;
   const near=[];for(let n=Math.ceil(p.age+0.3);n<=26;n++){let b=null;for(const x of p.path)if(Math.abs(x[0]-n)<0.3&&(!b||Math.abs(x[0]-n)<Math.abs(b[0]-n)))b=x;if(b)near.push(b)}
   $('#path tbody').innerHTML=near.map(([t,q])=>`<tr><td>${t.toFixed(2)}</td><td class="n">${q[0]}</td><td class="n"><b>${q[2]}</b></td><td class="n">${q[4]}</td></tr>`).join('');
   const band=(i)=>[[p.age,p.rating],...p.path.map(([t,q])=>[t,q[i]])].map(([x,y])=>({x,y}));
   if(chart) chart.destroy();
-  const at18={id:'at18',afterDraw(c){const x=c.scales.x.getPixelForValue(18),a=c.chartArea,g=c.ctx;g.save();g.strokeStyle='#5d6478';g.setLineDash([3,3]);g.beginPath();g.moveTo(x,a.top);g.lineTo(x,a.bottom);g.stroke();g.fillStyle='#5d6478';g.font='12px Franklin, sans-serif';g.fillText('18: simulated beyond',x+6,a.top+14);g.restore()}};
+  const at18={id:'at18',afterDraw(c){if(p.age>17.5)return;const x=c.scales.x.getPixelForValue(18),a=c.chartArea,g=c.ctx;g.save();g.strokeStyle='#5d6478';g.setLineDash([3,3]);g.beginPath();g.moveTo(x,a.top);g.lineTo(x,a.bottom);g.stroke();g.fillStyle='#5d6478';g.font='12px Franklin, sans-serif';g.fillText('18: simulated beyond',x+6,a.top+14);g.restore()}};
   chart=new Chart($('#chart'),{type:'line',plugins:[at18],data:{datasets:[
     {label:'Rating so far',data:p.hist.map(([x,y])=>({x,y})),borderColor:'#141a2e',borderWidth:2.5,pointRadius:0,stepped:'before'},
     {label:'High',data:band(4),borderColor:'#6f86c9',borderWidth:1.5,borderDash:[2,3],pointRadius:0,fill:false},
@@ -143,7 +155,7 @@ function show(p){
     {label:'Record by others',data:p.rec.map(([x,y])=>({x,y})),borderColor:'#d2142d',borderWidth:1.5,pointRadius:0,stepped:'before'}
   ]},options:{animation:false,maintainAspectRatio:false,parsing:false,interaction:{mode:'nearest',axis:'x',intersect:false},
     plugins:{legend:{display:false},tooltip:{filter:i=>['Rating so far','High','Middle','Low','Record by others'].includes(i.dataset.label),itemSort:(a,b)=>b.parsed.y-a.parsed.y,
-      callbacks:{title:i=>'Age '+i[0].parsed.x.toFixed(2),label:i=>{const v=Math.round(i.parsed.y),l=i.dataset.label;return l==='High'?`High: ${v} (1 in 10 chance of higher)`:l==='Middle'?`Middle: ${v} (as likely above as below)`:l==='Low'?`Low: ${v} (9 in 10 chance of higher)`:l+': '+v}}}},
+      callbacks:{title:i=>'Age '+i[0].parsed.x.toFixed(2),label:i=>i.dataset.label+': '+Math.round(i.parsed.y)}}},
     scales:{x:{type:'linear',min:Math.max(6,Math.floor(p.hist[0][0])),max:26,title:{display:true,text:'Age'}},
       y:{title:{display:true,text:'FIDE rating'}}}}});
 }
@@ -155,7 +167,7 @@ fetch('data.json').then(r=>r.json()).then(d=>{
   $('#nadult').textContent=(m.adult_points||0).toLocaleString('en');
   $('#score').textContent=`In that test the middle value was typically ${Math.round(m.model.mae1)} points off one year ahead and ${Math.round(m.model.mae2)} points off two years ahead, and the light band held the real rating ${Math.round(m.model.cover2*100)}% of the time (it should be 80%). Five years ahead the middle value was typically ${Math.round(m.model.mae5)} points off.`;
   d.players.forEach(p=>{p.q=fold(p.name+' '+p.fed); p.ini=p.name.split(/\s+/).map(w=>fold(w)[0]).join('')});
-  $('#top').innerHTML='<option value="">Or pick one of the strongest juniors</option>'+d.players.slice(0,60).map(p=>`<option value="${p.key}">${esc(p.name)} (${p.rating}, age ${p.age.toFixed(1)})</option>`).join('');
+  $('#top').innerHTML='<option value="">Or pick one of the strongest players under 25</option>'+d.players.slice(0,60).map(p=>`<option value="${p.key}">${esc(p.name)} (${p.rating}, age ${p.age.toFixed(1)})</option>`).join('');
   const h=location.hash.slice(1); const start=d.players.find(p=>p.key===h)||d.players.filter(p=>p.age<16).sort((a,b)=>b.record-a.record)[0]; show(start);
 });
 let hits=[],sel=-1;
@@ -175,7 +187,7 @@ function search(){
     .sort((a,b)=>b[0]-a[0]||b[1].rating-a[1].rating).slice(0,12).map(x=>x[1]);
   sel=hits.length?0:-1;
   list.innerHTML=hits.length?hits.map((p,i)=>`<li role="option" id="h${i}" aria-selected="${i===sel}" data-k="${p.key}">${esc(p.name)} <small>${esc(p.fed)}, ${p.rating}, age ${p.age.toFixed(1)}</small></li>`).join('')
-    :'<li class="none">No junior rated 2100+ on the latest list matches that.</li>';
+    :'<li class="none">No player under 25 rated 2100 or more matches that. Only players who were on FIDE\'s junior lists can be found.</li>';
   list.hidden=false;$('#q').setAttribute('aria-expanded','true');
 }
 function pickHit(k){const p=D.players.find(x=>x.key===k);if(p){show(p);$('#q').value='';$('#acl').hidden=true}}

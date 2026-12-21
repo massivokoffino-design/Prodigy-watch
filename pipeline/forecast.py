@@ -333,17 +333,22 @@ def build(db, out_dir: Path, data_dir: Path | None = None, log=print):
     players = []
     for i, key in enumerate(tr.keys):
         A, R, Y = tr.A[i], tr.R[i], tr.Y[i]
-        if abs(Y[-1] - _year(newest)) > 0.05 or A[-1] > JUNIOR_END:   # not a junior on the newest list
+        # juniors on the newest list, and former juniors up to 25 on the newest
+        # quarterly list of the archive (their adult ratings are kept per quarter)
+        junior_now = abs(Y[-1] - _year(newest)) <= 0.05 and A[-1] <= JUNIOR_END
+        adult_now = A[-1] > JUNIOR_END and _year(newest) - Y[-1] <= 0.34
+        if not (junior_now or adult_now):
             continue
         age, rating = float(A[-1]), float(R[-1])
-        if rating < 2100 or age > 17.5:
+        if rating < 2100 or age > 24.5:
             continue
         prev = tr.at(i, age - 1.0)
         gain = None if np.isnan(prev) else float(rating - prev)
-        p = predict(S, age, rating, gain, k, wg, exclude=i, year=float(Y[-1]), tau=tau, bw=bw)
+        grown = age > 17.5            # forecast straight from young adults like them
+        p = predict(S2 if grown else S, age, rating, gain, k, wg, exclude=i, year=float(Y[-1]), tau=tau, bw=bw)
         if not p or not p["path"]:
             continue
-        ext = extend(S2, p, rating, k, wg, tau, bw, float(Y[-1]))
+        ext = [] if grown else extend(S2, p, rating, k, wg, tau, bw, float(Y[-1]))
         m = db.meta.get(key, {})
         girls = m.get("sex") == "F"
         D, w = p["D"], p["w"]
@@ -356,7 +361,9 @@ def build(db, out_dir: Path, data_dir: Path | None = None, log=print):
         j18 = max((j for j, t in enumerate(ages) if t <= JUNIOR_END + 0.01), default=None)
         chances18 = reach(j18) if j18 is not None else {}
         path = [[t, q] for t, q in p["path"]] + [[t, q] for t, q, _, _ in ext]
-        if ext:
+        if grown:
+            chances_end = reach(len(ages) - 1)
+        elif ext:
             _, _, vals, wts = ext[-1]
             # rated at least L at 25 (a good stand-in for having reached it by then)
             chances_end = {str(L): round(float(wts[vals >= L].sum() / wts.sum()), 3) for L in LEVELS if rating < L}
@@ -376,21 +383,24 @@ def build(db, out_dir: Path, data_dir: Path | None = None, log=print):
         # the most similar past players, with how they did by 18 and 25
         analogues = []
         for s_ in p["idx"][:6]:
-            pi = S["k"][s_]
+            SS = p["S"]
+            pi = SS["k"][s_]
             pm = db.meta.get(tr.keys[pi], {})
-            analogues.append([pm.get("name", "?"), pm.get("fed", ""), float(S["a"][s_]), int(S["r"][s_]),
-                              None if np.isnan(S["g"][s_]) else int(S["g"][s_]),
+            analogues.append([pm.get("name", "?"), pm.get("fed", ""), float(SS["a"][s_]), int(SS["r"][s_]),
+                              None if np.isnan(SS["g"][s_]) else int(SS["g"][s_]),
                               held(pi, JUNIOR_END), held(pi, HORIZON_END)])
         hist = [[round(float(a), 2), int(r)] for a, r in zip(A, R) if a >= 6][-60:]
         n_eff = [int(round(float(w[u].sum() ** 2 / (w[u] ** 2).sum()))) for u in p["used"]]
         players.append(dict(key=key, name=m.get("name", "?"), fed=m.get("fed", ""), sex=m.get("sex", ""),
                             title=m.get("title", ""), age=round(age, 2), rating=int(rating),
+                            asof=f"{int(Y[-1])}-{int(round((Y[-1] % 1) * 12)) + 1:02d}",
+                            record=None if grown else p_rec,
                             gain=None if gain is None else int(gain), hist=hist,
                             path=[[t, [int(round(v)) for v in q]] for t, q in path],
                             sim_from=ages[-1] if ext else None,
                             at18=int(round(p["path"][j18][1][2])) if j18 is not None else None,
                             atend=int(round(path[jend][1][2])), end=path[jend][0],
-                            chances18=chances18, chances=chances_end, record=p_rec, analogues=analogues,
+                            chances18=chances18, chances=chances_end, analogues=analogues,
                             n_eff=n_eff[-1],
                             rec=[[t, int(r)] for t, r in zip(ages, recs)]))
     players.sort(key=lambda x: -x["rating"])
