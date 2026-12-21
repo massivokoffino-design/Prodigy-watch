@@ -44,9 +44,13 @@ def _year(d: dt.date) -> float:
 class Trajectories:
     def __init__(self, db, young=None):
         per = {}
+        # The rankings count an unknown birthday as 1 January (so nobody's rank is too
+        # kind). For forecasting, mid-year is the fairer guess, the same as for players
+        # who only appear in the quarterly lists, so ages line up across both sources.
+        shift = {k: (0.0 if m.get("bk") else -0.5) for k, m in db.meta.items()}
         for (ld, k, a, rt, sx) in db.history:
             if ld >= FROM:
-                per.setdefault(k, []).append((a, rt, _year(ld)))
+                per.setdefault(k, []).append((a + shift.get(k, 0.0), rt, _year(ld)))
         self.last_year = _year(max(db.months))
         self.adult_points = 0
         self.extra_players = 0
