@@ -1,11 +1,16 @@
 name: Exact ages
 
-# Daily: ask FIDE for the game-by-game calculations still missing for
-# "Youngest to each rating" (FIDE often refuses GitHub's servers, so the monthly
-# build may not get them all). When new dates arrive, the site is rebuilt.
+# On which day was each "Youngest to each rating" record reached? Reads FIDE's
+# game-by-game calculations and Lichess' broadcast database (pipeline/exact.py).
+# Everything fetched is kept in data/, so each page is asked for once. FIDE does
+# not answer every one of GitHub's machines, hence a few short tries a day until
+# nothing is missing. New dates trigger the site build by being committed.
 on:
   schedule:
-    - cron: "37 3 * * *"
+    - cron: "37 3,9,15,21 * * *"
+  push:
+    branches: [main]
+    paths: ["pipeline/exact.py", ".github/workflows/exact.yml"]
   workflow_dispatch:
 
 permissions:
@@ -14,37 +19,28 @@ permissions:
 
 concurrency:
   group: prodigy-exact
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   exact:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - run: pip install numpy pyarrow pillow
-      - name: Restore the last built site
-        uses: actions/cache/restore@v4
-        with:
-          path: site
-          key: site-${{ github.run_id }}
-          restore-keys: site-
-      - name: Fetch missing exact ages
-        run: |
-          if [ ! -f site/cc/data/milestones.json ]; then echo "no built site yet"; exit 0; fi
-          python -u run.py exact
-      - name: Save and rebuild if anything new
+      - run: pip install -q numpy pyarrow pillow zstandard
+      - run: python -u run.py exact
+      - name: Keep what was found
+        if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ -n "$(git status --porcelain data/exact_dates.json)" ] && grep -q '"date"' data/exact_dates.json; then
-            git config user.name "github-actions"; git config user.email "actions@github.com"
-            git add data/exact_dates.json && git commit -qm "Exact ages from FIDE"
-            git pull -q --rebase && git push -q
-            gh workflow run monthly.yml --ref main
-          else
-            echo "nothing new"
-          fi
+          git config user.name "prodigy-bot"; git config user.email "actions@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet && { echo "nothing new"; exit 0; }
+          dates=$(git diff --cached --name-only | grep -c exact_dates.json || true)
+          git commit -qm "Record dates" && git pull -q --rebase && git push -q
+          # commits made by a workflow do not start other workflows by themselves
+          if [ "$dates" != "0" ]; then gh workflow run monthly.yml --ref main; fi

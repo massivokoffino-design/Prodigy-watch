@@ -69,6 +69,15 @@ def refresh(root: Path, log=print) -> int:
     return int(len(id_))
 
 
+def up_to_date(root: Path, newest: dt.date) -> bool:
+    """Is the newest quarterly list (up to the newest FIDE list) already stored?"""
+    p = path(root)
+    if not p.exists() or not p.with_name("young_names.json.gz").exists():
+        return False
+    q = max(m for m in MONTHS if m <= newest.month)
+    return float(np.load(p)["t"].max()) >= newest.year + (q - 1) / 12.0 - 0.01
+
+
 def load(root: Path):
     p = path(root)
     if not p.exists():

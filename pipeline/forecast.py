@@ -574,31 +574,51 @@ def _run(i):
     return _JOB(i)
 
 
-def build(db, out_dir: Path, root: Path | None = None, log=print):
+def prepare(db, root: Path, log=print) -> dict:
+    """The rating histories and the trained models. Training takes minutes and
+    gives the same answer until there is a new list or the model's own code
+    changes, so the result is kept in .cache/model.pkl."""
+    import pickle
     from . import young
-    yd = young.load(root) if root else None
+    from .parts import Parts
+    yd = young.load(root)
     log("forecast: collecting rating histories since 2001")
     tr = Trajectories(db, yd)
     log(f"forecast: {tr.adult_points} later ratings of juniors, {tr.extra_players} more young players from the archive")
     S = situations(tr)
-    log(f"forecast: {len(S['a'])} past situations from {len(set(S['k'].tolist()))} players")
     S2 = situations(tr, lo=15.0, hi=HORIZON_END - 1.0, step=0.5, horizon=HORIZON_END)
-    log(f"forecast: {len(S2['a'])} situations from age 15 on for the step to 30")
-    model, tried = train(S, log, ages=(6.5, 15.5), name="juniors")
-    model2, tried2 = train(S2, log, ages=(18.0, 24.5), name="young adults")
+    log(f"forecast: {len(S['a'])} past situations from {len(set(S['k'].tolist()))} players, {len(S2['a'])} from age 15 on")
+    key = Parts.of(f"{max(db.months)}", tr.young_last if yd is not None else None, Trajectories, features, situations,
+                   _wq, _candidates, adjust, predict, query, backtest, train, train_ml, GRID, DEFAULT, FEATS,
+                   ML_COLS, QS, STEP, OUT_STEP, POOL, MIN_EFF, MIN_RATING, HORIZON_END, JUNIOR_END, RESCALE_FROM)
+    store = root / ".cache" / "model.pkl"
+    if store.exists():
+        with open(store, "rb") as f:
+            m = pickle.load(f)
+        if m["key"] == key:
+            log("forecast: trained models kept from last time")
+            return dict(m, tr=tr, S=S, S2=S2, yd=yd)
+    model, _ = train(S, log, ages=(6.5, 15.5), name="juniors")
+    model2, _ = train(S2, log, ages=(18.0, 24.5), name="young adults")
     P1 = {k_: model[k_] for k_ in DEFAULT}
     P2 = {k_: model2[k_] for k_ in DEFAULT}
     log(f"forecast: juniors {P1}; young adults {P2}")
-    try:
-        site_root = out_dir.parent
-        add_challenger_chances(S, tr, P1, [site_root / "cc", site_root], log)
-    except Exception as e:
-        log(f"forecast: challenger chances skipped ({e})")
     try:
         ML1, ML2 = train_ml(S, 11.5, log), train_ml(S2, 12.0, log)
     except Exception as e:                       # lightgbm missing: analogues only
         log(f"forecast: machine-learning model skipped ({e})")
         ML1 = ML2 = None
+    m = dict(key=key, model=model, model2=model2, P1=P1, P2=P2, ML1=ML1, ML2=ML2)
+    if ML1 is not None:
+        store.parent.mkdir(parents=True, exist_ok=True)
+        with open(store, "wb") as f:
+            pickle.dump(m, f)
+    return dict(m, tr=tr, S=S, S2=S2, yd=yd)
+
+
+def build(db, out_dir: Path, prep: dict, log=print):
+    tr, S, S2, yd = prep["tr"], prep["S"], prep["S2"], prep["yd"]
+    model, model2, P1, P2, ML1, ML2 = (prep[k_] for k_ in ("model", "model2", "P1", "P2", "ML1", "ML2"))
     newest = max(db.months)
     rec = {False: record_by_others(db, False), True: record_by_others(db, True)}
     hs = list(np.round(S["hs"], 2))

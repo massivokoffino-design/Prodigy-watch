@@ -1,160 +1,337 @@
 """Exact ages for "Youngest to each rating", and who could still beat each record.
 
-FIDE publishes ratings once a month, so the list only says in which month a
-player first appeared with, say, 2500. FIDE's individual calculation pages
-(ratings.fide.com, one per player and rating period) list every rated game of
-that period with its rating change, tournament by tournament with start and end
-dates. Adding the changes game by game to the rating the player started the
-period with shows in which game the rating first reached the milestone; the day
-of that game is estimated from the tournament's dates and its number of games.
-With an exact birthday this gives the age on that day.
+A FIDE list only says in which month a player first appeared with, say, 2500. Two
+sources tell on which day it happened:
 
-Results are kept in data/exact_dates.json so each player is fetched only once.
-FIDE often refuses GitHub's servers; what could not be fetched is tried again
-next month, and the list age is shown meanwhile.
+  FIDE's calculation pages (ratings.fide.com, one per player and list): every
+      rated game of the period with its rating change, tournament by tournament
+      with start and end dates. They exist from about 2008. The day of a
+      single game is not given.
+  Lichess' broadcast database (database.lichess.org, one file per month since
+      2020): the same tournament games with the date each was played.
+
+The rating changes are added game by game, ending at the rating on the list, to
+find the game that first took the player to the milestone. With the date of
+that game the result is marked "game" (exact). With only the tournament's dates
+the day is estimated and marked with how many days it can be off.
+
+What was fetched is kept (data/fide_games.json, data/otb_games.json), so nothing is
+asked for twice, and data/exact_dates.json holds the results. `python run.py exact`
+fetches (its own daily job); the site build only reads the results.
 """
 from __future__ import annotations
 
 import datetime as dt
 import html as htmllib
+import io
 import json
 import re
 import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
 URL = "https://ratings.fide.com/a_indv_calculations.php?id_number={id}&rating_period={period}&t=0"
+OTB = "https://database.lichess.org/broadcast/lichess_db_broadcast_{month}.pgn.zst"
 UA = "Mozilla/5.0 (prodigy-index; github.com/massivokoffino-design/Prodigy-watch)"
-DATES = re.compile(r"^(.*?)\s*(\d{4}-\d\d-\d\d)\s+(\d{4}-\d\d-\d\d)\s*$")
-GAME = re.compile(r"(-?\d+\.\d\d)\s*$")
+FIDE_FROM, OTB_FROM = "2008-01", "2020-01"
 
 
-def fetch(fide_id: int, period: str, tries=2, timeout=20) -> str | None:
+# ------------------------------------------------------------- FIDE's pages
+
+def fetch(fide_id: int, period: str, timeout=20) -> str | None:
     req = urllib.request.Request(URL.format(id=fide_id, period=period),
                                  headers={"User-Agent": UA, "X-Requested-With": "XMLHttpRequest",
                                           "Referer": "https://ratings.fide.com/calculations.phtml"})
-    for i in range(tries):
-        try:
-            with urllib.request.urlopen(req, timeout=timeout) as r:
-                return r.read().decode("utf-8", "replace")
-        except Exception:
-            time.sleep(3)
-    return None
-
-
-def parse(page: str):
-    """-> (total change, [ {name, start, end, ro, games: [k*chg, ...]} ]) or None."""
-    text = htmllib.unescape(re.sub(r"<[^>]+>", "\n", page)).replace("\xa0", " ")
-    lines = [l.strip() for l in text.splitlines() if l.strip()]
-    m = re.search(r"Total change:\s*(-?\d+(?:\.\d+)?)", " ".join(lines))
-    total = float(m.group(1)) if m else None
-    tours, cur, i = [], None, 0
-    while i < len(lines):
-        l = lines[i]
-        d = DATES.match(l)
-        if d and i > 0:
-            cur = dict(name=lines[i - 1], start=d.group(2), end=d.group(3), ro=None, games=[])
-            tours.append(cur)
-            i += 1
-            continue
-        if cur is not None and l.startswith("Rc") and "K*chg" in l:
-            nums = []
-            j = i + 1
-            while j < len(lines) and len(nums) < 7:
-                nums += re.findall(r"-?\d+(?:\.\d+)?", lines[j]); j += 1
-            if len(nums) >= 2:
-                cur["ro"] = float(nums[1])
-            # games: each ends with  result, 1, chg, K, K*chg  (one value per line)
-            k = j
-            while k < len(lines) and not DATES.match(lines[k]):
-                if (re.fullmatch(r"[01]\.\d\d", lines[k]) and k + 4 < len(lines) and lines[k + 1] == "1"
-                        and re.fullmatch(r"-?\d+\.\d\d", lines[k + 2]) and re.fullmatch(r"\d+", lines[k + 3])
-                        and re.fullmatch(r"-?\d+\.\d\d", lines[k + 4])):
-                    cur["games"].append(float(lines[k + 4]))
-                    k += 5
-                    continue
-                k += 1
-            i = k - 1 if k > j else j
-        i += 1
-    if not tours:
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.read().decode("utf-8", "replace")
+    except Exception:
         return None
-    return total, tours
 
 
-def crossing(parsed, start_rating: float, target: int):
-    """The game in which the running rating first reached `target`."""
-    total, tours = parsed
-    if total is not None and abs(sum(sum(t["games"]) for t in tours) - total) > 1.0:
-        return None                                  # page not read completely
-    run = start_rating
-    for t in sorted(tours, key=lambda t: (t["end"], t["start"])):
-        n = len(t["games"])
-        for g, ch in enumerate(t["games"], 1):
-            run += ch
-            if run >= target - 0.5:                  # FIDE rounds the new rating
-                s, e = dt.date.fromisoformat(t["start"]), dt.date.fromisoformat(t["end"])
-                day = s + dt.timedelta(days=round((e - s).days * (g - 1) / max(n - 1, 1)))
-                return dict(date=day.isoformat(), tour=t["name"], start=t["start"], end=t["end"], game=g, games=n)
+def _text(h: str) -> str:
+    return re.sub(r"\s+", " ", htmllib.unescape(re.sub(r"<[^>]+>", " ", h)).replace("\xa0", " ")).strip()
+
+
+def parse(page: str) -> dict | None:
+    """-> {total, tours: [{name, start, end, games: [[opponent, elo, result, change], ...]}]};
+    {"empty": True} when FIDE says it has no records; None if it is not such a page."""
+    if "No records found" in page:
+        return {"empty": True}
+    m = re.search(r"Total change:.*?(-?\d+(?:\.\d+)?)", _text(page))
+    total = float(m.group(1)) if m else None
+    tours = []
+    # each tournament is a title line, a line with two dates, then a table of games
+    for block in re.split(r'(?=<div class="rtng_line01"><a )', page)[1:]:
+        dates = re.findall(r"dates_span[^>]*>\s*(\d{4}-\d\d-\d\d)", block)
+        name = re.search(r'rtng_line01">(.*?)</div>', block, re.S)
+        if len(dates) < 2 or not name:
+            continue
+        games = []
+        for row in re.findall(r"<tr[^>]*>(.*?)</tr>", block, re.S):
+            c = [_text(x) for x in re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)]
+            # opponent, title, title, rating, federation, result, games, chg, K, K*chg
+            if len(c) >= 10 and re.fullmatch(r"\d+\.\d\d", c[-5]) and re.fullmatch(r"-?\d+\.\d+", c[-1]) and c[0]:
+                elo = re.search(r"\d{3,4}", c[-7])
+                games.append([c[0], int(elo.group()) if elo else None, float(c[-5]), float(c[-1])])
+        tours.append(dict(name=_text(name.group(1)), start=dates[0], end=dates[1], games=games))
+    if total is None or not tours:
+        return None
+    return dict(total=total, tours=tours)
+
+
+# ------------------------------------------------- Lichess' broadcast database
+
+def otb_month(month: str, wanted: set[str], log=print) -> dict[str, list] | None:
+    """The games of the wanted FIDE ids in one month: id -> [[date, opponent,
+    opponent's elo, result, event, round, own elo], ...]. None if not reachable."""
+    import zstandard
+    req = urllib.request.Request(OTB.format(month=month), headers={"User-Agent": UA})
+    try:
+        raw = urllib.request.urlopen(req, timeout=120)
+    except urllib.error.HTTPError as e:
+        return {} if e.code == 404 else None
+    except Exception:
+        return None
+    out: dict[str, list] = {}
+    tags: dict[str, str] = {}
+
+    def flush():
+        res = {"1-0": 1.0, "0-1": 0.0, "1/2-1/2": 0.5}.get(tags.get("Result", ""))
+        name = " ".join(tags.get(x, "") for x in ("BroadcastName", "Event", "TimeControl", "StudyName")).lower()
+        if res is None or re.search(r"rapid|blitz|bullet|freestyle|chess ?960|armageddon|tie-?break", name):
+            return                                     # classical games only
+        for me, op, r in (("White", "Black", res), ("Black", "White", 1 - res)):
+            fid = tags.get(me + "FideId")
+            if fid in wanted:
+                day = (tags.get("UTCDate") or tags.get("Date") or "").replace(".", "-")
+                elo = tags.get(op + "Elo", "")
+                own = tags.get(me + "Elo", "")
+                out.setdefault(fid, []).append([day, tags.get(op, "?"), int(elo) if elo.isdigit() else None, r,
+                                                tags.get("BroadcastName") or tags.get("Event", ""), tags.get("Round", ""),
+                                                int(own) if own.isdigit() else None])
+    with raw:
+        lines = io.TextIOWrapper(zstandard.ZstdDecompressor().stream_reader(raw), encoding="utf-8", errors="replace")
+        for line in lines:
+            if line.startswith("["):
+                k, _, v = line[1:].partition(" ")
+                if k == "Event" and tags:
+                    flush(); tags = {}
+                tags[k] = v.strip().rstrip("]").strip('"')
+        if tags:
+            flush()
+    log(f"  Lichess {month}: {sum(len(v) for v in out.values())} games of {len(out)} record holders")
+    return out
+
+
+def _surname(n: str) -> str:
+    import unicodedata
+    n = unicodedata.normalize("NFKD", n).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z]", "", n.split(",")[0].split()[0] if n.split() else "")
+
+
+# ------------------------------------------------------- finding the day
+
+def _day(x: str) -> dt.date:
+    return dt.date.fromisoformat(x)
+
+
+def from_fide(page: dict, listed: int, target: int, otb: list) -> dict | None:
+    """The game in which the running rating first reached `target`, counting back
+    from the rating on the list. `otb`: the player's dated games, if any."""
+    tours = sorted(page["tours"], key=lambda t: (t["end"], t["start"]))
+    total = sum(g[3] for t in tours for g in t["games"])
+    if abs(total - page["total"]) > 1.0:
+        return None                                   # page not read completely
+    seq = []
+    for t in tours:
+        s, e, n = _day(t["start"]), _day(t["end"]), len(t["games"])
+        left = [x for x in otb if (s - dt.timedelta(days=2)).isoformat() <= x[0] <= (e + dt.timedelta(days=2)).isoformat()]
+        part = []
+        for i, g in enumerate(t["games"]):
+            hit = next((x for x in left if x[3] == g[2] and (_surname(x[1]) == _surname(g[0])
+                                                              or (g[1] and x[2] == g[1]))), None)
+            if hit:
+                left.remove(hit)
+            est = s + dt.timedelta(days=round((e - s).days * i / max(n - 1, 1)))
+            part.append([_day(hit[0]) if hit else est, bool(hit), i + 1, n, t, g[3]])
+        if part and all(x[1] for x in part):
+            part.sort(key=lambda x: x[0])              # real playing order
+            for i, x in enumerate(part):
+                x[2] = i + 1
+        seq += part
+    run = listed - total
+    for i, (day, dated, no, n, t, ch) in enumerate(seq):
+        run += ch
+        if run >= target - 0.5 or i == len(seq) - 1:
+            if run < target - 1.5:
+                return None
+            # certain only if every game of that tournament is dated, so the order is known
+            sure = all(x[1] for x in seq if x[4] is t)
+            s, e = _day(t["start"]), _day(t["end"])
+            off = 0 if sure else max((day - s).days, (e - day).days)
+            return dict(date=day.isoformat(), tour=t["name"], game=no, games=n, off=off,
+                        source="FIDE and Lichess" if sure else "FIDE")
     return None
 
 
-def enrich(db, site_dirs: list[Path], data_dir: Path, log=print, budget=400) -> None:
-    """Add exact ages to milestones.json, re-order each list by them, and add the
-    players who could still beat each record."""
-    src = site_dirs[0] / "data" / "milestones.json"
-    ms = json.loads(src.read_text())
-    cache_p = data_dir / "exact_dates.json"
-    cache = json.loads(cache_p.read_text()) if cache_p.exists() else {}
+def _expected(diff: float) -> float:
+    d = max(-400.0, min(400.0, diff))
+    return 1 / (1 + 10 ** (-d / 400))
+
+
+def from_otb(games: list, listed: int, before: int | None, target: int) -> dict | None:
+    """Without FIDE's page: the changes worked out from the dated games. Used only
+    when they add up to the change between the two lists, so no game is missing."""
+    games = sorted((g for g in games if g[2]), key=lambda g: g[0])
+    if before is None or not games:
+        return None
+    best = None
+    for k in (40, 20, 10):
+        ch = [k * (g[3] - _expected(before - g[2])) for g in games]
+        d = abs(before + sum(ch) - listed)
+        if best is None or d < best[0]:
+            best = (d, ch)
+    if best[0] > 2.5:
+        return None
+    run = before
+    for g, c in zip(games, best[1]):
+        run += c
+        if run >= target - 1.5:
+            same = [x for x in games if x[4] == g[4]]
+            return dict(date=g[0], tour=g[4], game=same.index(g) + 1, games=len(same), off=0, source="Lichess")
+    return None
+
+
+def needed(db, ms) -> list[tuple]:
+    """(player key, list month, target, listed rating, rating on the list before)."""
+    months = sorted(db.months)
+    rating_on = {(k, ld): rt for (ld, k, a, rt, sx) in db.history}
+    out, seen = [], set()
+    for lab in ("open", "girls"):
+        for t, rows in ms[lab].items():
+            for rank, r in enumerate(rows):
+                rt, month, k = r[3], r[4], str(r[5])
+                if k.isdigit() and (k, month, t) not in seen:
+                    seen.add((k, month, t))
+                    ld = dt.date.fromisoformat(month + "-01")
+                    i = months.index(ld) if ld in months else 0
+                    prev = months[i - 1] if i else None
+                    out.append((rank, k, month, int(t), rt, rating_on.get((k, prev)), f"{prev:%Y-%m}" if prev else month))
+    out.sort()                                         # record holders first
+    return [x[1:] for x in out]
+
+
+def collect(db, ms, data_dir: Path, log=print) -> int:
+    """Fetch what is still missing and work out the dates. Returns how many are new."""
+    def load(name):
+        p = data_dir / name
+        return json.loads(p.read_text()) if p.exists() else {}
+
+    def save(name, d):
+        (data_dir / name).write_text(json.dumps(d, ensure_ascii=False, indent=0, sort_keys=True))
+    pages, otb, old = load("fide_games.json"), load("otb_games.json"), load("exact_dates.json")
+    need = needed(db, ms)
+
+    # 1. FIDE's pages. FIDE answers some of GitHub's machines and not others, so
+    #    stop at once when it is silent; the next daily run gets another one.
+    asked = misses = unread = 0
+    for (k, month, t, rt, before, prev) in need:
+        key = f"{k}|{month}"
+        if key in pages or month < FIDE_FROM or misses >= 3:
+            continue
+        page = fetch(int(k), month + "-01")
+        asked += 1
+        if page is None:
+            misses += 1
+            continue
+        misses = 0
+        got = parse(page)
+        if got is None:
+            unread += 1                                # never stored: tried again
+            if unread <= 2:
+                log("  not understood:", key, repr(page[:300]))
+        else:
+            pages[key] = got
+        time.sleep(1.0)
+    save("fide_games.json", pages)
+    log(f"exact ages: FIDE asked for {asked} pages"
+        + (", no answer" if misses >= 3 else "") + (f", {unread} not understood" if unread else "")
+        + f"; {len(pages)} stored")
+
+    # 2. Dated games from Lichess for the months each rating period covers.
+    want: dict[str, set] = {}
+    for (k, month, t, rt, before, prev) in need:
+        last = dt.date.fromisoformat(month + "-01") - dt.timedelta(days=1)
+        m = dt.date.fromisoformat(prev + "-01") - dt.timedelta(days=5)
+        while (m.year, m.month) <= (last.year, last.month):
+            mm = f"{m:%Y-%m}"
+            if mm >= OTB_FROM and k not in otb.get(mm, {}).get("asked", []):
+                want.setdefault(mm, set()).add(k)
+            m = (m.replace(day=1) + dt.timedelta(days=32)).replace(day=1)
+    this_month = f"{dt.date.today():%Y-%m}"
+    for mm in sorted(want):
+        if mm >= this_month:
+            continue                                   # not published yet
+        got = otb_month(mm, want[mm], log)
+        if got is None:
+            log(f"  Lichess {mm}: no answer")
+            break
+        if not got and mm >= f"{dt.date.today() - dt.timedelta(days=45):%Y-%m}":
+            continue                                   # the newest file may still be on its way
+        e = otb.setdefault(mm, {"asked": [], "games": {}})
+        e["asked"] = sorted(set(e["asked"]) | want[mm])
+        e["games"].update(got)
+        save("otb_games.json", otb)
+
+    # 3. The dates.
+    out, kinds = {}, {}
+    for (k, month, t, rt, before, prev) in need:
+        lo = dt.date.fromisoformat(prev + "-01") - dt.timedelta(days=5)
+        hi = dt.date.fromisoformat(month + "-01")
+        games = [g for e in otb.values() for g in e["games"].get(k, []) if g[0]]
+        page = pages.get(f"{k}|{month}")
+        hit = None
+        if page and page.get("tours"):
+            hit = from_fide(page, rt, t, games)
+        if hit is None:
+            hit = from_otb([g for g in games if lo.isoformat() <= g[0] < hi.isoformat()], rt, before, t)
+        if hit:
+            out[f"{k}|{month}|{t}"] = hit
+            kinds[hit["source"]] = kinds.get(hit["source"], 0) + 1
+    save("exact_dates.json", out)
+    log(f"exact ages: {len(out)} of {len(need)} dates found: {kinds}")
+    return sum(old.get(k_) != v for k_, v in out.items())
+
+
+def enrich(db, site_dirs: list[Path], data_dir: Path, log=print) -> None:
+    """Put the known dates into milestones.json, order each list by them, and add
+    the players who could still beat each record. Reads only what is stored."""
+    ms = json.loads((site_dirs[0] / "data" / "milestones.json").read_text())
+    p = data_dir / "exact_dates.json"
+    dates = json.loads(p.read_text()) if p.exists() else {}
     birth = {}
     for (ld, k, a, rt, sx) in db.history:          # exact birthday = list date - exact age
         if k not in birth and db.meta.get(k, {}).get("bk"):
             birth[k] = ld - dt.timedelta(days=round(a * 365.25))
-    rating_on = {(k, ld): rt for (ld, k, a, rt, sx) in db.history}
-    months = sorted(db.months)
-    fetched = 0
-    fails = 0                  # FIDE often stops answering GitHub: give up after a few misses
-    started = time.time()
+    n = 0
     for lab in ("open", "girls"):
         for t, rows in ms[lab].items():
             for r in rows:
-                name, fed, age, rt, month, k = r[:6]
-                if not str(k).isdigit():
-                    continue
-                key = f"{k}|{month}|{t}"
-                if key not in cache and fetched < budget and fails < 6 and time.time() - started < 900:
-                    ld = dt.date.fromisoformat(month + "-01")
-                    i = months.index(ld) if ld in months else -1
-                    page = fetch(int(k), f"{ld:%Y-%m-%d}")
-                    fetched += 1
-                    time.sleep(1.5)
-                    if page is None:
-                        fails += 1
-                        continue                     # try again next time
-                    fails = 0
-                    parsed = parse(page)
-                    # start from the rating on the previous list (FIDE's own "Ro" can be
-                    # an older one for tournaments that were sent in late)
-                    ro = rating_on.get((k, months[i - 1])) if i > 0 else None
-                    if ro is None and parsed:
-                        late = sorted((x for x in parsed[1] if x["ro"]), key=lambda x: x["start"])
-                        ro = late[-1]["ro"] if late else None
-                    hit = crossing(parsed, ro, int(t)) if parsed and ro else None
-                    cache[key] = hit or {"none": True}
-                hit = cache.get(key)
-                if hit and not hit.get("none") and k in birth:
-                    d = dt.date.fromisoformat(hit["date"])
-                    exact_age = (d - birth[k]).days / 365.25
-                    if exact_age <= age + 0.01:      # never later than the list says
-                        r[6:] = [round(exact_age, 3), hit["date"], hit["tour"], hit["game"], hit["games"]]
+                del r[6:]
+                hit = dates.get(f"{r[5]}|{r[4]}|{t}")
+                if hit and hit.get("date") and r[5] in birth:
+                    exact_age = (dt.date.fromisoformat(hit["date"]) - birth[r[5]]).days / 365.25
+                    if exact_age <= r[2] + 0.01:     # never later than the list says
+                        r += [round(exact_age, 3), hit["date"], hit["tour"], hit["game"], hit["games"], hit.get("off", 0)]
+                        n += 1
             rows.sort(key=lambda r: r[6] if len(r) > 6 else r[2])
-    cache_p.write_text(json.dumps(cache, ensure_ascii=False, indent=0, sort_keys=True))
     ms["challengers"] = challengers(db, ms)
     ms["list_date"] = f"{max(db.months):%Y-%m-%d}"
     for d in site_dirs:
         (d / "data" / "milestones.json").write_text(json.dumps(ms, ensure_ascii=False, separators=(",", ":")))
-    n_exact = sum(len(r) > 6 for lab in ("open", "girls") for rows in ms[lab].values() for r in rows)
-    log(f"exact ages: {n_exact} records with an exact date ({fetched} FIDE pages asked for"
-        + (", FIDE stopped answering" if fails >= 6 else "") + ")")
+    log(f"exact ages: {n} records on the site have a date")
 
 
 def challengers(db, ms, top=40, skip=("2100",)):

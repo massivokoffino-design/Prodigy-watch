@@ -108,6 +108,7 @@ tr.r1 td:first-child{box-shadow:inset 4px 0 0 var(--record)}
 .presets button[disabled]{opacity:.35;cursor:default;border-color:var(--rule)}
 .presets button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .exact{font-size:11px;font-weight:700;color:#0f7a3a;border:1px solid #0f7a3a;padding:0 4px;border-radius:3px;margin-left:4px;vertical-align:1px;cursor:help}
+.exact.near{color:var(--muted);border-color:var(--rule)}
 .chall{margin-top:28px}
 .lk{font-size:12px;font-weight:700;padding:1px 6px;border-radius:3px;cursor:help;white-space:nowrap}
 .lk.vl{background:#0f7a3a;color:#fff}.lk.l{background:#d9f0e1;color:#0b5a2b}.lk.u{background:#fbe8d0;color:#8a4b00}.lk.vu{background:#eceef3;color:var(--muted)}
@@ -645,13 +646,13 @@ function drawRecords(){
   const rows=(ms[msSex]||{})[msT]||[];
   const anyExact=rows.some(r=>r.length>6);
   $('#recNote').textContent=`The ${rows.length} youngest ${msSex==='girls'?'girls':'players'} to reach a FIDE rating of ${msT} before turning 18. `+
-    (anyExact?'Ages marked exact are on the day the rating was first reached, worked out game by game from FIDE\'s rating calculations and the player\'s exact birthday; the others are on the first day of the list where the rating first appeared.':'Ages are on the first day of the list where the rating first appeared.');
+    (anyExact?'Ages marked exact are on the day of the game that first took the player to the rating, worked out game by game. Where only the tournament\'s dates are known, the age shows how many days it can be off. The others are on the first day of the list where the rating first appeared.':'Ages are on the first day of the list where the rating first appeared.');
   $('#recTable tbody').innerHTML=rows.length?rows.map((r,i)=>{
-    const ex=r.length>6, age=ex?r[6]:r[2];
-    const tip=ex?`Reached in game ${r[9]} of ${r[10]} at ${r[8]}, on about ${fmtDay(r[7])}. On the ${fmtMonth(r[4]+'-01')} list the age was ${r[2].toFixed(2)}.`:'';
+    const ex=r.length>6, age=ex?r[6]:r[2], off=ex?(r[11]||0):0;
+    const tip=ex?`Reached in game ${r[9]} of ${r[10]} at ${r[8]}, ${off?`on about ${fmtDay(r[7])} (FIDE gives only the tournament\'s dates, so it can be ${off} day${off===1?'':'s'} off)`:`on ${fmtDay(r[7])}`}. On the ${fmtMonth(r[4]+'-01')} list the age was ${r[2].toFixed(2)}.`:'';
     return `<tr${i===0?' class="r1"':''}><td class="rk">${i+1}</td>
     <td class="nm"><span class="fed" style="margin-right:8px">${flag(r[1])}</span>${r[5]?`<a class="pl" href="#player=${r[5]}" onclick="openPlayer('${r[5]}');return false">${esc(r[0])}</a>`:esc(r[0])}</td>
-    <td>${age.toFixed(2)}${ex?` <span class="exact" title="${esc(tip)}">exact</span>`:''}</td><td class="rt">${r[3]}</td><td class="hide-sm">${ex?fmtDay(r[7]):fmtMonth(r[4]+'-01')}</td></tr>`}).join(''):'<tr><td colspan="5" class="empty">No one has reached this rating before 18 yet.</td></tr>';
+    <td>${age.toFixed(2)}${ex?` <span class="exact${off?' near':''}" title="${esc(tip)}">${off?`± ${off} day${off===1?'':'s'}`:'exact'}</span>`:''}</td><td class="rt">${r[3]}</td><td class="hide-sm">${ex?fmtDay(r[7]):fmtMonth(r[4]+'-01')}</td></tr>`}).join(''):'<tr><td colspan="5" class="empty">No one has reached this rating before 18 yet.</td></tr>';
   drawChallengers();
 }
 // ------------------------------------------------------------- player page

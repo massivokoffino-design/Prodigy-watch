@@ -2,15 +2,15 @@ name: Update Prodigy Index
 
 on:
   schedule:
-    - cron: "17 6 1-5 * *"     # new FIDE list: full update
-    - cron: "41 */6 * * *"     # retry downloads FIDE refused earlier (rebuilds only if something new)
+    - cron: "17 6 1-5 * *"     # new FIDE list
+    - cron: "41 */6 * * *"     # retry downloads FIDE refused earlier
   push:
     branches: [main]
-    paths: ["pipeline/**", "run.py", "data/birthdays.csv", "data/history_extra.csv", "data/exclude.csv"]
+    paths: ["pipeline/**", "run.py", "data/birthdays.csv", "data/history_extra.csv", "data/exclude.csv", "data/exact_dates.json"]
   workflow_dispatch:
     inputs:
       full_rebuild:
-        description: "Recompute every month since 2015"
+        description: "Rebuild everything, also what has not changed"
         type: boolean
         default: false
 
@@ -18,6 +18,7 @@ permissions:
   contents: write
   pages: write
   id-token: write
+  actions: write
 
 concurrency:
   group: prodigy-update
@@ -31,107 +32,75 @@ jobs:
     env:
       HAS_CF: ${{ (secrets.CLOUDFLARE_API_TOKEN || secrets.CLOUD_FLARE_API_TOKEN) != '' }}
       CF_PROJECT: ${{ vars.CLOUDFLARE_PROJECT || 'prodigy-index' }}
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v5
-        with:
-          fetch-depth: 50
-      # The finished site from the last build. When a push only changes how the page
-      # looks or what it says, it is re-rendered from these tables in about a minute.
-      - name: Restore the last built site
-        id: cache
+      # The last built site, the trained forecast model and a fingerprint of what each
+      # part was made from. Only parts whose code or data changed are built again
+      # (pipeline/parts.py), so most changes are online in a minute or two.
+      - name: Restore the last build
         uses: actions/cache/restore@v4
         with:
-          path: site
-          key: site-${{ github.run_id }}
-          restore-keys: site-
-      - name: Only the look of the page changed?
-        id: look
-        run: |
-          if [ "${{ github.event_name }}" = "push" ] && [ -f site/data/index.json ] && [ -f site/cc/data/index.json ] \
-             && git cat-file -e "${{ github.event.before }}" 2>/dev/null; then
-            changed=$(git diff --name-only "${{ github.event.before }}" "${{ github.sha }}")
-            echo "$changed"
-            if [ -n "$changed" ] && ! echo "$changed" | grep -qvE '^(pipeline/(template\.html|forecast\.html|site\.py|og\.py|fonts/.*|assets/.*)|\.github/.*|tools/.*|tests/.*|README.*)$'; then
-              echo "only=true" >> "$GITHUB_OUTPUT"; echo "Layout/text change only: re-rendering without recomputing"
-            fi
-          fi
+          path: |
+            site
+            .cache
+          key: build-${{ github.run_id }}
+          restore-keys: build-
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - name: Install pyarrow (reads the FIDE archive mirror)
-        run: pip install pyarrow numpy pillow lightgbm scikit-learn
-      - name: Check connection to FIDE
-        if: steps.look.outputs.only != 'true'
-        run: |
-          for u in https://ratings.fide.com/download_lists.phtml http://ratings.fide.com/download_lists.phtml https://ratings1090.fide.com/download_lists.phtml https://olimpbase.org/Elo/summary.html; do
-            curl -sS -o /dev/null -w "$u -> %{http_code} in %{time_total}s\n" --max-time 30 -A "Mozilla/5.0" "$u" || echo "$u -> no answer"
-          done
-      - name: Import historical lists 1971-2000 (first time only)
-        id: hist
-        if: steps.look.outputs.only != 'true'
-        run: |
-          if [ ! -f data/lists/1989-01.csv.gz ]; then
-            python -u run.py history && echo "new=true" >> "$GITHUB_OUTPUT"
-          fi
+          cache: pip
+          cache-dependency-path: .github/workflows/monthly.yml
+      - run: pip install -q pyarrow numpy pillow lightgbm scikit-learn
+      # Data is fetched on the schedule only, never because the code changed.
       - name: Download new FIDE lists
         id: sync
-        if: steps.look.outputs.only != 'true'
+        if: github.event_name == 'schedule' || inputs.full_rebuild
         run: |
+          if [ ! -f data/lists/1989-01.csv.gz ]; then python -u run.py history && echo "new=true" >> "$GITHUB_OUTPUT"; fi
           python -u run.py sync | tee /tmp/sync.log
           if grep -qE ": [1-9][0-9]* new list" /tmp/sync.log; then echo "new=true" >> "$GITHUB_OUTPUT"; fi
-      - name: Decide whether to rebuild
+      - name: Decide whether to build
         id: go
         run: |
-          if [ "${{ steps.look.outputs.only }}" = "true" ] || [ "${{ github.event_name }}" != "schedule" ] || [ "${{ steps.sync.outputs.new }}" = "true" ] \
-             || [ "${{ steps.hist.outputs.new }}" = "true" ] || [ "$(date -u +%d)" -le 05 -a "$(date -u +%H)" = "06" ]; then
-            echo "build=true" >> "$GITHUB_OUTPUT"
-          fi
+          if [ "${{ github.event_name }}" != "schedule" ] || [ "${{ steps.sync.outputs.new }}" = "true" ] \
+             || [ "${{ github.event.schedule }}" = "17 6 1-5 * *" ]; then echo "build=true" >> "$GITHUB_OUTPUT"; fi
       - name: Refresh birthdays from Wikidata
-        if: steps.look.outputs.only != 'true' && (steps.go.outputs.build == 'true')
+        if: steps.go.outputs.build == 'true' && (github.event_name == 'schedule' || inputs.full_rebuild)
         continue-on-error: true
         run: python -u run.py birthdays
-      - name: Build
+      - name: Build what changed
         if: steps.go.outputs.build == 'true'
-        # birthdays and FIDE's birth-year fixes can change every month's ranks
+        id: build
         env:
           CUSTOM_SITE_URL: ${{ vars.SITE_URL }}
         run: |
           # links in share previews point to the main address of the site
           if [ -n "$CUSTOM_SITE_URL" ]; then export SITE_URL="$CUSTOM_SITE_URL";
           elif [ "$HAS_CF" = "true" ]; then export SITE_URL="https://$CF_PROJECT.pages.dev/"; fi
-          if [ "${{ steps.look.outputs.only }}" = "true" ]; then python -u run.py render; else python -u run.py build; fi
-      # the base for the hourly live ratings (.github/workflows/live.yml) goes to the live branch
-      - name: Publish live data
-        if: steps.go.outputs.build == 'true'
-        run: |
-          if [ -f .cache/live/live_base.json ]; then
-            # keep the broadcasts remembered so far (events.json) from the live branch
-            git fetch -q --depth 1 origin live 2>/dev/null && git show origin/live:events.json > .cache/live/events.json 2>/dev/null || rm -f .cache/live/events.json
-            python -u run.py live .cache/live || echo "live ratings not fetched this time"
-            cd .cache/live && rm -rf .git && git init -q && git checkout -q -b live && git add .
-            git -c user.name="github-actions" -c user.email="actions@github.com" commit -qm "Live ratings"
-            git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" live
-          fi
-      - name: Save the built site for next time
-        if: steps.go.outputs.build == 'true'
+          python -u run.py build ${{ inputs.full_rebuild && 'full' || '' }}
+          if [ -s .cache/rebuilt.txt ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+          if grep -q "live base" .cache/rebuilt.txt; then echo "live=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Keep the build for next time
+        if: steps.build.outputs.changed == 'true'
         uses: actions/cache/save@v4
         with:
-          path: site
-          key: site-${{ github.run_id }}
+          path: |
+            site
+            .cache
+          key: build-${{ github.run_id }}
       - name: Commit data
         run: |
           git config user.name "prodigy-bot"
           git config user.email "actions@users.noreply.github.com"
           git add data            # the built site is published directly, not stored in git
-          git diff --cached --quiet || git commit -m "Update data $(date -u +%Y-%m-%d)"
-          git pull --rebase -X theirs
-          git push
+          git diff --cached --quiet && exit 0
+          git commit -qm "Update data $(date -u +%Y-%m-%d)"
+          git pull -q --rebase -X theirs && git push -q
       - uses: actions/upload-pages-artifact@v3
         if: steps.go.outputs.build == 'true'
         with:
           path: site
-      - uses: actions/deploy-pages@v4
-        if: steps.go.outputs.build == 'true'
       # Cloudflare Pages (runs once the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID
       # secrets are set). GitHub Pages above keeps working as a second address.
       - name: Publish to Cloudflare Pages
@@ -152,3 +121,18 @@ jobs:
             echo "Cloudflare refused (attempt $i), waiting before retrying"; sleep $((60*i))
           done
           exit 1
+      # after Cloudflare, so trouble at GitHub Pages does not hold back the main address
+      - uses: actions/deploy-pages@v4
+        if: steps.go.outputs.build == 'true'
+      # a new base for the hourly live ratings: hand it over on the live branch
+      # and let that job (.github/workflows/live.yml) fetch the games
+      - name: Hand over the live base
+        if: steps.build.outputs.live == 'true'
+        run: |
+          repo="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          rm -rf /tmp/live && (git clone -q --depth 1 -b live "$repo" /tmp/live || mkdir -p /tmp/live)
+          cp .cache/live/live_base.json /tmp/live/ && cd /tmp/live && rm -rf .git
+          git init -q && git checkout -q -b live && git add .
+          git -c user.name="github-actions" -c user.email="actions@github.com" commit -qm "Live ratings"
+          git push -qf "$repo" live
+          gh workflow run live.yml -R ${{ github.repository }} --ref main

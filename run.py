@@ -1,12 +1,11 @@
 """Prodigy Index command line.
 
   python run.py sync      download every FIDE list not stored yet (first run: all since 2001)
-  python run.py build     compute tables for every month since 2015 and render the site
-  python run.py forecast  rating forecasts for today's juniors (site/forecast/, GitHub Pages only)
+  python run.py build     build the parts of the site whose code or data changed ("build full": all)
   python run.py live [dir] live ratings from Lichess broadcasts (dir/live.json, default .cache/live)
   python run.py exact     fetch missing exact ages for Youngest to each rating (data/exact_dates.json)
   python run.py render    re-render the pages from the tables already in site/ (layout/text changes)
-  python run.py update    sync + build latest month only (what the monthly job runs)
+  python run.py update    sync + build
   python run.py history   import FIDE lists 1971-2000 from OlimpBase (once)
   python run.py birthdays refresh exact birthdays from Wikidata
 """
@@ -15,8 +14,97 @@ from pathlib import Path
 
 from pipeline import build, exact, fide, forecast, live, olimpbase, site, wikidata, young
 
+from pipeline.parts import Parts
+
 ROOT = Path(__file__).parent
 DATA, SITE = ROOT / "data", ROOT / "site"
+
+
+def build_site(full=False):
+    """Build every part whose code or data changed (pipeline/parts.py)."""
+    if full:
+        for f in ("parts.json", "model.pkl"):
+            (ROOT / ".cache" / f).unlink(missing_ok=True)
+    parts = Parts(ROOT)
+    code = [ROOT / "pipeline" / f for f in ("build.py", "rank.py", "fide.py")]
+    fixes = [DATA / f for f in ("birthdays.csv", "birthdays_wikidata.csv", "byear_fix.csv", "history_extra.csv", "exclude.csv")]
+    LIVE = ROOT / ".cache" / "live"
+    cc = SITE / "cc"
+    dbs = {}
+
+    def database():                       # loaded once, and only if something needs it
+        if "db" not in dbs:
+            fide.KIND = "standard"
+            build.use_method("chesscom")
+            dbs["db"] = build.Database(DATA)
+        build.use_method("chesscom")
+        return dbs["db"]
+
+    def prepared():
+        if "prep" not in dbs:
+            db = database()
+            if not young.up_to_date(ROOT, max(db.months)):
+                try:
+                    print("young players:", young.refresh(ROOT, log=lambda *a: None), "ratings")
+                except Exception as e:
+                    print("young players not refreshed:", e)
+            dbs["prep"] = forecast.prepare(db, ROOT)
+        return dbs["prep"]
+
+    # Classical. Both pages share the tables (chess.com method, built first into
+    # site/cc/); the main page only draws its own record line.
+    tables = Parts.of(*code, *fixes, DATA / "lists")
+    if parts.stale("classical", tables, cc / "data" / "index.json", SITE / "data" / "index.json"):
+        build.use_method("chesscom")
+        build.build_all(DATA, cc)
+        build.use_method("same-age")
+        build.build_all(DATA, SITE, table_from=cc / "data")
+        parts.done("classical")
+
+    # Rapid and blitz (FIDE lists since Sep 2012).
+    for kind in ("rapid", "blitz"):
+        fide.KIND = kind
+        try:
+            if not fide.stored_months(DATA):
+                continue
+            fp = Parts.of(*code, *fixes, DATA / f"lists_{kind}")
+            if parts.stale(kind, fp, SITE / kind / "data" / "index.json"):
+                build.use_method("chesscom")
+                build.PRE2001_MIN_PEAK = 0
+                build.build_all(DATA, SITE / kind)
+                build.use_method("same-age")
+                build.build_all(DATA, SITE / kind, table_from=SITE / kind / "data")
+                parts.done(kind)
+            if parts.stale(f"live base {kind}", Parts.of(fp, live.export_base, live.WINDOW, live.AHEAD), LIVE / "live_base.json"):
+                build.use_method("chesscom")
+                build.PRE2001_MIN_PEAK = 0
+                live.export_base(build.Database(DATA), SITE / kind, LIVE, kind=kind)
+                parts.done(f"live base {kind}")
+        finally:
+            fide.KIND = "standard"
+    if parts.stale("live base standard", Parts.of(tables, live.export_base, live.WINDOW, live.AHEAD), LIVE / "live_base.json"):
+        live.export_base(database(), cc, LIVE, kind="standard")
+        parts.done("live base standard")
+
+    # Experimental forecasts (GitHub Pages only) and what is worked out with the
+    # same model: the chances in "Who could beat it". Never let them stop the site.
+    model = Parts.of(tables, ROOT / "pipeline" / "forecast.py", ROOT / "pipeline" / "young.py")
+    try:
+        if parts.stale("records", Parts.of(model, ROOT / "pipeline" / "exact.py", DATA / "exact_dates.json"),
+                       cc / "data" / "milestones.json"):
+            exact.enrich(database(), [cc, SITE], DATA)
+            pr = prepared()
+            forecast.add_challenger_chances(pr["S"], pr["tr"], pr["P1"], [cc, SITE])
+            parts.done("records")
+        if parts.stale("forecast", model, SITE / "forecast" / "index.json"):
+            forecast.build(database(), SITE / "forecast", prepared())
+            parts.done("forecast")
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        print("forecast or records skipped:", e)
+    print("rebuilt:", ", ".join(parts.rebuilt) or "nothing")
+    (ROOT / ".cache" / "rebuilt.txt").write_text("\n".join(parts.rebuilt))
 
 
 def main(cmd: str):
@@ -37,66 +125,20 @@ def main(cmd: str):
                 print(f"{kind}: {e}")
         fide.KIND = "standard"
     if cmd in ("build", "update"):
-        # Both pages share the tables (chess.com method, built first into site/cc/);
-        # the main page only draws its own record line (rating held at each age).
-        build.use_method("chesscom")
-        build.build_all(DATA, SITE / "cc", only_latest=(cmd == "update"))
-        print("site written to", site.render(SITE, "chesscom"))
-        build.use_method("same-age")
-        build.build_all(DATA, SITE, only_latest=(cmd == "update"), table_from=SITE / "cc" / "data")
-        print("site written to", site.render(SITE, "same-age"))
-        # rapid and blitz (FIDE lists since Sep 2012): chess.com-method tables,
-        # record line of rating held at each age
-        for kind in ("rapid", "blitz"):
-            fide.KIND = kind
-            try:
-                if not fide.stored_months(DATA):
-                    print("no", kind, "lists yet:", site.render_placeholder(SITE, kind))
-                    continue
-                build.use_method("chesscom")
-                build.PRE2001_MIN_PEAK = 0
-                build.build_all(DATA, SITE / kind, only_latest=(cmd == "update"))
-                build.use_method("same-age")
-                build.build_all(DATA, SITE / kind, only_latest=(cmd == "update"),
-                                table_from=SITE / kind / "data")
-                print("site written to", site.render(SITE, kind))
-                try:      # base for the hourly live ratings
-                    build.use_method("chesscom")
-                    build.PRE2001_MIN_PEAK = 0
-                    live.export_base(build.Database(DATA), SITE / kind, ROOT / ".cache" / "live", kind=kind)
-                except Exception as e:
-                    print("live ratings skipped for", kind, e)
-            finally:
-                fide.KIND = "standard"
-
-
-    if cmd in ("build", "update", "forecast"):
-        # experimental rating forecasts, GitHub Pages only (left out of the Cloudflare upload)
-        try:
-            fide.KIND = "standard"
-            build.use_method("chesscom")
-            db = build.Database(DATA)
-            try:      # what the hourly live update needs to re-rank players
-                live.export_base(db, SITE / "cc", ROOT / ".cache" / "live", kind="standard")
-            except Exception as e:
-                print("live ratings skipped:", e)
-            try:      # exact ages for "Youngest to each rating" (FIDE's game-by-game pages)
-                exact.enrich(db, [SITE / "cc", SITE], DATA)
-            except Exception as e:
-                print("exact ages skipped:", e)
-            try:      # quarterly histories of all young players (from the archive mirror)
-                print("young players:", young.refresh(ROOT, log=lambda *a: None), "ratings")
-            except Exception as e:
-                print("young players not refreshed:", e)
-            print("site written to", forecast.build(db, SITE / "forecast", ROOT))
-        except Exception as e:                    # never let it stop the main site
-            print("forecast skipped:", e)
+        build_site(full=(len(sys.argv) > 2 and sys.argv[2] == "full"))
+        cmd = "render"
 
     if cmd == "exact":
-        # daily: exact ages FIDE did not answer for at the monthly build
+        # daily: on which day each record was reached (FIDE's game lists, Lichess' database)
+        import json
         fide.KIND = "standard"
         build.use_method("chesscom")
-        exact.enrich(build.Database(DATA), [SITE / "cc", SITE], DATA)
+        db = build.Database(DATA)
+        tmp = ROOT / ".cache" / "milestones"
+        tmp.mkdir(parents=True, exist_ok=True)
+        build.export_milestones(db, tmp)
+        new = exact.collect(db, json.loads((tmp / "milestones.json").read_text()), DATA)
+        print("new dates:", new)
 
     if cmd == "live":
         # hourly: classical games juniors have played since the list (Lichess broadcasts)
