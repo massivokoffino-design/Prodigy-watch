@@ -476,6 +476,68 @@ def ml_paths(models, S, items):
     return out
 
 
+LIKELY = ((0.6, "Very likely"), (0.3, "Likely"), (0.1, "Unlikely"), (0.0, "Very unlikely"))
+
+
+OFFSETS = list(range(0, 160, 10))      # live rating above the list: chance at each step
+
+
+def chance_by(S, tr, P, i, target, by_age, offset=0.0):
+    """Share of the most similar past juniors who reached `target` before `by_age`
+    (with `offset` points added to today's rating, for live ratings)."""
+    A = tr.A[i]
+    age = float(A[-1])
+    F = features(tr, i, [age])
+    q = dict(r=float(tr.R[i][-1]) + offset, **{f: float(F[f][0]) for f in FEATS})
+    if offset:
+        q["g"] = q["g"] + offset if not math.isnan(q["g"]) else q["g"]
+    c, a = _candidates(S, age, q, P, i, float(tr.Y[i][-1]))
+    if c is None:
+        return None
+    idx, w = c
+    hs = S["hs"]
+    left = by_age - age                     # real time left (not the rounded age)
+    if left <= 0:
+        return 0.0
+    j = max((n for n, h in enumerate(hs) if h <= left + 1e-9), default=0)
+    D = S["d"][idx]
+    known = np.nonzero(~np.isnan(D[:, j]))[0][:P["k"]]
+    if len(known) < 25:
+        return None
+    gain = np.nanmax(np.c_[np.zeros(len(known)), D[known, :j + 1]], axis=1)
+    if left < hs[j]:                        # less than half a year: a share of their gain
+        gain = gain * left / hs[j]
+    ww = w[known] / w[known].sum()
+    return float(ww[q["r"] + gain >= target - 0.5].sum())
+
+
+def add_challenger_chances(S, tr, P, site_dirs, log=print):
+    """Label each player in "Who could beat it" with how likely that is."""
+    for d in site_dirs:
+        f = d / "data" / "milestones.json"
+        if not f.exists():
+            continue
+        ms = json.loads(f.read_text())
+        n = 0
+        for lab, by_t in (ms.get("challengers") or {}).items():
+            for t, C in by_t.items():
+                for pl in C["players"]:
+                    i = tr.index.get(str(pl[5]))
+                    p = chance_by(S, tr, P, i, int(t), C["record_age"]) if i is not None else None
+                    curve = None
+                    if p is not None:
+                        curve = [round(p, 3)] + [round(chance_by(S, tr, P, i, int(t), C["record_age"], o) or 0, 3)
+                                                 for o in OFFSETS[1:] if o < pl[4] + 10]
+                    pl[7:] = [None if p is None else round(p, 3),
+                              None if p is None else next(lbl for lim, lbl in LIKELY if p >= lim), curve]
+                    n += p is not None
+                C["players"].sort(key=lambda x: -(x[7] if len(x) > 7 and x[7] is not None else -1))
+                C["players"] = C["players"][:25]      # the page shows 10, re-sorted with live ratings
+                C["labels"] = [[lim, lbl] for lim, lbl in LIKELY]
+        f.write_text(json.dumps(ms, ensure_ascii=False, separators=(",", ":")))
+    log(f"forecast: chances for {n} record challengers")
+
+
 def record_by_others(db, girls):
     """Best rating anyone had by each grid age, keeping the top two holders so a
     player can be compared with everyone except themselves."""
@@ -527,6 +589,11 @@ def build(db, out_dir: Path, root: Path | None = None, log=print):
     P1 = {k_: model[k_] for k_ in DEFAULT}
     P2 = {k_: model2[k_] for k_ in DEFAULT}
     log(f"forecast: juniors {P1}; young adults {P2}")
+    try:
+        site_root = out_dir.parent
+        add_challenger_chances(S, tr, P1, [site_root / "cc", site_root], log)
+    except Exception as e:
+        log(f"forecast: challenger chances skipped ({e})")
     try:
         ML1, ML2 = train_ml(S, 11.5, log), train_ml(S2, 12.0, log)
     except Exception as e:                       # lightgbm missing: analogues only

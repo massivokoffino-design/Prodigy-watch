@@ -109,8 +109,11 @@ tr.r1 td:first-child{box-shadow:inset 4px 0 0 var(--record)}
 .presets button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .exact{font-size:11px;font-weight:700;color:#0f7a3a;border:1px solid #0f7a3a;padding:0 4px;border-radius:3px;margin-left:4px;vertical-align:1px;cursor:help}
 .chall{margin-top:28px}
+.lk{font-size:12px;font-weight:700;padding:1px 6px;border-radius:3px;cursor:help;white-space:nowrap}
+.lk.vl{background:#0f7a3a;color:#fff}.lk.l{background:#d9f0e1;color:#0b5a2b}.lk.u{background:#fbe8d0;color:#8a4b00}.lk.vu{background:#eceef3;color:var(--muted)}
 .chall h3{font-size:18px;margin:0 0 4px}
-.chtab td,.chtab th{white-space:nowrap}
+.chtab td,.chtab th{white-space:nowrap;text-align:right}
+.chtab td.nm,.chtab th:first-child,.chtab td:nth-child(2),.chtab th:nth-child(2){text-align:left}
 .livebtn{font:inherit;font-size:14px;font-weight:600;padding:7px 12px;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
 .livebtn[aria-pressed=true]{background:var(--ink);color:#fff}
 .livebtn[aria-pressed=true]::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:#e23b3b;margin-right:7px;vertical-align:1px}
@@ -372,7 +375,7 @@ function delta(v){
 }
 function drawHero(){
   const which=list==='girls'?'girls':'open';
-  const rec=cur[which+'_record']||[], rows=cur[which]||[];
+  const rec=cur[which+'_record']||[], rows=liveRows(cur[which]||[],which)||cur[which]||[];
   $('#heroTitle').textContent=which==='girls'?'The record line, girls':'The record line';
   const css=getComputedStyle(document.documentElement);
   const C=n=>css.getPropertyValue(n).trim();
@@ -421,9 +424,9 @@ function liveFor(id,lst){
   const L=livePart().lists; id=Number(id);
   return (L[lst||'open']||[]).find(e=>e.id===id)||(L.girls||[]).find(e=>e.id===id)||null;
 }
-function liveRows(rows){
+function liveRows(rows,which){
   if(!liveOn||!liveFresh()||livePart().month!==cur.date.slice(0,7)) return null;
-  const m={}; (livePart().lists[list]||[]).forEach(e=>m[e.id]=e);
+  const m={}; (livePart().lists[which||list]||[]).forEach(e=>m[e.id]=e);
   return rows.map(r=>{const e=m[r.fide_id];if(!e)return r;
       const o={...r,age:e.age,rank:e.rank};
       return e.live?{...o,rating:e.live,live:true,diff:e.diff,games:e.games,events:e.events}:o})
@@ -445,7 +448,7 @@ function render(){
   $('#gen').textContent='Updated '+cur.generated.slice(0,10)+'.';
   $('#rows').innerHTML=shown.length?shown.map(r=>`
     <tr class="${r.rank===1?'r1':''}">
-      <td class="rk">${r.rank>1&&!lv?`<button class="rkbtn" aria-expanded="false" aria-label="Show the ${r.rank-1} players rated higher at this age" onclick="toggleAbove(this,'${r.fide_id}')">${r.rank}</button>`:r.rank}</td>
+      <td class="rk">${r.rank>1?`<button class="rkbtn" aria-expanded="false" aria-label="Show the ${r.rank-1} players rated higher at this age" onclick="toggleAbove(this,'${r.fide_id}')">${r.rank}</button>`:r.rank}</td>
       <td class="nm"><span class="ttl">${esc(r.title||'')}</span><a class="pl" href="#player=${r.fide_id}" onclick="openPlayer('${r.fide_id}');return false">${esc(r.name)}</a>${r.rank===1?'<span class="rec">age record</span>':''}<button class="cmpbtn" onclick="addCompare('${r.fide_id}',true)">Compare</button></td>
       <td class="rt">${r.live?`${r.rating.toFixed(1)}<span class="ld ${r.diff>=0?'up':'down'}" title="${r.games} game${r.games===1?'':'s'}: ${esc(r.events.map(e=>e[0]+(e[4]?' (played before the list, not rated by FIDE yet)':'')).join('; '))}">${r.diff>=0?'+':''}${r.diff.toFixed(1)}</span>`:r.rating}</td>
       <td>${r.bday_known?r.age.toFixed(2):`<span class="est" title="Birthday unknown, 1 January used">${r.age.toFixed(2)}</span>`}</td>
@@ -481,7 +484,8 @@ async function toggleAbove(btn,id){
   const rows=((aboveCache[key][list]||{})[id])||[];
   const me=(cur[list]||[]).find(r=>String(r.fide_id)===String(id));
   const row=document.createElement('tr'); row.className='above';
-  row.innerHTML=`<td colspan="7"><h3>${rows.length} ${rows.length===1?'player was':'players were'} rated higher than ${me?me.rating:''} by age ${me?me.age.toFixed(2):''}${list==='girls'?' (girls only)':''}</h3>${rows.length?`<ol>${rows.map(p=>`<li><span class="fl">${flag(p[1])}</span><b>${esc(p[0])}</b> ${p[2]} <span>from the ${fmtMonth(p[4]+'-01')} list, age ${p[3].toFixed(2)}</span></li>`).join('')}</ol>`:'<p>The list could not be loaded.</p>'}</td>`;
+  const lvN=liveOn&&liveFresh()?(livePart().lists[list]||[]).find(e=>String(e.id)===String(id)):null;
+  row.innerHTML=`<td colspan="7"><h3>${rows.length} ${rows.length===1?'player was':'players were'} rated higher than ${me?me.rating:''} by age ${me?me.age.toFixed(2):''}${list==='girls'?' (girls only)':''}</h3>${lvN?`<p class="small">This is the official ${fmtMonth(cur.date)} list. Live, the player is rank ${lvN.rank}${lvN.live?` at ${lvN.live.toFixed(1)}`:''}, age ${lvN.age.toFixed(2)}.</p>`:''}${rows.length?`<ol>${rows.map(p=>`<li><span class="fl">${flag(p[1])}</span><b>${esc(p[0])}</b> ${p[2]} <span>from the ${fmtMonth(p[4]+'-01')} list, age ${p[3].toFixed(2)}</span></li>`).join('')}</ol>`:'<p>The list could not be loaded.</p>'}</td>`;
   tr.after(row);
 }
 async function loadMonth(key){
@@ -610,21 +614,29 @@ function drawChallengers(){
   const C=((ms.challengers||{})[msSex]||{})[msT];
   const box=$('#chall');
   if(!C||!C.players.length){box.innerHTML=C?`<h3>Who could beat it</h3><p class="small">No junior on the current list is both younger than ${esc(C.holder)} was (${C.record_age.toFixed(2)}) and within 400 points of ${msT}.</p>`:'';return}
+  const labels=C.labels||[[0.6,'Very likely'],[0.3,'Likely'],[0.1,'Unlikely'],[0,'Very unlikely']];
   const listDay=Date.parse((ms.list_date||latest.date)+'T00:00:00Z'), now=Date.now();
   const rows=C.players.map(p=>{
     const lv=liveFor(p[5]); const rating=lv&&lv.live?lv.live:p[3];
     const ageNow=p[2]+(now-listDay)/864e5/365.25;
     const days=Math.floor((C.record_age-ageNow)*365.25);
-    return {name:p[0],fed:p[1],key:p[5],rating,live:!!(lv&&lv.live),need:+msT-rating,ageNow,days,exact:p[6],by:new Date(now+days*864e5)};
-  }).filter(r=>r.days>0);
+    let ch=p[7];
+    if(ch!=null&&rating>p[3]&&p[9]){const o=(rating-p[3])/10,i=Math.floor(o),f=o-i,cv=p[9];
+      ch=i+1<cv.length?cv[i]+(cv[i+1]-cv[i])*f:cv[cv.length-1]}
+    if(rating>=+msT) ch=1;
+    const lab=ch==null?null:labels.find(([lim])=>ch>=lim)[1];
+    return {name:p[0],fed:p[1],key:p[5],rating,live:!!(lv&&lv.live),need:+msT-rating,ageNow,days,exact:p[6],by:new Date(now+days*864e5),ch,lab};
+  }).filter(r=>r.days>0).sort((a,b)=>(b.ch??-1)-(a.ch??-1)).slice(0,10);
+  const cls={'Very likely':'vl','Likely':'l','Unlikely':'u','Very unlikely':'vu'};
   box.innerHTML=`<h3>Who could beat it</h3>
-    <p class="small">${esc(C.holder)} was ${C.record_age.toFixed(2)}. These juniors are younger today and have not reached ${msT} yet. Most likely first: fewest points needed per day left${liveOn?'; ratings include live games':''}.</p>
-    <div class="scroll"><table class="chtab"><thead><tr><th>Player</th><th>Age today</th><th>Rating</th><th>Needs</th><th>Days left</th><th>Deadline</th></tr></thead><tbody>${rows.map(r=>`
+    <p class="small">${esc(C.holder)} was ${C.record_age.toFixed(2)}. These juniors are younger today and have not reached ${msT} yet, most likely first${liveOn?'. Ratings and chances include live games':''}.</p>
+    <div class="scroll"><table class="chtab"><thead><tr><th>Player</th><th>Chance</th><th>Age today</th><th>Rating</th><th>Needs</th><th>Days left</th><th>Deadline</th></tr></thead><tbody>${rows.map(r=>`
       <tr><td class="nm"><span class="fed" style="margin-right:8px">${flag(r.fed)}</span><a class="pl" href="#player=${r.key}" onclick="openPlayer('${r.key}');return false">${esc(r.name)}</a></td>
+      <td>${r.lab?`<span class="lk ${cls[r.lab]}" title="About ${Math.round(r.ch*100)}% of the most similar past juniors got there in time">${r.lab}</span>`:'–'}</td>
       <td>${r.ageNow.toFixed(2)}</td><td class="rt">${r.live?r.rating.toFixed(1):r.rating}</td>
       <td>${r.need<=0?'<b class="up">reached it live</b>':'+'+Math.ceil(r.need)}</td><td>${r.days}</td>
       <td>${r.exact?'':'about '}${r.by.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}</td></tr>`).join('')}</tbody></table></div>
-    <p class="small">The deadline is the day they will be as old as ${esc(C.holder)} was. "About" means FIDE has only their birth year.</p>`;
+    <p class="small">Chance: how many of the past juniors most like them (same age, similar rating and progress) reached ${msT} in the time left. Very likely means 60% or more, likely 30 to 60%, unlikely 10 to 30%, very unlikely under 10%. The deadline is the day they will be as old as ${esc(C.holder)} was; "about" means FIDE has only their birth year.</p>`;
 }
 function drawRecords(){
   history.replaceState(history.state,'',`#records=${msT}-${msSex}`);

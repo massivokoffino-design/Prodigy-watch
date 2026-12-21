@@ -157,7 +157,7 @@ def enrich(db, site_dirs: list[Path], data_dir: Path, log=print, budget=400) -> 
         + (", FIDE stopped answering" if fails >= 6 else "") + ")")
 
 
-def challengers(db, ms, top=6):
+def challengers(db, ms, top=40, skip=("2100",)):
     """Juniors on the newest list who are younger now than each record holder was
     and have not reached the rating yet: how much they still need, by when."""
     newest = max(db.months)
@@ -168,7 +168,7 @@ def challengers(db, ms, top=6):
     out = {"open": {}, "girls": {}}
     for lab in ("open", "girls"):
         for t, rows in ms[lab].items():
-            if not rows:
+            if not rows or t in skip:          # too little data below 2100 for a fair list
                 continue
             rec = rows[0]
             rec_age = rec[6] if len(rec) > 6 else rec[2]
