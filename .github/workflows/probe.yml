@@ -1,0 +1,19 @@
+name: Probe FIDE calculations
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          u="https://ratings.fide.com/a_indv_calculations.php?id_number=30920019&rating_period=2021-07-01&t=0"
+          curl -s -m 30 -o /tmp/c.html -w "curl %{http_code} %{size_download}\n" -A "Mozilla/5.0" -H "X-Requested-With: XMLHttpRequest" "$u" || echo curl failed
+          python3 -c "
+          import time,sys; sys.path.insert(0,'.')
+          from pipeline import exact
+          t=time.time(); p=exact.fetch(30920019,'2021-07-01'); print('python', None if p is None else len(p), round(time.time()-t,1))
+          import urllib.request
+          try:
+              r=urllib.request.urlopen(urllib.request.Request('$u',headers={'User-Agent':'Mozilla/5.0'}),timeout=20); print('plain ua',r.status,len(r.read()))
+          except Exception as e: print('plain ua error',e)
+          "
