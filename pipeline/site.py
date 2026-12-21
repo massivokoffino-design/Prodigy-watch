@@ -135,7 +135,7 @@ def render(site_dir: Path, variant: str = "same-age") -> Path:
     for k, val in {
         "__TC_LABEL__": TC_LABEL.get(variant, "FIDE classical ratings"),
         "__OG_TITLE__": og_title, "__OG_DESC__": og_desc, "__PAGE_URL__": page_url,
-        "__OG_IMAGE__": page_url + "og.png", "__REPORT_URL__": report_url(), "__LIVE_URL__": live_url() if kind == "classical" else "",
+        "__OG_IMAGE__": page_url + "og.png", "__REPORT_URL__": report_url(), "__LIVE_URL__": live_url(), "__LIVE_KIND__": {"classical": "standard"}.get(kind, kind),
         "__TC_CLASSICAL__": up or "./", "__TC_RAPID__": up + "rapid/", "__TC_BLITZ__": up + "blitz/",
         "__CUR_CLASSICAL__": cur if kind == "classical" else "", "__CUR_RAPID__": cur if kind == "rapid" else "",
         "__CUR_BLITZ__": cur if kind == "blitz" else "",

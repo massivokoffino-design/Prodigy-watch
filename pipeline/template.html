@@ -110,6 +110,8 @@ tr.r1 td:first-child{box-shadow:inset 4px 0 0 var(--record)}
 .livebtn{font:inherit;font-size:14px;font-weight:600;padding:7px 12px;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
 .livebtn[aria-pressed=true]{background:var(--ink);color:#fff}
 .livebtn[aria-pressed=true]::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:#e23b3b;margin-right:7px;vertical-align:1px}
+.cmplive{float:right;margin-top:-2px}
+#player .livetoggle{margin:4px 0 10px}
 .livenote{margin:8px 0 10px;padding:8px 12px;background:var(--wash);border-left:4px solid var(--ink);font-size:14px;max-width:80ch}
 .ld{font-size:12px;font-weight:700;margin-left:6px}
 .ld.up{color:#0f7a3a}.ld.down{color:var(--record)}
@@ -240,7 +242,7 @@ __TC_NOTE__
   <div class="tools" id="listctl">
     <input id="q" type="search" placeholder="Find a player or federation" aria-label="Find a player or federation">
     <select id="month" aria-label="Rating list month"></select>
-    <button id="liveBtn" class="livebtn" aria-pressed="false" hidden title="Include classical games broadcast on Lichess since this list">Live ratings</button>
+    <button id="liveBtn" class="livebtn livetoggle" aria-pressed="false" hidden title="Include games broadcast on Lichess since this list, and age today">Live ratings</button>
   </div>
 </nav>
 
@@ -258,6 +260,7 @@ __TC_NOTE__
 </div>
 
 <div id="compare">
+  <button class="livebtn livetoggle cmplive" aria-pressed="false" hidden title="Add each player's live rating today">Live ratings</button>
   <div class="picker">
     <div class="ac">
       <input id="pq" placeholder="Type a name to add a player (up to four)" autocomplete="off" aria-label="Add a player" role="combobox" aria-expanded="false" aria-controls="acList">
@@ -305,6 +308,7 @@ __TC_NOTE__
   <button class="back" id="pBack">Back to the list</button>
   <h2 class="pname" id="pName"></h2>
   <p class="pmeta" id="pMeta"></p>
+  <button class="livebtn livetoggle" aria-pressed="false" hidden title="Show the live rating and rank today">Live ratings</button>
   <div class="pstats" id="pStats"></div>
   <h3 class="ph">Rating by age</h3>
   <div class="chartbox"><canvas id="pChart"></canvas></div>
@@ -403,12 +407,25 @@ function drawHero(){
   $('#holders').innerHTML=holders.length?holders.map(r=>`<div><span>${esc(r.name)}, ${r.age.toFixed(2)}</span><span>${r.rating}</span></div>`).join(''):'<div><span>No age records this month</span><span></span></div>';
 }
 let LIVE=null, liveOn=false;
+const LIVE_KIND='__LIVE_KIND__';
+const livePart=()=>LIVE&&LIVE.kinds&&LIVE.kinds[LIVE_KIND];
+const liveFresh=()=>{const P=livePart();return P&&P.month===latest.date.slice(0,7)&&(Date.now()-Date.parse(LIVE.updated))<3*864e5};
+function liveFor(id,lst){
+  if(!liveOn||!liveFresh()) return null;
+  const L=livePart().lists; id=Number(id);
+  return (L[lst||'open']||[]).find(e=>e.id===id)||(L.girls||[]).find(e=>e.id===id)||null;
+}
 function liveRows(rows){
-  if(!liveOn||!LIVE||LIVE.month!==cur.date.slice(0,7)) return null;
-  const m={}; (LIVE.lists[list]||[]).forEach(e=>m[e.id]=e);
-  return rows.map(r=>{const e=m[r.fide_id];return e?{...r,rating:e.live,rank:e.rank,live:true,diff:e.diff,games:e.games,events:e.events}:r})
+  if(!liveOn||!liveFresh()||livePart().month!==cur.date.slice(0,7)) return null;
+  const m={}; (livePart().lists[list]||[]).forEach(e=>m[e.id]=e);
+  return rows.map(r=>{const e=m[r.fide_id];if(!e)return r;
+      const o={...r,age:e.age,rank:e.rank};
+      return e.live?{...o,rating:e.live,live:true,diff:e.diff,games:e.games,events:e.events}:o})
     .sort((a,b)=>a.rank-b.rank||b.rating-a.rating);
 }
+// a player's rating points with today's live rating added at today's age
+function withLive(p){const e=p&&liveFor(p.key);if(!e||!e.live)return p;return {...p,pts:[...p.pts,[e.age,e.live,'live']]}}
+const monthLabel=m=>m==='live'?'live, from Lichess broadcasts':fmtMonth(m+'-01');
 function render(){
   const q=$('#q').value.trim().toLowerCase();
   const rows=(cur[list]||[]).filter(r=>!q||r.name.toLowerCase().includes(q)||r.fed.toLowerCase().includes(q));
@@ -416,7 +433,7 @@ function render(){
   $('#caption').textContent=`${rows.length} ${list==='open'?'players':'girls'} on the ${fmtMonth(cur.date)} list`;
   const lv=liveRows(rows); const shown=lv||rows;
   $('#livenote').hidden=!lv;
-  if(lv){const n=lv.filter(r=>r.live).length;$('#livenote').innerHTML=`<b>Live:</b> ${n} ${n===1?'player has':'players have'} played classical games broadcast on Lichess since the ${fmtMonth(cur.date)} list. Ranks and ratings below include them. Updated ${LIVE.updated.replace('T',' ').replace('Z',' UTC')}. Games that are not broadcast count only when FIDE publishes the next list.`}
+  if(lv){const n=lv.filter(r=>r.live).length;$('#livenote').innerHTML=`<b>Live:</b> ${n} ${n===1?'player has':'players have'} played ${LIVE_KIND==='standard'?'classical':LIVE_KIND} games broadcast on Lichess since the ${fmtMonth(cur.date)} list. Ratings, ages and ranks below are as of today. Updated ${LIVE.updated.replace('T',' ').replace('Z',' UTC')}. Games that are not broadcast count only when FIDE publishes the next list.`}
   const c=cur.compared_to||{};
   $('#cmp').textContent=c.month?`Changes compared with ${fmtMonth(c.month)}${c.year?' and '+fmtMonth(c.year):''}`:'';
   $('#gen').textContent='Updated '+cur.generated.slice(0,10)+'.';
@@ -467,10 +484,14 @@ async function loadMonth(key){
 }
 $('#month').onchange=e=>loadMonth(e.target.value).then(liveButton);
 function liveButton(){
-  const ok=LIVE&&LIVE.month===cur.date.slice(0,7)&&(Date.now()-Date.parse(LIVE.updated))<3*864e5;
-  $('#liveBtn').hidden=!ok; if(!ok&&liveOn){liveOn=false;$('#liveBtn').setAttribute('aria-pressed','false');render()}
+  const ok=liveFresh();
+  document.querySelectorAll('.livetoggle').forEach(b=>{b.hidden=!ok;b.setAttribute('aria-pressed',String(liveOn&&ok))});
+  $('#liveBtn').hidden=!ok||livePart().month!==cur.date.slice(0,7);
 }
-$('#liveBtn').onclick=()=>{liveOn=!liveOn;$('#liveBtn').setAttribute('aria-pressed',String(liveOn));render()};
+document.querySelectorAll('.livetoggle').forEach(b=>b.onclick=()=>{
+  liveOn=!liveOn; liveButton();
+  if(list==='compare') drawCompare(); else if(list==='player'&&curPlayer) openPlayer(curPlayer,false); else render();
+});
 ('__LIVE_URL__'?fetch('__LIVE_URL__',{cache:'no-store'}):Promise.reject()).then(r=>r.ok?r.json():null).then(d=>{LIVE=d;liveButton()}).catch(()=>{});
 (async()=>{
   let months=[latest.date.slice(0,7)];
@@ -536,33 +557,33 @@ function drawCompare(){
   const has=picked.length>0;
   $('#cmpEmpty').style.display=has?'none':'block'; $('#cmpBody').style.display=has?'block':'none';
   if(!has) return;
-  const ps=picked.map(k=>byKey[k]);
+  const ps=picked.map(k=>withLive(byKey[k]));
   const lo=Math.floor(Math.min(...ps.map(p=>p.pts[0][0]))), hi=18;
   const slider=$('#age'); slider.min=lo; slider.max=hi;
   if(!slider.dataset.set){const a=Math.max(...ps.map(p=>p.pts[0][0])),b=Math.min(...ps.map(p=>p.pts[p.pts.length-1][0]));slider.value=(a<=b?b:a).toFixed(2)}
   const css=getComputedStyle(document.documentElement), ink=css.getPropertyValue('--muted').trim(), grid=css.getPropertyValue('--rule').trim();
-  const ds=ps.map((p,i)=>({label:p.name,data:p.pts.map(([a,r,m])=>({x:a,y:r,m})),borderColor:COLORS[i],backgroundColor:COLORS[i],stepped:'before',pointRadius:0,pointHoverRadius:4,borderWidth:2}));
+  const ds=ps.map((p,i)=>({label:p.name,data:p.pts.map(([a,r,m])=>({x:a,y:r,m})),borderColor:COLORS[i],backgroundColor:COLORS[i],stepped:'before',pointRadius:c=>c.raw&&c.raw.m==='live'?5:0,pointHoverRadius:4,borderWidth:2}));
   const agePlugin={id:'ageline',afterDraw(c){const x=c.scales.x.getPixelForValue(+slider.value);const {top,bottom}=c.chartArea;const g=c.ctx;g.save();g.strokeStyle=ink;g.setLineDash([4,4]);g.beginPath();g.moveTo(x,top);g.lineTo(x,bottom);g.stroke();g.restore()}};
   if(chart) chart.destroy();
   chart=new Chart($('#chart'),{type:'line',data:{datasets:ds},plugins:[agePlugin],options:{
     maintainAspectRatio:false,animation:false,interaction:{mode:'nearest',intersect:false},
     scales:{x:{type:'linear',min:lo,max:hi,title:{display:true,text:'Age',color:ink},ticks:{color:ink},grid:{color:grid}},
             y:{title:{display:true,text:'FIDE rating',color:ink},ticks:{color:ink},grid:{color:grid}}},
-    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${c.raw.y} at ${c.raw.x.toFixed(2)} (${fmtMonth(c.raw.m+'-01')})`}}},
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${c.raw.y} at ${c.raw.x.toFixed(2)} (${monthLabel(c.raw.m)})`}}},
     onClick:(e)=>{const v=chart.scales.x.getValueForPixel(e.x);slider.value=v.toFixed(2);slider.dataset.set=1;drawTable();chart.draw()}
   }});
   drawTable();
 }
 function drawTable(){
   const age=+$('#age').value; $('#ageLbl').textContent=age.toFixed(2);
-  const ps=picked.map(k=>byKey[k]); const vals=ps.map(p=>ratingAt(p,age));
+  const ps=picked.map(k=>withLive(byKey[k])); const vals=ps.map(p=>ratingAt(p,age));
   const refI=vals.findIndex(v=>v.cur); const ref=refI>=0?vals[refI].cur[1]:null;
   $('#cmpTable tbody').innerHTML=ps.map((p,i)=>{const {cur,best}=vals[i];
     const d=(i===refI||!cur||ref===null)?'':(cur[1]-ref>0?`<span class="up">+${cur[1]-ref}</span>`:cur[1]-ref<0?`<span class="down">${cur[1]-ref}</span>`:'<span class="flat">±0</span>');
     return `<tr><td class="rk"><i class="key" style="background:${COLORS[i]}"></i></td>
       <td class="nm"><span class="ttl">${esc(p.title||'')}</span>${flag(p.fed)}${esc(p.name)}</td>
       <td>${cur?cur[1]:'<span class="flat">not yet rated 1800+</span>'}</td>
-      <td>${cur?fmtMonth(cur[2]+'-01'):''}</td><td>${d}</td><td class="hide-sm">${best?best[1]:''}</td></tr>`}).join('');
+      <td>${cur?monthLabel(cur[2]):''}</td><td>${d}</td><td class="hide-sm">${best?best[1]:''}</td></tr>`}).join('');
 }
 $('#age').addEventListener('input',()=>{$('#age').dataset.set=1;drawTable();chart&&chart.draw()});
 // ------------------------------------------------------------- records
@@ -591,15 +612,16 @@ function drawRecords(){
 // ------------------------------------------------------------- player page
 let pranks=null, pChart=null, pRankChart=null;
 let pushedPlayer=false;
+let curPlayer=null;
 async function openPlayer(id,push=true){
-  id=String(id);
+  id=String(id); curPlayer=id;
   if(push){
     history.replaceState({...(history.state||{}),scroll:scrollY},'',location.href);
     history.pushState({player:id},'','#player='+id); pushedPlayer=true;
   }
   await loadPlayers();
   if(!pranks){try{pranks=await (await fetch('data/player_ranks.json')).json()}catch(e){pranks={}}}
-  const p=byKey[id]; const rows=(cur.open||[]).concat(cur.girls||[]); const row=rows.find(r=>String(r.fide_id)===id);
+  const p=withLive(byKey[id]); const lv=liveFor(id); const rows=(cur.open||[]).concat(cur.girls||[]); const row=rows.find(r=>String(r.fide_id)===id);
   const name=p?p.name:(row?row.name:'Unknown player'), fed=p?p.fed:(row?row.fed:''), title=p?p.title:(row?row.title:'');
   setView('player');
   $('#pName').innerHTML=`${flag(fed)}${esc(name)}`;
@@ -623,7 +645,8 @@ async function openPlayer(id,push=true){
     const inTier=L.filter(x=>x[1]<=tier);
     stats.push(`<div>${pre}months in the top ${tier}<b>${inTier.length}</b>first in ${fmtMonth(inTier[0][0]+'-01')}</div>`);
   }
-  if(p){const peak=p.pts.reduce((a,b)=>b[1]>a[1]?b:a); stats.push(`<div>best junior rating<b>${peak[1]}</b>at ${peak[0].toFixed(2)}</div>`)}
+  if(lv) stats.unshift(`<div>live rank<b class="${lv.rank===1?'rec1':''}">${lv.rank}</b>${lv.live?`${lv.live.toFixed(1)} (${lv.diff>=0?'+':''}${lv.diff.toFixed(1)} from ${lv.games} game${lv.games===1?'':'s'})`:'no broadcast games yet'}, age ${lv.age.toFixed(2)}</div>`);
+  if(p){const peak=byKey[id].pts.reduce((a,b)=>b[1]>a[1]?b:a); stats.push(`<div>best junior rating<b>${peak[1]}</b>at ${peak[0].toFixed(2)}</div>`)}
   $('#pStats').innerHTML=stats.join('')||'<div>No ranks on file yet.</div>';
   const css=getComputedStyle(document.documentElement), C=n=>css.getPropertyValue(n).trim();
   const girl=p&&p.sex==='F';
@@ -633,14 +656,14 @@ async function openPlayer(id,push=true){
   const pts=p?p.pts.map(([a,r,m])=>({x:a,y:r,m})):[];
   const lo=pts.length?Math.max(6,Math.floor(pts[0].x)-1):6;
   pChart=new Chart($('#pChart'),{type:'line',data:{datasets:[
-      {label:name,data:pts,borderColor:C('--blue'),backgroundColor:C('--blue'),stepped:'before',pointRadius:0,pointHoverRadius:4,borderWidth:2.5},
+      {label:name,data:pts,borderColor:C('--blue'),backgroundColor:C('--blue'),stepped:'before',pointRadius:c=>c.raw&&c.raw.m==='live'?5:0,pointHoverRadius:4,borderWidth:2.5},
       {label:girl?'Girls record':'Record',data:recLine,borderColor:C('--record'),borderWidth:1.5,borderDash:[5,4],stepped:'before',pointRadius:0,pointHoverRadius:0}]},
     options:{maintainAspectRatio:false,animation:false,interaction:{mode:'nearest',intersect:false},
       scales:{x:{type:'linear',min:lo,max:18,title:{display:true,text:'Age',color:C('--muted')},ticks:{color:C('--muted')},grid:{color:C('--rule')}},
               y:{title:{display:true,text:'FIDE rating',color:C('--muted')},ticks:{color:C('--muted')},grid:{color:C('--rule')}}},
       plugins:{legend:{display:false},tooltip:{backgroundColor:C('--ink'),displayColors:false,filter:i=>i.datasetIndex===0,
-        callbacks:{label:c=>`${c.raw.y} at ${c.raw.x.toFixed(2)} (${fmtMonth(c.raw.m+'-01')})`}}}}});
-  $('#pChartNote').textContent=pts.length?`Blue: ${name}'s rating on each list before turning 18. Dashed red: the ${girl?'girls ':''}record line from the ${fmtMonth(cur.date)} list.`:'No rating history on file for this player.';
+        callbacks:{label:c=>`${c.raw.y} at ${c.raw.x.toFixed(2)} (${monthLabel(c.raw.m)})`}}}}});
+  $('#pChartNote').textContent=pts.length?`Blue: ${name}'s rating on each list before turning 18${lv&&lv.live?', with today\'s live rating at the end':''}. Dashed red: the ${girl?'girls ':''}record line from the ${fmtMonth(cur.date)} list.`:'No rating history on file for this player.';
   if(pRankChart) pRankChart.destroy();
   const ds=[]; if(rk.open) ds.push({label:'Open',data:rk.open.map(([m,r])=>({x:m,y:r})),borderColor:C('--blue'),backgroundColor:C('--blue'),pointRadius:2,borderWidth:2});
   if(rk.girls) ds.push({label:'Girls',data:rk.girls.map(([m,r])=>({x:m,y:r})),borderColor:C('--record'),backgroundColor:C('--record'),pointRadius:2,borderWidth:2});

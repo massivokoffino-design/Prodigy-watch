@@ -59,6 +59,12 @@ def main(cmd: str):
                 build.build_all(DATA, SITE / kind, only_latest=(cmd == "update"),
                                 table_from=SITE / kind / "data")
                 print("site written to", site.render(SITE, kind))
+                try:      # base for the hourly live ratings
+                    build.use_method("chesscom")
+                    build.PRE2001_MIN_PEAK = 0
+                    live.export_base(build.Database(DATA), SITE / kind, ROOT / ".cache" / "live", kind=kind)
+                except Exception as e:
+                    print("live ratings skipped for", kind, e)
             finally:
                 fide.KIND = "standard"
 
@@ -70,7 +76,7 @@ def main(cmd: str):
             build.use_method("chesscom")
             db = build.Database(DATA)
             try:      # what the hourly live update needs to re-rank players
-                live.export_base(db, SITE / "cc", ROOT / ".cache" / "live")
+                live.export_base(db, SITE / "cc", ROOT / ".cache" / "live", kind="standard")
             except Exception as e:
                 print("live ratings skipped:", e)
             try:      # quarterly histories of all young players (from the archive mirror)
