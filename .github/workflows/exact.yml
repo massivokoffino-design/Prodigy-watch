@@ -10,7 +10,7 @@ on:
     - cron: "37 3,9,15,21 * * *"
   push:
     branches: [main]
-    paths: ["pipeline/exact.py", ".github/workflows/exact.yml"]
+    paths: ["pipeline/exact.py", "data/exact_manual.csv", ".github/workflows/exact.yml"]
   workflow_dispatch:
 
 permissions:

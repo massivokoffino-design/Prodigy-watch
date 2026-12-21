@@ -181,31 +181,93 @@ def _expected(diff: float) -> float:
     return 1 / (1 + 10 ** (-d / 400))
 
 
-def from_otb(games: list, listed: int, before: int | None, target: int) -> dict | None:
-    """Without FIDE's page: the changes worked out from the dated games. Used only
-    when they add up to the change between the two lists, so no game is missing."""
-    games = sorted((g for g in games if g[2]), key=lambda g: g[0])
-    if before is None or not games:
+def _round(g) -> int | None:
+    m = re.match(r"\s*(\d+)", str(g[5] or ""))
+    return int(m.group(1)) if m else None
+
+
+def tidy(games: list) -> list:
+    """Drop dates that cannot be playing days: some broadcasts have no date, or
+    were put in afterwards with one day for the whole event."""
+    count: dict[tuple, int] = {}
+    for g in games:
+        count[(g[4], g[0])] = count.get((g[4], g[0]), 0) + 1
+    return [([""] + g[1:7] if count[(g[4], g[0])] > 2 else g[:7]) + g[7:] for g in games]
+
+
+def _events(games: list, month_of: dict) -> list[dict]:
+    """Games by event, each with the earliest and latest day it can have been played."""
+    by: dict[str, list] = {}
+    for g in games:
+        by.setdefault(g[4], []).append(g)
+    out = []
+    for name, gs in by.items():
+        gs.sort(key=lambda g: (_round(g) or 0, g[0] or "9"))
+        rows = []
+        for i, g in enumerate(gs):
+            if g[0]:
+                lo = hi = _day(g[0])
+            else:
+                first = dt.date.fromisoformat(month_of[id(g)] + "-01")
+                last = (first + dt.timedelta(days=32)).replace(day=1) - dt.timedelta(days=1)
+                before = [_day(x[0]) for x in gs[:i] if x[0]]
+                after = [_day(x[0]) for x in gs[i + 1:] if x[0]]
+                lo, hi = max(before + [first]), min(after + [last])
+                if hi < lo:
+                    lo, hi = first, last
+            rows.append((lo, hi, i + 1, g))
+        out.append(dict(name=name, rows=rows, n=len(gs), end=max(r[1] for r in rows)))
+    return out
+
+
+def from_otb(months: dict[str, list], listed: int, before: int | None, best_before: int, target: int,
+             month: str, prev: str) -> dict | None:
+    """Without FIDE's page: the changes worked out with FIDE's formula from the
+    dated games. FIDE rates whole events, so every combination of the player's
+    events in the period is tried. The date counts only if some combination
+    explains the change between the two lists, and all that do agree on the day."""
+    if before is None:
         return None
-    best = None
-    for k in (40, 20, 10):
-        ch = [k * (g[3] - _expected(before - g[2])) for g in games]
-        d = abs(before + sum(ch) - listed)
-        if best is None or d < best[0]:
-            best = (d, ch)
-    if best[0] > 2.5:
+    first = _day(prev + "-01") - dt.timedelta(days=35)       # late reports included
+    last = _day(month + "-01")
+    month_of, games = {}, []
+    for mm, gs in months.items():
+        for g in tidy(gs):
+            if g[2]:
+                month_of[id(g)] = mm
+                games.append(g)
+    ev = [e for e in _events(games, month_of) if first < e["end"] < last]
+    if not ev or len(ev) > 10:
         return None
-    run = before
-    for g, c in zip(games, best[1]):
-        run += c
-        if run >= target - 1.5:
-            same = [x for x in games if x[4] == g[4]]
-            return dict(date=g[0], tour=g[4], game=same.index(g) + 1, games=len(same), off=0, source="Lichess")
-    return None
+    base_k = 10 if best_before >= 2400 else 20 if before >= 2300 else 40
+    found = []
+    for mask in range(1, 1 << len(ev)):
+        use = [e for i, e in enumerate(ev) if mask >> i & 1]
+        rows = sorted((r + (e,) for e in use for r in e["rows"]), key=lambda r: (r[0], r[1], r[2]))
+        k = min(base_k, 700 // len(rows))                     # FIDE's cap for busy months
+        ch = [k * (r[3][3] - _expected(before - r[3][2])) for r in rows]
+        if abs(before + sum(ch) - listed) > 0.8 + 0.04 * k:
+            continue
+        run = float(before)
+        for r, c in zip(rows, ch):
+            run += c
+            if run >= target - 0.5:
+                break
+        else:
+            r = rows[-1]
+        found.append((r[0], r[1], r[4]["name"], r[2], r[4]["n"]))
+    if not found or len({f[:2] for f in found}) > 1:
+        return None
+    lo, hi, name, no, n = found[0]
+    if (hi - lo).days > 10:
+        return None
+    day = lo + (hi - lo) // 2
+    return dict(date=day.isoformat(), tour=name.split(" | ")[0], game=no, games=n, off=(hi - day).days, source="Lichess")
 
 
 def needed(db, ms) -> list[tuple]:
-    """(player key, list month, target, listed rating, rating on the list before)."""
+    """(player key, list month, target, listed rating, rating on the list before, that
+    list, best rating until then)."""
     months = sorted(db.months)
     rating_on = {(k, ld): rt for (ld, k, a, rt, sx) in db.history}
     out, seen = [], set()
@@ -218,8 +280,9 @@ def needed(db, ms) -> list[tuple]:
                     ld = dt.date.fromisoformat(month + "-01")
                     i = months.index(ld) if ld in months else 0
                     prev = months[i - 1] if i else None
-                    out.append((rank, k, month, int(t), rt, rating_on.get((k, prev)), f"{prev:%Y-%m}" if prev else month))
-    out.sort()                                         # record holders first
+                    best = max((x for (kk, ld_), x in rating_on.items() if kk == k and prev and ld_ <= prev), default=0)
+                    out.append((rank, k, month, int(t), rt, rating_on.get((k, prev)), f"{prev:%Y-%m}" if prev else month, best))
+    out.sort(key=lambda x: x[:4])                                         # record holders first
     return [x[1:] for x in out]
 
 
@@ -237,7 +300,7 @@ def collect(db, ms, data_dir: Path, log=print) -> int:
     # 1. FIDE's pages. FIDE answers some of GitHub's machines and not others, so
     #    stop at once when it is silent; the next daily run gets another one.
     asked = misses = unread = 0
-    for (k, month, t, rt, before, prev) in need:
+    for (k, month, t, rt, before, prev, best) in need:
         key = f"{k}|{month}"
         if key in pages or month < FIDE_FROM or misses >= 3:
             continue
@@ -262,9 +325,9 @@ def collect(db, ms, data_dir: Path, log=print) -> int:
 
     # 2. Dated games from Lichess for the months each rating period covers.
     want: dict[str, set] = {}
-    for (k, month, t, rt, before, prev) in need:
+    for (k, month, t, rt, before, prev, best) in need:
         last = dt.date.fromisoformat(month + "-01") - dt.timedelta(days=1)
-        m = dt.date.fromisoformat(prev + "-01") - dt.timedelta(days=5)
+        m = dt.date.fromisoformat(prev + "-01") - dt.timedelta(days=20)
         while (m.year, m.month) <= (last.year, last.month):
             mm = f"{m:%Y-%m}"
             if mm >= OTB_FROM and k not in otb.get(mm, {}).get("asked", []):
@@ -287,19 +350,24 @@ def collect(db, ms, data_dir: Path, log=print) -> int:
 
     # 3. The dates.
     out, kinds = {}, {}
-    for (k, month, t, rt, before, prev) in need:
-        lo = dt.date.fromisoformat(prev + "-01") - dt.timedelta(days=5)
-        hi = dt.date.fromisoformat(month + "-01")
-        games = [g for e in otb.values() for g in e["games"].get(k, []) if g[0]]
+    for (k, month, t, rt, before, prev, best) in need:
+        mine = {mm: e["games"][k] for mm, e in otb.items() if k in e["games"]}
         page = pages.get(f"{k}|{month}")
         hit = None
         if page and page.get("tours"):
-            hit = from_fide(page, rt, t, games)
+            hit = from_fide(page, rt, t, [g for gs in mine.values() for g in tidy(gs) if g[0]])
         if hit is None:
-            hit = from_otb([g for g in games if lo.isoformat() <= g[0] < hi.isoformat()], rt, before, t)
+            hit = from_otb(mine, rt, before, best, t, month, prev)
         if hit:
             out[f"{k}|{month}|{t}"] = hit
             kinds[hit["source"]] = kinds.get(hit["source"], 0) + 1
+    # dates checked by hand against published reports win over everything else
+    p = data_dir / "exact_manual.csv"
+    if p.exists():
+        import csv
+        for r in csv.DictReader(p.open(encoding="utf-8")):
+            out[f"{r['player']}|{r['list']}|{r['rating']}"] = dict(
+                date=r["date"], tour=r["event"], game=int(r["game"]), games=int(r["games"]), off=0, source=r["source"])
     save("exact_dates.json", out)
     log(f"exact ages: {len(out)} of {len(need)} dates found: {kinds}")
     return sum(old.get(k_) != v for k_, v in out.items())
