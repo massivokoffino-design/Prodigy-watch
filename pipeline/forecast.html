@@ -21,6 +21,12 @@ a{color:inherit}
 .warn{max-width:66ch;margin:14px 0 0;padding:10px 14px;border-left:4px solid var(--record);background:var(--wash);font-size:15px}
 .pick{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:28px 0 8px}
 .pick input{font:inherit;padding:8px 10px;border:1px solid var(--rule);min-width:280px}
+.ac{position:relative}
+.ac ul{position:absolute;z-index:5;left:0;right:0;top:100%;margin:2px 0 0;padding:0;list-style:none;background:#fff;border:1px solid var(--ink);max-height:340px;overflow:auto;min-width:320px}
+.ac li{padding:7px 10px;cursor:pointer;display:flex;justify-content:space-between;gap:12px}
+.ac li small{color:var(--muted)}
+.ac li[aria-selected=true],.ac li:hover{background:var(--wash)}
+.ac li.none{cursor:default;color:var(--muted)}
 .pick select{font:inherit;padding:8px 10px;border:1px solid var(--rule);max-width:100%}
 h2{font-size:30px;font-weight:800;letter-spacing:-.02em;margin:22px 0 2px}
 .sub{color:var(--muted);margin:0 0 12px}
@@ -50,8 +56,8 @@ h3{font-size:18px;margin:0 0 8px}
 <p class="warn">These are estimates from history, not predictions about any one person. A junior's rating depends on how much they play, coaching, health and luck, none of which the model knows.</p>
 
 <div class="pick">
-  <input id="q" list="names" placeholder="Type a player's name" aria-label="Find a player">
-  <datalist id="names"></datalist>
+  <div class="ac"><input id="q" placeholder="Search for a player or federation" autocomplete="off" aria-label="Find a player" role="combobox" aria-expanded="false" aria-controls="acl">
+  <ul id="acl" role="listbox" hidden></ul></div>
   <select id="top" aria-label="Or pick one of the strongest juniors"></select>
 </div>
 
@@ -66,7 +72,7 @@ h3{font-size:18px;margin:0 0 8px}
       <p class="small" id="range"></p>
       <table id="chances"><thead><tr><th>Rating</th><th class="n">By 18</th><th class="n">By 25</th></tr></thead><tbody></tbody></table>
       <p class="small" id="rec"></p>
-      <p class="small"><span class="key" style="background:rgba(29,63,168,.18)"></span>The dotted lines are the high and low forecasts: 8 in 10 similar players ended up between them, half inside the darker band. <span class="key" style="background:var(--record);height:2px"></span>The red line is the best rating anyone else had by each age, up to 18. After 18 the forecast is a simulation in two steps, so it is less certain.</p>
+      <p class="small"><span class="key" style="background:rgba(29,63,168,.18)"></span>The dotted lines are the high and low forecasts. There is a 1 in 10 chance of ending above the high line, a 1 in 10 chance of ending below the low line, and an even chance either side of the middle. Half of the outcomes fall inside the darker band. <span class="key" style="background:var(--record);height:2px"></span>The red line is the best rating anyone else had by each age, up to 18. After 18 the forecast is a simulation in two steps, so it is less certain.</p>
     </aside>
   </div>
   <div class="cols">
@@ -77,7 +83,7 @@ h3{font-size:18px;margin:0 0 8px}
     </div>
     <div>
       <h3>Forecast by age</h3>
-      <table id="path"><thead><tr><th>Age</th><th class="n">Low</th><th class="n">Middle</th><th class="n">High</th></tr></thead><tbody></tbody></table>
+      <table id="path"><thead><tr><th>Age</th><th class="n">Low<br><span class="small">90% chance higher</span></th><th class="n">Middle<br><span class="small">50/50</span></th><th class="n">High<br><span class="small">10% chance higher</span></th></tr></thead><tbody></tbody></table>
       <p class="small">Low and high are the 10% and 90% marks of the simulated outcomes: one in ten similar players ended below the low value, one in ten above the high one.</p>
     </div>
   </div>
@@ -95,10 +101,18 @@ h3{font-size:18px;margin:0 0 8px}
 <script src="../assets/chart.umd.js"></script>
 <script>
 const $=s=>document.querySelector(s);
+const fold=t=>t.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmtMonth=m=>new Date(m+'-01T12:00:00').toLocaleDateString('en-GB',{month:'long',year:'numeric'});
 let D,chart,byName={};
+function smooth(p){   // few similar players make the steps noisy; average each point with its neighbours
+  if(p._sm) return; p._sm=1;
+  const q=p.path.map(x=>x[1].slice());
+  for(let i=1;i<q.length-1;i++) for(let j=0;j<5;j++) p.path[i][1][j]=Math.round((q[i-1][j]+2*q[i][j]+q[i+1][j])/4);
+  for(const x of p.path) x[1].sort((a,b)=>a-b);
+}
 function show(p){
+  smooth(p);
   $('#out').hidden=false; history.replaceState(null,'','#'+p.key);
   $('#pname').textContent=(p.title?p.title+' ':'')+p.name;
   $('#pinfo').textContent=`${p.fed}, age ${p.age.toFixed(2)}, rated ${p.rating}`+(p.gain==null?'':` (${p.gain>=0?'+':''}${p.gain} in the past year)`);
@@ -129,7 +143,7 @@ function show(p){
     {label:'Record by others',data:p.rec.map(([x,y])=>({x,y})),borderColor:'#d2142d',borderWidth:1.5,pointRadius:0,stepped:'before'}
   ]},options:{animation:false,maintainAspectRatio:false,parsing:false,interaction:{mode:'nearest',axis:'x',intersect:false},
     plugins:{legend:{display:false},tooltip:{filter:i=>['Rating so far','High','Middle','Low','Record by others'].includes(i.dataset.label),itemSort:(a,b)=>b.parsed.y-a.parsed.y,
-      callbacks:{title:i=>'Age '+i[0].parsed.x.toFixed(2),label:i=>i.dataset.label+': '+Math.round(i.parsed.y)}}},
+      callbacks:{title:i=>'Age '+i[0].parsed.x.toFixed(2),label:i=>{const v=Math.round(i.parsed.y),l=i.dataset.label;return l==='High'?`High: ${v} (1 in 10 chance of higher)`:l==='Middle'?`Middle: ${v} (as likely above as below)`:l==='Low'?`Low: ${v} (9 in 10 chance of higher)`:l+': '+v}}}},
     scales:{x:{type:'linear',min:Math.max(6,Math.floor(p.hist[0][0])),max:26,title:{display:true,text:'Age'}},
       y:{title:{display:true,text:'FIDE rating'}}}}});
 }
@@ -140,12 +154,39 @@ fetch('data.json').then(r=>r.json()).then(d=>{
   $('#nplayers').textContent=m.players_used.toLocaleString('en');
   $('#nadult').textContent=(m.adult_points||0).toLocaleString('en');
   $('#score').textContent=`In that test the middle value was typically ${Math.round(m.model.mae1)} points off one year ahead and ${Math.round(m.model.mae2)} points off two years ahead, and the light band held the real rating ${Math.round(m.model.cover2*100)}% of the time (it should be 80%). Five years ahead the middle value was typically ${Math.round(m.model.mae5)} points off.`;
-  d.players.forEach(p=>byName[p.name.toLowerCase()]=p);
-  $('#names').innerHTML=d.players.map(p=>`<option value="${esc(p.name)}">`).join('');
+  d.players.forEach(p=>{p.q=fold(p.name+' '+p.fed); p.ini=p.name.split(/\s+/).map(w=>fold(w)[0]).join('')});
   $('#top').innerHTML='<option value="">Or pick one of the strongest juniors</option>'+d.players.slice(0,60).map(p=>`<option value="${p.key}">${esc(p.name)} (${p.rating}, age ${p.age.toFixed(1)})</option>`).join('');
   const h=location.hash.slice(1); const start=d.players.find(p=>p.key===h)||d.players.filter(p=>p.age<16).sort((a,b)=>b.record-a.record)[0]; show(start);
 });
-$('#q').addEventListener('change',()=>{const p=byName[$('#q').value.trim().toLowerCase()]; if(p){show(p);$('#q').value=''}});
+let hits=[],sel=-1;
+function lev(a,b){if(Math.abs(a.length-b.length)>2)return 9;const m=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let prev=m[0];m[0]=i;for(let j=1;j<=b.length;j++){const t=m[j];m[j]=Math.min(m[j]+1,m[j-1]+1,prev+(a[i-1]===b[j-1]?0:1));prev=t}}return m[b.length]}
+function score(p,words){let sc=0;const toks=p.q.split(/[\s,.\-']+/).filter(Boolean);
+  for(const w of words){
+    if(toks.some(t=>t.startsWith(w))){sc+=3;continue}
+    if(p.q.includes(w)){sc+=2;continue}
+    if(w.length>=4&&toks.some(t=>lev(w,t.slice(0,w.length+1))<=(w.length>6?2:1))){sc+=1;continue}
+    return -1}
+  return sc}
+function search(){
+  const q=fold($('#q').value).trim(), list=$('#acl');
+  if(!q||!D){list.hidden=true;$('#q').setAttribute('aria-expanded','false');return}
+  const words=q.split(/\s+/);
+  hits=D.players.map(p=>[score(p,words)+(p.ini===q.replace(/\s/g,'')?4:0),p]).filter(x=>x[0]>0)
+    .sort((a,b)=>b[0]-a[0]||b[1].rating-a[1].rating).slice(0,12).map(x=>x[1]);
+  sel=hits.length?0:-1;
+  list.innerHTML=hits.length?hits.map((p,i)=>`<li role="option" id="h${i}" aria-selected="${i===sel}" data-k="${p.key}">${esc(p.name)} <small>${esc(p.fed)}, ${p.rating}, age ${p.age.toFixed(1)}</small></li>`).join('')
+    :'<li class="none">No junior rated 2100+ on the latest list matches that.</li>';
+  list.hidden=false;$('#q').setAttribute('aria-expanded','true');
+}
+function pickHit(k){const p=D.players.find(x=>x.key===k);if(p){show(p);$('#q').value='';$('#acl').hidden=true}}
+$('#q').addEventListener('input',search);
+$('#q').addEventListener('keydown',e=>{const n=hits.length;if(!n)return;
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sel=(sel+(e.key==='ArrowDown'?1:n-1))%n;
+    document.querySelectorAll('#acl li').forEach((li,i)=>li.setAttribute('aria-selected',i===sel));$('#q').setAttribute('aria-activedescendant','h'+sel)}
+  else if(e.key==='Enter'&&sel>=0){e.preventDefault();pickHit(hits[sel].key)}
+  else if(e.key==='Escape'){$('#acl').hidden=true}});
+$('#acl').addEventListener('mousedown',e=>{const li=e.target.closest('li[data-k]');if(li){e.preventDefault();pickHit(li.dataset.k)}});
+$('#q').addEventListener('blur',()=>setTimeout(()=>$('#acl').hidden=true,120));
 $('#top').addEventListener('change',()=>{const p=D.players.find(x=>x.key===$('#top').value); if(p) show(p)});
 </script>
 </body>
