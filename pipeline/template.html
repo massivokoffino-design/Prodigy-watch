@@ -443,7 +443,7 @@ function render(){
   $('#caption').textContent=`${rows.length} ${list==='open'?'players':'girls'} on the ${fmtMonth(cur.date)} list`;
   const lv=liveRows(rows); const shown=lv||rows;
   $('#livenote').hidden=!lv;
-  if(lv){const n=lv.filter(r=>r.live).length;$('#livenote').innerHTML=`<b>Live:</b> ${n} ${n===1?'player has':'players have'} played ${LIVE_KIND==='standard'?'classical':LIVE_KIND} games broadcast on Lichess since the ${fmtMonth(cur.date)} list. Ratings, ages and ranks below are as of today. Events from before the list that FIDE has not rated yet are included too. Updated ${LIVE.updated.replace('T',' ').replace('Z',' UTC')}. Games that are not broadcast count only when FIDE publishes the next list.`}
+  if(lv){const n=lv.filter(r=>r.live).length;$('#livenote').innerHTML=`<b>Live:</b> ${n} ${n===1?'player has':'players have'} played ${LIVE_KIND==='standard'?'classical':LIVE_KIND} games broadcast on Lichess since the ${fmtMonth(cur.date)} list. Ratings, ages and ranks below are as of today. Events from before the list that FIDE has not rated yet are included too. Updated ${new Date(LIVE.updated).toLocaleString('en-GB',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})} your time. Games that are not broadcast count only when FIDE publishes the next list.`}
   const c=cur.compared_to||{};
   $('#cmp').textContent=c.month?`Changes compared with ${fmtMonth(c.month)}${c.year?' and '+fmtMonth(c.year):''}`:'';
   $('#gen').textContent='Updated '+cur.generated.slice(0,10)+'.';

@@ -9,6 +9,10 @@ on:
     paths: ["pipeline/**", "run.py", "data/birthdays.csv", "data/history_extra.csv", "data/exclude.csv", "data/exact_dates.json"]
   workflow_dispatch:
     inputs:
+      check_lists:
+        description: "Same as the schedule: look for new FIDE lists, build only if there are any"
+        type: boolean
+        default: false
       full_rebuild:
         description: "Rebuild everything, also what has not changed"
         type: boolean
@@ -55,7 +59,7 @@ jobs:
       # Data is fetched on the schedule only, never because the code changed.
       - name: Download new FIDE lists
         id: sync
-        if: github.event_name == 'schedule' || inputs.full_rebuild
+        if: github.event_name == 'schedule' || inputs.check_lists || inputs.full_rebuild
         run: |
           if [ ! -f data/lists/1989-01.csv.gz ]; then python -u run.py history && echo "new=true" >> "$GITHUB_OUTPUT"; fi
           python -u run.py sync | tee /tmp/sync.log
@@ -63,10 +67,10 @@ jobs:
       - name: Decide whether to build
         id: go
         run: |
-          if [ "${{ github.event_name }}" != "schedule" ] || [ "${{ steps.sync.outputs.new }}" = "true" ] \
+          if [ "${{ github.event_name }}" != "schedule" -a "${{ inputs.check_lists }}" != "true" ] || [ "${{ steps.sync.outputs.new }}" = "true" ] \
              || [ "${{ github.event.schedule }}" = "17 6 1-5 * *" ]; then echo "build=true" >> "$GITHUB_OUTPUT"; fi
       - name: Refresh birthdays from Wikidata
-        if: steps.go.outputs.build == 'true' && (github.event_name == 'schedule' || inputs.full_rebuild)
+        if: steps.go.outputs.build == 'true' && (github.event_name == 'schedule' || inputs.check_lists || inputs.full_rebuild)
         continue-on-error: true
         run: python -u run.py birthdays
       - name: Build what changed

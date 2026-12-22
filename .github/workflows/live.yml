@@ -1,45 +1,72 @@
 name: Live ratings
 
-# Every hour: classical games juniors have played since the last FIDE list, from
-# Lichess broadcasts. Only live.json on the `live` branch changes; the site reads
-# it from there, so nothing has to be published.
+# About every hour: the games juniors have played since the last FIDE list, from
+# Lichess broadcasts. Only the `live` branch changes; the site reads live.json from
+# there, so nothing has to be published.
+#
+# GitHub often skips scheduled runs, so there are two ways to start:
+#   1. each run books the next one, which waits in the environment "hourly"
+#      (Settings > Environments > hourly > Wait timer: 52 minutes). Waiting uses no machine.
+#   2. the schedule below, four tries an hour, which also restarts 1 if it ever stops.
+# Whatever starts it, nothing is fetched again within 40 minutes.
 on:
   schedule:
-    - cron: "7 * * * *"
+    - cron: "7,22,37,52 * * * *"
   push:
     branches: [main]
     paths: ["pipeline/live.py", "data/live_extra.txt"]
   workflow_dispatch:
+    inputs:
+      booked:
+        description: "Set by the run before (when it was booked); leave empty"
+        default: ""
 
 permissions:
   contents: write
-
-concurrency:
-  group: prodigy-live
-  cancel-in-progress: true
+  actions: write
 
 jobs:
+  wait:
+    if: inputs.booked != ''
+    runs-on: ubuntu-latest
+    environment:
+      name: hourly
+    steps:
+      # without the wait timer this would go round and round: stop the chain instead
+      - run: |
+          waited=$(( $(date +%s) - ${{ inputs.booked || 0 }} ))
+          echo "waited $((waited / 60)) minutes"
+          if [ "$waited" -lt 1800 ]; then echo "::error::The environment 'hourly' has no wait timer"; exit 1; fi
+
   live:
+    needs: wait
+    if: ${{ !cancelled() && needs.wait.result != 'failure' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    concurrency:
+      group: prodigy-live
+      cancel-in-progress: false
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v5
-        with:
-          fetch-depth: 1
-      - uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
-      - run: pip install numpy pyarrow pillow
       - name: Get this month's base
         id: base
         run: |
           mkdir -p .cache/live
-          if git fetch -q --depth 1 origin live && git show origin/live:live_base.json > .cache/live/live_base.json; then
-            git show origin/live:events.json > .cache/live/events.json 2>/dev/null || rm -f .cache/live/events.json
-            echo "ok=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "No live branch yet (the monthly build makes it)"
-          fi
+          if ! git fetch -q --depth 1 origin live; then echo "No live branch yet (the monthly build makes it)"; exit 0; fi
+          for f in live_base.json events.json live.json; do git show FETCH_HEAD:$f > .cache/live/$f 2>/dev/null || rm -f .cache/live/$f; done
+          updated=$(jq -r '.updated // empty' .cache/live/live.json 2>/dev/null | sed 's/Z$/:00Z/')
+          age=$(( ( $(date +%s) - $(date -d "${updated:-2000-01-01}" +%s) ) / 60 ))
+          echo "live ratings are $age minutes old"
+          if [ "$age" -ge 40 ] || [ "${{ github.event_name }}" = "push" ] || [ "${{ github.event_name }}" = "workflow_dispatch" -a -z "${{ inputs.booked }}" ]; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-python@v6
+        if: steps.base.outputs.ok == 'true'
+        with:
+          python-version: "3.12"
+      - if: steps.base.outputs.ok == 'true'
+        run: pip install -q numpy pyarrow pillow
       - name: Fetch live ratings
         if: steps.base.outputs.ok == 'true'
         run: python -u run.py live .cache/live
@@ -49,4 +76,17 @@ jobs:
           cd .cache/live
           git init -q && git checkout -q -b live && git add live_base.json live.json events.json
           git -c user.name="github-actions" -c user.email="actions@github.com" commit -qm "Live ratings"
-          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" live
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" live
+      - name: Book the next run
+        if: ${{ !cancelled() }}
+        run: |
+          waiting=$(gh run list -R ${{ github.repository }} --workflow live.yml --status waiting --json databaseId --jq length)
+          echo "$waiting already booked"
+          if [ "$waiting" = "0" ]; then gh workflow run live.yml -R ${{ github.repository }} --ref main -f booked=$(date +%s); fi
+      # the other jobs depend on the same unreliable schedule: start them when overdue
+      - name: Start overdue jobs
+        if: ${{ !cancelled() }}
+        run: |
+          old() { t=$(gh run list -R ${{ github.repository }} --workflow $1 -L 1 --json createdAt --jq '.[0].createdAt // "2000-01-01"'); [ $(( $(date +%s) - $(date -d "$t" +%s) )) -gt $2 ]; }
+          if old exact.yml 25000; then echo "exact.yml"; gh workflow run exact.yml -R ${{ github.repository }} --ref main; fi
+          if old monthly.yml 25000; then echo "monthly.yml"; gh workflow run monthly.yml -R ${{ github.repository }} --ref main -f check_lists=true; fi
