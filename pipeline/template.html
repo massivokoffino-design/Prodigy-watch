@@ -100,7 +100,7 @@ tr.r1 td:first-child{box-shadow:inset 4px 0 0 var(--record)}
 .flag{display:inline-block;flex:none;width:21px;height:15px;background:url(__ASSETS__flags.png) 0 0/336px auto no-repeat;outline:1px solid rgba(20,26,46,.15);outline-offset:-1px}
 .fidebadge{font-size:10px;font-weight:700;color:var(--blue)}
 .est{color:var(--muted);cursor:help;border-bottom:1px dotted var(--muted)}
-.up{color:var(--blue);font-weight:600}.down{color:var(--muted)}.new{color:var(--blue);font-style:italic}.flat{color:#a4a9b6}
+.up{color:var(--blue);font-weight:600}.down{color:var(--record);font-weight:600}.new{color:var(--blue);font-style:italic}.flat{color:#a4a9b6}
 .presets{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;margin:12px 0 4px;font-size:14px}
 .presets span{color:var(--muted)}
 .presets button{all:unset;cursor:pointer;padding:5px 10px;border:1px solid var(--rule);border-radius:3px;color:var(--ink)}
@@ -121,8 +121,9 @@ tr.r1 td:first-child{box-shadow:inset 4px 0 0 var(--record)}
 .cmplive{float:right;margin-top:-2px}
 #player .livetoggle{margin:4px 0 10px}
 .livenote{margin:8px 0 10px;padding:8px 12px;background:var(--wash);border-left:4px solid var(--ink);font-size:14px;max-width:80ch}
-.ld{font-size:12px;font-weight:700;margin-left:6px}
-.ld.up{color:#0f7a3a}.ld.down{color:var(--record)}
+.lvc{white-space:nowrap}
+.lvc[title]{cursor:help}
+.lvc small{display:block;font-size:12px;color:var(--muted)}
 .cmpbtn{all:unset;cursor:pointer;margin-left:10px;font-size:13px;color:var(--blue);opacity:0}
 tr:hover .cmpbtn,.cmpbtn:focus-visible{opacity:1}
 .cmpbtn:hover{text-decoration:underline}
@@ -260,7 +261,7 @@ __TC_NOTE__
 <p class="swipe">Swipe the table sideways to see all columns.</p>
   <div class="scroll"><table>
     <thead><tr>
-      <th class="rk">Rank</th><th>Player</th><th>Rating</th><th>Age</th><th>Federation</th>
+      <th class="rk">Rank</th><th>Player</th><th>Rating</th><th id="thLive" hidden>Since monthly list</th><th>Age</th><th>Federation</th>
       <th class="hide-sm">Since last month</th><th class="hide-sm">Since last year</th>
     </tr></thead>
     <tbody id="rows"></tbody>
@@ -428,8 +429,8 @@ function liveFor(id,lst){
 function liveRows(rows,which){
   if(!liveOn||!liveFresh()||livePart().month!==cur.date.slice(0,7)) return null;
   const m={}; (livePart().lists[which||list]||[]).forEach(e=>m[e.id]=e);
-  return rows.map(r=>{const e=m[r.fide_id];if(!e)return r;
-      const o={...r,age:e.age,rank:e.rank};
+  return rows.map(r=>{const e=m[r.fide_id];if(!e)return {...r,rank0:r.rank};
+      const o={...r,age:e.age,rank:e.rank,rank0:r.rank};
       return e.live?{...o,rating:e.live,live:true,diff:e.diff,games:e.games,events:e.events}:o})
     .sort((a,b)=>a.rank-b.rank||b.rating-a.rating);
 }
@@ -442,7 +443,7 @@ function render(){
   $('#issue').textContent=fmtMonth(cur.date);
   $('#caption').textContent=`${rows.length} ${list==='open'?'players':'girls'} on the ${fmtMonth(cur.date)} list`;
   const lv=liveRows(rows); const shown=lv||rows;
-  $('#livenote').hidden=!lv;
+  $('#livenote').hidden=!lv; $('#thLive').hidden=!lv;
   if(lv){const n=lv.filter(r=>r.live).length;$('#livenote').innerHTML=`<b>Live:</b> ${n} ${n===1?'player has':'players have'} played ${LIVE_KIND==='standard'?'classical':LIVE_KIND} games broadcast on Lichess since the ${fmtMonth(cur.date)} list. Ratings, ages and ranks below are as of today. Events from before the list that FIDE has not rated yet are included too. Updated ${new Date(LIVE.updated).toLocaleString('en-GB',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})} your time. Games that are not broadcast count only when FIDE publishes the next list.`}
   const c=cur.compared_to||{};
   $('#cmp').textContent=c.month?`Changes compared with ${fmtMonth(c.month)}${c.year?' and '+fmtMonth(c.year):''}`:'';
@@ -451,12 +452,13 @@ function render(){
     <tr class="${r.rank===1?'r1':''}">
       <td class="rk">${r.rank>1?`<button class="rkbtn" aria-expanded="false" aria-label="Show the ${r.rank-1} players rated higher at this age" onclick="toggleAbove(this,'${r.fide_id}')">${r.rank}</button>`:r.rank}</td>
       <td class="nm"><span class="ttl">${esc(r.title||'')}</span><a class="pl" href="#player=${r.fide_id}" onclick="openPlayer('${r.fide_id}');return false">${esc(r.name)}</a>${r.rank===1?'<span class="rec">age record</span>':''}<button class="cmpbtn" onclick="addCompare('${r.fide_id}',true)">Compare</button></td>
-      <td class="rt">${r.live?`${r.rating.toFixed(1)}<span class="ld ${r.diff>=0?'up':'down'}" title="${r.games} game${r.games===1?'':'s'}: ${esc(r.events.map(e=>e[0]+(e[4]?' (played before the list, not rated by FIDE yet)':'')).join('; '))}">${r.diff>=0?'+':''}${r.diff.toFixed(1)}</span>`:r.rating}</td>
+      <td class="rt">${r.live?r.rating.toFixed(1):r.rating}</td>${lv?`
+      <td class="lvc"${r.live?` title="${r.games} game${r.games===1?'':'s'}: ${esc(r.events.map(e=>e[0]+(e[4]?' (played before the list, not rated by FIDE yet)':'')).join('; '))}"`:''}>${r.live?`<span class="${r.diff>=0?'up':'down'}">${r.diff>=0?'▲':'▼'} ${Math.abs(r.diff).toFixed(1)}</span>`:'<span class="flat">–</span>'}${r.rank0!==r.rank?`<small>rank ${r.rank0} → ${r.rank}</small>`:''}</td>`:''}
       <td>${r.bday_known?r.age.toFixed(2):`<span class="est" title="Birthday unknown, 1 January used">${r.age.toFixed(2)}</span>`}</td>
       <td><span class="fed">${flag(r.fed)}${esc(r.fed)}</span></td>
       <td class="hide-sm">${delta(r.d_month)}</td>
       <td class="hide-sm">${delta(r.d_year)}</td>
-    </tr>`).join(''):'<tr><td colspan="7" class="empty">No player matches that search. Try a surname or a three-letter federation code such as NOR.</td></tr>';
+    </tr>`).join(''):'<tr><td colspan="8" class="empty">No player matches that search. Try a surname or a three-letter federation code such as NOR.</td></tr>';
   if(list!=='compare') drawHero();
 }
 let lastList='open';
@@ -486,7 +488,7 @@ async function toggleAbove(btn,id){
   const me=(cur[list]||[]).find(r=>String(r.fide_id)===String(id));
   const row=document.createElement('tr'); row.className='above';
   const lvN=liveOn&&liveFresh()?(livePart().lists[list]||[]).find(e=>String(e.id)===String(id)):null;
-  row.innerHTML=`<td colspan="7"><h3>${rows.length} ${rows.length===1?'player was':'players were'} rated higher than ${me?me.rating:''} by age ${me?me.age.toFixed(2):''}${list==='girls'?' (girls only)':''}</h3>${lvN?`<p class="small">This is the official ${fmtMonth(cur.date)} list. Live, the player is rank ${lvN.rank}${lvN.live?` at ${lvN.live.toFixed(1)}`:''}, age ${lvN.age.toFixed(2)}.</p>`:''}${rows.length?`<ol>${rows.map(p=>`<li><span class="fl">${flag(p[1])}</span><b>${esc(p[0])}</b> ${p[2]} <span>from the ${fmtMonth(p[4]+'-01')} list, age ${p[3].toFixed(2)}</span></li>`).join('')}</ol>`:'<p>The list could not be loaded.</p>'}</td>`;
+  row.innerHTML=`<td colspan="8"><h3>${rows.length} ${rows.length===1?'player was':'players were'} rated higher than ${me?me.rating:''} by age ${me?me.age.toFixed(2):''}${list==='girls'?' (girls only)':''}</h3>${lvN?`<p class="small">This is the official ${fmtMonth(cur.date)} list. Live, the player is rank ${lvN.rank}${lvN.live?` at ${lvN.live.toFixed(1)}`:''}, age ${lvN.age.toFixed(2)}.</p>`:''}${rows.length?`<ol>${rows.map(p=>`<li><span class="fl">${flag(p[1])}</span><b>${esc(p[0])}</b> ${p[2]} <span>from the ${fmtMonth(p[4]+'-01')} list, age ${p[3].toFixed(2)}</span></li>`).join('')}</ol>`:'<p>The list could not be loaded.</p>'}</td>`;
   tr.after(row);
 }
 async function loadMonth(key){
