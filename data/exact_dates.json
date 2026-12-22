@@ -1,19 +1,227 @@
 {
-"20000197|2024-07|2400": {
-"date": "2024-06-02",
+"12573981|2019-08|2700": {
+"date": "2019-07-28",
+"game": 13,
+"games": 13,
+"off": 12,
+"source": "FIDE",
+"tour": "2019 Turkish Is Bank Chess League"
+},
+"12940690|2015-03|2300": {
+"date": "2015-02-15",
+"game": 6,
+"games": 9,
+"off": 2,
+"source": "FIDE",
+"tour": "6. Pfalz Open A"
+},
+"12940690|2022-10|2700": {
+"date": "2022-09-05",
+"game": 4,
+"games": 9,
+"off": 6,
+"source": "FIDE",
+"tour": "Enea Ekstraliga 2022 - Druzynowe Mistrzostwa Polski w Szachach"
+},
+"13708694|2015-08|2200": {
+"date": "2015-07-15",
+"game": 3,
+"games": 9,
+"off": 5,
+"source": "FIDE",
+"tour": "Nana Alexandria Cup (Open-A) 2015"
+},
+"13708694|2017-08|2400": {
+"date": "2017-07-11",
+"game": 9,
+"games": 9,
+"off": 9,
+"source": "FIDE",
+"tour": "Russian Championship HL 2017 Female"
+},
+"14118084|2009-01|2500": {
+"date": "2008-12-05",
+"game": 4,
+"games": 9,
+"off": 5,
+"source": "FIDE",
+"tour": "Ukrainian Chess Championship-2008 (Final)"
+},
+"14204118|2015-04|2300": {
+"date": "2015-02-27",
+"game": 2,
+"games": 9,
+"off": 4,
+"source": "FIDE",
+"tour": "Tashkent February Round Robin"
+},
+"14204118|2015-04|2400": {
+"date": "2015-03-03",
+"game": 8,
+"games": 9,
+"off": 4,
+"source": "FIDE",
+"tour": "Tashkent February Round Robin"
+},
+"14204118|2019-09|2600": {
+"date": "2019-07-28",
 "game": 5,
-"games": 11,
+"games": 7,
+"off": 6,
+"source": "FIDE",
+"tour": "Accentus Grandmaster Tournament 2019"
+},
+"14205475|2016-09|2200": {
+"date": "2016-08-21",
+"game": 6,
+"games": 8,
+"off": 5,
+"source": "FIDE",
+"tour": "Vienna Chess Open 2016 Group B"
+},
+"14205483|2015-01|2100": {
+"date": "2014-12-22",
+"game": 3,
+"games": 3,
+"off": 9,
+"source": "FIDE",
+"tour": "World Youth U-16 Chess Olympiad 2014"
+},
+"14205483|2015-09|2200": {
+"date": "2015-08-04",
+"game": 1,
+"games": 9,
+"off": 6,
+"source": "FIDE",
+"tour": "2015 Asian Youth Chess Championships U10"
+},
+"14205483|2016-03|2300": {
+"date": "2016-01-27",
+"game": 6,
+"games": 8,
+"off": 6,
+"source": "FIDE",
+"tour": "Uzbekistan Men Championship 1 league 2016"
+},
+"14205483|2016-09|2400": {
+"date": "2016-07-29",
+"game": 8,
+"games": 9,
+"off": 7,
+"source": "FIDE",
+"tour": "CZECH OPEN 2016 - A - GM open"
+},
+"1444948|2016-02|2400": {
+"date": "2016-01-24",
+"game": 4,
+"games": 4,
+"off": 15,
+"source": "FIDE",
+"tour": "Divisionsturneringen 2015-16 L4-L5_L6-D5"
+},
+"20000197|2022-07|2100": {
+"date": "2022-06-09",
+"game": 7,
+"games": 10,
+"off": 7,
+"source": "FIDE",
+"tour": "96 Campeonato Argentino Superior Absoluto"
+},
+"20000197|2023-02|2200": {
+"date": "2023-01-28",
+"game": 6,
+"games": 7,
+"off": 2,
+"source": "FIDE",
+"tour": "II PEREZ CHESS OPEN"
+},
+"20000197|2023-06|2300": {
+"date": "2023-05-05",
+"game": 7,
+"games": 9,
+"off": 6,
+"source": "FIDE",
+"tour": "Semifinal 98 Campeonato Argentino Superior Absoluto"
+},
+"20000197|2024-07|2400": {
+"date": "2024-06-11",
+"game": 2,
+"games": 9,
 "off": 0,
-"source": "Lichess",
-"tour": "Continental Americas Championship 2024"
+"source": "FIDE and Lichess",
+"tour": "MADRID CHESS FESTIVAL - CERRADO B"
 },
 "20000197|2025-10|2500": {
 "date": "2025-09-22",
 "game": 6,
 "games": 9,
 "off": 0,
-"source": "Lichess",
-"tour": "Leyendas & Prodigios 2025 (Legends and Prodigies)"
+"source": "FIDE and Lichess",
+"tour": "Nave Bellver Insud"
+},
+"2040506|2010-01|2100": {
+"date": "2009-11-26",
+"game": 2,
+"games": 7,
+"off": 3,
+"source": "FIDE",
+"tour": "45th Annual American Open"
+},
+"2070901|2015-09|2600": {
+"date": "2015-07-29",
+"game": 7,
+"games": 9,
+"off": 4,
+"source": "FIDE",
+"tour": "2015 US Cadet"
+},
+"24116068|2011-07|2700": {
+"date": "2011-06-06",
+"game": 6,
+"games": 6,
+"off": 11,
+"source": "FIDE",
+"tour": "Team - Top 12"
+},
+"25059530|2014-11|2100": {
+"date": "2014-10-17",
+"game": 11,
+"games": 13,
+"off": 12,
+"source": "FIDE",
+"tour": "WORLD JUNIOR CHESS CHAMPIONSHIPS 2014"
+},
+"25059530|2015-02|2200": {
+"date": "2015-01-16",
+"game": 10,
+"games": 10,
+"off": 7,
+"source": "FIDE",
+"tour": "13th Delhi International Open 2015"
+},
+"25059530|2016-07|2400": {
+"date": "2016-05-27",
+"game": 6,
+"games": 10,
+"off": 4,
+"source": "FIDE",
+"tour": "9th KIIT Internatinal Chess Festival 2016"
+},
+"25059530|2017-09|2500": {
+"date": "2017-08-10",
+"game": 7,
+"games": 9,
+"off": 5,
+"source": "FIDE",
+"tour": "Hogeschool Zeeland Chess Tournament 2017"
+},
+"25059530|2020-01|2600": {
+"date": "2019-12-04",
+"game": 7,
+"games": 9,
+"off": 5,
+"source": "FIDE",
+"tour": "11th CSC London Chess Classic: FIDE Open"
 },
 "25059530|2023-08|2700": {
 "date": "2023-07-12",
@@ -23,13 +231,53 @@
 "source": "Lichess",
 "tour": "V. Geza Hetenyi Memorial"
 },
-"33387230|2025-10|2300": {
-"date": "2025-09-05",
-"game": 7,
+"25092340|2019-06|2600": {
+"date": "2019-05-03",
+"game": 1,
+"games": 7,
+"off": 6,
+"source": "FIDE",
+"tour": "TePe Sigeman Chess Tournament 2019"
+},
+"30920019|2021-07|2500": {
+"date": "2021-06-05",
+"game": 1,
+"games": 8,
+"off": 10,
+"source": "FIDE",
+"tour": "First Saturday GM June 2021"
+},
+"30920019|2023-11|2600": {
+"date": "2023-10-07",
+"game": 3,
+"games": 11,
+"off": 10,
+"source": "FIDE",
+"tour": "2023 US Championship"
+},
+"30941822|2022-03|2300": {
+"date": "2022-02-19",
+"game": 5,
 "games": 9,
-"off": 5,
-"source": "Lichess",
-"tour": "Golden Horse 2025"
+"off": 2,
+"source": "FIDE",
+"tour": "13th Annual Southwest Class Championships - Master"
+},
+"30941822|2023-11|2400": {
+"date": "2023-10-17",
+"game": 11,
+"games": 11,
+"off": 12,
+"source": "FIDE",
+"tour": "2023 US Women's Championship"
+},
+"33387230|2025-10|2300": {
+"date": "2025-09-13",
+"game": 2,
+"games": 9,
+"off": 0,
+"source": "FIDE and Lichess",
+"tour": "SixDays Budapest September 2025 Swiss norm edition"
 },
 "33408947|2026-04|2300": {
 "date": "2026-03-05",
@@ -39,13 +287,53 @@
 "source": "Lichess",
 "tour": "Budapest Spring Festival 2026"
 },
+"35006916|2019-04|2400": {
+"date": "2019-03-11",
+"game": 7,
+"games": 9,
+"off": 4,
+"source": "FIDE",
+"tour": "9th HDBank international cup 2019 - Masters category"
+},
+"366112022|2026-05|2300": {
+"date": "2026-04-11",
+"game": 7,
+"games": 8,
+"off": 4,
+"source": "FIDE",
+"tour": "V Open Chess Menorca 2026"
+},
+"4147103|2016-01|2500": {
+"date": "2015-12-09",
+"game": 5,
+"games": 6,
+"off": 4,
+"source": "FIDE",
+"tour": "Final Cup of Russia 2015 (women)"
+},
+"44599790|2022-08|2400": {
+"date": "2022-07-03",
+"game": 6,
+"games": 9,
+"off": 5,
+"source": "FIDE",
+"tour": "Serbia OPEN 2022 - MASTERS"
+},
+"44599790|2024-01|2500": {
+"date": "2023-12-01",
+"game": 2,
+"games": 9,
+"off": 7,
+"source": "FIDE",
+"tour": "IV elllobregat Open Chess Tournament 2023 Group A"
+},
 "44599790|2024-10|2600": {
 "date": "2024-09-14",
 "game": 4,
-"games": 10,
+"games": 11,
 "off": 0,
-"source": "Lichess",
-"tour": "45th Chess Olympiad Budapest 2024"
+"source": "FIDE and Lichess",
+"tour": "45th Chess Olympiad Budapest 2024 Open"
 },
 "44599790|2026-05|2700": {
 "date": "2026-04-16",
@@ -55,6 +343,70 @@
 "source": "https://www.chessdom.com/topalov-vs-erdogmus-2026-match-live/",
 "tour": "Clash of Generations III (Topalov v Erdogmus)"
 },
+"46616543|2019-02|2500": {
+"date": "2019-01-05",
+"game": 7,
+"games": 9,
+"off": 6,
+"source": "FIDE",
+"tour": "IIFL wealth 4th Mumbai International"
+},
+"46616543|2022-09|2700": {
+"date": "2022-07-29",
+"game": 1,
+"games": 11,
+"off": 11,
+"source": "FIDE",
+"tour": "44th FIDE Chess Olympiad Chennai 2022 Open"
+},
+"496995|2024-07|2200": {
+"date": "2024-06-02",
+"game": 3,
+"games": 3,
+"off": 2,
+"source": "FIDE",
+"tour": "EACU 5th FIDE-Rated Congress - Open"
+},
+"496995|2024-11|2300": {
+"date": "2024-10-24",
+"game": 6,
+"games": 10,
+"off": 4,
+"source": "FIDE",
+"tour": "Vezerkepzo October 2024 IM"
+},
+"497592|2025-08|2200": {
+"date": "2025-07-26",
+"game": 8,
+"games": 9,
+"off": 7,
+"source": "FIDE",
+"tour": "Open International d'Aix en Provence - Trophee Dole 2025 - Tournoi Masters (p2100 elo)"
+},
+"497592|2026-04|2300": {
+"date": "2026-02-25",
+"game": 4,
+"games": 9,
+"off": 4,
+"source": "FIDE",
+"tour": "39eme Festival International des Jeux de Cannes - Open A (p2100)"
+},
+"5202213|2008-10|2600": {
+"date": "2008-08-05",
+"game": 3,
+"games": 13,
+"off": 10,
+"source": "FIDE",
+"tour": "2008 World Junior Chess Championship"
+},
+"523009918|2025-10|2100": {
+"date": "2025-08-23",
+"game": 2,
+"games": 9,
+"off": 8,
+"source": "FIDE",
+"tour": "Obert de Sants - Ciutat de Barcelona 2025 Grup A"
+},
 "523009918|2026-06|2200": {
 "date": "2026-05-10",
 "game": 2,
@@ -63,12 +415,100 @@
 "source": "Lichess",
 "tour": "Championship of Catalonia 2026"
 },
+"55653537|2025-01|2300": {
+"date": "2024-12-07",
+"game": 5,
+"games": 9,
+"off": 4,
+"source": "FIDE",
+"tour": "RADNICKICHESS IM Round Robin December 2024"
+},
+"55653537|2025-06|2400": {
+"date": "2025-05-22",
+"game": 6,
+"games": 9,
+"off": 5,
+"source": "FIDE",
+"tour": "RADNICKICHESS IM 1 Round Robin May 2025"
+},
+"651088894|2025-04|2100": {
+"date": "2025-02-26",
+"game": 3,
+"games": 9,
+"off": 4,
+"source": "FIDE",
+"tour": "38eme Festival International des Jeux de Cannes - Open B (1600-2200)"
+},
+"651088894|2025-04|2200": {
+"date": "2025-03-02",
+"game": 9,
+"games": 9,
+"off": 6,
+"source": "FIDE",
+"tour": "38eme Festival International des Jeux de Cannes - Open B (1600-2200)"
+},
+"8602980|2011-01|2600": {
+"date": "2010-11-26",
+"game": 2,
+"games": 2,
+"off": 1,
+"source": "FIDE",
+"tour": "Asian Games - Women Team Semi Final &amp; Final"
+},
+"8603405|2013-11|2600": {
+"date": "2013-10-26",
+"game": 8,
+"games": 9,
+"off": 7,
+"source": "FIDE",
+"tour": "Asian Cities Chess Team Championship (Dubai Cup)"
+},
+"8603405|2015-03|2700": {
+"date": "2015-01-29",
+"game": 3,
+"games": 10,
+"off": 7,
+"source": "FIDE",
+"tour": "TRADEWISE GIBRALTAR CHESS FESTIVAL 2015 – MASTERS"
+},
+"8608059|2019-10|2500": {
+"date": "2019-09-25",
+"game": 7,
+"games": 9,
+"off": 6,
+"source": "FIDE",
+"tour": "2019 Shanghai Cooperation Organization Chess International Open"
+},
+"8618020|2020-04|2100": {
+"date": "2020-03-05",
+"game": 3,
+"games": 9,
+"off": 6,
+"source": "FIDE",
+"tour": "52.Medjunarodni osmomartovski velemajstorski turnir sahistkinja"
+},
+"8618020|2020-04|2200": {
+"date": "2020-03-09",
+"game": 7,
+"games": 9,
+"off": 6,
+"source": "FIDE",
+"tour": "52.Medjunarodni osmomartovski velemajstorski turnir sahistkinja"
+},
+"8618020|2022-06|2300": {
+"date": "2022-04-27",
+"game": 5,
+"games": 9,
+"off": 3,
+"source": "FIDE",
+"tour": "IM Third Saturday 252"
+},
 "8618020|2024-04|2400": {
-"date": "2024-03-05",
-"game": 4,
+"date": "2024-03-02",
+"game": 1,
 "games": 9,
 "off": 0,
-"source": "Lichess",
-"tour": "55th International Ladies Grandmaster Belgrade"
+"source": "FIDE and Lichess",
+"tour": "55th Ladies' Grandmaster Tournament"
 }
 }
