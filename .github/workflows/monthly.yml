@@ -6,7 +6,7 @@ on:
     - cron: "41 */6 * * *"     # retry downloads FIDE refused earlier
   push:
     branches: [main]
-    paths: ["pipeline/**", "run.py", "data/birthdays.csv", "data/history_extra.csv", "data/exclude.csv", "data/exact_dates.json"]
+    paths: ["pipeline/**", "run.py", "data/birthdays.csv", "data/history_extra.csv", "data/exclude.csv", "data/exclude_rows.csv", "data/exact_dates.json"]
   workflow_dispatch:
     inputs:
       check_lists:

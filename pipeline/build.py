@@ -100,10 +100,19 @@ class Database:
         self.ident: dict[str, tuple] = {}
         self._rank_cache: dict = {}
         self.curated: set[str] = set()
+        # data/exclude_rows.csv: single wrong entries that FIDE has since removed
+        # (fide_id,list,reason). The player's other ratings are kept.
+        wrong = set()
+        rows_path = data_dir / "exclude_rows.csv"
+        if rows_path.exists() and fide.KIND == "standard":
+            with open(rows_path, encoding="utf-8") as f:
+                wrong = {(int(r["fide_id"]), r["list"]) for r in csv.DictReader(f)}
         for d in self.months:
             rows = []
             modern = d >= MODERN_FROM
             for r in loaded[d]:
+                if (r["fide_id"], f"{d:%Y-%m}") in wrong:
+                    continue
                 if modern and r["fide_id"] in byear_fix and r["byear"] != byear_fix[r["fide_id"]]:
                     r["byear"], r["bdate"] = byear_fix[r["fide_id"]], ""
                 if not r["byear"]:
