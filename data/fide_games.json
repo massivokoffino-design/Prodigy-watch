@@ -1,4 +1,143 @@
 {
+"12573981|2018-10": {
+"total": 18.3,
+"tours": [
+{
+"end": "2018-08-27",
+"games": [
+[
+"Chan, Marcus",
+2161,
+1.0,
+0.8
+],
+[
+"Sadikin The, Irwanto",
+2325,
+1.0,
+2.0
+],
+[
+"Ervan, Mohamad",
+2354,
+1.0,
+2.3
+],
+[
+"Dimakiling, Oliver",
+2401,
+1.0,
+2.9
+],
+[
+"Ikeda, Junta",
+2419,
+1.0,
+3.1
+],
+[
+"Yeoh, Li Tian",
+2497,
+0.5,
+-0.9
+],
+[
+"Wang, Hao",
+2711,
+0.5,
+2.0
+],
+[
+"Le, Tuan Minh",
+2512,
+0.5,
+-0.7
+],
+[
+"Taher, Yoseph Theolifus",
+2444,
+0.5,
+-1.6
+]
+],
+"name": "15th IGB Dato Arthur Tan Malaysian Open Chess Championship 2018",
+"start": "2018-08-19"
+},
+{
+"end": "2018-09-15",
+"games": [
+[
+"Dedebas, Emre Emin",
+2334,
+1.0,
+1.9
+],
+[
+"Escalante Ramirez, Brian Sebasti",
+2436,
+1.0,
+3.0
+],
+[
+"Asadli, Vugar",
+2492,
+1.0,
+3.8
+],
+[
+"Tang, Andrew",
+2489,
+1.0,
+3.7
+],
+[
+"Sindarov, Javokhir",
+2484,
+0.5,
+-1.3
+],
+[
+"Maghsoodloo, Parham",
+2649,
+0.5,
+0.9
+],
+[
+"Vavulin, Maksim",
+2559,
+1.0,
+4.7
+],
+[
+"Liang, Awonder",
+2575,
+0.0,
+-5.1
+],
+[
+"Puranik, Abhimanyu",
+2524,
+0.0,
+-5.8
+],
+[
+"Lagunow, Raphael",
+2403,
+1.0,
+2.7
+],
+[
+"Narayanan.s.l",
+2573,
+0.5,
+-0.1
+]
+],
+"name": "FIDE World Junior Chess Championships 2018 - Open",
+"start": "2018-09-05"
+}
+]
+},
 "12573981|2019-08": {
 "total": 16.5,
 "tours": [
@@ -152,6 +291,72 @@
 ],
 "name": "6. Pfalz Open A",
 "start": "2015-02-13"
+}
+]
+},
+"12940690|2016-09": {
+"total": 54.0,
+"tours": [
+{
+"end": "2016-08-23",
+"games": [
+[
+"Lechner, Marcus",
+2017,
+0.5,
+-7.6
+],
+[
+"Marentini, Marcel",
+2032,
+1.0,
+2.6
+],
+[
+"Marzaduri, Riccardo",
+2128,
+1.0,
+4.4
+],
+[
+"Stigar, Petter",
+2236,
+1.0,
+7.0
+],
+[
+"Williams, Simon K",
+2443,
+0.5,
+2.6
+],
+[
+"Stanec, Nikolaus",
+2457,
+1.0,
+13.0
+],
+[
+"Arkell, Keith C",
+2464,
+1.0,
+13.2
+],
+[
+"Shengelia, David",
+2572,
+0.5,
+5.6
+],
+[
+"Hertneck, Gerald",
+2469,
+1.0,
+13.2
+]
+],
+"name": "Vienna Chess Open 2016 Group A",
+"start": "2016-08-16"
 }
 ]
 },
@@ -436,6 +641,127 @@
 ],
 "name": "The Match of the Millennials - USA vs. The World - U14 Girls",
 "start": "2017-07-26"
+}
+]
+},
+"13780719|2025-09": {
+"total": 79.2,
+"tours": [
+{
+"end": "2025-07-30",
+"games": [
+[
+"Ruiz Buendia, Miguel",
+2368,
+1.0,
+33.6
+],
+[
+"Chavez Suarez, Carlos Alberto",
+2294,
+0.0,
+-9.2
+],
+[
+"Khusenkhojaev, Muhammad",
+2351,
+0.0,
+-6.8
+],
+[
+"Eedle, Eric F",
+1978,
+1.0,
+14.4
+],
+[
+"Fuhrmann, Bahne",
+2259,
+0.0,
+-10.8
+],
+[
+"Nivedita, V C",
+1953,
+1.0,
+13.2
+],
+[
+"Sole Pijuan, Ferran",
+2253,
+1.0,
+29.2
+],
+[
+"Galstyan, David",
+2284,
+0.0,
+-9.6
+],
+[
+"Ocampo, Cristina",
+2029,
+1.0,
+17.2
+]
+],
+"name": "49 Open Internacional d'Escacs Vila de Sitges Grup A",
+"start": "2025-07-22"
+},
+{
+"end": "2025-08-10",
+"games": [
+[
+"Liu, Yan",
+2531,
+0.0,
+-4.0
+],
+[
+"Mainka, Ingmar",
+2034,
+1.0,
+13.2
+],
+[
+"Pavlovic, Milos",
+2409,
+0.0,
+-7.6
+],
+[
+"Althoff, Ralph",
+2052,
+0.5,
+-6.0
+],
+[
+"Neuschild, Marius",
+2078,
+1.0,
+15.2
+],
+[
+"Poeck, Ole",
+2250,
+1.0,
+24.8
+],
+[
+"Radzimski, Antoni",
+2321,
+0.0,
+-11.6
+],
+[
+"Hainke, Guntram, Dr.",
+2238,
+0.0,
+-16.0
+]
+],
+"name": "Sparkassen Chess Trophy 2025 A-Open",
+"start": "2025-08-02"
 }
 ]
 },
@@ -754,6 +1080,66 @@
 }
 ]
 },
+"14182360|2019-06": {
+"total": 136.8,
+"tours": [
+{
+"end": "2019-04-30",
+"games": [
+[
+"Voitovich, Vladislav",
+2325,
+0.0,
+-3.2
+],
+[
+"Pelipenko, Sergey",
+2128,
+1.0,
+30.4
+],
+[
+"Avanesov, Nikolay",
+2285,
+0.0,
+-4.0
+],
+[
+"Vus, Sergey",
+2259,
+0.5,
+15.2
+],
+[
+"Voitovich, Vladislav",
+2325,
+0.5,
+16.8
+],
+[
+"Pelipenko, Sergey",
+2128,
+1.0,
+30.4
+],
+[
+"Avanesov, Nikolay",
+2285,
+0.5,
+16.0
+],
+[
+"Vus, Sergey",
+2259,
+1.0,
+35.2
+]
+],
+"name": "Chess tournament ''Experience and Youth'' -2019",
+"start": "2019-04-22"
+}
+]
+},
 "14204118|2015-04": {
 "total": 201.6,
 "tours": [
@@ -881,6 +1267,72 @@
 }
 ]
 },
+"14204118|2017-12": {
+"total": 17.9,
+"tours": [
+{
+"end": "2017-10-29",
+"games": [
+[
+"Ismagilov, Damir",
+2098,
+1.0,
+0.8
+],
+[
+"Tugarin, Anton",
+2251,
+1.0,
+1.9
+],
+[
+"Belenkaya, Dina",
+2346,
+1.0,
+3.0
+],
+[
+"Sethuraman, S.p.",
+2632,
+1.0,
+6.8
+],
+[
+"Vorobiov, Evgeny E.",
+2555,
+0.5,
+0.8
+],
+[
+"Levin, Evgeny A.",
+2545,
+1.0,
+5.7
+],
+[
+"Gordievsky, Dmitry",
+2605,
+0.0,
+-3.5
+],
+[
+"Timofeev, Artyom",
+2549,
+0.5,
+0.7
+],
+[
+"Alekseev, Evgeny",
+2622,
+0.5,
+1.7
+]
+],
+"name": "M.Chigorin Memorial 2017",
+"start": "2017-10-21"
+}
+]
+},
 "14204118|2019-09": {
 "total": 14.1,
 "tours": [
@@ -993,6 +1445,157 @@
 ],
 "name": "26th Abudhabi International Chess Festival(Masters)",
 "start": "2019-08-02"
+}
+]
+},
+"14204118|2022-09": {
+"total": 35.5,
+"tours": [
+{
+"end": "2022-08-09",
+"games": [
+[
+"Chaulagain, Purushottam",
+2288,
+1.0,
+0.8
+],
+[
+"Ziska, Helgi Dam",
+2549,
+1.0,
+3.1
+],
+[
+"Sebenik, Matej",
+2512,
+1.0,
+2.7
+],
+[
+"Caruana, Fabiano",
+2783,
+1.0,
+6.3
+],
+[
+"Pechac, Jergus",
+2594,
+1.0,
+3.7
+],
+[
+"Harikrishna, Pentala",
+2720,
+0.0,
+-4.6
+],
+[
+"Cordova, Emilio",
+2549,
+1.0,
+3.1
+],
+[
+"Keymer, Vincent",
+2686,
+0.5,
+0.0
+],
+[
+"Sargissian, Gabriel",
+2698,
+0.5,
+0.1
+],
+[
+"Gukesh, D",
+2684,
+1.0,
+4.9
+],
+[
+"Giri, Anish",
+2760,
+0.5,
+1.0
+]
+],
+"name": "44th FIDE Chess Olympiad Chennai 2022 Open",
+"start": "2022-07-29"
+},
+{
+"end": "2022-08-27",
+"games": [
+[
+"Erdogmus, Yagiz Kaan",
+2456,
+1.0,
+2.2
+],
+[
+"Solak, Dragan",
+2594,
+1.0,
+3.9
+],
+[
+"Kilic, Eray",
+2417,
+1.0,
+1.8
+],
+[
+"Yu, Yangyi",
+2708,
+0.5,
+0.4
+],
+[
+"Kuzubov, Yuriy",
+2644,
+0.0,
+-5.5
+],
+[
+"Esen, Baris",
+2476,
+1.0,
+2.4
+],
+[
+"Lobanov, Sergei",
+2531,
+1.0,
+3.0
+],
+[
+"Mammadov, Zaur",
+2391,
+1.0,
+1.6
+],
+[
+"Gadimbayli, Abdulla",
+2505,
+1.0,
+2.7
+],
+[
+"Dudin, Gleb",
+2480,
+1.0,
+2.5
+],
+[
+"Abasov, Nijat",
+2633,
+0.5,
+-0.6
+]
+],
+"name": "2022 Turkish Is Bank Chess League",
+"start": "2022-08-15"
 }
 ]
 },
@@ -1623,6 +2226,162 @@
 ],
 "name": "Vienna Chess Open 2016 Group A",
 "start": "2016-08-16"
+}
+]
+},
+"14205483|2018-10": {
+"total": 16.2,
+"tours": [
+{
+"end": "2018-09-15",
+"games": [
+[
+"Wong, Yinn Long",
+2261,
+1.0,
+2.2
+],
+[
+"Gulden, Egemen",
+2084,
+1.0,
+0.8
+],
+[
+"Tabatabaei, M.amin",
+2576,
+1.0,
+6.3
+],
+[
+"Aravindh, Chithambaram Vr.",
+2578,
+1.0,
+6.3
+],
+[
+"Firouzja, Alireza",
+2582,
+0.5,
+1.3
+],
+[
+"Christiansen, Johan-Sebastian",
+2525,
+1.0,
+5.6
+],
+[
+"Maghsoodloo, Parham",
+2649,
+0.0,
+-2.8
+],
+[
+"Hakobyan, Aram",
+2554,
+0.5,
+1.0
+],
+[
+"Bai, Jinshi",
+2556,
+0.0,
+-4.0
+],
+[
+"Narayanan.s.l",
+2573,
+0.0,
+-3.8
+],
+[
+"Schitco, Ivan",
+2358,
+1.0,
+3.3
+]
+],
+"name": "FIDE World Junior Chess Championships 2018 - Open",
+"start": "2018-09-05"
+}
+]
+},
+"14205483|2023-12": {
+"total": 20.1,
+"tours": [
+{
+"end": "2023-11-05",
+"games": [
+[
+"Maurizzi, Marc Andria",
+2555,
+0.5,
+-1.4
+],
+[
+"Samunenkov, Ihor",
+2531,
+1.0,
+3.3
+],
+[
+"Aronian, Levon",
+2742,
+1.0,
+6.2
+],
+[
+"Caruana, Fabiano",
+2786,
+0.5,
+1.7
+],
+[
+"Yu, Yangyi",
+2720,
+0.5,
+0.9
+],
+[
+"Sevian, Samuel",
+2698,
+1.0,
+5.6
+],
+[
+"Vidit, Santosh Gujrathi",
+2716,
+0.0,
+-4.2
+],
+[
+"Vitiugov, Nikita",
+2711,
+0.5,
+0.7
+],
+[
+"Vachier-Lagrave, Maxime",
+2727,
+0.5,
+1.0
+],
+[
+"Abdusattorov, Nodirbek",
+2716,
+0.5,
+0.8
+],
+[
+"Artemiev, Vladislav",
+2697,
+1.0,
+5.5
+]
+],
+"name": "FIDE Grand Swiss Tournament 2023",
+"start": "2023-10-25"
 }
 ]
 },
@@ -2400,6 +3159,103 @@
 }
 ]
 },
+"2047640|2016-03": {
+"total": 21.3,
+"tours": [
+{
+"end": "2016-02-07",
+"games": [
+[
+"Eliezer, Segev",
+2188,
+1.0,
+0.8
+],
+[
+"Javakhadze, Zurab",
+2458,
+1.0,
+3.2
+],
+[
+"Raznikov, Danny",
+2508,
+1.0,
+3.9
+],
+[
+"Li, Ruifeng",
+2483,
+0.5,
+-1.4
+]
+],
+"name": "2016 DCC FIDE Open II",
+"start": "2016-02-06"
+},
+{
+"end": "2016-02-15",
+"games": [
+[
+"Yanayt, Eugene",
+2190,
+1.0,
+0.8
+],
+[
+"Vazquez, Guillermo",
+2400,
+0.5,
+-2.4
+],
+[
+"Mulyar, Michael A.",
+2408,
+1.0,
+2.6
+],
+[
+"Macieja, Bartlomiej",
+2559,
+1.0,
+4.6
+],
+[
+"Holt, Conrad",
+2542,
+1.0,
+4.4
+],
+[
+"Stukopin, Andrey",
+2582,
+0.5,
+-0.1
+],
+[
+"Sadorra, Julio Catalino",
+2514,
+0.5,
+-1.0
+],
+[
+"Liang, Awonder",
+2379,
+1.0,
+2.3
+],
+[
+"Li, Ruifeng",
+2483,
+1.0,
+3.6
+]
+],
+"name": "7th Annual Southwest Class Championships",
+"start": "2016-02-11"
+}
+]
+},
 "2070901|2015-09": {
 "total": 63.6,
 "tours": [
@@ -2463,6 +3319,535 @@
 ],
 "name": "2015 US Cadet",
 "start": "2015-07-25"
+}
+]
+},
+"2072505|2015-06": {
+"total": 244.0,
+"tours": [
+{
+"end": "2015-03-29",
+"games": [
+[
+"Panuganti, Kireet",
+1921,
+1.0,
+9.2
+],
+[
+"Liang, Awonder",
+2312,
+0.0,
+-10.8
+]
+],
+"name": "2015 Ron Simpson Memorial",
+"start": "2015-03-27"
+},
+{
+"end": "2015-05-03",
+"games": [
+[
+"Samuelson, Andrew",
+2165,
+0.5,
+4.8
+],
+[
+"Jacobson, Aaron",
+2199,
+1.0,
+26.4
+],
+[
+"Defibaugh, Jared E",
+2236,
+1.0,
+28.4
+],
+[
+"Enkhbat, Tegshsuren",
+2420,
+0.5,
+15.2
+]
+],
+"name": "61st Annual Maryland Open",
+"start": "2015-05-01"
+},
+{
+"end": "2015-05-11",
+"games": [
+[
+"Yuan, Yuanling",
+2270,
+1.0,
+30.0
+],
+[
+"Shmeliov, Denis",
+2411,
+0.0,
+-4.8
+],
+[
+"Brattain, Mika A",
+2344,
+0.0,
+-7.2
+],
+[
+"Checa, Nicolas D",
+2346,
+0.0,
+-7.2
+],
+[
+"Movsisyan, Movses",
+2233,
+0.5,
+8.0
+],
+[
+"Hebert, Jean",
+2381,
+0.5,
+14.0
+],
+[
+"Vigorito, David",
+2422,
+0.5,
+15.2
+],
+[
+"Akylbekov, Nasyr",
+2228,
+1.0,
+28.0
+],
+[
+"Vibbert, Sean",
+2312,
+0.5,
+11.6
+]
+],
+"name": "Manchester May 2015 IM Norm",
+"start": "2015-05-07"
+},
+{
+"end": "2015-05-25",
+"games": [
+[
+"Shen, Arthur",
+2346,
+0.5,
+12.8
+],
+[
+"Burnett, Ronald",
+2349,
+0.5,
+13.2
+],
+[
+"Song, Michael",
+2315,
+0.0,
+-8.4
+],
+[
+"Arjun, Vishnuvardhan",
+2245,
+0.5,
+8.8
+],
+[
+"Colas, Joshua",
+2293,
+1.0,
+30.8
+],
+[
+"Zapata, Alonso",
+2466,
+0.0,
+-3.6
+],
+[
+"Betaneli, Alexander",
+2249,
+0.0,
+-11.2
+],
+[
+"Eckert, Doug D.",
+2228,
+1.0,
+28.0
+],
+[
+"Abu Sufian, Shakil",
+2348,
+0.5,
+12.8
+]
+],
+"name": "24th Annual Chicago Open",
+"start": "2015-05-21"
+}
+]
+},
+"23718293|2019-12": {
+"total": 84.4,
+"tours": [
+{
+"end": "2019-11-17",
+"games": [
+[
+"Urban, Zdenek",
+2110,
+0.5,
+-1.6
+],
+[
+"Jordanov, Mihail",
+2070,
+0.5,
+-3.6
+]
+],
+"name": "2. liga C 2019/2020 r2-3",
+"start": "2019-11-03"
+},
+{
+"end": "2019-11-16",
+"games": [
+[
+"Kaspar, Lukas",
+1857,
+1.0,
+6.4
+],
+[
+"Oborny, Tomas",
+1972,
+1.0,
+11.2
+],
+[
+"Vitak, Jiri",
+2210,
+0.5,
+4.0
+],
+[
+"Skalsky, Alexandr",
+2191,
+0.5,
+2.8
+],
+[
+"Stinka, Jakub",
+2186,
+0.5,
+2.8
+],
+[
+"Placer, Sebastian",
+2008,
+1.0,
+12.8
+],
+[
+"Cerny, David",
+2156,
+0.0,
+-18.8
+],
+[
+"Slovak, Kilian",
+2202,
+1.0,
+23.6
+],
+[
+"Ludvik, Tomas",
+2275,
+1.0,
+27.2
+]
+],
+"name": "Polofinale Mistrovstvi CR H18-H20 2019",
+"start": "2019-11-09"
+},
+{
+"end": "2019-11-24",
+"games": [
+[
+"Hofman, Krystof",
+2092,
+1.0,
+17.6
+]
+],
+"name": "SSLK - Krajsky prebor 2019/2020 r2-3",
+"start": "2019-11-10"
+}
+]
+},
+"23718293|2020-08": {
+"total": 133.76,
+"tours": [
+{
+"end": "2020-07-09",
+"games": [
+[
+"Stary, Lukas",
+1867,
+1.0,
+4.56
+],
+[
+"Hurtik, Matej",
+2047,
+1.0,
+10.64
+],
+[
+"Miesbauer, Jan",
+2392,
+0.0,
+-9.88
+],
+[
+"Zauner, Christoph",
+1992,
+1.0,
+8.36
+],
+[
+"Neuman, Petr",
+2376,
+0.5,
+8.36
+],
+[
+"Velicka, Petr",
+2410,
+0.5,
+9.88
+],
+[
+"Nagy, Gabor",
+2489,
+0.5,
+12.92
+],
+[
+"Zeman, Matyas",
+2284,
+1.0,
+22.8
+],
+[
+"Stinka, Jakub",
+2305,
+1.0,
+23.94
+]
+],
+"name": "FIDE Open Ceske Budejovice 2020",
+"start": "2020-07-01"
+},
+{
+"end": "2020-07-25",
+"games": [
+[
+"Bruna, Matous",
+1810,
+1.0,
+3.04
+],
+[
+"Holasek, Vojtech",
+1918,
+1.0,
+5.7
+],
+[
+"Paulus, Vaclav",
+2039,
+0.5,
+-8.74
+],
+[
+"Sykora, Ondrej",
+2065,
+1.0,
+11.78
+],
+[
+"Karlik, Vladimir",
+2137,
+0.5,
+-3.8
+],
+[
+"Holasek, Pavel",
+2054,
+1.0,
+11.02
+],
+[
+"Sernecki, Franciszek",
+2243,
+0.5,
+1.9
+],
+[
+"Koziorowicz, Michal",
+2087,
+1.0,
+12.54
+],
+[
+"Bures, Jaroslav",
+2386,
+0.5,
+8.74
+]
+],
+"name": "Open Desko Liberec 2020",
+"start": "2020-07-18"
+}
+]
+},
+"23718293|2021-09": {
+"total": 35.6,
+"tours": [
+{
+"end": "2021-08-13",
+"games": [
+[
+"Dotzer, Lukas",
+1978,
+1.0,
+1.6
+],
+[
+"Gramb, Marius",
+2150,
+0.5,
+-5.6
+],
+[
+"Bub, Volker",
+2074,
+1.0,
+3.0
+],
+[
+"Shehzad, Shazil",
+2196,
+1.0,
+5.4
+],
+[
+"Svanda, Ondrej",
+2312,
+1.0,
+8.4
+],
+[
+"Hrabusa, Matej",
+2350,
+0.5,
+-0.6
+],
+[
+"Petr, Martin",
+2503,
+0.5,
+3.6
+],
+[
+"Froeyman, Helmut",
+2260,
+0.5,
+-3.0
+],
+[
+"Toman, Ondrej",
+2196,
+1.0,
+5.4
+]
+],
+"name": "SUMMER PRAGUE OPEN 2021 - A - IM open",
+"start": "2021-08-06"
+},
+{
+"end": "2021-08-29",
+"games": [
+[
+"Chlpek, Daniel",
+1999,
+1.0,
+2.0
+],
+[
+"Bochnicka, Vladimir",
+2195,
+1.0,
+5.4
+],
+[
+"Pechac, Jergus",
+2523,
+0.0,
+-6.0
+],
+[
+"Czerw, Dawid",
+2264,
+1.0,
+7.0
+],
+[
+"Sucikova, Svetlana",
+2131,
+1.0,
+4.0
+],
+[
+"Gunina, Valentina",
+2437,
+0.0,
+-8.2
+],
+[
+"Aczel, Gergely",
+2569,
+1.0,
+15.0
+],
+[
+"Nijboer, Friso",
+2468,
+0.0,
+-7.4
+],
+[
+"Kawulok, Marek",
+2203,
+1.0,
+5.6
+]
+],
+"name": "ENERGY GROUP SLOVAK OPEN SKALICA",
+"start": "2021-08-21"
 }
 ]
 },
@@ -2790,6 +4175,200 @@
 ],
 "name": "13th Delhi International Open 2015",
 "start": "2015-01-09"
+}
+]
+},
+"25059530|2016-02": {
+"total": 124.0,
+"tours": [
+{
+"end": "2015-12-31",
+"games": [
+[
+"Karthik, Muruganantham",
+1777,
+1.0,
+3.2
+],
+[
+"Kanishk, S K",
+1777,
+1.0,
+3.2
+],
+[
+"Shyam, Kumar M",
+1777,
+1.0,
+3.2
+],
+[
+"Rajeev, V M",
+1777,
+1.0,
+3.2
+],
+[
+"Ravi, Shankar A.",
+1960,
+1.0,
+8.8
+],
+[
+"Kunal, M.",
+2394,
+0.5,
+11.2
+],
+[
+"Laxman, R.r.",
+2446,
+0.5,
+13.2
+],
+[
+"Vignesh, Kasi P L",
+1777,
+1.0,
+3.2
+]
+],
+"name": "Karur Open FIDE Rating",
+"start": "2015-12-28"
+},
+{
+"end": "2016-01-16",
+"games": [
+[
+"Ambarish, Sharma",
+1861,
+1.0,
+5.2
+],
+[
+"Rathnakaran, K.",
+2457,
+0.5,
+13.6
+],
+[
+"Nitin, S.",
+2400,
+0.0,
+-8.8
+],
+[
+"Shweta, Gole",
+1915,
+0.5,
+-12.8
+],
+[
+"Aansh, Gupta",
+2034,
+1.0,
+12.4
+],
+[
+"Das, Arghyadip",
+2463,
+0.5,
+13.6
+],
+[
+"Aradhya, Garg",
+2316,
+0.5,
+7.6
+],
+[
+"Dzhumaev, Marat",
+2495,
+0.5,
+14.8
+],
+[
+"Sahil, Tickoo",
+1889,
+1.0,
+6.4
+],
+[
+"Kathmale, Sameer",
+2306,
+0.0,
+-13.2
+]
+],
+"name": "14th Delhi International Open - 2016 category A",
+"start": "2016-01-09"
+},
+{
+"end": "2016-01-25",
+"games": [
+[
+"Sai, Pranav Siddamshetty",
+1777,
+1.0,
+3.2
+],
+[
+"Neverov, Valeriy",
+2506,
+0.0,
+-4.8
+],
+[
+"Yutesh, P",
+1789,
+1.0,
+3.6
+],
+[
+"Gabrielian, Artur",
+2545,
+0.0,
+-4.0
+],
+[
+"Nair, Sanjeev",
+1807,
+1.0,
+4.0
+],
+[
+"Sreeshwan, Maralakshikari",
+1777,
+1.0,
+3.2
+],
+[
+"Ravichandran, Siddharth",
+2404,
+0.5,
+11.6
+],
+[
+"Laxman, R.r.",
+2435,
+1.0,
+32.8
+],
+[
+"Venkatesh, M.r.",
+2443,
+0.0,
+-7.2
+],
+[
+"Czebe, Attila",
+2466,
+0.0,
+-6.4
+]
+],
+"name": "8th Chennai Open Grandmaster Chess Tournament",
+"start": "2016-01-18"
 }
 ]
 },
@@ -3125,6 +4704,199 @@
 }
 ]
 },
+"25059530|2023-08": {
+"total": 17.3,
+"tours": [
+{
+"end": "2023-07-19",
+"games": [
+[
+"Sjugirov, Sanan",
+2699,
+1.0,
+5.1
+],
+[
+"Maghsoodloo, Parham",
+2719,
+1.0,
+5.4
+],
+[
+"Kozak, Adam",
+2571,
+1.0,
+3.4
+],
+[
+"Shevchenko, Kirill",
+2694,
+1.0,
+5.1
+],
+[
+"Tabatabaei, M. Amin",
+2689,
+0.0,
+-5.0
+],
+[
+"Prohaszka, Peter",
+2585,
+1.0,
+3.6
+],
+[
+"Eljanov, Pavel",
+2694,
+0.5,
+0.1
+],
+[
+"Matlakov, Maxim",
+2673,
+0.5,
+-0.2
+],
+[
+"Wojtaszek, Radoslaw",
+2676,
+0.5,
+-0.2
+]
+],
+"name": "5th Dr.Hetenyi Geza Super GM Memorial",
+"start": "2023-07-11"
+}
+]
+},
+"25092340|2017-12": {
+"total": 20.4,
+"tours": [
+{
+"end": "2017-11-15",
+"games": [
+[
+"Kaufman, Raymond",
+2266,
+0.5,
+-2.8
+],
+[
+"Gretarsson, Hjorvar Steinn",
+2571,
+0.5,
+1.2
+],
+[
+"Jensson, Einar Hjalti",
+2372,
+1.0,
+3.4
+],
+[
+"Xu, Yi",
+2465,
+0.5,
+-0.3
+],
+[
+"Hansen, Torbjorn Ringdal",
+2406,
+0.5,
+-1.1
+],
+[
+"Thorfinnsson, Bragi",
+2443,
+1.0,
+4.4
+],
+[
+"Kveinys, Aloyzas",
+2545,
+0.5,
+0.8
+],
+[
+"Hebden, Mark L",
+2460,
+1.0,
+4.6
+],
+[
+"Xu, Yinglun",
+2518,
+0.5,
+0.4
+]
+],
+"name": "Reykjavik Northern Lights Open 2017",
+"start": "2017-11-10"
+},
+{
+"end": "2017-11-26",
+"games": [
+[
+"Fjallheim, Leif Reinert",
+2087,
+1.0,
+0.8
+],
+[
+"Edvardsson, Kristjan",
+2192,
+1.0,
+1.5
+],
+[
+"Maiorov, Nikita",
+2521,
+0.5,
+0.5
+],
+[
+"Savchenko, Stanislav",
+2479,
+0.5,
+-0.1
+],
+[
+"Jensson, Einar Hjalti",
+2372,
+1.0,
+3.4
+],
+[
+"Yinglun, Xu",
+2518,
+0.5,
+0.4
+],
+[
+"Malakhatko, Vadim",
+2540,
+0.5,
+0.7
+],
+[
+"Hamitevici, Vladimir",
+2519,
+0.5,
+0.4
+],
+[
+"Olsen, Filip Boe",
+2267,
+1.0,
+2.2
+]
+],
+"name": "Runavik Open 2017",
+"start": "2017-11-20"
+}
+]
+},
 "25092340|2019-06": {
 "total": 7.8,
 "tours": [
@@ -3249,6 +5021,512 @@
 ],
 "name": "Team 2019 - Top 12",
 "start": "2019-05-18"
+}
+]
+},
+"25165518|2025-03": {
+"total": 38.4,
+"tours": [
+{
+"end": "2025-02-21",
+"games": [
+[
+"Dixit, Nikhil",
+2349,
+0.0,
+-6.8
+],
+[
+"Bettalli, Francesco",
+2351,
+0.0,
+-6.8
+],
+[
+"Stadlinger, Lea",
+1962,
+1.0,
+14.0
+],
+[
+"Tumur-Ochir, Duluu",
+2221,
+0.0,
+-12.0
+],
+[
+"Groessing, Daniel-Yosuke",
+1991,
+1.0,
+15.6
+],
+[
+"Maldonado Gonzales, Stefano",
+2276,
+0.0,
+-9.6
+],
+[
+"Segizbayev, Iskander",
+1976,
+1.0,
+14.8
+],
+[
+"Sandhoefner, Florian",
+2249,
+1.0,
+29.2
+]
+],
+"name": "Int. Graz Open 2025 - A",
+"start": "2025-02-15"
+}
+]
+},
+"25165518|2025-12": {
+"total": 96.8,
+"tours": [
+{
+"end": "2025-11-01",
+"games": [
+[
+"Malka, Samuel",
+2286,
+0.5,
+10.8
+],
+[
+"Utsab, Chatterjee",
+2299,
+0.0,
+-8.8
+],
+[
+"Sayah-Hobon, Noah",
+1936,
+1.0,
+12.4
+],
+[
+"Rabette, Paul",
+2174,
+1.0,
+25.6
+],
+[
+"Degardin, Sylvain",
+2220,
+0.5,
+7.6
+],
+[
+"Pandey, Srishti",
+2213,
+0.0,
+-12.4
+],
+[
+"Blanchet, Mathieu",
+2154,
+1.0,
+24.4
+],
+[
+"Vidal, Llewellyn",
+2192,
+1.0,
+26.4
+],
+[
+"Martin, Nils",
+2290,
+0.5,
+10.8
+]
+],
+"name": "23emes Rencontres Nationales et Internationales d'Echecs - Grand Prix",
+"start": "2025-10-25"
+}
+]
+},
+"25165518|2026-08": {
+"total": 125.02,
+"tours": [
+{
+"end": "2026-07-11",
+"games": [
+[
+"Petrov, Nikita",
+2555,
+0.0,
+-4.18
+],
+[
+"Berke, Ana",
+2090,
+1.0,
+12.92
+],
+[
+"Georgiev, Kiril",
+2525,
+0.5,
+14.06
+],
+[
+"Cani, Erdi",
+1948,
+1.0,
+7.22
+],
+[
+"Kracht, Raphael",
+2329,
+0.0,
+-12.54
+],
+[
+"Ivanovic, Bozidar",
+2321,
+1.0,
+25.08
+],
+[
+"Arsovic, Zoran",
+2317,
+0.5,
+5.7
+],
+[
+"Kacprzak, Kacper",
+2361,
+0.5,
+7.98
+],
+[
+"Kovacevic, Blazimir",
+2380,
+1.0,
+27.74
+]
+],
+"name": "Montenegro Open & Mediterranean Championship 2026 - Open A",
+"start": "2026-07-04"
+},
+{
+"end": "2026-07-26",
+"games": [
+[
+"Karacsonyi, Gellert",
+2422,
+1.0,
+29.64
+],
+[
+"Degraeve, Remy",
+2463,
+0.5,
+12.16
+],
+[
+"Palczert, Matyas",
+2451,
+0.0,
+-7.22
+],
+[
+"Tokhirjonova, Gulrukhbegim",
+2348,
+1.0,
+26.22
+],
+[
+"Decuigniere, Tom",
+2438,
+0.5,
+11.02
+],
+[
+"Bhattacharyya, Soham",
+2407,
+0.0,
+-9.12
+],
+[
+"Yohan, Yadav Tarala",
+2312,
+0.5,
+5.7
+],
+[
+"Munguntuul, Batkhuyag",
+2320,
+0.0,
+-12.92
+],
+[
+"Van Foreest, Machteld",
+2294,
+0.0,
+-14.44
+]
+],
+"name": "Open International d'Aix en Provence - Trophee Dole 2026 - Tournoi Masters (2100 elo)",
+"start": "2026-07-18"
+}
+]
+},
+"30909694|2018-09": {
+"total": 24.2,
+"tours": [
+{
+"end": "2018-08-21",
+"games": [
+[
+"Sheng, Joshua",
+2415,
+0.0,
+-9.0
+],
+[
+"Stearman, Josiah",
+2346,
+1.0,
+9.2
+],
+[
+"Kannappan, Priyadharshan",
+2554,
+0.5,
+4.6
+],
+[
+"Yap, Kim Steven Ruelan",
+2366,
+1.0,
+9.6
+],
+[
+"Tiglon, Bryce",
+2392,
+0.5,
+0.4
+],
+[
+"Bick, Gabriel",
+2391,
+0.5,
+0.4
+],
+[
+"Paragua, Mark C",
+2506,
+0.5,
+3.4
+],
+[
+"Ahuja, Rohan",
+2387,
+0.0,
+-9.8
+],
+[
+"Holt, Conrad",
+2592,
+1.0,
+15.4
+]
+],
+"name": "Berkeley Summer GM Norm Tournament",
+"start": "2018-08-17"
+}
+]
+},
+"30920019|2018-11": {
+"total": 63.6,
+"tours": [
+{
+"end": "2018-10-08",
+"games": [
+[
+"Erenburg, Sergey",
+2549,
+0.0,
+-3.2
+],
+[
+"Webster, Scott",
+2021,
+1.0,
+13.2
+],
+[
+"Berczes, David",
+2499,
+0.0,
+-4.4
+],
+[
+"Fellman, Mike",
+2023,
+0.5,
+-6.8
+],
+[
+"Moore, Johnson",
+1995,
+1.0,
+11.6
+],
+[
+"Markzon, Gregory",
+2086,
+0.5,
+-3.6
+],
+[
+"Yagiz, Bora",
+1843,
+1.0,
+5.6
+],
+[
+"Paciorkowski, Lev",
+2250,
+1.0,
+25.6
+],
+[
+"Piasetski, Leon D",
+2252,
+1.0,
+25.6
+]
+],
+"name": "10th Annual Washington Chess Congress",
+"start": "2018-10-04"
+}
+]
+},
+"30920019|2019-08": {
+"total": 96.4,
+"tours": [
+{
+"end": "2019-06-30",
+"games": [
+[
+"Carter, Emmanuel",
+2116,
+0.5,
+-6.0
+],
+[
+"Venkat, Raghav",
+1968,
+1.0,
+7.2
+],
+[
+"Chen, Justin",
+2305,
+0.5,
+4.4
+],
+[
+"Patel, Advait",
+2462,
+0.0,
+-8.4
+],
+[
+"Kim, Yoon-Young",
+2322,
+1.0,
+25.2
+],
+[
+"Hilby, Craig",
+2433,
+0.0,
+-9.6
+],
+[
+"Easton, Jack",
+2163,
+0.5,
+-3.6
+],
+[
+"Li, William",
+2143,
+1.0,
+15.2
+]
+],
+"name": "2019 North American Junior U20 Championship - Open",
+"start": "2019-06-26"
+},
+{
+"end": "2019-07-07",
+"games": [
+[
+"Lu, Miaoyi",
+1808,
+1.0,
+3.2
+],
+[
+"Sheng, Joshua",
+2449,
+0.5,
+12.0
+],
+[
+"Brodsky, David",
+2432,
+0.0,
+-8.8
+],
+[
+"Feliachi, Nabil",
+2032,
+1.0,
+10.8
+],
+[
+"Bryant, John",
+2417,
+1.0,
+30.8
+],
+[
+"Wang, Justin",
+2457,
+0.0,
+-7.6
+],
+[
+"Katz, Alexander",
+2429,
+1.0,
+31.2
+],
+[
+"Krush, Irina",
+2422,
+0.5,
+10.8
+],
+[
+"Lapshun, Yury",
+2392,
+0.0,
+-10.4
+]
+],
+"name": "47th Annual World Open",
+"start": "2019-07-03"
 }
 ]
 },
@@ -3650,6 +5928,133 @@
 }
 ]
 },
+"30973007|2025-08": {
+"total": 50.92,
+"tours": [
+{
+"end": "2025-07-03",
+"games": [
+[
+"Almeida Sanchez, Juan Sebastian",
+1878,
+1.0,
+3.04
+],
+[
+"Moldovan, Lucas Gabriel",
+1878,
+1.0,
+3.04
+],
+[
+"Brodowski, Piotr",
+2452,
+0.0,
+-10.26
+],
+[
+"Olmo, Jose",
+2055,
+1.0,
+8.36
+],
+[
+"Martinez Ramirez, Lennis",
+2442,
+0.0,
+-10.64
+],
+[
+"Dhanesh, Venkata Narayanaswamy",
+1910,
+1.0,
+3.8
+],
+[
+"Espinosa Aranda, Angel",
+2422,
+0.0,
+-11.78
+],
+[
+"Chamocho Bellido, Alfonso",
+1924,
+1.0,
+4.18
+],
+[
+"Mussauly, Nurali",
+1878,
+1.0,
+3.04
+]
+],
+"name": "Lince Andujar Chess Open 2025",
+"start": "2025-06-27"
+},
+{
+"end": "2025-07-24",
+"games": [
+[
+"Li, Rachael",
+2162,
+0.5,
+-4.56
+],
+[
+"Qiu, Laurie",
+2031,
+1.0,
+8.36
+],
+[
+"Gaw, Chloe",
+2172,
+1.0,
+14.82
+],
+[
+"Wu, Rochelle",
+2213,
+0.5,
+-1.9
+],
+[
+"Atwell, Rose",
+2271,
+1.0,
+20.14
+],
+[
+"Yan, Ruiyang",
+2209,
+0.5,
+-2.28
+],
+[
+"Tang, Zoey",
+2371,
+0.5,
+6.46
+],
+[
+"Su, Jasmine",
+2189,
+0.5,
+-3.04
+],
+[
+"Mou, Iris",
+2270,
+1.0,
+20.14
+]
+],
+"name": "2025 US Girls' Junior Championship",
+"start": "2025-07-15"
+}
+]
+},
 "33387230|2025-10": {
 "total": 81.32,
 "tours": [
@@ -3774,6 +6179,557 @@
 ],
 "name": "SixDays Budapest September 2025 Swiss norm edition",
 "start": "2025-09-12"
+}
+]
+},
+"33389454|2026-09": {
+"total": 297.16,
+"tours": [
+{
+"end": "2026-07-30",
+"games": [
+[
+"Otero Nogueira, Brais",
+2218,
+1.0,
+30.02
+],
+[
+"Cordoba Roa, Angel Gabriel",
+2334,
+1.0,
+33.82
+],
+[
+"Christodoulou, Panagiotis",
+2383,
+0.5,
+15.96
+],
+[
+"Gkoumas, Georgios",
+2385,
+0.5,
+15.96
+],
+[
+"Vazquez, Facundo",
+2385,
+1.0,
+34.96
+],
+[
+"Petkov, Vladimir",
+2385,
+0.5,
+15.96
+],
+[
+"Muthaiah, Al",
+2385,
+0.5,
+15.96
+],
+[
+"Ruck, Robert",
+2385,
+0.0,
+-3.04
+],
+[
+"Silva, Pedro Gil Ferreira Da",
+2364,
+0.5,
+15.58
+]
+],
+"name": "XIV Torneo Internacional Cidade de Pontevedra \"Masters\"",
+"start": "2026-07-24"
+},
+{
+"end": "2026-08-06",
+"games": [
+[
+"Garakhanov, Shamsi",
+2295,
+1.0,
+32.68
+],
+[
+"Lenaerts, Lennert",
+2373,
+1.0,
+34.58
+],
+[
+"Vazquez, Facundo",
+2385,
+0.0,
+-3.04
+],
+[
+"Casalaspro, Mathias Andre",
+2340,
+0.0,
+-4.18
+],
+[
+"Rivera, Daniel",
+2220,
+1.0,
+30.02
+],
+[
+"Goncalves, Samuel Jesus P",
+2252,
+1.0,
+31.16
+],
+[
+"Sismeiro, Miguel",
+2341,
+0.5,
+14.82
+],
+[
+"Roselli Mailhe, Bernardo",
+2310,
+0.0,
+-4.94
+],
+[
+"Hiermann, Dietmar",
+2189,
+0.0,
+-9.12
+]
+],
+"name": "Leca Chess Open 2026",
+"start": "2026-07-31"
+}
+]
+},
+"33399506|2026-09": {
+"total": 140.8,
+"tours": [
+{
+"end": "2026-08-01",
+"games": [
+[
+"Savicevs, Arsenijs",
+2216,
+1.0,
+30.0
+],
+[
+"Grebeniuk, Semen",
+2284,
+0.0,
+-7.2
+],
+[
+"Zobel, Christian",
+2208,
+1.0,
+29.6
+],
+[
+"Orian, Noga",
+2278,
+0.5,
+12.8
+],
+[
+"Blinkov, Pavel",
+2251,
+0.5,
+11.6
+],
+[
+"Golubovic, Erik",
+2306,
+1.0,
+33.6
+],
+[
+"Cukrowski, Filip",
+2403,
+0.5,
+16.4
+],
+[
+"Polak, Tomas",
+2420,
+0.0,
+-3.2
+]
+],
+"name": "CZECH OPEN 2026 - A - GM open",
+"start": "2026-07-24"
+},
+{
+"end": "2026-08-25",
+"games": [
+[
+"Mysha, Perwez",
+1881,
+1.0,
+4.0
+],
+[
+"Sanudula, K M Dahamdi",
+1950,
+1.0,
+6.0
+],
+[
+"Kashthuri, Bhai R",
+1978,
+1.0,
+6.8
+],
+[
+"Shivamshika, G",
+2053,
+1.0,
+9.6
+],
+[
+"Shohradova, Leyla",
+2086,
+0.5,
+-8.8
+],
+[
+"Kholyavko, Mariya",
+2217,
+0.5,
+-2.0
+],
+[
+"Aadya, Gowda",
+1857,
+1.0,
+3.2
+],
+[
+"Prishita, Gupta",
+2112,
+1.0,
+12.4
+],
+[
+"Sravyasree, Bheemarasetty",
+1954,
+0.5,
+-14.0
+]
+],
+"name": "Asian Junior Girls Chess Championship 2026",
+"start": "2026-08-19"
+}
+]
+},
+"33408947|2026-04": {
+"total": 32.75,
+"tours": [
+{
+"end": "2026-03-07",
+"games": [
+[
+"Begmuratov, Khumoyun",
+2429,
+0.0,
+-7.25
+],
+[
+"Yilmaz, Baver",
+2329,
+1.0,
+14.5
+],
+[
+"Bai, Adelard",
+2423,
+0.0,
+-7.5
+],
+[
+"Novosel, Lovro",
+2326,
+0.5,
+2.0
+],
+[
+"Dubnevych, Maksym",
+2320,
+1.0,
+14.25
+],
+[
+"Pacher, Milan",
+2356,
+0.5,
+3.0
+],
+[
+"Otsuka, Shou",
+2350,
+1.0,
+15.25
+],
+[
+"Juhasz, Agoston",
+2396,
+0.0,
+-8.25
+],
+[
+"Kaliakhmet, Elnaz",
+2321,
+1.0,
+14.25
+]
+],
+"name": "Budapest Spring Festival 2026",
+"start": "2026-02-27"
+},
+{
+"end": "2026-03-17",
+"games": [
+[
+"Plat, Vojtech",
+2457,
+0.0,
+-6.5
+],
+[
+"Damjanovic, Vuk",
+2411,
+0.0,
+-7.75
+],
+[
+"Tudor, Henry Edward",
+2453,
+0.0,
+-6.5
+],
+[
+"Berczes, David",
+2387,
+0.5,
+4.0
+],
+[
+"Kraus, Tomas",
+2388,
+0.0,
+-8.5
+],
+[
+"Assylov, Miras",
+2405,
+0.5,
+4.5
+],
+[
+"Petrovskiy, Vadym",
+2434,
+0.5,
+5.5
+],
+[
+"Popovics, Adam",
+2335,
+0.0,
+-10.25
+],
+[
+"Lou, Yiping",
+2429,
+0.0,
+-7.25
+]
+],
+"name": "Budapest One Week 2026 March GM-A",
+"start": "2026-03-11"
+},
+{
+"end": "2026-03-24",
+"games": [
+[
+"Stany, G.a.",
+2441,
+0.5,
+5.5
+],
+[
+"Siddharth, Jagadeesh",
+2509,
+0.5,
+7.5
+],
+[
+"Kairbekova, Amina",
+2379,
+1.0,
+16.25
+],
+[
+"Tudor, Henry Edward",
+2453,
+0.0,
+-6.5
+],
+[
+"Kraus, Tomas",
+2388,
+0.5,
+4.0
+],
+[
+"Lou, Yiping",
+2429,
+0.5,
+5.25
+],
+[
+"Ivana Maria, Furtado",
+2109,
+0.5,
+-5.25
+],
+[
+"Povshednyi, Ivan",
+2378,
+0.5,
+3.75
+],
+[
+"Travadon, Loic",
+2503,
+0.0,
+-5.25
+]
+],
+"name": "SixDays Budapest March 2026 - GM-B",
+"start": "2026-03-19"
+}
+]
+},
+"33419531|2026-09": {
+"total": 76.8,
+"tours": [
+{
+"end": "2026-08-01",
+"games": [
+[
+"Levitan, Tal",
+2245,
+0.5,
+10.0
+],
+[
+"Asici, Poyraz Efe",
+2261,
+0.5,
+10.8
+],
+[
+"Perets, Dmytro",
+2230,
+0.5,
+9.6
+],
+[
+"Jaskolka, Tomasz",
+2238,
+1.0,
+29.6
+],
+[
+"Sernecki, Franciszek",
+2281,
+0.0,
+-8.4
+],
+[
+"Radnaev, Leo",
+2211,
+0.5,
+8.4
+],
+[
+"Murko, David",
+2205,
+1.0,
+28.4
+],
+[
+"Bujnoch, Radek",
+2276,
+0.5,
+11.6
+],
+[
+"Safarik, Jakub",
+2230,
+0.5,
+9.6
+]
+],
+"name": "CZECH OPEN 2026 - A - GM open",
+"start": "2026-07-24"
+},
+{
+"end": "2026-08-09",
+"games": [
+[
+"Mohamed, Anees M",
+2413,
+0.0,
+-6.4
+],
+[
+"Khassenov, Mansur",
+1989,
+0.0,
+-27.6
+],
+[
+"Stan, Luciana-Gabriela",
+2028,
+0.5,
+-5.6
+],
+[
+"Praveen, K B",
+2028,
+0.5,
+-5.6
+],
+[
+"Samu, Sorin-Mihai",
+1994,
+1.0,
+12.8
+],
+[
+"Hegedus, Bernat",
+1984,
+1.0,
+12.4
+],
+[
+"Valdats, Reinis",
+2260,
+0.0,
+-12.8
+]
+],
+"name": "Arad Grand Prix Classic 2026 - A",
+"start": "2026-08-03"
 }
 ]
 },
@@ -4025,6 +6981,108 @@
 }
 ]
 },
+"39922081|2026-10": {
+"total": 90.8,
+"tours": [
+{
+"end": "2026-08-30",
+"games": [
+[
+"Schuster, Rebekka",
+1849,
+1.0,
+10.8
+],
+[
+"Gonzalez Rodriguez, Jorge A.",
+2178,
+1.0,
+28.4
+],
+[
+"Argote Heredia, Valentina",
+2207,
+0.5,
+9.6
+],
+[
+"Ramirez Garcia, Jorge Alberto",
+2216,
+1.0,
+30.0
+],
+[
+"Valenzuela Gomez, Fernando",
+2332,
+0.0,
+-5.6
+],
+[
+"Shangin, Lev",
+2209,
+0.0,
+-10.4
+],
+[
+"Franco Valencia, Angela",
+2174,
+1.0,
+28.0
+]
+],
+"name": "XXVII Open Internacional de Sants - Ciutat de Barcelona 2026 - Grup A",
+"start": "2026-08-21"
+}
+]
+},
+"4147103|2013-01": {
+"total": 4.8,
+"tours": [
+{
+"end": "2012-12-09",
+"games": [
+[
+"Fominykh, Maria",
+2279,
+0.0,
+-9.9
+],
+[
+"Fominykh, Maria",
+2279,
+1.0,
+5.1
+],
+[
+"Kovanova, Baira",
+2378,
+0.5,
+-0.45
+],
+[
+"Kovanova, Baira",
+2378,
+0.5,
+-0.45
+],
+[
+"Girya, Olga",
+2467,
+0.5,
+1.5
+],
+[
+"Girya, Olga",
+2467,
+1.0,
+9.0
+]
+],
+"name": "Final RUS Cup Women 2012",
+"start": "2012-12-03"
+}
+]
+},
 "4147103|2016-01": {
 "total": 8.8,
 "tours": [
@@ -4131,6 +7189,116 @@
 ],
 "name": "Qatar Masters 2015",
 "start": "2015-12-20"
+}
+]
+},
+"4415361|2011-09": {
+"total": 0.0,
+"tours": [
+{
+"end": "2011-07-08",
+"games": [
+[
+"Ortiz, Anahi",
+1469,
+0.0,
+0.0
+]
+],
+"name": "XXII Torneo Panamericano de Ajedrez de la Juventud 2011 U-10 Femenino",
+"start": "2011-07-02"
+},
+{
+"end": "2011-08-15",
+"games": [
+[
+"Salcedo, Jackeline",
+1995,
+0.0,
+0.0
+],
+[
+"Panesso, Lina",
+1922,
+0.0,
+0.0
+],
+[
+"Gomez Calderon, Valentina",
+1839,
+0.0,
+0.0
+],
+[
+"Perez, Laura",
+1891,
+0.0,
+0.0
+]
+],
+"name": "IRT de Verano Ciudad de Bogota",
+"start": "2011-08-11"
+},
+{
+"end": "2011-08-21",
+"games": [
+[
+"Ruiz C, Joshua D",
+2089,
+0.0,
+0.0
+],
+[
+"Fraile Vela, Maria Isabel",
+2089,
+1.0,
+0.0
+],
+[
+"Castillo, Jorge",
+2089,
+1.0,
+0.0
+],
+[
+"Cotes Ontibon, Juan Sebastian",
+2089,
+1.0,
+0.0
+],
+[
+"Pena, Hernando",
+2089,
+1.0,
+0.0
+],
+[
+"Ribero, Guillermo Andres",
+2089,
+0.0,
+0.0
+],
+[
+"Castiblanco, Pedro",
+2089,
+0.0,
+0.0
+],
+[
+"Ribero, David Felipe",
+2089,
+1.0,
+0.0
+],
+[
+"Sandoval Cobos, Mateo",
+2089,
+0.0,
+0.0
+]
+],
+"name": "IRT Sub-2200 Juvenil",
+"start": "2011-08-18"
 }
 ]
 },
@@ -4603,6 +7771,133 @@
 "4501578|2008-04": {
 "empty": true
 },
+"46616543|2018-04": {
+"total": 41.2,
+"tours": [
+{
+"end": "2018-02-28",
+"games": [
+[
+"Seliverstov, Vladimir",
+2464,
+0.5,
+3.8
+],
+[
+"Dzhumaev, Marat",
+2439,
+0.0,
+-6.8
+],
+[
+"Ning, Kaiyu",
+2157,
+0.0,
+-14.4
+],
+[
+"Kulkarni, Chinmay",
+2215,
+0.0,
+-12.8
+],
+[
+"Zilbert, Oleg",
+2192,
+1.0,
+6.6
+],
+[
+"Mahalakshmi, M",
+2252,
+1.0,
+8.2
+],
+[
+"Murzin, Volodar",
+2282,
+1.0,
+9.0
+],
+[
+"Rahul, Srivatshav P",
+2408,
+1.0,
+12.4
+],
+[
+"Voit, Daria",
+2390,
+0.5,
+2.0
+]
+],
+"name": "Aeroflot Open 2018 B",
+"start": "2018-02-20"
+},
+{
+"end": "2018-03-10",
+"games": [
+[
+"Quante, Lennart",
+2045,
+0.5,
+-7.2
+],
+[
+"Bier, Armin",
+1960,
+1.0,
+1.6
+],
+[
+"Freialdenhoven, Manfred",
+1960,
+1.0,
+1.6
+],
+[
+"Nikolov, Momchil",
+2532,
+0.5,
+4.6
+],
+[
+"Peric, Slavisa",
+2112,
+1.0,
+3.8
+],
+[
+"Briet, Antoine",
+2213,
+1.0,
+6.0
+],
+[
+"Santos Latasa, Jaime",
+2549,
+1.0,
+15.0
+],
+[
+"Grinev, Valeriy",
+2406,
+1.0,
+11.2
+],
+[
+"Bauer, Christian",
+2628,
+0.0,
+-3.4
+]
+],
+"name": "34e Open de Cappelle la Grande",
+"start": "2018-03-03"
+}
+]
+},
 "46616543|2019-02": {
 "total": 11.3,
 "tours": [
@@ -4797,6 +8092,249 @@
 }
 ]
 },
+"46616543|2021-10": {
+"total": 41.2,
+"tours": [
+{
+"end": "2021-08-29",
+"games": [
+[
+"Sanroman Costas, Mauro",
+2178,
+1.0,
+0.8
+],
+[
+"Gimenez Menchon, Cesar",
+2246,
+1.0,
+1.2
+],
+[
+"Vassallo Barroche, Mauricio",
+2357,
+1.0,
+2.2
+],
+[
+"Maenhout, Thibaut",
+2394,
+1.0,
+2.6
+],
+[
+"Mirzoev, Emil",
+2437,
+1.0,
+3.1
+],
+[
+"Warmerdam, Max",
+2562,
+0.5,
+-0.2
+],
+[
+"Erigaisi, Arjun",
+2597,
+0.0,
+-4.7
+],
+[
+"Goumas, Georgios",
+2422,
+0.5,
+-2.1
+],
+[
+"Yankelevich, Lev",
+2412,
+0.5,
+-2.2
+]
+],
+"name": "Guimaraes Chess Open 2021 (PCT)",
+"start": "2021-08-24"
+},
+{
+"end": "2021-09-08",
+"games": [
+[
+"Belo, Andre Nabais Moura",
+2199,
+1.0,
+0.8
+],
+[
+"Fernandez Otero, Jose",
+2199,
+1.0,
+0.8
+],
+[
+"Sixto Puente, Eloy",
+2199,
+1.0,
+0.8
+],
+[
+"Espineira Gonzalez, Diego",
+2310,
+1.0,
+1.6
+],
+[
+"Narciso Dublan, Marc",
+2528,
+0.5,
+-1.0
+],
+[
+"Del Prado Rodriguez, Xulio",
+2279,
+0.5,
+-3.7
+],
+[
+"Larino Nieto, David",
+2447,
+1.0,
+3.0
+],
+[
+"Arauz Alonso, Fernando",
+2199,
+1.0,
+0.8
+],
+[
+"Rey Malde, Henrique",
+2263,
+1.0,
+1.2
+]
+],
+"name": "IV Concello de Carballo Clasico",
+"start": "2021-09-01"
+},
+{
+"end": "2021-09-16",
+"games": [
+[
+"Unneland, Mathias",
+2206,
+1.0,
+0.8
+],
+[
+"Carlsson, Ludvig",
+2369,
+1.0,
+2.1
+],
+[
+"Dragnev, Valentin",
+2551,
+0.5,
+-0.7
+],
+[
+"Kollars, Dmitrij",
+2621,
+1.0,
+5.3
+],
+[
+"Kunin, Vitaly",
+2562,
+1.0,
+4.5
+],
+[
+"Stremavicius, Titas",
+2478,
+1.0,
+3.4
+],
+[
+"Iniyan, P",
+2522,
+0.5,
+-1.1
+],
+[
+"Kaasen, Tor Fredrik",
+2405,
+1.0,
+2.5
+],
+[
+"Paasikangas, Johanna",
+2199,
+1.0,
+0.8
+],
+[
+"Romanov, Evgeny",
+2594,
+0.5,
+-0.1
+]
+],
+"name": "Norway Chess Open 2021 Masters",
+"start": "2021-09-10"
+},
+{
+"end": "2021-09-24",
+"games": [
+[
+"Schreiner, Peter",
+2440,
+1.0,
+2.9
+],
+[
+"Christiansen, Johan-Sebastian",
+2609,
+1.0,
+5.1
+],
+[
+"Svidler, Peter",
+2701,
+0.5,
+1.4
+],
+[
+"Cornette, Matthieu",
+2578,
+0.5,
+-0.3
+],
+[
+"Indjic, Aleksandar",
+2629,
+1.0,
+5.4
+],
+[
+"Nevednichy, Vladislav",
+2498,
+1.0,
+3.6
+],
+[
+"Donchenko, Alexander",
+2641,
+0.5,
+0.6
+]
+],
+"name": "36th European Chess Club Cup 2021",
+"start": "2021-09-18"
+}
+]
+},
 "46616543|2022-09": {
 "total": 26.7,
 "tours": [
@@ -4942,6 +8480,66 @@
 }
 ]
 },
+"48786322|2026-08": {
+"total": 170.0,
+"tours": [
+{
+"end": "2026-07-08",
+"games": [
+[
+"Vorlik, Jachym",
+1779,
+0.5,
+6.0
+],
+[
+"Weiss, Pavel",
+1746,
+1.0,
+24.4
+],
+[
+"Novak, Jiri",
+1759,
+1.0,
+24.8
+],
+[
+"Tesar, Daniel",
+1740,
+1.0,
+24.0
+],
+[
+"Hurtuk, Radovan",
+1984,
+1.0,
+34.8
+],
+[
+"Kavanova, Anezka",
+1764,
+1.0,
+25.2
+],
+[
+"Fiala, Tomas",
+1695,
+0.5,
+1.6
+],
+[
+"Pakina, Varvara",
+1839,
+1.0,
+29.2
+]
+],
+"name": "Chess festival Ceske Budejovice 2026 - Open B",
+"start": "2026-06-30"
+}
+]
+},
 "496995|2024-07": {
 "total": 48.4,
 "tours": [
@@ -5041,6 +8639,103 @@
 ],
 "name": "Vezerkepzo October 2024 IM",
 "start": "2024-10-20"
+}
+]
+},
+"497592|2024-06": {
+"total": 45.2,
+"tours": [
+{
+"end": "2024-04-29",
+"games": [
+[
+"Mkrtchian, Lilit",
+2366,
+0.5,
+14.0
+],
+[
+"Mkrtchyan, Mariam",
+2354,
+1.0,
+33.6
+],
+[
+"Mammadova, Gulnar",
+2352,
+0.5,
+13.6
+],
+[
+"Savina, Anastasia",
+2330,
+0.0,
+-7.2
+],
+[
+"Houska, Jovanka",
+2340,
+0.0,
+-6.8
+],
+[
+"Stefanidi, Maria-Anna",
+1944,
+1.0,
+13.6
+],
+[
+"Starosta, Martyna",
+2254,
+0.5,
+10.0
+],
+[
+"Berend, Elvira",
+2260,
+0.5,
+10.0
+],
+[
+"Ciolacu, Alessia-Mihaela",
+2187,
+0.5,
+6.8
+],
+[
+"Markantonaki, Haritomeni",
+2167,
+0.0,
+-14.4
+]
+],
+"name": "24th European Women's Chess Championship 2024",
+"start": "2024-04-19"
+},
+{
+"end": "2024-05-06",
+"games": [
+[
+"Blackburn, Jonathan L B",
+2203,
+0.0,
+-12.4
+],
+[
+"Bucher, Grant W",
+2049,
+0.0,
+-20.8
+],
+[
+"Thorarinsson, Pall A.",
+2160,
+0.5,
+5.2
+]
+],
+"name": "2023-24 4NCL Division 2 Rounds 9-11",
+"start": "2024-05-04"
 }
 ]
 },
@@ -5173,6 +8868,79 @@
 ],
 "name": "39eme Festival International des Jeux de Cannes - Open A (p2100)",
 "start": "2026-02-23"
+}
+]
+},
+"497592|2026-11": {
+"total": 30.8,
+"tours": [
+{
+"end": "2026-10-11",
+"games": [
+[
+"Malinowsky, Levi",
+2318,
+0.5,
+-1.8
+],
+[
+"Arndt, Magnus",
+2352,
+1.0,
+9.2
+]
+],
+"name": "2. Bundesliga Nord 2026-2027 Oktober 2026",
+"start": "2026-10-10"
+},
+{
+"end": "2026-10-23",
+"games": [
+[
+"Goryachkina, Aleksandra",
+2536,
+0.0,
+-6.0
+],
+[
+"Sri, Darshini T",
+2191,
+1.0,
+5.0
+],
+[
+"Badelka, Olga",
+2408,
+1.0,
+10.6
+],
+[
+"Batsiashvili, Nino",
+2459,
+0.5,
+2.0
+],
+[
+"Cvitan, Ena",
+2308,
+1.0,
+8.0
+],
+[
+"Budiak, Arina",
+1983,
+1.0,
+1.6
+],
+[
+"Johansson, Viktoria",
+2034,
+1.0,
+2.2
+]
+],
+"name": "30th European Chess Club Cup for Women",
+"start": "2026-10-17"
 }
 ]
 },
@@ -5752,6 +9520,114 @@
 }
 ]
 },
+"523009918|2026-06": {
+"total": 56.8,
+"tours": [
+{
+"end": "2026-05-16",
+"games": [
+[
+"Asis Gargatagli, Hipolito",
+2475,
+0.5,
+14.8
+],
+[
+"Asis Gargatagli, Hipolito",
+2475,
+1.0,
+34.8
+],
+[
+"Garcia Ramos, Daniel",
+2442,
+0.5,
+13.6
+],
+[
+"Garcia Ramos, Daniel",
+2442,
+0.0,
+-6.4
+]
+],
+"name": "XCIV Campionat de Catalunya Individual Absolut 2026",
+"start": "2026-05-09"
+}
+]
+},
+"55653537|2024-11": {
+"total": 66.4,
+"tours": [
+{
+"end": "2024-10-12",
+"games": [
+[
+"Cherniaev, Alexander",
+2333,
+0.5,
+10.0
+],
+[
+"Dobrov, Vladimir",
+2424,
+0.0,
+-6.4
+],
+[
+"Bardyk, Artem",
+2278,
+1.0,
+27.6
+],
+[
+"Yurasov, Matfey",
+2285,
+0.5,
+8.0
+],
+[
+"Shoboev, Dandar",
+2260,
+0.5,
+6.8
+],
+[
+"Lintchevski, Daniil",
+2524,
+0.0,
+-3.6
+],
+[
+"Averin, Nikolay",
+2224,
+0.5,
+4.8
+],
+[
+"Khudyakov, Stanislav",
+2236,
+0.5,
+5.6
+],
+[
+"Stupak, Kirill",
+2427,
+0.0,
+-6.0
+],
+[
+"Kleimenov, Nikolay",
+2127,
+1.0,
+19.6
+]
+],
+"name": "Chess Champions League 4 stage 2024 (Ivi Grand Prix Chess)",
+"start": "2024-10-05"
+}
+]
+},
 "55653537|2025-01": {
 "total": 88.4,
 "tours": [
@@ -5945,6 +9821,327 @@
 }
 ]
 },
+"623539|2008-10": {
+"total": 34.6,
+"tours": [
+{
+"end": "2008-07-06",
+"games": [
+[
+"Leconte, Maria",
+2336,
+1.0,
+1.5
+],
+[
+"Pira, Davoud",
+2408,
+1.0,
+2.2
+],
+[
+"Romanov, Evgeny",
+2547,
+1.0,
+3.8
+],
+[
+"David, Alberto",
+2563,
+0.5,
+-1.0
+],
+[
+"Kosteniuk, Alexandra",
+2523,
+1.0,
+3.5
+],
+[
+"Shirazi, Kamran",
+2448,
+1.0,
+2.6
+],
+[
+"Malakhatko, Vadim",
+2621,
+0.5,
+-0.2
+],
+[
+"Pham, Minh Hoang",
+2479,
+0.5,
+-2.0
+],
+[
+"Fedorchuk, Sergey A.",
+2671,
+0.5,
+0.5
+]
+],
+"name": "Championnat International de Paris - FIDE",
+"start": "2008-06-28"
+},
+{
+"end": "2008-08-04",
+"games": [
+[
+"Berkes, Ferenc",
+2645,
+0.5,
+-0.5
+],
+[
+"Beliavsky, Alexander G",
+2606,
+0.5,
+-1.0
+],
+[
+"Sargissian, Gabriel",
+2660,
+0.5,
+-0.3
+],
+[
+"Stellwagen, Daniel",
+2616,
+1.0,
+4.1
+],
+[
+"Acs, Peter",
+2544,
+1.0,
+3.2
+],
+[
+"Berkes, Ferenc",
+2645,
+0.5,
+-0.5
+],
+[
+"Beliavsky, Alexander G",
+2606,
+0.5,
+-1.0
+],
+[
+"Sargissian, Gabriel",
+2660,
+1.0,
+4.7
+],
+[
+"Stellwagen, Daniel",
+2616,
+1.0,
+4.1
+],
+[
+"Acs, Peter",
+2544,
+0.5,
+-1.8
+]
+],
+"name": "VI Marx Gyorgy Mem.",
+"start": "2008-07-24"
+},
+{
+"end": "2008-08-22",
+"games": [
+[
+"Nataf, Igor-Alexandre",
+2534,
+0.5,
+-2.0
+],
+[
+"Sokolov, Andrei",
+2561,
+0.5,
+-1.6
+],
+[
+"Vaisser, Anatoly",
+2542,
+1.0,
+3.1
+],
+[
+"Fressinet, Laurent",
+2673,
+0.5,
+-0.1
+],
+[
+"Apicella, Manuel",
+2520,
+1.0,
+2.9
+],
+[
+"Maze, Sebastien",
+2553,
+1.0,
+3.3
+],
+[
+"Degraeve, Jean-Marc",
+2523,
+1.0,
+2.9
+],
+[
+"Feller, Sebastien",
+2523,
+1.0,
+2.9
+],
+[
+"Bauer, Christian",
+2582,
+0.5,
+-1.4
+],
+[
+"Abergel, Thal",
+2499,
+1.0,
+2.6
+],
+[
+"Bacrot, Etienne",
+2691,
+0.5,
+0.1
+]
+],
+"name": "Championnats de France - National A",
+"start": "2008-08-11"
+}
+]
+},
+"651044269|2023-06": {
+"total": 151.6,
+"tours": [
+{
+"end": "2023-04-30",
+"games": [
+[
+"Dubus, Albert",
+1534,
+1.0,
+3.2
+],
+[
+"Bauer, Pierre",
+1525,
+1.0,
+3.2
+],
+[
+"Dang, Louis",
+1656,
+1.0,
+6.8
+],
+[
+"Tureshbayev, Anuar",
+1772,
+1.0,
+11.6
+],
+[
+"Breuil, Virgile",
+1991,
+0.5,
+3.2
+],
+[
+"Alfano, Emilie",
+1807,
+1.0,
+13.2
+],
+[
+"Petrichenko, Maxim",
+1794,
+0.5,
+-7.6
+],
+[
+"Boulos, Paul",
+2086,
+0.5,
+8.0
+],
+[
+"Touat, Kais",
+1874,
+1.0,
+16.8
+]
+],
+"name": "Championnat de France des Jeunes 2023 - U12",
+"start": "2023-04-23"
+},
+{
+"end": "2023-05-29",
+"games": [
+[
+"Plaineau, Eugenie",
+1559,
+1.0,
+3.2
+],
+[
+"Anfosso, Laurent",
+1555,
+1.0,
+3.2
+],
+[
+"Etchegaray, Patrice",
+2296,
+1.0,
+35.2
+],
+[
+"Vesga Izeta, Markel",
+2164,
+1.0,
+30.4
+],
+[
+"Mompel Ferruz, Xavier",
+2166,
+0.5,
+10.8
+],
+[
+"Mariette, Lucas",
+2287,
+0.5,
+14.8
+],
+[
+"Doyen, Remi",
+2304,
+0.0,
+-4.4
+]
+],
+"name": "28eme Open International Landes Cotes Sud - Soorts Hossegor",
+"start": "2023-05-27"
+}
+]
+},
 "651088894|2025-04": {
 "total": 160.8,
 "tours": [
@@ -6021,6 +10218,102 @@
 ],
 "name": "Team 2025 - Nationale 3 r7",
 "start": "2025-03-16"
+}
+]
+},
+"7115245|2016-10": {
+"total": 0.0,
+"tours": [
+{
+"end": "2016-08-30",
+"games": [
+[
+"Ardiansyah, H",
+2250,
+0.5,
+0.0
+],
+[
+"Surya, Wahyudi",
+2250,
+1.0,
+0.0
+],
+[
+"Sadikin The, Irwanto",
+2250,
+0.0,
+0.0
+],
+[
+"Verdiana, Norasya",
+2250,
+1.0,
+0.0
+],
+[
+"Sitanggang, Salor",
+2250,
+0.5,
+0.0
+],
+[
+"Said, Kamaruzzaman Saifullah",
+2250,
+0.5,
+0.0
+],
+[
+"Situru, Muhammad Ivan",
+2250,
+0.5,
+0.0
+],
+[
+"Ardiansyah, H",
+2250,
+0.0,
+0.0
+],
+[
+"Surya, Wahyudi",
+2250,
+0.0,
+0.0
+],
+[
+"Sadikin The, Irwanto",
+2250,
+0.0,
+0.0
+],
+[
+"Verdiana, Norasya",
+2250,
+0.5,
+0.0
+],
+[
+"Sitanggang, Salor",
+2250,
+0.5,
+0.0
+],
+[
+"Said, Kamaruzzaman Saifullah",
+2250,
+1.0,
+0.0
+],
+[
+"Situru, Muhammad Ivan",
+2250,
+1.0,
+0.0
+]
+],
+"name": "INTERNASIONAL RATING TURNAMEN \"REKTOR UNIVERSITAS LAMBUNG MANGKURAT CUP I TAHUN 2016\"",
+"start": "2016-08-20"
 }
 ]
 },
@@ -6961,6 +11254,199 @@
 ],
 "name": "Reykjavik Open 2024",
 "start": "2024-03-15"
+}
+]
+},
+"9214512|2024-05": {
+"total": 27.2,
+"tours": [
+{
+"end": "2024-03-31",
+"games": [
+[
+"Akkus, Muhammed Ali",
+1607,
+1.0,
+3.6
+],
+[
+"Tomic, Dimitrije",
+1778,
+1.0,
+9.2
+],
+[
+"Belke, Frank, Dr.",
+2163,
+0.0,
+-10.8
+],
+[
+"Ivanov, Andrey",
+1839,
+1.0,
+12.0
+],
+[
+"Gunesli, Eymen Giray",
+1647,
+1.0,
+4.8
+],
+[
+"Stoychev, Ognian",
+2061,
+1.0,
+24.0
+],
+[
+"Leftheriotis, Alexandros",
+2072,
+0.0,
+-15.6
+]
+],
+"name": "Fide Standard Open U 2400 \"Battle For Caribrod\"",
+"start": "2024-03-29"
+}
+]
+},
+"9214512|2026-12": {
+"total": 52.0,
+"tours": [
+{
+"end": "2026-11-01",
+"games": [
+[
+"Farkas, Tibor",
+2127,
+1.0,
+6.2
+],
+[
+"Nestorovic, Lazar",
+2300,
+1.0,
+10.8
+],
+[
+"Krstic, Petar",
+2297,
+1.0,
+10.8
+],
+[
+"Vuckovic, Uros",
+2063,
+1.0,
+4.6
+],
+[
+"Milanovic, Marko",
+2273,
+1.0,
+10.0
+],
+[
+"Usacheva, Glafira",
+2113,
+1.0,
+5.8
+],
+[
+"Girgis, Lazar",
+2167,
+0.5,
+-2.8
+],
+[
+"Laketic, Gojko",
+2243,
+1.0,
+9.2
+],
+[
+"Desnica, Vladan",
+2286,
+1.0,
+10.4
+],
+[
+"Marjanusic, Vladimir",
+2155,
+0.5,
+-3.2
+],
+[
+"Popovic, Milan S",
+2379,
+0.0,
+-7.0
+]
+],
+"name": "Druga liga Srbije - grupa Vojvodina 2026",
+"start": "2026-10-24"
+},
+{
+"end": "2026-11-13",
+"games": [
+[
+"Verbeke, Basiel",
+1957,
+1.0,
+1.6
+],
+[
+"Meitzner, Jonathan Franz",
+1988,
+0.5,
+-8.0
+],
+[
+"Friscic, Jakov",
+1983,
+1.0,
+2.0
+],
+[
+"Pasula, Milos",
+2069,
+1.0,
+3.2
+],
+[
+"Bartash, Saveli",
+1957,
+0.5,
+-8.4
+],
+[
+"Llari, Marc",
+2358,
+1.0,
+10.0
+],
+[
+"Andre, Tomas",
+2319,
+1.0,
+9.0
+],
+[
+"Zhang, Yiming",
+2120,
+0.0,
+-16.0
+],
+[
+"Buklaho, Ignacy",
+2104,
+1.0,
+3.8
+]
+],
+"name": "2026 European Youth Chess Championships - open U12",
+"start": "2026-11-02"
 }
 ]
 }
