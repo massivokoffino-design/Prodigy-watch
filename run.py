@@ -12,7 +12,7 @@
 import sys
 from pathlib import Path
 
-from pipeline import build, exact, fide, forecast, live, olimpbase, site, wikidata, young
+from pipeline import build, exact, fide, forecast, live, olimpbase, site, wikidata, world, young
 
 from pipeline.parts import Parts
 
@@ -75,16 +75,35 @@ def build_site(full=False):
                 build.use_method("same-age")
                 build.build_all(DATA, SITE / kind, table_from=SITE / kind / "data")
                 parts.done(kind)
-            if parts.stale(f"live base {kind}", Parts.of(fp, live.export_base, live.WINDOW, live.AHEAD), LIVE / "live_base.json"):
+            if parts.stale(f"live base {kind}", Parts.of(fp, live.export_base, live._cutoffs, live.REACH, live.SPARE), LIVE / "live_base.json"):
                 build.use_method("chesscom")
                 build.PRE2001_MIN_PEAK = 0
                 live.export_base(build.Database(DATA), SITE / kind, LIVE, kind=kind)
                 parts.done(f"live base {kind}")
+            fa = Parts.of(fp, world.export_ages, world.add_players)
+            if parts.stale(f"ages {kind}", fa, SITE / kind / "data" / "ages.json"):
+                build.use_method("chesscom")
+                build.PRE2001_MIN_PEAK = 0
+                world.export_ages(build.Database(DATA), [SITE / kind / "data"])
+                parts.done(f"ages {kind}")
         finally:
             fide.KIND = "standard"
-    if parts.stale("live base standard", Parts.of(tables, live.export_base, live.WINDOW, live.AHEAD), LIVE / "live_base.json"):
+    if parts.stale("live base standard", Parts.of(tables, live.export_base, live._cutoffs, live.REACH, live.SPARE), LIVE / "live_base.json"):
         live.export_base(database(), cc, LIVE, kind="standard")
         parts.done("live base standard")
+
+    # Highest rating at each age, and juniors ranked by their place in the world.
+    if parts.stale("ages", Parts.of(tables, world.export_ages, world.add_players), SITE / "data" / "ages.json"):
+        world.export_ages(database(), [cc / "data", SITE / "data"])
+        parts.done("ages")
+    try:
+        if {f"{d:%Y-%m}" for d in fide.stored_months(DATA)} - set(world.load(DATA)):
+            world.refresh(DATA)
+        if parts.stale("world rank", Parts.of(tables, ROOT / "pipeline" / "world.py", DATA / "world_counts.npz"), SITE / "data" / "world.json"):
+            world.export(database(), [cc / "data", SITE / "data"], DATA)
+            parts.done("world rank")
+    except Exception as e:  # tried again with the next build
+        print("world rank skipped:", e)
 
     # Experimental forecasts (GitHub Pages only) and what is worked out with the
     # same model: the chances in "Who could beat it". Never let them stop the site.

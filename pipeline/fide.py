@@ -130,6 +130,7 @@ def parse_xml(raw: bytes):
             "rating": _int(g("rating")),
             "byear": _int(g("birthday")),
             "flag": flag,
+            "k": _int(g("k")),
         }
         el.clear()
 

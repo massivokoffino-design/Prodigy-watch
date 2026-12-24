@@ -70,7 +70,7 @@ a{color:inherit}
 .holders span:last-child{color:var(--record);font-weight:700}
 
 /* section nav like newspaper sections */
-nav.sections{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:flex-end;border-bottom:1px solid var(--ink);margin-top:40px}
+nav.sections{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:flex-end;border-bottom:1px solid var(--ink);margin-top:40px}
 nav.sections>button{all:unset;cursor:pointer;font-weight:700;font-size:20px;letter-spacing:-.015em;padding:6px 0 9px;color:var(--muted);border-bottom:4px solid transparent;margin-bottom:-1px}
 nav.sections>button.on{color:var(--ink);border-bottom-color:var(--ink)}
 nav.sections>button:focus-visible{outline:2px solid var(--blue)}
@@ -142,6 +142,13 @@ tr:hover .cmpbtn,.cmpbtn:focus-visible{opacity:1}
 tr.above td{background:var(--wash);white-space:normal;text-align:left;padding:14px 16px 18px 72px}
 tr.above:hover td{background:var(--wash)}
 .empty,.scroll>table td.empty{white-space:normal}.found{list-style:none;margin:8px 0 0;padding:0}.found li{padding:4px 0}.found .flag{margin-right:8px;vertical-align:-2px}.found a{font-weight:700;color:var(--ink)}
+nav.sections>button[hidden]{display:none}
+.abin{white-space:normal}
+.extra{padding-top:18px}
+.glass{all:unset;cursor:pointer;color:var(--blue);margin-left:8px;padding:4px;vertical-align:-4px;line-height:0}.glass:hover{color:var(--ink)}.glass:focus-visible{outline:2px solid var(--blue)}.glass[aria-expanded=true]{color:var(--record)}
+.nw{display:block;font-size:12px;color:var(--muted)}
+.gscroll{overflow-x:auto;margin-bottom:14px}table.games{width:auto;min-width:0;font-size:14px}table.games th,table.games td{padding:4px 14px 4px 0;white-space:nowrap;text-align:left;border-left:0;border-right:0}table.games .flag{margin-right:8px;vertical-align:-2px}
+.above h3 a,#pGames h3 a{color:var(--ink)}#pGames h3{font-size:16px;margin:14px 0 2px}#pGames h3.ph{font-size:inherit}
 .challwrap{position:relative}.challwrap>.livebtn{position:absolute;right:0;top:0;z-index:1}
 .above h3{font-size:14px;font-weight:600;color:var(--muted);margin:0 0 8px}
 .above ol{margin:0;padding:0 0 0 2.2em;columns:2 300px;column-gap:32px;font-size:14px}
@@ -206,7 +213,7 @@ footer a{color:var(--muted)}
 .rectip b{font-weight:700}
 .rectip span{color:#c9cede}
 .hero aside{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:16px}.notes{grid-template-columns:1fr}.tools{margin-left:0;width:100%}}
-@media (max-width:640px){#rows .ld{display:block;margin-left:0}.found{max-width:calc(100vw - 80px)}tr.above td{padding-left:14px}.abin{position:sticky;left:14px;width:calc(100vw - 80px)}.scroll>table td,.scroll>table th{white-space:nowrap}.swipe{display:block}.cmpbtn{display:none}.scroll>table td.nm{white-space:normal;min-width:132px}.rec{display:block;margin-left:0}#thr{display:flex;width:100%}#thr button{flex:1;padding:6px 0;text-align:center}.tools{flex-wrap:wrap}.tools #q{flex:1 1 100%}.tools #month{flex:1}td,th{padding:7px 7px}.mast{grid-template-columns:1fr}.issue{text-align:left}.hero .plot{height:300px}.ac{min-width:0;flex:1}.tools input{flex:1;min-width:0}.tools select{flex:none}.ttl{width:auto;margin-right:6px}td.rk,th.rk{width:40px}td.rk{font-size:17px}}
+@media (max-width:640px){nav.sections{gap:0 18px}nav.sections>button{font-size:17px;padding:6px 0 7px}.scroll>table .abin,.scroll>table .abin li{white-space:normal}table.games{width:100%;font-size:13px}table.games th,table.games td{padding:4px 8px 4px 0}table.games td:nth-child(2){white-space:normal}table.games th:nth-child(n+6),table.games td:nth-child(n+6){display:none}#rows .ld{display:block;margin-left:0}.found{max-width:calc(100vw - 80px)}tr.above td{padding-left:14px}.abin{position:sticky;left:14px;width:calc(100vw - 80px)}.scroll>table td,.scroll>table th{white-space:nowrap}.swipe{display:block}.cmpbtn{display:none}.scroll>table td.nm{white-space:normal;min-width:132px}.rec{display:block;margin-left:0}#thr,#ageBtns{display:flex;width:100%}#ageBtns{flex-wrap:wrap}#ageBtns button{flex:1 0 14%;padding:6px 0;text-align:center}#thr button{flex:1;padding:6px 0;text-align:center}.tools{flex-wrap:wrap}.tools #q{flex:1 1 100%}.tools #month{flex:1}td,th{padding:7px 7px}.mast{grid-template-columns:1fr}.issue{text-align:left}.hero .plot{height:300px}.ac{min-width:0;flex:1}.tools input{flex:1;min-width:0}.tools select{flex:none}.ttl{width:auto;margin-right:6px}td.rk,th.rk{width:40px}td.rk{font-size:17px}}
 </style>
 </head>
 <body>
@@ -248,6 +255,8 @@ __TC_NOTE__
   <button data-list="girls">Girls</button>
   <button data-list="compare">Compare players</button>
   <button data-list="records">Youngest to each rating</button>
+  <button data-list="ages">Best at each age</button>
+  <button data-list="world" __METHOD_HIDDEN__>World rank</button>
   <div class="tools" id="listctl">
     <input id="q" type="search" placeholder="Find a player or country" aria-label="Find a player or country">
     <select id="month" aria-label="Rating list month"></select>
@@ -314,12 +323,29 @@ __TC_NOTE__
   <div class="challwrap"><button class="livebtn livetoggle" aria-pressed="false" hidden title="Use live ratings in this table">Live ratings</button><div id="chall" class="chall"></div></div>
 </div>
 
+<div id="ages" class="extra" hidden>
+  <div class="rec-top">
+    <div class="seg ageseg" id="ageBtns" role="group" aria-label="Age"></div>
+    <div class="seg" id="ageSex" role="group" aria-label="List"><button data-sex="open" class="on">Open</button><button data-sex="girls">Girls</button></div>
+  </div>
+  <p class="small" id="ageNote"></p>
+  <div class="scroll"><table><thead><tr><th class="rk">#</th><th>Player</th><th>Rating</th><th>Age then</th><th class="hide-sm">List</th></tr></thead><tbody id="ageRows"></tbody></table></div>
+</div>
+
+<div id="world" class="extra" hidden>
+  <div class="rec-top"><div class="seg" id="worldSex" role="group" aria-label="List"><button data-sex="open" class="on">Open</button><button data-sex="girls">Girls</button></div></div>
+  <p class="small" id="worldNote"></p>
+  <p class="swipe">Swipe the table sideways to see all columns.</p>
+  <div class="scroll"><table><thead><tr><th class="rk">Rank</th><th>Player</th><th>World rank</th><th>Age</th><th>Rating</th><th class="hide-sm">Federation</th><th class="hide-sm">Rank by rating</th></tr></thead><tbody id="worldRows"></tbody></table></div>
+</div>
+
 <div id="player" hidden>
   <button class="back" id="pBack">Back to the list</button>
   <h2 class="pname" id="pName"></h2>
   <p class="pmeta" id="pMeta"></p>
   <button class="livebtn livetoggle" aria-pressed="false" hidden title="Show the live rating and rank today">Live ratings</button>
   <div class="pstats" id="pStats"></div>
+  <div id="pGames" hidden></div>
   <h3 class="ph">Rating by age</h3>
   <div class="chartbox"><canvas id="pChart"></canvas></div>
   <p class="small" id="pChartNote"></p>
@@ -344,7 +370,7 @@ __TC_NOTE__
     <div><dt>We remove some entries, and might be wrong</dt><dd>FIDE's lists contain adults with a wrong birth year, who look like record-breaking children. We remove entries like these using FIDE's later corrections, checks for impossible rating histories and a hand-checked list. A few of them appeared in Prodigy Watch's tables. Our checks could also remove a real player by mistake.</dd></div>
     <div><dt>It keeps updating</dt><dd>Prodigy Watch stopped after the October 2026 list. This site rebuilds itself every month when FIDE publishes a new list, and live ratings update about once an hour.</dd></div>
     <div><dt>Two ways to draw the record line</dt><dd>“Best rating by each age” follows Prodigy Watch: the line only goes up. “Rating held at each age” shows the highest rating anyone actually held at that exact age, so it can drop. The tables are the same in both views.</dd></div>
-    <div><dt>Some extra views</dt><dd>Girls' rankings, comparing players at the same age, the youngest players to reach each rating, player pages, live ratings between lists, and rapid and blitz from 2012 on.</dd></div>
+    <div><dt>Some extra views</dt><dd>Girls' rankings, comparing players at the same age, the youngest players to reach each rating, the highest ratings at each age, a ranking by place in the world, player pages, live ratings between lists, and rapid and blitz from 2012 on.</dd></div>
     <div><dt>Help us get it right</dt><dd>If something looks wrong, especially where we differ from Prodigy Watch, please report it. Fixes appear with the next update.</dd></div>
   </dl>
 </section>
@@ -428,7 +454,14 @@ function liveFor(id,lst){
 }
 function liveRows(rows,which){
   if(!liveOn||!liveFresh()||livePart().month!==cur.date.slice(0,7)) return null;
-  const m={}; (livePart().lists[which||list]||[]).forEach(e=>m[e.id]=e);
+  const L=livePart().lists[which||list]||[], m={}; L.forEach(e=>m[e.id]=e);
+  if(LIVE.v>=2){
+    const size=LIVE.sizes[which||list], by={}; rows.forEach(r=>by[r.fide_id]=r);
+    return L.filter(e=>e.rank<=size&&(by[e.id]||e.row)).map(e=>{
+      const r=by[e.id]||{...e.row,fide_id:e.id};
+      const o={...r,age:e.age,rank:e.rank,rank0:r.rank,isNew:!by[e.id]};
+      return e.live?{...o,rating:e.live,live:true,diff:e.diff,games:e.games,events:e.events}:o});
+  }
   return rows.map(r=>{const e=m[r.fide_id];if(!e)return {...r,rank0:r.rank};
       const o={...r,age:e.age,rank:e.rank,rank0:r.rank};
       return e.live?{...o,rating:e.live,live:true,diff:e.diff,games:e.games,events:e.events}:o})
@@ -450,12 +483,14 @@ async function searchAll(q){
 }
 function render(){
   const q=foldText($('#q').value.trim()), words=q.split(/\s+/);
-  const rows=(cur[list]||[]).filter(r=>{if(!q)return true;const t=foldText(r.name+' '+r.fed+' '+countryName(r.fed));return words.every(w=>t.includes(w))});
+  const fits=r=>{if(!q)return true;const t=foldText(r.name+' '+r.fed+' '+countryName(r.fed));return words.every(w=>t.includes(w))};
+  const rows=(cur[list]||[]).filter(fits), all=liveRows(cur[list]||[]);
   $('#issue').textContent=fmtMonth(cur.date);
   $('#caption').textContent=`${rows.length} ${list==='open'?'players':'girls'} on the ${fmtMonth(cur.date)} list`;
-  const lv=liveRows(rows); const shown=lv||rows;
+  const lv=all&&all.filter(fits); const shown=lv||rows;
+  if(lv) $('#caption').textContent=`${lv.length} ${list==='open'?'players':'girls'} if a new list came out today`;
   $('#livenote').hidden=!lv; $('#thLive').hidden=!lv; $('#thMonth').hidden=!!lv;
-  if(lv){const n=lv.filter(r=>r.live).length;$('#livenote').innerHTML=`<b>Live:</b> ${n} ${n===1?'player has':'players have'} played ${LIVE_KIND==='standard'?'classical':LIVE_KIND} games broadcast on Lichess since the ${fmtMonth(cur.date)} list. Ratings, ages and ranks below are as of today. Events from before the list that FIDE has not rated yet are included too. Updated ${new Date(LIVE.updated).toLocaleString('en-GB',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})} your time. The small number after a rating is the change since the list. A rating without one is the official one, because the player has no broadcast games since then. Games that are not broadcast count only when FIDE publishes the next list.`}
+  if(lv){const n=all.filter(r=>r.live).length, nw=all.filter(r=>r.isNew).length, gone=(cur[list]||[]).filter(r=>!all.some(x=>x.fide_id===r.fide_id)).length;$('#livenote').innerHTML=`<b>Live:</b> ${n} ${n===1?'player has':'players have'} played ${LIVE_KIND==='standard'?'classical':LIVE_KIND} games broadcast on Lichess since the ${fmtMonth(cur.date)} list. The table is what a new list would look like today${nw||gone?`: ${[nw?`${nw} ${nw===1?'player is':'players are'} new`:'',gone?`${gone} ${gone===1?'has':'have'} dropped out`:''].filter(Boolean).join(' and ')}`:''}. Click the magnifying glass to see every game. Updated ${new Date(LIVE.updated).toLocaleString('en-GB',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})} your time. Games that are not broadcast are missing until FIDE's next list.`}
   const c=cur.compared_to||{};
   $('#cmp').textContent=lv?(c.year?`Yearly change compared with ${fmtMonth(c.year)}`:''):c.month?`Changes compared with ${fmtMonth(c.month)}${c.year?' and '+fmtMonth(c.year):''}`:'';
   $('#gen').textContent='Updated '+cur.generated.slice(0,10)+'.';
@@ -463,12 +498,12 @@ function render(){
     <tr class="${r.rank===1?'r1':''}">
       <td class="rk">${r.rank>1?`<button class="rkbtn" aria-expanded="false" aria-label="Show the ${r.rank-1} players rated higher at this age" onclick="toggleAbove(this,'${r.fide_id}')">${r.rank}</button>`:r.rank}</td>
       <td class="nm"><span class="ttl">${esc(r.title||'')}</span><a class="pl" href="#player=${r.fide_id}" onclick="openPlayer('${r.fide_id}');return false">${esc(r.name)}</a>${r.rank===1?'<span class="rec">age record</span>':''}<button class="cmpbtn" onclick="addCompare('${r.fide_id}',true)">Compare</button></td>
-      <td class="rt">${r.live?`${r.rating.toFixed(1)}<span class="ld ${r.diff>=0?'up':'down'}" title="${r.games} game${r.games===1?'':'s'}: ${esc(r.events.map(e=>e[0]+(e[4]?' (played before the list, not rated by FIDE yet)':'')).join('; '))}">${r.diff>=0?'+':''}${r.diff.toFixed(1)}</span>`:r.rating}</td>
+      <td class="rt">${r.live?`${r.rating.toFixed(1)}<span class="ld ${r.diff>=0?'up':'down'}" title="${r.games} game${r.games===1?'':'s'}: ${esc(r.events.map(e=>e[0]+(e[4]?' (played before the list, not rated by FIDE yet)':'')).join('; '))}">${r.diff>=0?'+':''}${r.diff.toFixed(1)}</span><button class="glass" aria-expanded="false" aria-label="Show ${esc(r.name)}'s games" title="Show the games" onclick="toggleGames(this,'${r.fide_id}')">${GLASS}</button>`:r.rating}</td>
       <td>${r.bday_known?r.age.toFixed(2):`<span class="est" title="Birthday unknown, 1 January used">${r.age.toFixed(2)}</span>`}</td>
       <td><span class="fed">${flag(r.fed)}${esc(r.fed)}</span></td>${lv?`
-      <td>${delta(r.rank0-r.rank)}</td>`:''}
+      <td>${r.rank0==null?delta('new'):delta(r.rank0-r.rank)}${r.isNew?'<small class="nw">not on the monthly list</small>':''}</td>`:''}
       ${lv?'':`<td class="hide-sm">${delta(r.d_month)}</td>`}
-      <td class="hide-sm">${delta(lv&&typeof r.d_year==='number'?r.d_year+r.rank0-r.rank:r.d_year)}</td>
+      <td class="hide-sm">${delta(lv&&typeof r.d_year==='number'&&r.rank0!=null?r.d_year+r.rank0-r.rank:r.d_year)}</td>
     </tr>`).join(''):'<tr><td colspan="8" class="empty">Not on this list. Looking through all players…</td></tr>';
   if(q&&!shown.length) searchAll(q);
   if(list!=='compare') drawHero();
@@ -481,25 +516,53 @@ function setView(v){
   $('#tablecard').style.display=table?'block':'none';
   $('#compare').style.display=v==='compare'?'block':'none';
   $('#records').hidden=v!=='records';
-  $('#player').hidden=v!=='player';
+  $('#player').hidden=v!=='player'; $('#ages').hidden=v!=='ages'; $('#world').hidden=v!=='world';
   $('#listctl').style.display=table?'':'none';
   if(v==='compare') openCompare();
   else if(v==='records') openRecords();
+  else if(v==='ages') openAges(); else if(v==='world') openWorld();
   else if(table){ history.replaceState(history.state,'',v==='girls'?'#girls':location.pathname+location.search); render(); }
 }
 document.querySelectorAll('nav.sections>button').forEach(b=>b.onclick=()=>setView(b.dataset.list));
 $('#q').oninput=render;
 const aboveCache={};
+const GLASS='<svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12.8 12.8 17.5 17.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+let GAMES=null;
+async function loadGames(){
+  if(!GAMES||GAMES.updated!==LIVE.updated){try{GAMES=await (await fetch('__LIVE_URL__'.replace('live.json','games.json'),{cache:'no-store'})).json()}catch(e){GAMES=null}}
+  return GAMES&&GAMES.kinds&&GAMES.kinds[LIVE_KIND]||{};
+}
+const signed=v=>v==null?'–':`<span class="${v>=0?'up':'down'}">${v>=0?'+':'−'}${Math.abs(v).toFixed(1)}</span>`;
+function gamesHtml(evs){
+  if(!evs||!evs.length) return '<p>The games could not be loaded. Try again in a moment.</p>';
+  let n=0;
+  return evs.map(ev=>`<h3><a href="${esc(ev.url)}" target="_blank" rel="noopener">${esc(ev.name)}</a> ${signed(ev.diff)}</h3>`+
+    `<p class="small">${ev.own?`Counted from ${ev.own}, the rating in force when the tournament started.`:''}${ev.late?' Played before the monthly list, but not rated by FIDE yet.':''}</p>`+
+    (ev.games?`<div class="gscroll"><table class="games"><thead><tr><th>#</th><th>Opponent</th><th>Rating</th><th>Result</th><th>Change</th><th>Round</th><th>Date</th></tr></thead><tbody>${ev.games.map(g=>
+      `<tr><td>${++n}</td><td>${flag(g[2])}<span class="ttl">${esc(g[1]||'')}</span>${esc(g[0])}</td><td>${g[3]||'–'}</td><td><a href="${esc(g[9])}" target="_blank" rel="noopener">${g[4]==null?'–':g[4]===.5?'½':g[4]}${g[5]==='w'?' white':g[5]==='b'?' black':''}</a></td><td>${signed(g[6])}</td><td>${esc(g[7]||'')}</td><td>${g[8]?new Date(g[8]).toLocaleDateString('en-GB',{day:'numeric',month:'short'}):''}</td></tr>`).join('')}</tbody></table></div>`
+    :`<p class="small">${ev.n} game${ev.n===1?'':'s'}. The single games have not been fetched from Lichess yet, so this is Lichess' own estimate.</p>`)).join('');
+}
+async function toggleGames(btn,id){
+  const tr=btn.closest('tr');
+  if(btn.getAttribute('aria-expanded')==='true'){btn.setAttribute('aria-expanded','false');document.getElementById('g'+id)?.remove();return}
+  btn.setAttribute('aria-expanded','true');
+  const evs=(await loadGames())[id];
+  if(btn.getAttribute('aria-expanded')!=='true'||document.getElementById('g'+id)) return;
+  const row=document.createElement('tr'); row.className='above'; row.id='g'+id;
+  row.innerHTML=`<td colspan="8"><div class="abin">${gamesHtml(evs)}</div></td>`;
+  tr.after(row);
+}
 async function toggleAbove(btn,id){
   const tr=btn.closest('tr'), open=btn.getAttribute('aria-expanded')==='true';
-  if(open){btn.setAttribute('aria-expanded','false');tr.nextElementSibling?.classList.contains('above')&&tr.nextElementSibling.remove();return}
+  if(open){btn.setAttribute('aria-expanded','false');document.getElementById('a'+id)?.remove();return}
   btn.setAttribute('aria-expanded','true');
   const key=cur.date.slice(0,7);
   if(!aboveCache[key]){try{aboveCache[key]=await (await fetch(`data/above/${key}.json`)).json()}catch(e){aboveCache[key]={}}}
   const rows=((aboveCache[key][list]||{})[id])||[];
   const me=(cur[list]||[]).find(r=>String(r.fide_id)===String(id));
-  const row=document.createElement('tr'); row.className='above';
+  const row=document.createElement('tr'); row.className='above'; row.id='a'+id;
   const lvN=liveOn&&liveFresh()?(livePart().lists[list]||[]).find(e=>String(e.id)===String(id)):null;
+  if(!me){row.innerHTML='<td colspan="8"><div class="abin"><p>This player is not on the monthly list, only on the live one. The players rated higher at the same age are shown when the next monthly list is out.</p></div></td>';tr.after(row);return}
   row.innerHTML=`<td colspan="8"><div class="abin"><h3>${rows.length} ${rows.length===1?'player was':'players were'} rated higher than ${me?me.rating:''} by age ${me?me.age.toFixed(2):''}${list==='girls'?' (girls only)':''}</h3>${lvN?`<p class="small">This is the official ${fmtMonth(cur.date)} list. Live, the player is rank ${lvN.rank}${lvN.live?` at ${lvN.live.toFixed(1)}`:''}, age ${lvN.age.toFixed(2)}.</p>`:''}${rows.length?`<ol>${rows.map(p=>`<li><span class="fl">${flag(p[1])}</span><b>${esc(p[0])}</b> ${p[2]} <span>from the ${fmtMonth(p[4]+'-01')} list, age ${p[3].toFixed(2)}</span></li>`).join('')}</ol>`:'<p>The list could not be loaded.</p>'}</div></td>`;
   tr.after(row);
 }
@@ -708,6 +771,8 @@ async function openPlayer(id,push=true){
   if(lv) stats.unshift(`<div>live rank<b class="${lv.rank===1?'rec1':''}">${lv.rank}</b>${lv.live?`${lv.live.toFixed(1)} (${lv.diff>=0?'+':''}${lv.diff.toFixed(1)} from ${lv.games} game${lv.games===1?'':'s'})`:'no broadcast games yet'}, age ${lv.age.toFixed(2)}</div>`);
   if(p){const peak=byKey[id].pts.reduce((a,b)=>b[1]>a[1]?b:a); stats.push(`<div>best junior rating<b>${peak[1]}</b>at ${peak[0].toFixed(2)}</div>`)}
   $('#pStats').innerHTML=stats.join('')||'<div>No ranks on file yet.</div>';
+  const box=$('#pGames'); box.hidden=true;
+  if(lv&&lv.live) loadGames().then(g=>{if(curPlayer!==id||!g[id])return;box.innerHTML='<h3 class="ph">Live games</h3><p class="small">Games broadcast on Lichess that are not in the monthly rating yet, with the rating change of each game worked out the way FIDE does it.</p>'+gamesHtml(g[id]);box.hidden=false});
   const css=getComputedStyle(document.documentElement), C=n=>css.getPropertyValue(n).trim();
   const girl=p&&p.sex==='F';
   const recLine=(cur[girl?'girls_record':'open_record']||[]).map(r=>({x:r[0],y:r[1],n:r[2]}));
@@ -742,12 +807,56 @@ async function openPlayer(id,push=true){
   window.scrollTo({top:$('#player').offsetTop-20});
 }
 $('#pBack').onclick=()=>{ if(pushedPlayer) history.back(); else setView(lastList); };
+// ------------------------------------------------------------- best at each age, world rank
+const plink=(k,n)=>`<a class="pl" href="#player=${k}" onclick="openPlayer('${k}');return false">${esc(n)}</a>`;
+let agesData=null, ageNow='12', ageSex='open';
+async function openAges(){
+  const h=location.hash.match(/^#age=(\d+)-(open|girls)/); if(h){ageNow=h[1];ageSex=h[2]}
+  if(!agesData){try{agesData=await (await fetch('data/ages.json')).json()}catch(e){agesData={open:{},girls:{}}}
+    $('#ageBtns').innerHTML=Object.keys(agesData.open).map(a=>`<button data-a="${a}">${a}</button>`).join('');
+    $('#ageBtns').querySelectorAll('button').forEach(b=>b.onclick=()=>{ageNow=b.dataset.a;drawAges()});
+    $('#ageSex').querySelectorAll('button').forEach(b=>b.onclick=()=>{ageSex=b.dataset.sex;drawAges()});}
+  drawAges();
+}
+function drawAges(){
+  history.replaceState(history.state,'',`#age=${ageNow}-${ageSex}`);
+  $('#ageBtns').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.a===ageNow));
+  $('#ageSex').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.sex===ageSex));
+  const rows=agesData[ageSex][ageNow]||[];
+  $('#ageNote').textContent=`The highest FIDE ratings ${ageSex==='girls'?'girls':'players'} have had while they were ${ageNow} years old, on any monthly list${LIVE_KIND==='standard'?' since 1971':' since 2012'}. Each player counts once, with their best rating at that age. Where the birthday is unknown we use 1 January, so some players may have been a little younger.`;
+  $('#ageRows').innerHTML=rows.length?rows.map((r,i)=>`<tr${i===0?' class="r1"':''}><td class="rk">${i+1}</td><td class="nm"><span class="fed" style="margin-right:8px">${flag(r[1])}</span>${plink(r[5],r[0])}</td><td class="rt">${r[2]}</td><td>${r[3].toFixed(2)}</td><td class="hide-sm">${fmtMonth(r[4]+'-01')}</td></tr>`).join(''):'<tr><td colspan="5" class="empty">No one has been rated 1800 or more at this age.</td></tr>';
+}
+let worldData=null, worldSex='open';
+async function openWorld(){
+  const h=location.hash.match(/^#world-(open|girls)/); if(h) worldSex=h[1];
+  if(!worldData){try{worldData=await (await fetch('data/world.json')).json()}catch(e){worldData=null}
+    $('#worldSex').querySelectorAll('button').forEach(b=>b.onclick=()=>{worldSex=b.dataset.sex;drawWorld()});}
+  drawWorld();
+}
+function drawWorld(){
+  history.replaceState(history.state,'','#world-'+worldSex);
+  $('#worldSex').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.sex===worldSex));
+  if(!worldData){$('#worldRows').innerHTML='<tr><td colspan="7" class="empty">This table could not be loaded. Try again later.</td></tr>';return}
+  const rows=worldData.lists[worldSex];
+  $('#worldNote').textContent=`A prodigy rank based on place in the world instead of rating. World rank is a player's place among all active players of any age on the ${fmtMonth(worldData.month+'-01')} list. Rank 1 means no other ${worldSex==='girls'?'girl':'junior'} in history had stood higher in the world by the same age. This makes different times easier to compare, because 2500 was a rarer rating in 1990 than it is today. It works best above about 2200: many more club players have ratings now, so lower ratings give a much worse world rank than they used to.`;
+  $('#worldRows').innerHTML=rows.map((r,i)=>`<tr${r.rank===1?' class="r1"':''}><td class="rk">${r.rank>1?`<button class="rkbtn" aria-expanded="false" aria-label="Show who stood higher at this age" onclick="toggleWorld(this,${i})">${r.rank}</button>`:r.rank}</td><td class="nm"><span class="ttl">${esc(r.title||'')}</span>${plink(r.fide_id,r.name)}</td><td class="rt">${r.world.toLocaleString('en-US')}</td><td>${r.bday_known?r.age.toFixed(2):`<span class="est" title="Birthday unknown, 1 January used">${r.age.toFixed(2)}</span>`}</td><td>${r.rating}</td><td class="hide-sm"><span class="fed">${flag(r.fed)}${esc(r.fed)}</span></td><td class="hide-sm">${r.normal}</td></tr>`).join('');
+}
+function toggleWorld(btn,i){
+  const tr=btn.closest('tr'), open=btn.getAttribute('aria-expanded')==='true';
+  btn.setAttribute('aria-expanded',String(!open));
+  if(open){tr.nextElementSibling.remove();return}
+  const r=worldData.lists[worldSex][i], n=r.rank-1, row=document.createElement('tr'); row.className='above';
+  row.innerHTML=`<td colspan="7"><div class="abin"><h3>${n} ${n===1?'player':'players'} stood higher than number ${r.world.toLocaleString('en-US')} in the world by age ${r.age.toFixed(2)}${n>r.above.length?`, the best ${r.above.length} are`:''}</h3><ol>${r.above.map(p=>`<li><span class="fl">${flag(p[1])}</span><b>${esc(p[0])}</b> no. ${p[2].toLocaleString('en-US')} <span>on the ${fmtMonth(p[4]+'-01')} list, age ${p[3].toFixed(2)}</span></li>`).join('')}</ol></div></td>`;
+  tr.after(row);
+}
 // ------------------------------------------------------------- routing
 async function route(){const h=location.hash;
  const m=h.match(/^#player=([\w-]+)/);
  if(m) { await openPlayer(m[1],false); return; }
  if(h.includes('compare=')) { if(list!=='compare') showTab('compare'); }
  else if(h.startsWith('#records')) { setView('records'); }
+ else if(h.startsWith('#age=')) { setView('ages'); }
+ else if(h.startsWith('#world')) { setView('world'); }
  else if(h==='#girls') { if(list!=='girls') setView('girls'); }
  else if(list!=='open') setView('open');}
 window.addEventListener('popstate',async e=>{

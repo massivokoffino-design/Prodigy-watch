@@ -42,7 +42,7 @@ jobs:
     needs: wait
     if: ${{ !cancelled() && needs.wait.result != 'failure' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     concurrency:
       group: prodigy-live
       cancel-in-progress: false
@@ -67,6 +67,14 @@ jobs:
           python-version: "3.12"
       - if: steps.base.outputs.ok == 'true'
         run: pip install -q numpy pyarrow pillow
+      # FIDE's full lists: the ratings in force when a tournament started
+      - name: Keep FIDE's lists between runs
+        if: steps.base.outputs.ok == 'true'
+        uses: actions/cache@v4
+        with:
+          path: .cache/ratings
+          key: ratings-${{ github.run_id }}
+          restore-keys: ratings-
       - name: Fetch live ratings
         if: steps.base.outputs.ok == 'true'
         run: python -u run.py live .cache/live
@@ -74,7 +82,7 @@ jobs:
         if: steps.base.outputs.ok == 'true'
         run: |
           cd .cache/live
-          git init -q && git checkout -q -b live && git add live_base.json live.json events.json
+          git init -q && git checkout -q -b live && git add live_base.json live.json events.json && (git add games.json || true)
           git -c user.name="github-actions" -c user.email="actions@github.com" commit -qm "Live ratings"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" live
       - name: Book the next run
