@@ -1,0 +1,462 @@
+{{Short description|Young child with an aptitude for the game of chess}}
+[[File:Fairbanks Chaplin Reshevsky 1921.jpg|300px|thumb|right|[[Samuel Reshevsky]] playing chess with [[Douglas Fairbanks]], as [[Charlie Chaplin]] watches them during filming of the American silent film ''[[The Three Musketeers (1921 film)|The Three Musketeers]]'', 1921]]
+A '''chess prodigy''' is a young child who possesses an aptitude for [[chess]] that far exceeds what might be expected at their age. Their [[Child prodigy|prodigious]] talent will often enable them to defeat experienced adult players and even titled chess masters. Some chess prodigies have progressed to become grandmasters or even [[World Chess Championship|World Chess Champions]].
+
+In 1950, [[FIDE]] introduced the titles of [[international master]] (IM) and [[Grandmaster (chess)|grandmaster]] (GM). One measure of chess prodigies is the age at which they earn each of these titles. In the below tables, the ages listed are the ages at which a player qualified for a title. This is not equal to the age at which they officially earned the title, because GM and IM titles can only be awarded at [[FIDE]] congresses. The country listed indicates the federation the player was affiliated with at the time of gaining the title, not their current or later affiliation.
+
+== Early chess prodigies ==
+
+Early chess prodigies included [[Paul Morphy]] (1837–1884) and [[José Raúl Capablanca]] (1888–1942), both of whom won matches against strong adult opponents at the age of 12, and [[Samuel Reshevsky]] (1911–1992), who gave [[simultaneous exhibition]]s at the age of six.<ref>{{cite web|url=http://www.chessbase.com/newsdetail.asp?newsid=2858|title=Chess prodigies and mini-grandmasters|date=10 January 2006|access-date=8 August 2017}}</ref> Morphy went on to become the world's leading player before the formal [[World chess championship|World Champion]] title existed. Capablanca became the third World Champion, and Reshevsky, while never becoming World Champion, was among the world's elite players for many decades.
+
+[[Arturo Pomar]] (1931–2016) was another to be labelled a prodigy by chess writers.<ref>{{cite book | author=Saidy, Anthony | author-link=Anthony Saidy | author2=Lessing, Norman | author2-link=Norman Lessing | title=The World of Chess | publisher=William Collins Sons & Co. Ltd. | year=1974 | isbn=0-394-48777-X | page=13}}</ref><ref>{{cite book | author=Whyld, Kenneth | title=Guinness Chess, The Records | publisher=Guinness Publishing Ltd | year=1986 | isbn= 0851124550 | page=259}}</ref> He played his first international tournament (Madrid 1943) at the age of 11 and went on to become Spain's first [[Grandmaster (chess)|grandmaster]].
+
+[[Jutta Hempel]] (born 1960) at the age of 6 played 12 simultaneous games and won 9.5-2.5.<ref name="CB">[https://en.chessbase.com/post/the-beth-harmon-that-almost-was ChessBase: The Beth Harmon that Almost was], [[Chessbase]], July 24, 2022</ref>
+
+== Youngest to beat a grandmaster ==
+There is often widespread attention when a young player defeats a [[Grandmaster (chess)|grandmaster]] (GM), especially in a [[FIDE rating|FIDE-rated]] [[Classical chess|classical]] game.
+
+=== Classical ===
+Below are the youngest players to defeat a GM in a FIDE classical-rated game, as of February 2024.<ref name=":1">{{Cite web |last=Svensen (TarjeiJS) |first=Tarjei J. |date=2024-02-19 |title=8-Year-Old Ashwath Kaushik Beats Chess Grandmaster To Break World Record |url=https://www.chess.com/news/view/8-year-old-ashwath-kaushik-beats-chess-grandmaster-sets-new-record |access-date=2026-09-14 |website=Chess.com |language=en-US}}</ref> Bolded players went on to became a grandmaster.
+{| class="wikitable"
+!#
+!Year
+!Player
+!Elo
+!Age
+!Opponent
+!Elo
+|-
+|align=center|1
+|2024
+|{{flagathlete|[[Ashwath Kaushik]]|SIN}}
+|1892
+|8 years, 6 months, 11 day
+|{{flagathlete|[[Jacek Stopa]]|POL}}
+|2351
+|-
+|align=center|2
+|2024
+|{{flagathlete|[[Leonid Ivanovic]]|SER}}
+|1865
+|8 years, 11 months, 7 days
+|{{flagathlete|[[Milko Popchev]]|BUL}}
+|2193
+|-
+|align=center|3
+|2012
+|{{flagathlete|'''[[Awonder Liang]]'''|USA}}
+|1832
+|9 years, 3 months, 20 days
+|{{flagathlete|[[Larry Kaufman]]|USA}}
+|2406
+|-
+|align=center|4
+|2011
+|{{flagathlete|Hetul Shah|IND}}
+|1817
+|9 years, 6 months
+|{{flagathlete|[[Nurlan Ibrayev]]|KAZ}}
+|2407
+|-
+|align=center|5
+|2014
+|{{flagathlete|'''[[Nodirbek Abdusattorov]]'''|UZB}}
+|2057
+|9 years, 7 months, 27 days
+|{{flagathlete|[[Andrey Zhigalko]]|BLR}}
+|2600
+|-
+|align=center|6
+|2022
+|{{flagathlete|[[Aaron Reeve Mendes]]|CAN}}
+|1970
+|9 years, 10 months, 0 days
+|{{flagathlete|[[Razvan Preotu]]|CAN}}
+|2445
+|-
+|align=center|7
+|2019
+|{{flagathlete|'''[[Abhimanyu Mishra]]'''|USA}}
+|2120
+|9 years, 10 months, 28 days
+|{{flagathlete|[[James Tarjan]]|USA}}
+|2402
+|-
+|align=center|8
+|2023
+|{{flagathlete|'''[[Faustino Oro]]'''|ARG}}
+|2325
+|10 years, 0 months, 0 days
+|{{flagathlete|[[Federico Perez Ponsa]]|ARG}}
+|2527
+|-
+| align="center" |9
+|2025
+|{{Flag athlete|[[Raunak Amit Ramesan]]|CAN}}
+|1912
+|10 years, 1 month, 14 days
+|{{Flag athlete|[[Bator Sambuev]]|CAN}}
+|2421
+|-
+| align="center" |10
+|2017
+|{{flagathlete|'''[[Marc'Andria Maurizzi]]'''|FRA}}
+|1841
+|10 years, 1 month, 17 days
+|{{flagathlete|[[Fabien Libiszewski]]|FRA}}
+|2542
+|-
+| align="center" |11
+|2015
+|{{flagathlete|'''[[Vincent Keymer]]'''|GER}}
+|2371
+|10 years, 2 months, 30 days
+|{{flagathlete|[[Alexandr Karpatchev]]|RUS}}
+|2472
+|-
+| align="center" |12
+|2016
+|{{flagathlete|'''[[R Praggnanandhaa]]'''|IND}}
+|2339
+|10 years, 5 months, 9 days
+|{{flagathlete|[[R. R Laxman]]|IND}}
+|2435
+|-
+| align="center" |13
+|2018
+|{{flagathlete|'''[[Bharath Subramaniyam]]'''|IND}}
+|2196
+|10 years, 7 months, 17 days
+|{{flagathlete|[[Deepan Chakkravarthy]]|IND}}
+|2531
+|}
+
+Abdusattorov is the youngest player to defeat a GM rated over 2500, defeating 2600-rated [[Andrey Zhigalko]] at the age of 9 years, 7 months, and 27 days.
+
+===Speed Chess===
+
+Including FIDE-rated [[Rapid chess|rapid]] and [[Blitz chess|blitz]] games, [[Roman Shogdzhiev]] from Russia defeated grandmasters [[Jakhongir Vakhidov]] and [[Johan-Sebastian Christiansen]] in the [[World Rapid Chess Championship 2023|World Rapid Championship 2023]], and after a couple of days defeated GMs [[Kirill Shevchenko]], [[Alan Pichot]] and [[Pranav V]] in the [[World Blitz Chess Championship 2023|World Blitz Championship 2023]]. He was 8 years, 10 months, and 22-26 days at the time.<ref>{{Cite web |last=Svensen (TarjeiJS) |first=Tarjei J. |date=2024-01-08 |title=8-Year-Old Roman Shogdzhiev Amazes Chess World By Beating 5 Grandmasters |url=https://www.chess.com/news/view/roman-shogdzhiev-beats-five-grandmasters |access-date=2026-09-14 |website=Chess.com |language=en-US}}</ref>
+
+== Youngest international master ==
+In general, the IM title is awarded to players who achieve a [[FIDE Rating|FIDE rating]] of at least 2400 and three IM norms, which are tournament results with a [[Performance rating (chess)|performance rating]] of at least 2450 over 9 or more games. Below are the eleven youngest players to earn the IM title. Players in bold have or have had a published FIDE rating of at least 2700.<ref name=":2">{{Cite web |title=B. PERMANENT COMMISSIONS / 01. International Title Regulations (Qualification Commission) / FIDE Title Regulations effective from 1 January 2024 / FIDE Handbook |url=https://handbook.fide.com/chapter/B012024 |access-date=2026-09-15 |website=International Chess Federation (FIDE) |language=en}}</ref><ref>{{Cite web |last=Svensen (TarjeiJS) |first=Tarjei J. |date=2025-05-25 |title=Shogdzhiev Smashes Oro's Record To Become Youngest International Master In History |url=https://www.chess.com/news/view/shogdzhiev-achieves-final-norm-becomes-youngest-ever-international-master |access-date=2026-09-14 |website=Chess.com |language=en-US}}</ref><ref>{{Cite web |last=Svensen (TarjeiJS) |first=Tarjei J. |date=2024-06-30 |title=Faustino Oro Becomes Youngest Ever International Master At 10 |url=https://www.chess.com/news/view/faustino-oro-becomes-youngest-ever-international-master |access-date=2026-09-14 |website=Chess.com |language=en-US}}</ref>
+{| class="wikitable"
+!#
+!Player !!Age !!Born
+!Earned
+|-
+| align="center" |1
+| {{flagathlete|[[Roman Shogdzhiev]]|RUS}}|| 10 years, 3 months, 25 days || 4 Feb 2015
+|25 May 2025
+|-
+| align="center" |2
+| {{flagathlete|[[Faustino Oro]]|ARG}}{{Efn|Oro earned the IM title under newer regulations that require at least one norm to come from an open tournament.}}|| 10 years, 8 months, 6 days || 14 Oct 2013
+|30 Jun 2024
+|-
+| align="center" |3
+| {{flagathlete|[[Abhimanyu Mishra]]|USA}}|| 10 years, 9 months, 3 days || 5 Feb 2009
+|8 Nov 2019
+|-
+| align="center" |4
+| {{flagathlete|'''[[R Praggnanandhaa]]'''|IND}}|| 10 years, 9 months, 19 days || 10 Aug 2005
+|29 May 2016
+|-
+| align="center" |5
+| {{flagathlete|'''[[Yağız Kaan Erdoğmuş]]'''|TUR}}|| 11 years, 1 month, 20 days || 3 Jun 2011
+|23 Jul 2022
+|-
+| align="center" |6
+| {{flagathlete|'''[[Javokhir Sindarov]]'''|UZB}}|| 11 years, 6 months, 16 days || 8 Dec 2005
+|24 Jun 2017
+|-
+| align="center" |7
+| {{flagathlete| [[Bodhana Sivanandan]]|UK}} || 11 years, 7 months, 16 days || 7 March 2015<ref>{{Cite web|url=https://timesofindia.indiatimes.com/world/uk/uk-news-englands-top-female-chess-player-rishi-sunak-hails-indian-origin-bodhana-sivanandan/articleshow/129996516.cms|title='England’s top female chess player': Rishi Sunak hails Indian-origin Bodhana Sivanandan|date=April 3, 2026|via=The Economic Times - The Times of India}}</ref> || 23 October 2026<ref>{{Cite web|url=https://www.hindustantimes.com/sports/others/bodhana-breaks-judit-polgar-s-record-becomes-im-at-11-101792777296198.html|title=Bodhana breaks Judit Polgar’s record, becomes IM at 11|date=October 23, 2026|website=Hindustan Times}}</ref>
+|-
+| align="center" |8
+| {{flagathlete|[[Bharath Subramaniyam]]|IND}}|| 11 years, 8 months, 8 days || 17 Oct 2007
+|25 Jun 2019
+|-
+| align="center" |9
+| {{flagathlete|'''[[Gukesh Dommaraju]]'''|IND}}|| 11 years, 9 months, 9 days || 29 May 2006
+|10 Mar 2018
+|-
+| align="center" |10
+| {{flagathlete|'''[[Sergey Karjakin]]'''|UKR}}{{Efn|Karjakin switched federations to Russia after earning the GM title.}}|| 11 years, 11 months || 12 Jan 1990
+|12 Dec 2001
+|-
+| align="center" |11
+| {{flagathlete|'''[[Nodirbek Abdusattorov]]'''|UZB}}|| 12 years, 1 day || 18 Sep 2004
+|19 Sep 2016
+|-
+| align="center" |12
+|{{flagathlete|[[Andy Woodward (chess player)|Andy Woodward]]|USA}}
+|12 years, 1 month, 1 day
+|2 May 2010
+|3 Jun 2022
+|}
+The current record-holder is [[Roman Shogdzhiev]], who qualified for the title at age 10 years, 3 months, and 25 days in 2025.
+
+== Youngest to earn grandmaster norm ==
+In general, a player earns a grandmaster norm when they achieve a tournament result with a [[Performance rating (chess)|performance rating]] of at least 2600 over 9 or more games, subject to conditions on the average rating and federations of their opponents.<ref name=":2" /> Below are the 10 youngest players to earn a grandmaster norm.<ref>{{Cite web |last=McGourty (Colin_McGourty) |first=Colin |date=2025-09-23 |title=11-Year-Old Faustino Oro Scores 1st GM Norm, Crosses 2500 |url=https://www.chess.com/news/view/faustino-oro-gm-norm-crosses-2500 |access-date=2026-09-25 |website=Chess.com |language=en-US}}</ref> Players in bold are or have been ranked in the top ten of a published [[FIDE Rating|FIDE rating]] list.
+{| class="wikitable"
+!#
+!Player !!Age !!Born
+!Earned
+|-
+| align="center" |1
+| {{flagathlete|[[Roman Shogdzhiev]]|RUS}} || 11 years, 122 days || 4 Feb 2015
+|Jun 2026
+|-
+| align="center" |2
+|{{flagathlete|[[Illya Nyzhnyk]]|UKR}}
+|11 years, 134 days
+|27 Sep 1996
+|Apr 2008
+|-
+| align="center" |3
+| {{flagathlete|'''[[Gukesh Dommaraju]]'''|IND}} || 11 years, 324 days || 29 May 2006
+|Apr 2018
+|-
+| align="center" |4
+| {{flagathlete|[[Faustino Oro]]|ARG}} || 11 years, 340 days || 14 Oct 2013
+|Sep 2025
+|-
+| align="center" |5
+| {{flagathlete|'''[[Sergey Karjakin]]'''|UKR}}{{Efn|Karjakin switched federations to Russia after earning the GM title.}} || 12 years, 29 days || 12 Jan 1990
+|Feb 2002
+|-
+| align="center" |6
+| {{flagathlete|'''[[Nodirbek Abdusattorov]]'''|UZB}} || 12 years, 36 days || 18 Sep 2004
+|Oct 2016
+|-
+| align="center" |7
+| {{flagathlete|[[Abhimanyu Mishra]]|USA}} || 12 years, 86 days || 5 Feb 2009
+|Apr 2021
+|-
+| align="center" |8
+| {{flagathlete|'''[[R Praggnanandhaa]]'''|IND}} || 12 years, 106 days || 10 Aug 2005
+|Nov 2017
+|-
+| align="center" |9
+| {{flagathlete|'''[[Javokhir Sindarov]]'''|UZB}} || 12 years, 194 days || 8 Dec 2005
+|Jun 2018
+|-
+| align="center" |10
+| {{flagathlete|'''[[Yağız Kaan Erdoğmuş]]'''|TUR}} || 12 years, 230 days || 3 Jun 2011
+|Dec 2023
+|}
+The youngest player to earn a GM norm is [[Roman Shogdzhiev]] of Russia, who earned his first GM norm at the age of 11 years and 122 days in June 2026. He scored 6/9 at the [[Asian Individual Chess Championship|Asian Individual Championship]] 2026, breaking [[Illia Nyzhnyk|Illya Nyzhnyk]]'s 18-year-old record by over two months.<ref>{{Cite web |last=Svensen (TarjeiJS) |first=Tarjei J. |date=2026-06-07 |title=11-Year-Old Shogdzhiev Breaks 18-Year Record As Youngest Ever To Score GM Norm |url=https://www.chess.com/news/view/11-year-old-roman-shogdzhiev-becomes-youngest-ever-to-score-gm-norm |access-date=2026-09-25 |website=Chess.com |language=en-US}}</ref> 
+
+== Youngest grandmaster ==
+
+=== List of record-holders ===
+Below are players who have held the record for the youngest grandmaster. The first record holder was [[David Bronstein]], who was the youngest of the 27 inaugural players to be awarded the title by [[FIDE]] in 1950 at age 26. The requirements for earning the GM title have changed over time.<ref name="WallFIDEHistory">{{cite web |url=http://www.geocities.com/SiliconValley/Lab/7378/fide.htm|title=FIDE History|last=Wall|first=W|archive-url=https://web.archive.org/web/20091028083110/http://www.geocities.com/SiliconValley/Lab/7378/fide.htm|archive-date=2009-10-28}}</ref> In the present system, the title is awarded to players who achieve a [[FIDE Rating|FIDE rating]] of at least 2500 and three GM norms.<ref name=":2" /> The current record-holder is [[Abhimanyu Mishra]] of the United States, who qualified for the title at age 12 years, 4 months, and 25 days in 2021. 
+
+{| class="wikitable"
+!Year !!Player !!Age
+|-
+|-
+| 1950 || {{flagathlete|[[David Bronstein]]|USSR}}|| 26 years
+|-
+| 1952 || {{flagathlete|[[Tigran Petrosian]]|USSR}}|| 23 years
+|-
+| 1955 || {{flagathlete|[[Boris Spassky]]|USSR}}|| 18 years
+|-
+| 1958 || {{flagathlete|[[Bobby Fischer]]|USA}}|| 15 years, 6 months, 1 day
+|-
+| 1991 || {{flagathlete|[[Judit Polgar]]|HUN}}|| 15 years, 4 months, 28 days<ref name="jpolgar_1">{{cite web
+ | url=https://en.chessbase.com/post/judit-polgar-how-i-beat-fischer-s-record/2
+ | title=Judit Polgar: How I beat Fischer's record
+ | website=[[ChessBase]]
+ | date=5 February 2013
+}}</ref><ref name="jpolgar_2">{{Cite Chessgames.com game
+ | gid= 1110989
+ | title= Tibor Tolnai vs Judit Polgar
+ | access-date = 7 September 2023
+}}</ref>
+|-
+| 1994 || {{flagathlete|[[Peter Leko]]|HUN}}|| 14 years, 4 months, 22 days
+|-
+| 1997 || {{flagathlete|[[Étienne Bacrot]]|FRA}}|| 14 years, 2 months, 0 days
+|-
+| 1997 || {{flagathlete|[[Ruslan Ponomariov]]|UKR}}|| 14 years, 0 months, 17 days
+|-
+| 1999 || {{flagathlete|[[Bu Xiangzhi]]|CHN}}|| 13 years, 10 months, 13 days
+|-
+| 2002 || {{flagathlete|[[Sergey Karjakin]]|UKR}}|| 12 years, 7 months, 0 days
+|-
+| 2021 || {{flagathlete|[[Abhimanyu Mishra]]|USA}}|| 12 years, 4 months, 25 days<ref>{{Cite web |title=Guinness World Records Young Achievers - Abhimanyu Mishra |url=https://kids.guinnessworldrecords.com/records/young-achievers/abhimanyu-mishra |access-date=2023-07-02 |website=Guinness World Records |language=en-GB}}</ref>
+|}
+
+=== Grandmasters younger than 14 years old ===
+Below is a list of the players who fulfilled the requirements to attain the GM title before their 14th birthday, ranked by the age that they earned the title. Players in bold are or have been ranked in the top ten of a published [[FIDE Rating|FIDE rating]] list.<ref>{{Cite web |last=Team (CHESScom) |first=Chess com |date=2019-03-22 |title=Who Are The Youngest Chess Grandmasters? |url=https://www.chess.com/article/view/youngest-chess-grandmasters |access-date=2026-09-14 |website=Chess.com |language=en-US}}</ref>
+
+{| class="wikitable"
+!#
+!Player !!Age !!Born
+!Earned
+|-
+| align="center" |1
+| {{flagathlete|[[Abhimanyu Mishra]]|USA}} || 12 years, 4 months, 25 days || 2009
+|2021
+|-
+| align="center" |2
+| {{flagathlete|[[Faustino Oro]]|ARG}}{{Efn|Oro earned the GM title under newer regulations that require at least one norm to come from an open tournament.}} || 12 years, 6 months, 26 days || 2013
+|2026
+|-
+| align="center" |3
+| {{flagathlete|'''[[Sergey Karjakin]]'''|UKR}}{{Efn|Karjakin switched federations to Russia after earning the GM title.}} || 12 years, 7 months, 0 days || 1990
+|2003
+|-
+| align="center" |4
+| {{flagathlete|'''[[Gukesh Dommaraju]]'''|IND}} || 12 years, 7 months, 17 days || 2006
+|2019
+|-
+| align="center" |5
+| {{flagathlete|[[Yağız Kaan Erdoğmuş]]|TUR}} || 12 years, 9 months, 29 days || 2011
+|2024
+|-
+| align="center" |6
+| {{flagathlete|'''[[Javokhir Sindarov]]'''|UZB}} || 12 years, 10 months, 8 days || 2005
+|2018
+|-
+| align="center" |7
+| {{flagathlete|'''[[R Praggnanandhaa]]'''|IND}} || 12 years, 10 months, 13 days || 2005
+|2018
+|-
+| align="center" |8
+| {{flagathlete|'''[[Nodirbek Abdusattorov]]'''|UZB}} || 13 years, 1 month, 11 days || 2004
+|2018
+|-
+| align="center" |9
+| {{flagathlete|[[Parimarjan Negi]]|IND}} || 13 years, 4 months, 22 days || 1993
+|2006
+|-
+| align="center" |10
+| {{flagathlete|'''[[Magnus Carlsen]]'''|NOR}} || 13 years, 4 months, 27 days || 1990
+|2004
+|-
+| align="center" |11
+| {{flagathlete|[[Ivan Zemlyanskii]]|RUS}} || 13 years, 8 months, 21 days || 2010
+|2024
+|-
+| align="center" |12
+| {{flagathlete|'''[[Wei Yi]]'''|CHN}} || 13 years, 8 months, 23 days || 1999
+|2013
+|-
+| align="center" |13
+| {{flagathlete|[[Andy Woodward (chess player)|Andy Woodward]]|USA}} || 13 years, 8 months, 28 days || 2010
+|2024
+|-
+| align="center" |14
+| {{flagathlete|[[Raunak Sadhwani]]|IND}} || 13 years, 9 months, 28 days || 2005
+|2020
+|-
+| align="center" |15
+| {{flagathlete|[[Bu Xiangzhi]]|CHN}} || 13 years, 10 months, 13 days || 1985
+|1999
+|-
+| align="center" |16
+| {{flagathlete|[[Samuel Sevian]]|USA}} || 13 years, 10 months, 27 days || 2000
+|2014
+|-
+| align="center" |17
+| {{flagathlete|'''[[Richárd Rapport]]'''|HUN}} || 13 years, 11 months, 6 days || 1996
+|2010
+|}
+
+=== List of female record-holders ===
+Below are the holders of the record for the youngest female player to earn the grandmaster title, not to be confused with the [[Woman Grandmaster]] title.
+
+{| class="wikitable"
+!Year !!Player !!Country !!Age
+|-
+|-
+| 1978 || [[Nona Gaprindashvili]] || {{URS}} || 37 years
+|-
+| 1984 || [[Maia Chiburdanidze]] || {{URS}} || 23 years
+|-
+| 1991 || [[Susan Polgar]] || {{HUN}} || 21 years
+|-
+| 1991 || [[Judit Polgár]] || {{HUN}} || 15 years, 4 months<ref name="jpolgar_1" /><ref name="jpolgar_2" />
+|-
+| 2002 || [[Koneru Humpy]] || {{IND}} || 15 years, 1 month<ref>{{cite news|url=https://timesofindia.indiatimes.com/humpy-emerges-winner-at-elekes/articleshow/11312648.cms|title=Humpy emerges winner at Elekes|date=29 May 2002|access-date=7 September 2023|newspaper=[[The Times of India]]}}</ref><ref>{{cite web |url=http://www.chessbase.com/newsdetail.asp?newsid=333 |title=Humpy beats Judit Polgar by three months |work=Chess News |date=31 May 2002|access-date=17 February 2015}}</ref>
+|-
+| 2008 || [[Hou Yifan]] || {{CHN}} || 14 years, 6 months<ref>[http://www.fide.com/component/content/article/1-fide-news/3263-wccc-nalchik-2008-and-now-there-were-just-four WWCC - Nalchik 2008 - and now there are just four!] {{Webarchive|url=https://web.archive.org/web/20080913000643/http://www.fide.com/component/content/article/1-fide-news/3263-wccc-nalchik-2008-and-now-there-were-just-four|date=13 September 2008}}, [[FIDE]] web site, 9 September 2008
+</ref>
+|}
+[[Judit Polgár]] was also the youngest overall player to qualify for the grandmaster title when she did so.<ref name="jpolgar_1" />
+
+== Youngest super grandmaster ==
+{{Disputed section|date=October 2026|reason=Mixes live and official ratings, and 2700chess.com is not a reliable source}}
+
+"Super grandmaster" is an informal term that is widely used in chess circles to refer to players with an Elo rating of over 2700.<ref name="The New York Times 2008">{{cite web |title=Title Inflation Waters Down the Meaning of Grandmaster|website=The New York Times|date=2008-04-20|url=https://www.nytimes.com/2008/04/20/crosswords/chess/20chess.html|access-date=2021-01-19|archive-date=2021-12-15|archive-url=https://web.archive.org/web/20211215224421/https://www.nytimes.com/2008/04/20/crosswords/chess/20chess.html|url-status=live}}</ref> Below are the 11 youngest players to establish a [[FIDE rating]] of 2700. Players in bold have become World Champion.<ref>{{Cite news |date=2026-04-16 |title=2700chess (@2700chess) on X |url=https://x.com/2700chess/status/2044833267589726269 |access-date=2026-09-15 |work=X (formerly Twitter) |language=en-US}}</ref><ref>{{Cite web |last=Svensen (TarjeiJS) |first=Tarjei J. |date=2024-09-30 |title=Erdogmus Smashes Record As Youngest Ever 2600 Player, Hero's Welcome In Turkey |url=https://www.chess.com/news/view/yagiz-kaan-erdogmus-smashes-record-as-youngest-ever-2600-player-receives-heroes-welcome-in-turkey |access-date=2026-09-15 |website=Chess.com |language=en-US}}</ref>
+{| class="wikitable"
+!#
+!Player !!Age !!Born
+!Date
+|-
+| align="center" |1
+| {{flagathlete|[[Yağız Kaan Erdoğmuş]]|TUR}} || 14 years, 10 months, 28 days || 2011
+|Apr 2026
+|-
+| align="center" |2
+| {{flagathlete|[[Wei Yi]]|CHN}} || 15 years, 8 months, 27 days || 1999
+|Mar 2015
+|-
+| align="center" |3
+| {{flagathlete|[[Alireza Firouzja]]|IRN}}{{Efn|Firouzja changed his federation to France after earning the GM title.}} || 16 years, 1 month, 16 days || 2003
+|Aug 2019
+|-
+| align="center" |4
+| {{flagathlete|'''[[Gukesh Dommaraju]]'''|IND}} || 16 years, 3 months, 3 days || 2006
+|Sep 2022
+|-
+| align="center" |5
+| {{flagathlete|'''[[Magnus Carlsen]]'''|NOR}} || 16 years, 7 months, 1 day || 1990
+|Jul 2007
+|-
+| align="center" |6
+| {{flagathlete|[[Anish Giri]]|NED}} || 17 years, 0 months, 4 days || 1994
+|Jul 2011
+|-
+| align="center" |7
+| {{flagathlete|[[Vincent Keymer]]|GER}} || 17 years, 10 months, 16 days || 2004
+|Oct 2022
+|-
+| align="center" |8
+| {{flagathlete|[[Maxime Vachier-Lagrave]]|FRA}} || 17 years, 11 months, 10 days || 1990
+|Oct 2008
+|-
+| align="center" |9
+| {{flagathlete|[[Nodirbek Abdusattorov]]|UZB}} || 17 years, 11 months, 14 days || 2004
+|Sep 2022
+|-
+| align="center" |10
+| {{flagathlete|[[Sergey Karjakin]]|UKR}}{{Efn|Karjakin switched federations to Russia after earning the GM title.}} || 17 years, 11 months, 20 days || 1990
+|Jan 2008
+|-
+| align="center" |11
+|{{flagathlete|[[R Praggnanandhaa]]|IND}}
+|17 years, 11 months, 20 days
+|2005
+|Aug 2023
+|}
+The current record-holder is [[Yağız Kaan Erdoğmuş]] of Turkey at the age of 14 years, 10 months, and 28 days. In April 2026, he defeated former World Champion [[Veselin Topalov]] 5–1 in the "Clash of Generations III" match  to reach a live rating of 2709.4.<ref>{{Cite web |last=Svensen (TarjeiJS) |first=Tarjei J. |date=2026-04-18 |title=Erdogmus Scores 5-1 Knockout Against Topalov, Closes In On Youngest-Ever 2700 Record |url=https://www.chess.com/news/view/erdogmus-makes-history-again-to-become-youngest-ever-2700-player |access-date=2026-09-15 |website=Chess.com |language=en-US}}</ref>
+
+== Notes ==
+{{notelist}}
+
+== References ==
+{{reflist}}
+
+== External links ==
+{{portal|Chess}}
+* [http://www.chessbase.com/newsdetail.asp?newsid=2858 Chessbase news about young Grandmasters]
+
+{{Chess}}
+
+[[Category:Chess players|*]]
+[[Category:Chess terminology|prodigy]]
+[[Category:Giftedness]]
+[[Category:Childhood]]
+[[Category:Intelligence]]

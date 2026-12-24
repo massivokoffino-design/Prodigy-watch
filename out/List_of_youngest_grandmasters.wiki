@@ -1,0 +1,8 @@
+#REDIRECT [[Chess prodigy#Youngest grandmaster]]
+
+{{Redirect category shell|
+{{R from subtopic}}
+{{R printworthy}}
+{{R to section}}
+{{R with possibilities}}
+}}
