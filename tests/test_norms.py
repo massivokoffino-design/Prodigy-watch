@@ -42,3 +42,12 @@ def test_fides_norm_table():
         f = gmwatch.norm_facts(titles.parse_norms(p)[0])
         assert (f["end"], f["fed"], f["event"], f["system"], f["avg"], f["score"], f["games"]) == \
                ("2026-10-14", "SRB", "Super liga Srbije", "TM", 2537, 6, 9)
+
+
+def test_title_chance():
+    from pipeline import titlechance as tc
+    f = tc.DEFAULT
+    few, many = (tc.norms_chance(k, 0, tc.expected(2480, 2510, .5, "GM", f)) for k in (3, 1))
+    assert 0 < few < many < 1                                      # fewer norms missing, better chance
+    assert tc.norms_chance(0, 0, 0) == 1 and tc.norms_chance(3, 0, 0) == 0
+    assert tc.chance(1, 2480, "GM", 1, f, 1, 0) > tc.chance(1, 2380, "GM", 1, f, 1, 0)

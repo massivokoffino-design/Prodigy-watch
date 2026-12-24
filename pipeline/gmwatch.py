@@ -3,9 +3,10 @@
   collect()  part of the build: data/title_records.csv (record lists, each with
              two sources where there are two), FIDE's registers (pipeline/titles.py)
              and data/norms_manual.csv (norms FIDE has not registered, with a
-             source) become site/data/gmwatch.json
-  render()   the page site/gm-watch/index.html; results from games being played
-             now (norms.json) and live ratings are added in the browser.
+             source) become site/data/gmwatch.json, with who could beat each
+             record and how likely that is (pipeline/titlechance.py)
+  render()   the page site/gm-watch/index.html; live ratings and tournaments at
+             norm level (norms.json) are added in the browser.
 """
 from __future__ import annotations
 
@@ -13,11 +14,12 @@ import csv
 import datetime as dt
 import html
 import json
+import math
 from pathlib import Path
 
-NEED = {"GM": 2500, "IM": 2400, "WGM": 2300, "WIM": 2200}
+import numpy as np
+
 LISTS = [("GM", "GM"), ("IM", "IM"), ("WGM", "WGM"), ("WIM", "WIM"), ("GMW", "GM, women"), ("GMN", "First GM norm")]
-DAY = 86400
 
 
 def ymd(born: dt.date, day: dt.date) -> tuple[int, int, int]:
@@ -86,68 +88,89 @@ def records(data_dir: Path, register: dict) -> dict:
     return out
 
 
-def chasers(db, data_dir: Path, register: dict, rec: dict) -> list[dict]:
+def challengers(db, data_dir: Path, register: dict, rec: dict, prep: dict, log=print) -> dict:
+    """For each record: juniors who are younger today than the record holder was,
+    do not have the title, and are within reach. What they have, what they still
+    need, the last day it would be a record, and how likely it is."""
+    from . import forecast, titlechance as tc
     from .build import display_name
     from .rank import norm_name
+    S, tr, P = prep["S"], prep["tr"], prep["P1"]
     newest = max(db.months)
     juniors = [r for r in db.lists[newest] if r["age"] < 18]
-    who = {(norm_name(r["name"]), r["byear"]): r for r in juniors}
-    ids = {str(r["fide_id"]): r for r in juniors}
-    peak = {}
+    who = {(norm_name(r["name"]), r["byear"]): r["fide_id"] for r in juniors}
+    peak, norms = {}, {}
     for (ld, k, a, rt, sx) in db.history:
         peak[k] = max(peak.get(k, 0), rt)
-    found: dict[tuple[str, str], list] = {}
-    unread = set()                                         # FIDE has norms, but the record was not opened yet
     for n in register.get("norms", {}).values():
-        r = who.get((norm_name(n["name"]), n["by"]))
-        if not r:
-            continue
-        key = (str(r["fide_id"]), n["title"])
-        if n.get("list"):
-            found.setdefault(key, []).extend(norm_facts(x) for x in n["list"])
-        else:
-            unread.add(key)
+        fid = who.get((norm_name(n["name"]), n["by"]))
+        if fid and n.get("list"):
+            norms.setdefault((fid, n["title"]), []).extend(norm_facts(x) for x in n["list"])
     for r in csv.DictReader(open(data_dir / "norms_manual.csv", encoding="utf-8")):
-        if r["fide_id"] not in ids:
+        have = norms.setdefault((int(r["fide_id"]), r["title"]), [])
+        if not any(abs((dt.date.fromisoformat(x["end"]) - dt.date.fromisoformat(r["end"])).days) <= 7 for x in have):
+            have.append(dict(start=r["start"], end=r["end"], event=r["event"], city="", fed=r["fed"], system=r["system"], avg=None, need=None,
+                             score=float(r["score"]), games=float(r["games"]), src=r["source"]))
+    # a rating passed in a tournament that is not on a list yet (it gave a place in a record list)
+    passed = {(int(e["id"])): (tc.RATING[t], e["date"]) for t in ("GM", "IM") for e in rec[t]
+              if e["id"].isdigit() and e["date"] > newest.isoformat()}
+    first = rec["GMN"][0]["key"]
+    first_age = first[0] + first[2] / 365.25               # nobody this young has had a GM norm
+    fits = {t: tc.fit(db, t, log) for t in ("GM", "IM", "WGM", "WIM")}
+    out = {}
+    for lab, rows in rec.items():
+        if not rows:
             continue
-        have = found.setdefault((r["fide_id"], r["title"]), [])
-        if any(abs((dt.date.fromisoformat(x["end"]) - dt.date.fromisoformat(r["end"])).days) <= 7 for x in have):
-            continue                                       # FIDE has registered it since
-        have.append(dict(start=r["start"], end=r["end"], event=r["event"], city="", fed=r["fed"], system=r["system"],
-                         avg=float(r["opp_avg"]) if r["opp_avg"] else None, need=None, score=float(r["score"]), games=float(r["games"]),
-                         src=r["source"]))
-    order = {"GM": 4, "IM": 3, "WGM": 2, "WIM": 1}
-    out = []
-    for (fid, title), norms in found.items():
-        r = ids[fid]
-        if order.get(r["title"], 0) >= order[title]:
-            continue
-        norms.sort(key=lambda n: n["end"])
-        games = int(sum(n["games"] or 0 for n in norms))
-        born = r.get("birth")
-        e = dict(id=int(fid), name=display_name(r["name"]), has=r["title"], fed=r["fed"], f=int(r["sex"] == "F"), title=title,
-                 age=round(r["age"], 3), bk=int(bool(r["bday_known"])), rating=r["rating"], peak=max(peak.get(fid, 0), r["rating"]),
-                 norms=norms, games=games, need=NEED[title], swiss=any(n["system"] == "SS" for n in norms))
-        born, known = db.bdays.get(int(fid), r["name"], r["byear"]) if hasattr(db, "bdays") else (None, False)
-        if born and known and rec[title]:
-            until = turns(born, tuple(rec[title][0]["age"])) - dt.timedelta(days=1)
-            if until > newest:
-                e["until"] = until.isoformat()             # last day a title would be a record
-        out.append(e)
-    out.sort(key=lambda e: (-order[e["title"]], -min(len(e["norms"]), 3), max(0, e["need"] - e["peak"]), e["age"]))
+        t, first_norm, girls = {"GMW": "GM", "GMN": "GM"}.get(lab, lab), lab == "GMN", lab in ("GMW", "WGM", "WIM")
+        rec_age = tuple(first) if first_norm else tuple(rows[0]["age"])
+        limit, need, f = rec_age[0] + rec_age[1] / 12 + rec_age[2] / 365.25, tc.RATING[t], fits[t]
+        L = []
+        for r in juniors:
+            fid = r["fide_id"]
+            if fid in passed:
+                r = dict(r, rating=max(r["rating"], passed[fid][0]))
+            top = max(peak.get(str(fid), 0), r["rating"])
+            if r["age"] >= limit or tc.ORDER.get(r["title"], 0) >= tc.ORDER[t] or (girls and r["sex"] != "F") or r["rating"] < need - (300 if first_norm else 400):
+                continue
+            mine = sorted(norms.get((fid, t), []), key=lambda n: n["end"])
+            if first_norm and mine:
+                continue
+            born, known = db.bdays.get(fid, r["name"], r["byear"])
+            until = turns(born, rec_age) - dt.timedelta(days=1) if known and born else newest + dt.timedelta(days=int((limit - r["age"]) * 365.25))
+            years, i = (until - newest).days / 365.25, tr.index.get(str(fid))
+            if years <= 0 or i is None:
+                continue
+            a = tr.A[i]
+            steps = np.minimum(np.diff(a), 0.5) if len(a) > 1 else np.zeros(0)
+            past = float((tc.rate(tr.R[i][:-1], t, f) * steps).sum())
+            left = max(0, 3 - len(mine)) if mine else 3 if t == "GM" and r["age"] <= first_age else None
+            year_gain = min(200, max(0, r["rating"] - float(np.nan_to_num(tr.at(i, [a[-1] - 1.0])[0], nan=r["rating"] - 100))))
+
+            def chance(o):
+                now = r["rating"] + o
+                if first_norm:
+                    return 1 - math.exp(-tc.expected(now, now + year_gain * years, years, t, f))
+                p = 1.0 if max(top, now) >= need else forecast.chance_by(S, tr, P, i, need, float(a[-1]) + years, now - float(tr.R[i][-1]))
+                return None if p is None else tc.chance(p, now, t, years, f, left, past)
+            curve = [chance(o) for o in range(0, 100, 10)]
+            L.append(dict(id=fid, name=display_name(r["name"]), fed=r["fed"], has=r["title"], age=round(r["age"], 3), bk=int(bool(known)),
+                          rating=r["rating"], peak=top, norms=mine, passed=list(passed[fid]) if fid in passed else None, until=until.isoformat(),
+                          ch=None if curve[0] is None else [round(c or 0, 4) for c in curve]))
+        L.sort(key=lambda e: (-(e["ch"] or [-1])[0], -e["rating"]))
+        out[lab] = dict(title=t, need=0 if first_norm else need, norms=1 if first_norm else 3, holder=rows[0]["name"], players=L[:20])
     return out
 
 
-def collect(db, site: Path, data_dir: Path, log=print) -> None:
+def collect(db, site: Path, data_dir: Path, prep: dict, log=print) -> None:
+    from .forecast import LIKELY
     p = data_dir / "titles_fide.json"
     register = json.loads(p.read_text()) if p.exists() else {}
     rec = records(data_dir, register)
-    ch = chasers(db, data_dir, register, rec)
-    doc = dict(date=max(db.months).isoformat(), fetched=register.get("fetched"), records=rec, chasers=ch,
-               waiting=len([n for n in register.get("norms", {}).values() if not n.get("list")]))
+    ch = challengers(db, data_dir, register, rec, prep, log)
+    doc = dict(date=max(db.months).isoformat(), fetched=register.get("fetched"), records=rec, challengers=ch, labels=[list(x) for x in LIKELY])
     (site / "data" / "gmwatch.json").write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")))
-    log(f"GM Watch: {len(ch)} players with norms, {sum(len(v) for v in rec.values())} records, "
-        f"{sum('fide' in e for v in rec.values() for e in v)} of them found in FIDE's register")
+    log(f"GM Watch: {sum(len(v) for v in rec.values())} records, {sum('fide' in e for v in rec.values() for e in v)} of them found in FIDE's register, "
+        f"{sum(len(c['players']) for c in ch.values())} challengers")
 
 
 # ------------------------------------------------------------------ the page
@@ -183,12 +206,12 @@ def render(site: Path, base_url: str, live_url: str, report_url: str) -> Path | 
     doc = json.loads(data)
     rec = doc["records"]["GM"][0]
     t = "GM Watch: who could be the next youngest grandmaster?"
-    d = (f"Juniors with grandmaster and international master norms, results at norm level right now, and the youngest ever to each title. "
+    d = (f"The youngest ever to become GM, IM, WGM and WIM, and the juniors who could beat them: norms, rating, days left and how likely it is. "
          f"Record: {rec['name']}, {rec['age'][0]} years, {rec['age'][1]} months, {rec['age'][2]} days.")
     out = site / "gm-watch"
     out.mkdir(exist_ok=True)
     known = {str(p["key"]) for p in json.loads((site / "data" / "players.json").read_text())}
-    ids = [i for i in {str(x["id"]) for v in doc["records"].values() for x in v} | {str(c["id"]) for c in doc["chasers"]} if i in known]
+    ids = [i for i in {str(x["id"]) for v in doc["records"].values() for x in v} | {str(c["id"]) for v in doc["challengers"].values() for c in v["players"]} if i in known]
     for k, v in {"__HEAD__": head(t, d, base_url + "gm-watch/", base_url + "og.png", "../assets/"), "__FLAGS__": js,
                  "__DATA__": data.replace("</", "<\\/"), "__KNOWN__": json.dumps(sorted(ids)), "__LIVE_URL__": live_url,
                  "__REPORT_URL__": report_url}.items():

@@ -170,6 +170,7 @@ nav.sections>button[hidden]{display:none}
 .seg button+button{border-left:1px solid var(--ink)}
 .seg button.on{background:var(--ink);color:var(--paper)}
 .seg button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.eraseg{margin:2px 0 10px}
 .back{all:unset;cursor:pointer;color:var(--blue);font-weight:600;font-size:15px}
 .back:hover{text-decoration:underline}
 .pname{font-weight:900;font-size:clamp(30px,5vw,48px);letter-spacing:-.03em;line-height:1.05;margin:14px 0 4px;display:flex;align-items:center;gap:14px}
@@ -351,7 +352,8 @@ __TC_NOTE__
   <h3 class="ph" id="pChartTitle">Rating by age</h3>
   <div class="chartbox"><canvas id="pChart"></canvas></div>
   <p class="small" id="pChartNote"></p>
-  <h3 class="ph">Prodigy rank then and today</h3>
+  <h3 class="ph" id="pRankTitle">Prodigy rank by age</h3>
+  <div class="seg eraseg" id="pEra" role="group" aria-label="Compared with"><button data-e="then" class="on" aria-pressed="true">In their own time</button><button data-e="now" aria-pressed="false">Counted today</button></div>
   <div class="chartbox short"><canvas id="pRank"></canvas></div>
   <p class="small" id="pRankNote"></p>
   <button class="imgbtn" id="pImage">Save both graphs as an image</button>
@@ -547,12 +549,13 @@ function setView(v){
   $('#tablecard').style.display=table?'block':'none';
   $('#compare').style.display=v==='compare'?'block':'none';
   $('#records').hidden=v!=='records';
+  if(v!=='player'&&window.OWN_PLAYER) document.title='Prodigy Index';
   $('#player').hidden=v!=='player'; $('#ages').hidden=v!=='ages';
   $('#listctl').style.display=table?'':'none';
   if(v==='compare') openCompare();
   else if(v==='records') openRecords();
   else if(v==='ages') openAges();
-  else if(table){ history.replaceState(history.state,'',v==='girls'?'#girls':location.pathname+location.search); render(); }
+  else if(table){ history.replaceState(history.state,'',v==='girls'?'#girls':HOME); render(); }
 }
 document.querySelectorAll('nav.sections>button').forEach(b=>b.onclick=()=>setView(b.dataset.list));
 $('#q').oninput=render;
@@ -689,7 +692,7 @@ async function drawCompare(){
   if(isWorld()&&!eras){await loadEras();if(list!=='compare')return}
   $('#chips').innerHTML=picked.map((k,i)=>`<span class="chip"><i class="key" style="background:${COLORS[i]}"></i>${flag(byKey[k].fed)}${esc(byKey[k].name)}<button onclick="picked.splice(${i},1);drawCompare()" aria-label="Remove ${esc(byKey[k].name)}">×</button></span>`).join(' ');
   document.querySelectorAll('.presets button').forEach(b=>b.disabled=picked.includes(b.dataset.k)||picked.length>=4);
-  history.replaceState(null,'',picked.length?'#compare='+picked.join(','):location.pathname);
+  history.replaceState(null,'',picked.length?'#compare='+picked.join(','):HOME);
   const has=picked.length>0;
   $('#cmpEmpty').style.display=has?'none':'block'; $('#cmpBody').style.display=has?'block':'none';
   if(!has) return;
@@ -798,7 +801,8 @@ function drawRecords(){
 }
 // ------------------------------------------------------------- player page
 let pranks=null, pChart=null, pRankChart=null;
-let pushedPlayer=false;
+const HOME=new URL('.',document.baseURI).pathname;
+let pushedPlayer=false, pEra='then';
 let curPlayer=null;
 async function openPlayer(id,push=true){
   id=String(id); curPlayer=id;
@@ -871,19 +875,19 @@ async function openPlayer(id,push=true){
   const er=eras[id]||[[],[],[]], base=p?byKey[id].pts:[], own=(E,which)=>{const d=base.map((x,i)=>({x:x[0],y:E[i],m:x[2]})).filter(x=>x.y);
     const e=lv&&lv.live&&(livePart().lists[(W?'w_':'')+which]||[]).find(e=>e.id===Number(id)); if(e) d.push({x:e.age,y:e.rank,m:'live'}); return d};
   const eOpen=own(er[W?3:0]||[],'open'), eGirls=own(er[W?4:1]||[],'girls'), nOpen=own(er[W?7:5]||[],'open'), nGirls=own(er[W?8:6]||[],'girls');
-  const rl=(label,data,col,now)=>({label,data,borderColor:C(col),backgroundColor:C(col),pointRadius:now?0:2.5,pointHitRadius:6,pointHoverRadius:5,borderWidth:now?1.75:2.25,borderDash:now?[5,4]:[],pointStyle:'line'});
+  const now=pEra==='now', rl=(label,data,col)=>({label,data,borderColor:C(col),backgroundColor:C(col),pointRadius:2.5,pointHoverRadius:5,borderWidth:2});
+  document.querySelectorAll('#pEra button').forEach(b=>{const on=b.dataset.e===pEra;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.onclick=()=>{if(pEra!==b.dataset.e){pEra=b.dataset.e;const y=scrollY;openPlayer(id,false).then(()=>scrollTo(0,y))}}});
   const cfg2=()=>({type:'line',data:{datasets:[
-      rl(eGirls.length?'Open, then':'Then',eOpen,'--blue'), rl(eGirls.length?'Open, today':'Today',nOpen,'--blue',true),
-      ...(eGirls.length?[rl('Girls, then',eGirls,'--record'),rl('Girls, today',nGirls,'--record',true)]:[])]},
+      rl('Open',now?nOpen:eOpen,'--blue'), ...(eGirls.length?[rl('Girls',now?nGirls:eGirls,'--record')]:[])]},
     options:{maintainAspectRatio:false,animation:false,interaction:{mode:'nearest',intersect:false},
       scales:{x:xs(),y:{...rankScale('Prodigy rank',mut),min:1,grid}},
-      plugins:{legend:{display:true,labels:{color:mut,usePointStyle:true,pointStyleWidth:28,generateLabels:ch=>ch.data.datasets.map((d,i)=>({text:d.label,datasetIndex:i,fontColor:mut,strokeStyle:d.borderColor,fillStyle:d.borderColor,lineWidth:d.borderWidth,lineDash:d.borderDash,pointStyle:'line',hidden:!ch.isDatasetVisible(i)}))}},tooltip:{backgroundColor:C('--ink'),displayColors:false,
-        callbacks:{title:()=>'',label:c=>`${c.dataset.label}: rank ${nf(c.raw.y)} at ${c.raw.x.toFixed(2)} (${monthLabel(c.raw.m)})`}}}}});
+      plugins:{legend:{display:eGirls.length>0,labels:{color:mut,boxWidth:12}},tooltip:{backgroundColor:C('--ink'),displayColors:false,
+        callbacks:{title:()=>'',label:c=>`${eGirls.length?c.dataset.label+': ':''}rank ${nf(c.raw.y)} at ${c.raw.x.toFixed(2)} (${monthLabel(c.raw.m)})`}}}}});
   if(pRankChart) pRankChart.destroy(); pRankChart=new Chart($('#pRank'),cfg2());
-  const top=eOpen.reduce((a,b)=>!a||b.y<a.y?b:a,null);
-  $('#pRankNote').textContent=top?`Rank = 1 + the players who had ${W?'stood higher in the world':'been rated higher'} at the same age or younger. The solid line counts only lists up to that date. The dashed line is what the same result would rank today, with everyone who came later. Best then: ${nf(top.y)} at age ${top.x.toFixed(2)} (${top.m==='live'?'live':fmtMonth(top.m+'-01')})${(t=>t?`, today that would be rank ${nf(t.y)}`:'')(nOpen.find(q=>q.m===top.m))}.${LIVE_KIND==='standard'?' Players from before 2001 are counted only if they reached 2400 before 18.':''}`:'No ranks on file for this player.';
+  const shown=now?nOpen:eOpen, top=shown.reduce((a,b)=>!a||b.y<a.y?b:a,null);
+  $('#pRankNote').textContent=top?`Rank = 1 + the players who had ${W?'stood higher in the world':'been rated higher'} at the same age or younger. ${now?'This counts everyone up to today, so it shows what the same result would rank now.':'This counts only the lists up to that date, so it shows the rank they had at the time.'} Best: ${nf(top.y)} at age ${top.x.toFixed(2)} (${top.m==='live'?'live':fmtMonth(top.m+'-01')}).${LIVE_KIND==='standard'?' Players from before 2001 are counted only if they reached 2400 before 18.':''}`:'No ranks on file for this player.';
   $('#pImage').hidden=!top||!pts.length;
-  $('#pImage').onclick=()=>saveGraphs(name,cfg1(),cfg2(),W,top);
+  $('#pImage').onclick=()=>saveGraphs(name,cfg1(),cfg2(),W,top,now);
   const fid=p&&p.id>0?p.id:(/^\d+$/.test(id)?id:null);
   $('#pFide').hidden=!fid; if(fid) $('#pFide').href=`https://ratings.fide.com/profile/${fid}`;
   $('#pReport').href=`__REPORT_URL__&title=${encodeURIComponent('Data error: '+name+(fid?' ('+fid+')':''))}`;
@@ -891,17 +895,17 @@ async function openPlayer(id,push=true){
   window.scrollTo({top:$('#player').offsetTop-20});
 }
 // both graphs on one picture, drawn at a fixed size so that it looks the same from a phone
-async function saveGraphs(name,c1,c2,W,top){
+async function saveGraphs(name,c1,c2,W,top,now){
   const w=1200,h=1180,k=2,out=document.createElement('canvas'); out.width=w*k; out.height=h*k;
   const g=out.getContext('2d'), fam=getComputedStyle(document.body).fontFamily; g.scale(k,k); g.fillStyle='#fff'; g.fillRect(0,0,w,h);
   const text=(t,x,y,size,wt,col,al='left')=>{g.font=`${wt} ${size}px ${fam}`;g.fillStyle=col;g.textAlign=al;g.fillText(t,x,y)};
   text(name,60,72,40,800,'#141a2e'); text('prodigy-index.pages.dev',w-60,66,18,600,'#5d6478','right');
-  text(`${LIVE_KIND==='standard'?'Classical':LIVE_KIND[0].toUpperCase()+LIVE_KIND.slice(1)} chess before turning 18. Best prodigy rank in their own time: ${nf(top.y)} at age ${top.x.toFixed(2)}`,60,106,18,400,'#5d6478');
+  text(`${LIVE_KIND==='standard'?'Classical':LIVE_KIND[0].toUpperCase()+LIVE_KIND.slice(1)} chess before turning 18. Best prodigy rank ${now?'counted today':'in their own time'}: ${nf(top.y)} at age ${top.x.toFixed(2)}`,60,106,18,400,'#5d6478');
   const draw=(c,y,ht)=>{const cv=document.createElement('canvas');cv.width=1080;cv.height=ht;
     c.options={...c.options,responsive:false,devicePixelRatio:k,font:{size:15}};const ch=new Chart(cv,c);g.drawImage(cv,60,y,1080,ht);ch.destroy()};
   text(W?'World rank by age':'Rating by age, with the record line',60,156,22,700,'#141a2e'); draw(c1,172,440);
-  text('Prodigy rank then (solid) and today (dashed)',60,668,22,700,'#141a2e'); draw(c2,684,420);
-  text(`Rank = 1 + the players who had ${W?'stood higher in the world':'been rated higher'} at the same age or younger: on lists up to that date (then), or on all lists (today).`,60,1146,15,400,'#5d6478');
+  text(now?'Prodigy rank counted today':'Prodigy rank in their own time',60,668,22,700,'#141a2e'); draw(c2,684,420);
+  text(`Rank = 1 + the players who had ${W?'stood higher in the world':'been rated higher'} at the same age or younger, ${now?'on all lists up to today':'on any FIDE list up to that date'}.`,60,1146,15,400,'#5d6478');
   const blob=await new Promise(r=>out.toBlob(r,'image/png')), file=new File([blob],name.replace(/[^\p{L}\d]+/gu,'_')+'_prodigy_rank.png',{type:'image/png'});
   if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]})}catch(e){}return}
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=file.name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),5000);
@@ -931,6 +935,7 @@ async function route(){const h=location.hash;
  const m=h.match(/^#player=([\w-]+)/);
  if(m) { await openPlayer(m[1],false); return; }
  if(h.includes('compare=')) { if(list!=='compare') showTab('compare'); }
+ else if(!h&&window.OWN_PLAYER&&location.pathname.includes('/players/')) { await openPlayer(window.OWN_PLAYER,false); return; }
  else if(h.startsWith('#records')) { setView('records'); }
  else if(h.startsWith('#age=')) { setView('ages'); }
  else if(h==='#girls') { if(list!=='girls') setView('girls'); }
@@ -940,7 +945,7 @@ window.addEventListener('popstate',async e=>{
   await route();
   if(e.state&&e.state.scroll!=null) requestAnimationFrame(()=>scrollTo(0,e.state.scroll));
 });
-if(location.hash) route();
+if(location.hash) route(); else if(window.OWN_PLAYER) openPlayer(window.OWN_PLAYER,false);
 </script>
 </body>
 </html>

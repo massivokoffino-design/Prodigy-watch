@@ -117,18 +117,6 @@ def build_site(full=False):
     except Exception as e:  # tried again with the next build
         print("world rank skipped:", e)
 
-    # GM Watch: norms, titles and the youngest ever to each title.
-    try:
-        gm = Parts.of(tables, ROOT / "pipeline" / "gmwatch.py", *[DATA / f for f in ("title_records.csv", "norms_manual.csv", "titles_fide.json")
-                                                                  if (DATA / f).exists()])
-        if parts.stale("gm watch", gm, SITE / "data" / "gmwatch.json"):
-            gmwatch.collect(database(), SITE, DATA)
-            parts.done("gm watch")
-    except Exception as e:
-        import traceback
-        traceback.print_exc()
-        print("gm watch skipped:", e)
-
     # Experimental forecasts (GitHub Pages only) and what is worked out with the
     # same model: the chances in "Who could beat it". Never let them stop the site.
     model = Parts.of(tables, ROOT / "pipeline" / "forecast.py", ROOT / "pipeline" / "young.py")
@@ -141,6 +129,12 @@ def build_site(full=False):
             pr = prepared()
             forecast.add_challenger_chances(pr["S"], pr["tr"], pr["P1"], [cc, SITE])
             parts.done("records")
+        # GM Watch: the youngest ever to each title, and who could beat them.
+        gm = Parts.of(model, *[ROOT / "pipeline" / f for f in ("gmwatch.py", "titlechance.py")],
+                      *[DATA / f for f in ("title_records.csv", "norms_manual.csv", "titles_fide.json") if (DATA / f).exists()])
+        if parts.stale("gm watch", gm, SITE / "data" / "gmwatch.json"):
+            gmwatch.collect(database(), SITE, DATA, prepared())
+            parts.done("gm watch")
         if parts.stale("forecast", model, SITE / "forecast" / "index.json"):
             forecast.build(database(), SITE / "forecast", prepared())
             parts.done("forecast")

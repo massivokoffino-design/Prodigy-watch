@@ -1,7 +1,9 @@
 """One page per player at its own address (players/<name>-<id>/), so that search
 engines can find them. The main page shows players on #player=ID, which Google
 counts as one single page. The pages are plain HTML made from the same data as
-the main page, and link to it for live ratings and comparison.
+the main page. In a browser they open the main page itself on that player (OPEN
+below), so visitors always get the usual player page; the plain version is what
+is left when that cannot be loaded.
 
 Also writes players/ (everyone by name), sitemap.xml and robots.txt.
 """
@@ -87,6 +89,19 @@ CSS = """
 """
 
 
+# Loads the main page in place of this one, with this player open and this page's
+# own title, description and address.
+OPEN = """<script>(function(){var d=document.documentElement,up=new URL('../../',location.href).href;if(location.hash){location.replace(up+location.hash);return}
+d.style.visibility='hidden';var show=function(){d.style.visibility=''},t=setTimeout(show,6000);
+fetch(up).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(h){
+if(h.indexOf('OWN_PLAYER')<0)throw 0;clearTimeout(t);
+var keep=[].map.call(document.querySelectorAll('title,meta[name=description],meta[name=robots],link[rel=canonical],meta[property^="og:"]'),function(e){return e.outerHTML}).join('');
+h=h.replace(/<title>[\\s\\S]*?<\\/title>/,'').replace(/<meta name="description"[^>]*>/,'').replace(/<link rel="canonical"[^>]*>/,'').replace(/<meta property="og:[^>]*>/g,'');
+h=h.replace(/<head>/,function(){return '<head><base href="'+up+'"><script>window.OWN_PLAYER=__KEY__<\\/script>'+keep});
+document.open();document.write(h);document.close()}).catch(show)})()</script>
+"""
+
+
 def _top(up: str) -> str:
     return (f'<nav class="top" aria-label="Site"><a class="home" href="{up}">Prodigy Index</a><a href="{up}">Rankings</a>'
             f'<a href="{up}gm-watch/">GM Watch</a><a href="{up}players/">All players</a></nav>')
@@ -150,7 +165,7 @@ def page(p, er, record, near, base, stamp, report, year) -> str:
 <footer><p>From FIDE's monthly rating lists up to {stamp}. <a href="{esc(report)}&title={esc(re.sub(r'[^A-Za-z0-9]+', '+', 'Data error or removal: ' + name))}" rel="nofollow noopener" target="_blank">Report a mistake, or ask to have this page removed</a>.</p></footer>
 </div></body></html>"""
     return head(t, s, url, base + "og.png", "../../assets/",
-                '<link rel="stylesheet" href="../../assets/player.css">\n<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + "</script>\n",
+                '<link rel="stylesheet" href="../../assets/player.css">\n<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + "</script>\n" + OPEN.replace("__KEY__", json.dumps(str(key))),
                 index=not quiet(p, year)) + body
 
 
