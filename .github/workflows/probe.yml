@@ -11,9 +11,10 @@ jobs:
       - run: |
           set +e
           mkdir -p out
-          for t in List_of_youngest_grandmasters Chess_prodigy; do curl -s -m 40 -A "ProdigyIndex research" "https://en.wikipedia.org/w/index.php?title=$t&action=raw" -o out/$t.wiki; head -c 159 out/$t.wiki; wc -c out/$t.wiki; done
-          curl -s -m 50 --retry 4 --retry-all-errors --retry-delay 5 -A "Mozilla/5.0" -H "X-Requested-With: XMLHttpRequest" "https://ratings.fide.com/a_titles.php?record2=235101" -o out/rec2.html
-          curl -s -m 50 --retry 4 --retry-all-errors --retry-delay 5 -A "Mozilla/5.0" -H "X-Requested-With: XMLHttpRequest" "https://ratings.fide.com/a_titles.php?record=233106" -o out/rec.html
+          curl -s -o /dev/null -m 30 -w 'fide main %{http_code} %{time_total}\n' https://ratings.fide.com/titles_page.phtml
+          curl -s -o /dev/null -m 30 -w 'download %{http_code} %{time_total}\n' -I https://ratings.fide.com/download/standard_rating_list.zip
+          curl -s -m 50 --retry 1 --retry-all-errors --retry-delay 5 -A "Mozilla/5.0" -H "X-Requested-With: XMLHttpRequest" "https://ratings.fide.com/a_titles.php?record2=235101" -o out/rec2.html
+          curl -s -m 50 --retry 1 --retry-all-errors --retry-delay 5 -A "Mozilla/5.0" -H "X-Requested-With: XMLHttpRequest" "https://ratings.fide.com/a_titles.php?record=233106" -o out/rec.html
           python3 -u -c "
           import sys; sys.path.insert(0,'.')
           from pathlib import Path
