@@ -67,8 +67,10 @@ jobs:
       - name: Decide whether to build
         id: go
         run: |
+          # a scheduled run takes the place of a change waiting in the queue: then build that change
+          skipped=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/monthly.yml/runs?event=push&per_page=1" --jq '.workflow_runs[0].conclusion' || true)
           if [ "${{ github.event_name }}" != "schedule" -a "${{ inputs.check_lists }}" != "true" ] || [ "${{ steps.sync.outputs.new }}" = "true" ] \
-             || [ "${{ github.event.schedule }}" = "17 6 1-5 * *" ]; then echo "build=true" >> "$GITHUB_OUTPUT"; fi
+             || [ "${{ github.event.schedule }}" = "17 6 1-5 * *" ] || [ "$skipped" = "cancelled" ]; then echo "build=true" >> "$GITHUB_OUTPUT"; fi
       - name: Refresh birthdays from Wikidata
         if: steps.go.outputs.build == 'true' && (github.event_name == 'schedule' || inputs.check_lists || inputs.full_rebuild)
         continue-on-error: true
