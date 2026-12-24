@@ -8,26 +8,22 @@ from pipeline import live
 
 class FakeLists:
     """November and December ratings of the players used below."""
-    R = {("2026-11", 1): (2236, 40), ("2026-12", 1): (2262, 40), ("2026-11", 7): (2383, 20),
+    R = {("2026-11", 1): (2236, 40, "IND"), ("2026-12", 1): (2262, 40), ("2026-11", 7): (2383, 20),
          ("2026-11", 8): (2562, 10), ("2026-11", 9): (2454, 20), ("2026-12", 7): (2383, 20)}
 
     def find(self, kind, month, fid):
-        return self.R.get((month, fid))
+        return (*self.R[(month, fid)][:2], "IND") if (month, fid) in self.R else None
 
     def young(self, kind, month):
         return {}
 
 
-def ms(d):
-    return int(dt.datetime.fromisoformat(d + "T10:00+00:00").timestamp() * 1000)
-
 
 def event(start, end, days):
-    games = [dict(round=f"r{i}", id=f"g{i}", name="X", title="", fed="IND", fid=f, rating=2400, color="b",
-                  score=s, kind="standard", diff=1) for i, (f, s) in enumerate([(7, .5), (8, .5), (9, 0.0)])]
+    games = [dict(round=f"Round {i}", name="X", title="", fid=f, rating=2400, color="b", score=s,
+                  day=days[i], moves=True, url="u") for i, (f, s) in enumerate([(7, .5), (8, .5), (9, 0.0)])]
     return dict(name="T", url="https://lichess.org/broadcast/t/abc", start=start + "T10:00:00+00:00", end=end + "T10:00:00+00:00",
-                players={"standard": {"1": [10.0, 3]}}, detail={"1": dict(sig=None, games=games)},
-                rounds=[dict(id=f"r{i}", name=f"Round {i}", at=ms(d)) for i, d in enumerate(days)])
+                players={"standard": {"1": [10.0, 3]}}, detail={"1": dict(sig=None, games=games)})
 
 
 def test_change_like_fide():
@@ -65,3 +61,21 @@ def test_newcomers_and_ranks(tmp_path):
     assert live.update(f, dt.date(2026, 12, 24), fetch_now=False, lists=FakeLists())
     row = json.loads((f / "live.json").read_text())["kinds"]["standard"]["lists"]["open"][0]
     assert row["live"] == 2260 and row["rank"] == 60 and row["row"]["rank"] == 110
+
+
+def test_games_from_pgn(monkeypatch):
+    pgn = ('[Event "x"]\n[White "A, B"]\n[Black "C, D"]\n[WhiteFideId "1"]\n[BlackFideId "7"]\n[BlackElo "2383"]\n[Result "1/2-1/2"]\n'
+           '[Round "9.12"]\n[UTCDate "2026.12.07"]\n[GameURL "https://lichess.org/g"]\n\n1. e4 e5 1/2-1/2\n\n'
+           '[Event "x"]\n[White "E"]\n[Black "A, B"]\n[BlackFideId "1"]\n[Result "0-1"]\n[Round "10.1"]\n\n0-1\n')
+
+    class R:
+        def __enter__(self): return self
+        def __exit__(self, *a): pass
+        def read(self): return pgn.encode()
+    monkeypatch.setattr(live.urllib.request, "urlopen", lambda *a, **k: R())
+    monkeypatch.setattr(live.time, "sleep", lambda s: None)
+    ev = {"abc": event("2026-11-29", "2026-12-09", ["2026-12-07"] * 3)}
+    ev["abc"].pop("detail"); ev["abc"]["players"]["standard"]["1"] = [6.0, 1]
+    live.details(ev, {("abc", "1"): 5}, lambda *a: None)
+    g = ev["abc"]["detail"]["1"]["games"]
+    assert len(g) == 1 and g[0]["score"] == .5 and g[0]["round"] == "Round 9" and g[0]["day"] == "2026-12-07"

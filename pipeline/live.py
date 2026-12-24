@@ -38,7 +38,6 @@ UA = "prodigy-index (github.com/massivokoffino-design/Prodigy-watch)"
 REACH = 200           # points a junior could gain in a month (who is kept in the base)
 SPARE = 1.6           # how far below the tables' last rank the comparison data goes
 SIZES = {"open": 100, "girls": 50}
-MAX_DETAILS = 400     # player pages asked from Lichess per run, at most
 BUDGET = 13 * 60      # seconds a run may use before it stops asking and saves what it has
 _T0 = time.time()
 
@@ -233,7 +232,9 @@ def remember(folder: Path, fresh: dict, keep_days=100) -> dict:
     store = json.loads(p.read_text()) if p.exists() else {}
     for tid, ev in fresh.items():         # keep the games already looked up
         old = store.get(tid) or {}
-        store[tid] = {**{x: old[x] for x in ("detail", "rounds") if x in old}, **ev}
+        store[tid] = {**{x: old[x] for x in ("detail",) if x in old}, **ev}
+    for ev in store.values():             # games in an older format are fetched again
+        ev["detail"] = {f: d for f, d in (ev.get("detail") or {}).items() if all("moves" in g for g in d["games"])}
     store = {k: v for k, v in store.items() if not not_chess(v.get("name", ""))}
     cut = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=keep_days)
     store = {k: v for k, v in store.items() if not v.get("end") or dt.datetime.fromisoformat(v["end"]) > cut}
@@ -291,7 +292,7 @@ class Lists:
             t0 = time.time()
             try:
                 y, m = int(month[:4]), int(month[5:])
-                z = next((x for x in (fide.fetch(fide.HOSTS[0] + n, timeout=40, tries=1)
+                z = next((x for x in (fide.fetch(fide.HOSTS[0] + n, timeout=60, tries=2)
                                       for n in fide.candidate_files(y, m)) if x), None)
                 rows = [r for r in fide.parse_zip(z, y) if r["fide_id"] and r["rating"]] if z else []
                 if rows:
@@ -299,7 +300,7 @@ class Lists:
                     np.savez_compressed(p, id=np.array([r["fide_id"] for r in rows], np.int64),
                                         rating=np.array([r["rating"] for r in rows], np.int16),
                                         k=np.array([r.get("k") or 0 for r in rows], np.int16),
-                                        byear=np.array([r["byear"] or 0 for r in rows], np.int16))
+                                        fed=np.array([r["fed"][:3] for r in rows], "U3"))
                     young = {r["fide_id"]: [r["name"], r["title"], r["fed"], int(r["sex"] == "F"), r["byear"]]
                              for r in rows if (r["byear"] or 0) >= y - 18}
                     (self.dir / f"{kind}-{month}.json").write_text(json.dumps(young))
@@ -313,14 +314,14 @@ class Lists:
             return None
         z = np.load(p)
         o = np.argsort(z["id"], kind="stable")
-        return dict(id=z["id"][o], rating=z["rating"][o], k=z["k"][o])
+        return dict(id=z["id"][o], rating=z["rating"][o], k=z["k"][o], fed=z["fed"][o])
 
-    def find(self, kind, month, fid) -> tuple[int, int] | None:
+    def find(self, kind, month, fid) -> tuple[int, int, str] | None:
         t = self.get(kind, month)
         if t is None:
             return None
         i = int(np.searchsorted(t["id"], fid))
-        return (int(t["rating"][i]), int(t["k"][i])) if i < len(t["id"]) and t["id"][i] == fid else None
+        return (int(t["rating"][i]), int(t["k"][i]), str(t["fed"][i])) if i < len(t["id"]) and t["id"][i] == fid else None
 
     def young(self, kind, month) -> dict:
         self.get(kind, month)
@@ -332,42 +333,84 @@ def _time(x):
     return dt.datetime.fromisoformat(x) if x else None
 
 
-def _score(p) -> float | None:
-    return {"1": 1.0, "0": 0.0, "1/2": 0.5, "½": 0.5, "0.5": 0.5}.get(str(p).strip()) if p is not None else None
-
-
-def details(store: dict, wanted: list[tuple[str, str]], log=print, limit=MAX_DETAILS) -> int:
-    """Look up the games of (tournament, FIDE id) pairs that are new or changed."""
-    asked, shown = 0, False
-    for tid, fid in wanted:
-        ev = store[tid]
-        sig = [ev["players"].get(k, {}).get(fid) for k in KINDS]
-        old = ev.setdefault("detail", {}).get(fid)
-        if old and old["sig"] == sig:
-            continue
-        if asked >= limit or spent() > BUDGET:
+def _pgn(tid: str):
+    """All games of a tournament, one dict of PGN tags at a time (with "moves":
+    whether any move was played). One request; Lichess allows few of the others."""
+    url = f"{SITE}/api/broadcast/{tid}.pgn?clocks=false&comments=false"
+    for i in range(4):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/x-chess-pgn"})
+            with urllib.request.urlopen(req, timeout=90) as f:
+                text = f.read().decode("utf-8", "replace")
             break
-        page = _get(f"/broadcast/{tid}/players/{fid}")
+        except urllib.error.HTTPError as e:
+            if e.code == 429 and spent() < BUDGET:
+                time.sleep(61)
+                continue
+            return None
+        except Exception:  # noqa: BLE001 - tried again next hour
+            return None
+    else:
+        return None
+    games, tags = [], {}
+    for line in text.splitlines():
+        if line.startswith("["):
+            if "moves" in tags:
+                games.append(tags); tags = {}
+            k, _, v = line[1:].partition(" ")
+            tags[k] = v.strip().rstrip("]").strip('"')
+        elif tags:
+            tags["moves"] = tags.get("moves", False) or line.lstrip().startswith("1.")
+    if tags:
+        games.append(tags)
+    return games
+
+
+def details(store: dict, wanted: dict[tuple[str, str], int], log=print) -> int:
+    """Look up the games of the wanted (tournament, FIDE id) pairs that are new or
+    changed, tournament by tournament, best placed players first."""
+    todo: dict[str, int] = {}
+    sig = lambda tid, fid: [store[tid]["players"].get(k, {}).get(fid) for k in KINDS]
+    for (tid, fid), rank in wanted.items():
+        old = (store[tid].get("detail") or {}).get(fid)
+        if not old or old["sig"] != sig(tid, fid):
+            todo[tid] = min(todo.get(tid, 9999), rank)
+    asked = 0
+    for tid in sorted(todo, key=todo.get):
+        if spent() > BUDGET:
+            break
+        games = _pgn(tid)
         asked += 1
-        time.sleep(1)
-        if not page:
+        time.sleep(1.5)
+        if not games:
             continue
-        if not shown:
-            log("live: a game as Lichess gives it:", json.dumps((page.get("games") or [None])[0])[:500]); shown = True
-        games = []
-        for g in page.get("games") or []:
-            o = g.get("opponent") or {}
-            games.append(dict(round=g.get("round"), id=g.get("id"), name=o.get("name") or "?", title=o.get("title") or "",
-                              fed=o.get("fed") or "", fid=o.get("fideId"), rating=o.get("rating"), color=(g.get("color") or "")[:1],
-                              score=_score(g.get("points")), kind=g.get("fideTC"), diff=g.get("ratingDiff")))
-        known = {r["id"] for r in ev.get("rounds") or []}
-        if any(g["round"] not in known for g in games):
-            t = _get(f"/api/broadcast/{tid}") or {}
-            asked += 1
-            time.sleep(1)
-            ev["rounds"] = [dict(id=r.get("id"), name=r.get("name") or "", at=r.get("startsAt")) for r in t.get("rounds") or []]
-        ev["detail"][fid] = dict(sig=sig, games=games)
-    log(f"live: {asked} questions to Lichess about single players, {len(wanted)} wanted ({spent():.0f} s)")
+        if asked == 1:
+            log("live: a game as Lichess gives it:", json.dumps(games[0])[:900])
+        ev, mine = store[tid], {fid: [] for (t, fid) in wanted if t == tid}
+        for g in games:
+            res = {"1-0": 1.0, "0-1": 0.0, "1/2-1/2": 0.5}.get(g.get("Result", ""))
+            if res is None:
+                continue
+            for me, op, sc in (("White", "Black", res), ("Black", "White", 1 - res)):
+                fid = g.get(me + "FideId")
+                if fid not in mine:
+                    continue
+                num = lambda x: int(x) if (x or "").isdigit() else None
+                day = (g.get("UTCDate") or g.get("Date") or "").replace(".", "-")
+                rd = g.get("Round", "").split(".")[0]
+                mine[fid].append(dict(name=g.get(op, "?"), title=g.get(op + "Title", ""), fid=num(g.get(op + "FideId")),
+                                      rating=num(g.get(op + "Elo")), color=me[0].lower(), score=sc,
+                                      round=f"Round {rd}" if rd.isdigit() else rd if rd not in "?-" else "",
+                                      day=day if len(day) == 10 and "?" not in day else None,
+                                      moves=g["moves"] if "moves" in g else True,
+                                      url=g.get("GameURL") or g.get("Site") or ev["url"]))
+        for fid, gs in mine.items():
+            played = max([x[1] for x in sig(tid, fid) if x] or [0])
+            if len(gs) > played:                   # a win without play is not rated
+                gs = [x for x in gs if x["moves"]]
+            ev.setdefault("detail", {})[fid] = dict(sig=sig(tid, fid), games=gs)
+        ev.pop("rounds", None)
+    log(f"live: {asked} of {len(todo)} tournaments looked up ({spent():.0f} s)")
     return asked
 
 
@@ -375,7 +418,7 @@ def month_of(d: dt.datetime | dt.date) -> str:
     return f"{d:%Y-%m}"
 
 
-def by_player(store: dict, kind: str, list_date: dt.date, lists: Lists | None = None, ages=None) -> dict[int, dict]:
+def by_player(store: dict, kind: str, list_date: dt.date, lists: Lists | None = None, kids=None) -> dict[int, dict]:
     """fide id -> {"cur": [...], "late": [...]}, each event as a dict with name, url,
     diff (rating change), n (games) and games (None until they are looked up).
     "cur": belongs on the next list; "late": events of the list's own rating
@@ -383,28 +426,26 @@ def by_player(store: dict, kind: str, list_date: dt.date, lists: Lists | None = 
     closing = closing_of(list_date)
     prev_closing = closing_of((list_date.replace(day=1) - dt.timedelta(days=1)).replace(day=1))
     newest = month_of(list_date)
+    before = month_of(list_date - dt.timedelta(days=1))
     out: dict[int, dict] = {}
     for tid, ev in store.items():
         start, end = _time(ev.get("start")), _time(ev.get("end"))
         if end is not None and end <= prev_closing:
             continue
         long = bool(start and end and (end - start).days > LONG)
-        rounds = {r["id"]: r for r in ev.get("rounds") or []}
         for fid, (est, played) in ev["players"].get(kind, {}).items():
             i = int(fid)
             put = lambda part, e: out.setdefault(i, {"cur": [], "late": []})[part].append(e)
             det = (ev.get("detail") or {}).get(fid)
-            if not det or not det["games"]:
+            me = (kids or {}).get(fid) or {}
+            if not det or not det["games"] or sum(1 for x in det["sig"] or [0] if x) > 1:
                 if not long:                       # a league's total would include games already rated
                     put("cur" if end is None or end > closing else "late",
                         dict(name=ev["name"], url=ev["url"], diff=est, n=played, games=None))
                 continue
             split = {"cur": [], "late": []}
             for g in det["games"]:
-                if g["kind"] and g["kind"] != kind:
-                    continue
-                r = rounds.get(g["round"]) or {}
-                at = dt.datetime.fromtimestamp(r["at"] / 1000, dt.timezone.utc) if r.get("at") else None
+                at = dt.datetime.fromisoformat(g["day"] + "T12:00:00+00:00") if g.get("day") else None
                 when = at if long else end                    # what decides the rating period
                 if long and at and at <= prev_closing:
                     continue
@@ -412,21 +453,22 @@ def by_player(store: dict, kind: str, list_date: dt.date, lists: Lists | None = 
                 # ratings in force when the tournament (or this part of a league) started
                 m = min(month_of((at if long else start) or at or closing), newest)
                 own = lists.find(kind, m, i) if lists else None
-                opp = lists.find(kind, m, int(g["fid"])) if lists and g.get("fid") else None
+                if not own:                                  # FIDE's list not here: our own copy
+                    x = me.get("rating") if m == newest else me.get("prev") if m == before else None
+                    own = (x, 0) if x else None
+                opp = lists.find(kind, m, g["fid"]) if lists and g["fid"] else None
                 opp_r = opp[0] if opp else g["rating"]
-                ch = g["diff"]
-                if ch is not None and own and opp_r and g["score"] is not None:
-                    k = own[1] or k_factor(own[0], (ages or {}).get(i, 17), kind)
-                    ch = change(own[0], int(opp_r), g["score"], k, kind)
-                split[part].append(dict(name=g["name"], title=g["title"], fed=g["fed"], rating=opp_r, color=g["color"],
-                                        score=g["score"], diff=ch, round=r.get("name") or "", at=r.get("at"),
-                                        own=own[0] if own else None,
-                                        url=f"{ev['url'].rsplit('/', 1)[0]}/-/{g['round']}/{g['id']}" if g["round"] and g["id"] else ev["url"]))
+                ch = None
+                if own and opp_r:
+                    ch = change(own[0], opp_r, g["score"], own[1] or k_factor(own[0], me.get("age", 17), kind), kind)
+                split[part].append(dict(name=g["name"], title=g["title"], fed=(opp[2] if opp else ""), rating=opp_r,
+                                        color=g["color"], score=g["score"], diff=ch, round=g["round"], at=g.get("day"),
+                                        own=own[0] if own else None, url=g["url"]))
             for part, gs in split.items():
                 if gs:
-                    gs.sort(key=lambda g: g["at"] or 0)
+                    gs.sort(key=lambda g: g["at"] or "")
                     put(part, dict(name=ev["name"], url=ev["url"], n=len(gs), games=gs,
-                                   diff=round(sum(g["diff"] or 0 for g in gs), 2)))
+                                   diff=round(sum(g["diff"] or 0 for g in gs), 2) if long or any(g["own"] for g in gs) else est))
     return out
 
 
@@ -506,6 +548,12 @@ def update(folder: Path, today: dt.date | None = None, log=print, fetch_now=True
     lists = lists or Lists(folder, log)
     birthdays = Birthdays(Path(__file__).resolve().parent.parent / "data" / "birthdays.csv")
 
+    # FIDE's lists first, the classical ones before the others; kept between runs
+    for kind in sorted(parts, key=KINDS.index):
+        for month in (parts[kind]["month"], parts[kind].get("prev_month")):
+            if fetch_now and month and spent() < BUDGET:
+                lists.get(kind, month)
+
     everyone = {}
     for kind, part in parts.items():
         rough = by_player(store, kind, dt.date.fromisoformat(part["month"] + "-01"))
@@ -520,7 +568,7 @@ def update(folder: Path, today: dt.date | None = None, log=print, fetch_now=True
                         r = min(kids[fid]["rank"].values(), default=999)
                         want[(tid, fid)] = min(want.get((tid, fid), 9999), r)
         log(f"live: {len(want)} tournaments of juniors near the tables ({spent():.0f} s)")
-        details(store, sorted(want, key=lambda x: want[x]), log)
+        details(store, want, log)
         (folder / "events.json").write_text(json.dumps(store, separators=(",", ":")))
 
     kinds, played = {}, {}
@@ -528,7 +576,7 @@ def update(folder: Path, today: dt.date | None = None, log=print, fetch_now=True
         kids = everyone[kind]
         list_date = dt.date.fromisoformat(part["month"] + "-01")
         grown = max((today - list_date).days, 0) / 365.25
-        games = by_player(store, kind, list_date, lists, {int(i): k["age"] for i, k in kids.items()})
+        games = by_player(store, kind, list_date, lists, kids)
         now, log_games = {}, {}
         for fid, k in kids.items():
             g = games.get(int(fid)) or {"cur": [], "late": []}
