@@ -9,12 +9,13 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: |
+          set +e
           mkdir -p out
-          for t in List_of_youngest_grandmasters Chess_prodigy; do curl -s -m 40 -A "ProdigyIndex research" "https://en.wikipedia.org/w/index.php?title=$t&action=raw" -o out/$t.wiki; wc -c out/$t.wiki; done
-          curl -s -m 50 -A "Mozilla/5.0" -H "X-Requested-With: XMLHttpRequest" "https://ratings.fide.com/a_titles.php?record2=235101" -o out/rec2.html
-          curl -s -m 50 -A "Mozilla/5.0" -H "X-Requested-With: XMLHttpRequest" "https://ratings.fide.com/a_titles.php?record=233106" -o out/rec.html
+          for t in List_of_youngest_grandmasters Chess_prodigy; do curl -s -m 40 -A "ProdigyIndex research" "https://en.wikipedia.org/w/index.php?title=$t&action=raw" -o out/$t.wiki; head -c 159 out/$t.wiki; wc -c out/$t.wiki; done
+          curl -s -m 50 --retry 4 --retry-all-errors --retry-delay 5 -A "Mozilla/5.0" -H "X-Requested-With: XMLHttpRequest" "https://ratings.fide.com/a_titles.php?record2=235101" -o out/rec2.html
+          curl -s -m 50 --retry 4 --retry-all-errors --retry-delay 5 -A "Mozilla/5.0" -H "X-Requested-With: XMLHttpRequest" "https://ratings.fide.com/a_titles.php?record=233106" -o out/rec.html
           python3 -u -c "
           import sys; sys.path.insert(0,'.')
           from pathlib import Path
           from pipeline import titles; titles.fetch(Path('out'))"
-          git config user.name bot; git config user.email bot@example.com; git add out; git commit -qm result; git push -q
+          git config user.name bot; git config user.email bot@example.com; ls -la out; git add out; git commit -qm result; for i in 1 2 3; do git push -q && break; sleep 5; done
