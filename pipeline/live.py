@@ -460,7 +460,7 @@ def by_player(store: dict, kind: str, list_date: dt.date, lists: Lists | None = 
                 opp_r = opp[0] if opp else g["rating"]
                 ch = None
                 if own and opp_r:
-                    ch = change(own[0], opp_r, g["score"], own[1] or k_factor(own[0], me.get("age", 17), kind), kind)
+                    ch = change(own[0], opp_r, g["score"], own[1] if own[1] in (10, 20, 40) else k_factor(own[0], me.get("age", 17), kind), kind)
                 split[part].append(dict(name=g["name"], title=g["title"], fed=(opp[2] if opp else ""), rating=opp_r,
                                         color=g["color"], score=g["score"], diff=ch, round=g["round"], at=g.get("day"),
                                         own=own[0] if own else None, url=g["url"]))
@@ -519,7 +519,8 @@ def _outsiders(kind, part, games, lists, today, birthdays) -> dict[str, dict]:
         if i not in games or str(i) in part["kids"] or not r[4]:
             continue
         found = lists.find(kind, part["month"], i)
-        if not found or found[0] >= 1800:              # 1800+: already judged when the base was made
+        # 1800+: already judged when the base was made; far below: cannot reach the tables
+        if not found or found[0] >= 1800 or found[0] + sum(abs(e["diff"]) for e in games[i]["cur"] + games[i]["late"]) < 1760:
             continue
         birth, known = birthdays.get(i, r[0], r[4])
         if age_at(birth, today) < JUNIOR_AGE:
