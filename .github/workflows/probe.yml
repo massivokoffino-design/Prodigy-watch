@@ -5,16 +5,16 @@ jobs:
   p:
     if: "!contains(github.event.head_commit.message, 'result')"
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v5
       - run: |
           set +e
           mkdir -p out
-          curl -s -o /dev/null -m 30 -w 'fide main %{http_code} %{time_total}\n' https://ratings.fide.com/titles_page.phtml
-          curl -s -o /dev/null -m 30 -w 'download %{http_code} %{time_total}\n' -I https://ratings.fide.com/download/standard_rating_list.zip
-          curl -s -m 50 --retry 1 --retry-all-errors --retry-delay 5 -A "Mozilla/5.0" -H "X-Requested-With: XMLHttpRequest" "https://ratings.fide.com/a_titles.php?record2=235101" -o out/rec2.html
-          curl -s -m 50 --retry 1 --retry-all-errors --retry-delay 5 -A "Mozilla/5.0" -H "X-Requested-With: XMLHttpRequest" "https://ratings.fide.com/a_titles.php?record=233106" -o out/rec.html
+          up=0; for i in 1 2 3 4 5 6; do c=$(curl -s -o /dev/null -m 40 -w '%{http_code}' https://ratings.fide.com/titles_page.phtml); echo "fide $c"; [ "$c" = 200 ] && up=1 && break; sleep 60; done
+          [ $up = 1 ] || exit 0
+          curl -s -m 50 -A "Mozilla/5.0" -H "X-Requested-With: XMLHttpRequest" "https://ratings.fide.com/a_titles.php?record2=235101" -o out/rec2.html
+          curl -s -m 50 -A "Mozilla/5.0" -H "X-Requested-With: XMLHttpRequest" "https://ratings.fide.com/a_titles.php?record=233106" -o out/rec.html
           python3 -u -c "
           import sys; sys.path.insert(0,'.')
           from pathlib import Path
