@@ -249,13 +249,14 @@ def export(db, dirs: list[Path], data_dir: Path, log=print) -> None:
             (x / "world" / "above" / f"{m}.json").write_text(json.dumps(above, ensure_ascii=False, separators=(",", ":")))
         done.append(m)
     add_players(db, dirs, keys)
+    export_milestones(db, dirs, data_dir, write=False)
     log(f"world rank: {len(done)} months, newest {done[-1]}: {len(out['open'])} open, {len(out['girls'])} girls")
 
 
 PLACES = [10000, 5000, 2000, 1000, 500, 200, 100, 50, 20, 10]
 
 
-def export_milestones(db, dirs: list[Path], data_dir: Path, log=print) -> None:
+def export_milestones(db, dirs: list[Path], data_dir: Path, log=print, write=True) -> None:
     """world_milestones.json: the youngest to reach each place in the world, and
     who could beat them, in the form of milestones.json. The chances are for the
     rating that place takes on the newest list ("target")."""
@@ -288,9 +289,11 @@ def export_milestones(db, dirs: list[Path], data_dir: Path, log=print) -> None:
             c.sort(key=lambda x: x[4] / max(rows[0][0] - x[2], 0.02))
             out["challengers"][lab][str(t)] = dict(record_age=round(rows[0][0], 2), holder=out[lab][str(t)][0][0], target=target,
                                                    players=[x for i, x in enumerate(c) if i < 40 or x[4] <= 100])
+    add_players(db, dirs, keys)
+    if not write:                       # only give them player pages (before export_histories)
+        return
     for x in dirs:
         (x / "world_milestones.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
-    add_players(db, dirs, keys)
     log("youngest to each world rank written")
 
 
