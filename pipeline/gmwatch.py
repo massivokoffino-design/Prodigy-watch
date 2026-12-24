@@ -19,7 +19,9 @@ from pathlib import Path
 
 import numpy as np
 
-LISTS = [("GM", "GM"), ("IM", "IM"), ("WGM", "WGM"), ("WIM", "WIM"), ("GMW", "GM, women"), ("GMN", "First GM norm")]
+LISTS = [("GM", "GM"), ("IM", "IM"), ("WGM", "WGM"), ("WIM", "WIM"), ("GMW", "GM, women"), ("GMN", "First GM norm"),
+         ("FM", "FM"), ("CM", "CM"), ("WFM", "WFM")]
+BY_RATING = {"FM": ("open", "2300"), "CM": ("open", "2200"), "WFM": ("girls", "2100")}      # no norms needed
 
 
 def ymd(born: dt.date, day: dt.date) -> tuple[int, int, int]:
@@ -88,6 +90,22 @@ def records(data_dir: Path, register: dict) -> dict:
     return out
 
 
+def rating_titles(db, ms: dict) -> dict:
+    """FM, CM and WFM are won by reaching a rating, so their lists are the ones in
+    "Youngest to each rating" (milestones.json)."""
+    out = {}
+    for t, (lab, goal) in BY_RATING.items():
+        out[t] = []
+        for r in (ms.get(lab) or {}).get(goal) or []:
+            exact = len(r) > 6
+            date = r[7] if exact else r[4] + "-01"
+            years = r[6] if exact else r[2]
+            e = dict(id=r[5], name=r[0], fed=r[1], age=None, text=f"{years:.2f} years", key=[years], date=date, src=[], note="",
+                     how="day" if exact else "list")
+            out[t].append(e)
+    return out
+
+
 def challengers(db, data_dir: Path, register: dict, rec: dict, prep: dict, log=print) -> dict:
     """For each record: juniors who are younger today than the record holder was,
     do not have the title, and are within reach. What they have, what they still
@@ -117,32 +135,36 @@ def challengers(db, data_dir: Path, register: dict, rec: dict, prep: dict, log=p
     first = rec["GMN"][0]["key"]
     first_age = first[0] + first[2] / 365.25               # nobody this young has had a GM norm
     fits = {t: tc.fit(db, t, log) for t in ("GM", "IM", "WGM", "WIM")}
+    held = {"FM": {"FM", "IM", "GM"}, "CM": {"CM", "FM", "IM", "GM"}, "WFM": {"WFM", "WIM", "WGM", "FM", "IM", "GM"}}
     out = {}
     for lab, rows in rec.items():
         if not rows:
             continue
-        t, first_norm, girls = {"GMW": "GM", "GMN": "GM"}.get(lab, lab), lab == "GMN", lab in ("GMW", "WGM", "WIM")
-        rec_age = tuple(first) if first_norm else tuple(rows[0]["age"])
-        limit, need, f = rec_age[0] + rec_age[1] / 12 + rec_age[2] / 365.25, tc.RATING[t], fits[t]
+        t, first_norm, girls = {"GMW": "GM", "GMN": "GM"}.get(lab, lab), lab == "GMN", lab in ("GMW", "WGM", "WIM", "WFM")
+        plain = lab in BY_RATING                           # rating only
+        rec_age = None if plain else tuple(first) if first_norm else tuple(rows[0]["age"])
+        limit, need, f = rows[0]["key"][0] if plain else rec_age[0] + rec_age[1] / 12 + rec_age[2] / 365.25, tc.RATING[t], fits.get(t)
         L = []
         for r in juniors:
             fid = r["fide_id"]
             if fid in passed:
                 r = dict(r, rating=max(r["rating"], passed[fid][0]))
             top = max(peak.get(str(fid), 0), r["rating"])
-            if r["age"] >= limit or tc.ORDER.get(r["title"], 0) >= tc.ORDER[t] or (girls and r["sex"] != "F") or r["rating"] < need - (300 if first_norm else 400):
+            if r["age"] >= limit or (plain and top >= need) or (r["title"] in held[t] if plain else tc.ORDER.get(r["title"], 0) >= tc.ORDER[t]) or (girls and r["sex"] != "F") or r["rating"] < need - (300 if first_norm else 400):
                 continue
             mine = sorted(norms.get((fid, t), []), key=lambda n: n["end"])
             if first_norm and mine:
                 continue
             born, known = db.bdays.get(fid, r["name"], r["byear"])
-            until = turns(born, rec_age) - dt.timedelta(days=1) if known and born else newest + dt.timedelta(days=int((limit - r["age"]) * 365.25))
+            until = turns(born, rec_age) - dt.timedelta(days=1) if known and born and not plain else newest + dt.timedelta(days=int((limit - r["age"]) * 365.25))
+            if plain and rows[0]["how"] == "list":         # a record from a list is beaten on a list
+                until = until.replace(day=1)
             years, i = (until - newest).days / 365.25, tr.index.get(str(fid))
             if years <= 0 or i is None:
                 continue
             a = tr.A[i]
             steps = np.minimum(np.diff(a), 0.5) if len(a) > 1 else np.zeros(0)
-            past = float((tc.rate(tr.R[i][:-1], t, f) * steps).sum())
+            past = 0.0 if plain else float((tc.rate(tr.R[i][:-1], t, f) * steps).sum())
             left = max(0, 3 - len(mine)) if mine else 3 if t == "GM" and r["age"] <= first_age else None
             year_gain = min(200, max(0, r["rating"] - float(np.nan_to_num(tr.at(i, [a[-1] - 1.0])[0], nan=r["rating"] - 100))))
 
@@ -151,13 +173,13 @@ def challengers(db, data_dir: Path, register: dict, rec: dict, prep: dict, log=p
                 if first_norm:
                     return 1 - math.exp(-tc.expected(now, now + year_gain * years, years, t, f))
                 p = 1.0 if max(top, now) >= need else forecast.chance_by(S, tr, P, i, need, float(a[-1]) + years, now - float(tr.R[i][-1]))
-                return None if p is None else tc.chance(p, now, t, years, f, left, past)
+                return p if p is None or plain else tc.chance(p, now, t, years, f, left, past)
             curve = [chance(o) for o in range(0, 100, 10)]
             L.append(dict(id=fid, name=display_name(r["name"]), fed=r["fed"], has=r["title"], age=round(r["age"], 3), bk=int(bool(known)),
                           rating=r["rating"], peak=top, norms=mine, passed=list(passed[fid]) if fid in passed else None, until=until.isoformat(),
                           ch=None if curve[0] is None else [round(c or 0, 4) for c in curve]))
         L.sort(key=lambda e: (-(e["ch"] or [-1])[0], -e["rating"]))
-        out[lab] = dict(title=t, need=0 if first_norm else need, norms=1 if first_norm else 3, holder=rows[0]["name"], players=L[:20])
+        out[lab] = dict(title=t, need=0 if first_norm else need, norms=0 if plain else 1 if first_norm else 3, holder=rows[0]["name"], players=L[:20])
     return out
 
 
@@ -166,6 +188,7 @@ def collect(db, site: Path, data_dir: Path, prep: dict, log=print) -> None:
     p = data_dir / "titles_fide.json"
     register = json.loads(p.read_text()) if p.exists() else {}
     rec = records(data_dir, register)
+    rec.update(rating_titles(db, json.loads((site / "data" / "milestones.json").read_text())))
     ch = challengers(db, data_dir, register, rec, prep, log)
     doc = dict(date=max(db.months).isoformat(), fetched=register.get("fetched"), records=rec, challengers=ch, labels=[list(x) for x in LIKELY])
     (site / "data" / "gmwatch.json").write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")))

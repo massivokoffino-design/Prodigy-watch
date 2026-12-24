@@ -131,7 +131,7 @@ def build_site(full=False):
             parts.done("records")
         # GM Watch: the youngest ever to each title, and who could beat them.
         gm = Parts.of(model, *[ROOT / "pipeline" / f for f in ("gmwatch.py", "titlechance.py")],
-                      *[DATA / f for f in ("title_records.csv", "norms_manual.csv", "titles_fide.json") if (DATA / f).exists()])
+                      *[DATA / f for f in ("title_records.csv", "norms_manual.csv", "titles_fide.json", "exact_dates.json") if (DATA / f).exists()])
         if parts.stale("gm watch", gm, SITE / "data" / "gmwatch.json"):
             gmwatch.collect(database(), SITE, DATA, prepared())
             parts.done("gm watch")

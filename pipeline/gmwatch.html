@@ -25,7 +25,7 @@ __HEAD__<body class="gm">
 <div class="chall" id="chall"></div>
 
 <section class="notes">
-  <div><h2>What a title takes</h2><p>Three norms from at least 27 games, and a rating that has reached 2500 for GM, 2400 for IM, 2300 for WGM or 2200 for WIM. At least one norm must normally come from a large open tournament.</p></div>
+  <div><h2>What a title takes</h2><p>Three norms from at least 27 games, and a rating that has reached 2500 for GM, 2400 for IM, 2300 for WGM or 2200 for WIM. At least one norm must normally come from a large open tournament. FM (2300), CM (2200) and WFM (2100) need only the rating.</p></div>
   <div><h2>What a norm is</h2><p>A performance of 2600 for GM, 2450 for IM, 2400 for WGM or 2250 for WIM over nine games or more, against enough titled players from enough countries.</p></div>
   <div><h2>How ages are counted</h2><p>To the day the last requirement was met, not the day FIDE awarded the title. When two sources give different ages, both are shown.</p></div>
 </section>
@@ -40,19 +40,19 @@ const day=s=>new Date(s+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',
 const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`, ageTxt=a=>`${a[0]} years, ${plural(a[1],'month')}, ${plural(a[2],'day')}`;
 const rated=new Map(), link=(id,n)=>KNOWN.has(String(id))||rated.has(id)?`<a class="pl" href="../#player=${id}">${esc(n)}</a>`:esc(n);
 const pts=x=>x%1?(Math.floor(x)||'')+'½':String(x), today=new Date().toISOString().slice(0,10);
-const NAMES={GM:'GM',IM:'IM',WGM:'WGM',WIM:'WIM',GMW:'GM, women',GMN:'First GM norm'};
-const WHAT={GM:'become a grandmaster',IM:'become an international master',WGM:'become a woman grandmaster',WIM:'become a woman international master',GMW:'earn the full grandmaster title among women',GMN:'score a grandmaster norm'};
+const NAMES={GM:'GM',IM:'IM',WGM:'WGM',WIM:'WIM',GMW:'GM, women',GMN:'First GM norm',FM:'FM',CM:'CM',WFM:'WFM'}, ORDER=['GM','IM','FM','CM','WGM','WIM','WFM','GMW','GMN'];
+const WHAT={GM:'become a grandmaster',IM:'become an international master',WGM:'become a woman grandmaster',WIM:'become a woman international master',GMW:'earn the full grandmaster title among women',GMN:'score a grandmaster norm',FM:'reach 2300, the rating that gives the FM title',CM:'reach 2200, the rating that gives the CM title',WFM:'reach 2100, the rating that gives the WFM title (girls)'};
 let T=(location.hash.match(/^#(\w+)$/)||[])[1]; if(!D.records[T]) T='GM';
 let norms=[], openNorms=null;
 
 function recs(){
-  $('#titles').innerHTML=Object.keys(NAMES).filter(k=>D.records[k].length).map(k=>`<button data-t="${k}" class="${k===T?'on':''}" aria-pressed="${k===T}">${NAMES[k]}</button>`).join('');
+  $('#titles').innerHTML=ORDER.filter(k=>(D.records[k]||[]).length).map(k=>`<button data-t="${k}" class="${k===T?'on':''}" aria-pressed="${k===T}">${NAMES[k]}</button>`).join('');
   const R=D.records[T];
-  $('#recNote').textContent=(R.length>1?`The ${R.length} youngest to ${WHAT[T]}. `:`The youngest to ${WHAT[T]}. We have not found a longer list that can be checked. `)+(T==='GMN'?'There is only one source for this list, so treat it as less certain.':'Ages are to the day the last requirement was met.');
+  $('#recNote').textContent=(R.length>1?`The ${R.length} youngest to ${WHAT[T]}. `:`The youngest to ${WHAT[T]}. We have not found a longer list that can be checked. `)+(T==='GMN'?'There is only one source for this list, so treat it as less certain.':D.challengers[T]&&!D.challengers[T].norms?'No norms are needed. Some players had the title earlier, from a medal in a youth championship. Those are not counted here.'+(T==='FM'?' The youngest of them was Alekhine Nouri, FM at seven.':''):'Ages are to the day the last requirement was met.');
   const host=u=>{const h=new URL(u).hostname.replace(/^www\.|^en\./,'');return h.includes('wikipedia')?'Wikipedia':h.includes('chess.com')?'Chess.com':h.includes('guinness')?'Guinness':h.includes('chessbase')?'ChessBase':h};
   $('#recs tbody').innerHTML=R.map((e,i)=>{
     const agree=e.src.filter(s=>s[1]).length, bad=e.src.length-agree, near=e.fide&&e.fide[1]<=10;
-    const tag=near?`<span class="tag ok">FIDE's register agrees</span>`:bad?'<span class="tag dif">Sources differ</span>':agree>1?'<span class="tag ok">Two sources agree</span>':'<span class="tag one">One source</span>';
+    const tag=e.how?`<span class="tag ${e.how==='day'?'ok':'one'}">${e.how==='day'?"Day of the game, from FIDE":'First FIDE list'}</span>`:near?`<span class="tag ok">FIDE's register agrees</span>`:bad?'<span class="tag dif">Sources differ</span>':agree>1?'<span class="tag ok">Two sources agree</span>':'<span class="tag one">One source</span>';
     const a=e.text?esc(e.text):`<span class="lg">${ageTxt(e.age)}</span><span class="sh">${e.age[0]}y ${e.age[1]}m ${e.age[2]}d</span>`;
     const when=e.date?(T==='GMN'?new Date(e.date+'T12:00:00Z').toLocaleDateString('en-GB',{month:'short',year:'numeric'}):day(e.date)):'';
     return `<tr class="${i?'':'r1'}"><td class="rk">${i+1}</td><td class="nm">${flag(e.fed)}${link(+e.id||e.id,e.name)}${e.note?`<span class="note">${esc(e.note)}</span>`:''}${e.fide&&!near?`<span class="note">The last norm in FIDE's register ended on ${day(e.fide[0])}.</span>`:''}</td><td>${a}<span class="note smd">${when}</span></td><td class="hide-sm">${when||'–'}</td><td class="hide-sm srcs">${tag} ${e.src.map(s=>`<a href="${esc(s[0])}" target="_blank" rel="noopener">${host(s[0])}</a>`).join('')}</td></tr>`}).join('');
@@ -76,13 +76,13 @@ function chall(){
   box.innerHTML=`<h3>Who could beat it</h3>
   <p class="small">${esc(C.holder)} was ${h.text||ageTxt(h.age)}. These juniors are younger today and ${T==='GMN'?'have no grandmaster norm that we know of':'do not have the title yet'}, most likely first.</p>
   <p class="swipe">Swipe the table sideways to see all columns.</p>
-  <div class="scroll"><table class="chtab"><thead><tr><th>Player</th><th>Chance</th><th class="l">Norms</th><th class="l">Still needs</th><th>Rating</th><th>Age today</th><th>Days left</th><th>Last day</th></tr></thead><tbody>${rows.map(x=>`
+  <div class="scroll"><table class="chtab"><thead><tr><th>Player</th><th>Chance</th>${C.norms?'<th class="l">Norms</th>':''}<th class="l">Still needs</th><th>Rating</th><th>Age today</th><th>Days left</th><th>Last day</th></tr></thead><tbody>${rows.map(x=>`
   <tr><td class="nm">${flag(x.p.fed)}${link(x.p.id,x.p.name)}${x.on?`<span class="note">On course for a norm in <a href="${esc(x.on.url)}" target="_blank" rel="noopener">${esc(x.on.event)}</a></span>`:''}</td>
   <td>${x.lab?`<span class="lk ${cls[x.lab]}" title="${pct(x.ch)}">${x.lab}</span>`:'–'}</td>
-  <td class="l">${x.k?`<button class="dotbtn" data-n="${x.p.id}" aria-expanded="${openNorms===x.p.id}" aria-label="${x.k} of ${C.norms} norms, show them">${dots(x.k,C.norms)}</button>`:dots(0,C.norms)}</td>
+  ${!C.norms?'':`<td class="l">`+(x.k?`<button class="dotbtn" data-n="${x.p.id}" aria-expanded="${openNorms===x.p.id}" aria-label="${x.k} of ${C.norms} norms, show them">${dots(x.k,C.norms)}</button>`:dots(0,C.norms))+'</td>'}
   <td class="l">${x.need.join('<br>')||'nothing we can see'}</td><td class="rt">${x.live?x.r.toFixed(1):x.r}${x.p.passed?`<span class="note">passed ${x.p.passed[0]} on ${day(x.p.passed[1]).replace(/ \d{4}$/,'')}</span>`:''}</td><td>${x.p.bk?'':'<span class="est" title="Only the birth year is known, so this is the oldest possible age">'}${x.age.toFixed(2)}${x.p.bk?'':'</span>'}</td><td>${x.days}</td><td>${x.p.bk?'':'about '}${day(x.p.until)}</td></tr>${openNorms===x.p.id&&x.k?`<tr><td class="nl" colspan="8"><ul>${x.p.norms.map(normLi).join('')}</ul></td></tr>`:''}`).join('')}</tbody></table></div>
-  <p class="small">${D.fetched?`Norms are from FIDE's title register, read on ${day(D.fetched)}. FIDE often registers a norm late, so some can be missing.`:"FIDE's title register is not answering at the moment, so an empty circle means we have not found a norm, not that there is none."} Press filled circles to see the tournaments.</p>
-  <p class="small">Chance: ${T==='GMN'?'how often juniors with a rating like theirs score a norm, in the time left':'how many similar juniors in the past reached the rating in time, together with how long the norms usually take'}. Very likely means 60% or more, likely 30 to 60%, unlikely 10 to 30%, very unlikely under 10%. It is an estimate. "About" means FIDE has only the birth year.</p>`;
+  <p class="small" ${C.norms?'':'hidden'}>${D.fetched?`Norms are from FIDE's title register, read on ${day(D.fetched)}. FIDE often registers a norm late, so some can be missing.`:"FIDE's title register is not answering at the moment, so an empty circle means we have not found a norm, not that there is none."} Press filled circles to see the tournaments.</p>
+  <p class="small">Chance: ${T==='GMN'?'how often juniors with a rating like theirs score a norm, in the time left':!C.norms?'how many similar juniors in the past reached the rating in the time left':'how many similar juniors in the past reached the rating in time, together with how long the norms usually take'}. Very likely means 60% or more, likely 30 to 60%, unlikely 10 to 30%, very unlikely under 10%. It is an estimate. "About" means FIDE has only the birth year.</p>`;
 }
 const dots=(k,n)=>`<span class="dots" role="img" aria-label="${k} of ${n} norms">${Array.from({length:n},(_,i)=>`<i class="${i<k?'on':''}"></i>`).join('')}</span>`;
 const draw=()=>{recs();chall()};

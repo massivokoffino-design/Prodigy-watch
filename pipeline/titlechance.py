@@ -13,7 +13,7 @@ import math
 
 import numpy as np
 
-RATING = {"GM": 2500, "IM": 2400, "WGM": 2300, "WIM": 2200}
+RATING = {"GM": 2500, "IM": 2400, "WGM": 2300, "WIM": 2200, "FM": 2300, "CM": 2200, "WFM": 2100}
 LEVEL = {"GM": 2600, "IM": 2450, "WGM": 2400, "WIM": 2250}
 ORDER = {"GM": 4, "IM": 3, "WGM": 2, "WIM": 1}
 SPREAD = 95.0            # how much a nine-game performance varies around a player's strength
