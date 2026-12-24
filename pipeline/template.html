@@ -743,28 +743,35 @@ function drawChallengers(){
   const box=$('#chall'), W=isWorld(), goal=C&&C.target||+msT, what=W?`the top ${nf(+msT)}`:msT;
   if(!C||!C.players.length){box.innerHTML=C?`<h3>Who could beat it</h3><p class="small">No junior on the current list is both younger than ${esc(C.holder)} was (${C.record_age.toFixed(2)}) and within 400 points of ${W?goal+', the rating that takes today':msT}.</p>`:'';return}
   const labels=C.labels||[[0.6,'Very likely'],[0.3,'Likely'],[0.1,'Unlikely'],[0,'Very unlikely']];
+  // A record taken from a monthly list can only be beaten on a list: then the time runs to the
+  // last list day the player is still younger. A record with an exact day runs to that very age.
+  const held=((ms[msSex]||{})[msT]||[])[0], byList=W||!(held&&held.length>6);
+  const lastList=(birth)=>{const t=new Date(now);let last=null,n=0;
+    for(let i=1;i<150;i++){const L=Date.UTC(t.getUTCFullYear(),t.getUTCMonth()+i,1); if((L-birth)/864e5/365.25>=C.record_age-.0005) break; last=L;n++}
+    return {last,n}};
   const listDay=Date.parse((ms.list_date||latest.date)+'T00:00:00Z'), now=Date.now();
   const rows=C.players.map(p=>{
     const lv=liveFor(p[5]); const rating=lv&&lv.live?lv.live:p[3];
     const ageNow=p[2]+(now-listDay)/864e5/365.25;
-    const days=Math.floor((C.record_age-ageNow)*365.25);
+    let days=Math.floor((C.record_age-ageNow)*365.25), by=new Date(now+days*864e5), lists=0;
+    if(byList){const L=lastList(listDay-p[2]*365.25*864e5); lists=L.n; days=L.last?Math.ceil((L.last-now)/864e5):0; by=new Date(L.last||now)}
     let ch=p[7];
     if(ch!=null&&rating>p[3]&&p[9]){const o=(rating-p[3])/10,i=Math.floor(o),f=o-i,cv=p[9];
       ch=i+1<cv.length?cv[i]+(cv[i+1]-cv[i])*f:cv[cv.length-1]}
     if(rating>=goal) ch=1;
     const lab=ch==null?null:labels.find(([lim])=>ch>=lim)[1];
-    return {name:p[0],fed:p[1],key:p[5],rating,live:!!(lv&&lv.live),need:goal-rating,ageNow,days,exact:p[6],by:new Date(now+days*864e5),ch,lab};
+    return {name:p[0],fed:p[1],key:p[5],rating,live:!!(lv&&lv.live),need:goal-rating,ageNow,days,exact:p[6],by,lists,ch,lab};
   }).filter(r=>r.days>0).sort((a,b)=>(b.ch??-1)-(a.ch??-1)||a.need-b.need).filter((r,i)=>i<10||r.need<=60);
   const cls={'Very likely':'vl','Likely':'l','Unlikely':'u','Very unlikely':'vu'};
   box.innerHTML=`<h3>Who could beat it</h3>
     <p class="small">${esc(C.holder)} was ${C.record_age.toFixed(2)}. These juniors are younger today and have not reached ${what} yet, most likely first${liveOn?'. Ratings and chances include live games':''}.${W?` ${nf(+msT)}th in the world takes about ${goal} today, so that is what they need. It moves a little with every list.`:''}</p>
-    <div class="scroll"><table class="chtab"><thead><tr><th>Player</th><th>Chance</th><th>Age today</th><th>Rating</th><th>Needs</th><th>Days left</th><th>Deadline</th></tr></thead><tbody>${rows.map(r=>`
+    <div class="scroll"><table class="chtab"><thead><tr><th>Player</th><th>Chance</th><th>Age today</th><th>Rating</th><th>Needs</th><th>Days left</th><th>${byList?'Last list that counts':'Deadline'}</th></tr></thead><tbody>${rows.map(r=>`
       <tr><td class="nm"><span class="fed" style="margin-right:8px">${flag(r.fed)}</span><a class="pl" href="#player=${r.key}" onclick="openPlayer('${r.key}');return false">${esc(r.name)}</a></td>
       <td>${r.lab?`<span class="lk ${cls[r.lab]}" title="About ${Math.round(r.ch*100)}% of the most similar past juniors got there in time">${r.lab}</span>`:'–'}</td>
       <td>${r.ageNow.toFixed(2)}</td><td class="rt">${r.live?r.rating.toFixed(1):r.rating}</td>
       <td>${r.need<=0?'<b class="up">reached it live</b>':'+'+Math.ceil(r.need)}</td><td>${r.days}</td>
-      <td>${r.exact?'':'about '}${r.by.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}</td></tr>`).join('')}</tbody></table></div>
-    <p class="small">Chance: how many of the past juniors most like them (same age, similar rating and progress) reached ${W?'a rating of '+goal:msT} in the time left. Very likely means 60% or more, likely 30 to 60%, unlikely 10 to 30%, very unlikely under 10%. The deadline is the day they will be as old as ${esc(C.holder)} was; "about" means FIDE has only their birth year.</p>`;
+      <td>${r.exact?'':'about '}${r.by.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',...(byList?{timeZone:'UTC'}:{})})}${byList?` <span class="sub">${r.lists} list${r.lists===1?'':'s'} left</span>`:''}</td></tr>`).join('')}</tbody></table></div>
+    <p class="small">Chance: how many of the past juniors most like them (same age, similar rating and progress) reached ${W?'a rating of '+goal:msT} in the time left. Very likely means 60% or more, likely 30 to 60%, unlikely 10 to 30%, very unlikely under 10%. ${byList?`${esc(C.holder)}'s record is from a monthly list, so it can only be beaten on one. The last list that counts is the last one where the player is still younger, and the rating has to be reached a few days before it comes out.`:`The deadline is the day they will be as old as ${esc(C.holder)} was.`} "About" means FIDE has only their birth year.</p>`;
 }
 function drawRecords(){
   const W=isWorld(); msPick[view]=msT;
