@@ -522,20 +522,20 @@ def chance_by(S, tr, P, i, target, by_age, offset=0.0):
 
 def add_challenger_chances(S, tr, P, site_dirs, log=print):
     """Label each player in "Who could beat it" with how likely that is."""
-    for d in site_dirs:
-        f = d / "data" / "milestones.json"
+    n = 0
+    for f in [d / "data" / name for d in site_dirs for name in ("milestones.json", "world_milestones.json")]:
         if not f.exists():
             continue
         ms = json.loads(f.read_text())
-        n = 0
         for lab, by_t in (ms.get("challengers") or {}).items():
             for t, C in by_t.items():
+                goal = C.get("target") or int(t)
                 for pl in C["players"]:
                     i = tr.index.get(str(pl[5]))
-                    p = chance_by(S, tr, P, i, int(t), C["record_age"]) if i is not None else None
+                    p = chance_by(S, tr, P, i, goal, C["record_age"]) if i is not None else None
                     curve = None
                     if p is not None:
-                        curve = [round(p, 3)] + [round(chance_by(S, tr, P, i, int(t), C["record_age"], o) or 0, 3)
+                        curve = [round(p, 3)] + [round(chance_by(S, tr, P, i, goal, C["record_age"], o) or 0, 3)
                                                  for o in OFFSETS[1:] if o < pl[4] + 10]
                     pl[7:] = [None if p is None else round(p, 3),
                               None if p is None else next(lbl for lim, lbl in LIKELY if p >= lim), curve]

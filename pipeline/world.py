@@ -136,6 +136,8 @@ class Peaks:
     def rank(self, key: str, day: dt.date, age: float, score) -> int:
         """1 + the others whose best score by that age, on lists up to `day`, was higher."""
         if score not in self.cross:                  # the peaks that crossed this score
+            if len(self.cross) >= 1500:              # world ranks have many different scores
+                self.cross.clear()
             i = np.nonzero((self.score > score) & (self.prev <= score))[0]
             self.cross[score] = (self.age[i], self.day[i], self.k[i])
         a, d, k = self.cross[score]
@@ -250,22 +252,69 @@ def export(db, dirs: list[Path], data_dir: Path, log=print) -> None:
     log(f"world rank: {len(done)} months, newest {done[-1]}: {len(out['open'])} open, {len(out['girls'])} girls")
 
 
+PLACES = [10000, 5000, 2000, 1000, 500, 200, 100, 50, 20, 10]
+
+
+def export_milestones(db, dirs: list[Path], data_dir: Path, log=print) -> None:
+    """world_milestones.json: the youngest to reach each place in the world, and
+    who could beat them, in the form of milestones.json. The chances are for the
+    rating that place takes on the newest list ("target")."""
+    from .build import MILESTONE_TOP
+    wr = world_ranks(data_dir)
+    newest = max(db.months)
+    first: dict[tuple, tuple] = {}
+    for (ld, k, a, s, sx) in sorted(world_history(db, wr), key=lambda h: h[2]):
+        for t in PLACES:
+            if -s > t:
+                break
+            first.setdefault((t, k), (a, k, -s, ld, sx))
+    now = {k: (a, rt, sx) for (ld, k, a, rt, sx) in db.history if ld == newest}
+    out = {"thresholds": PLACES, "open": {}, "girls": {}, "challengers": {"open": {}, "girls": {}}, "targets": {},
+           "list_date": f"{newest:%Y-%m-%d}"}
+    keys = set()
+    for t in PLACES:
+        target = next(r for r in range(LOW, HIGH) if wr(newest, r) <= t)
+        out["targets"][str(t)] = target
+        for lab in ("open", "girls"):
+            every = sorted(v for (tt, k), v in first.items() if tt == t and (lab == "open" or v[4] == "F"))
+            rows = every[:MILESTONE_TOP]
+            out[lab][str(t)] = [[db.meta[k]["name"], db.meta[k]["fed"], round(a, 2), int(w), f"{ld:%Y-%m}", k] for a, k, w, ld, sx in rows]
+            keys |= {v[1] for v in rows}
+            if not rows or t == PLACES[0]:          # as for 2100: too little data that low for a fair list
+                continue
+            c = [[db.meta[k]["name"], db.meta[k]["fed"], round(a, 3), int(rt), target - int(rt), k, bool(db.meta[k].get("bk"))]
+                 for k, (a, rt, sx) in now.items()
+                 if (lab == "open" or sx == "F") and rt < target <= rt + 400 and a < rows[0][0] and (t, k) not in first]
+            c.sort(key=lambda x: x[4] / max(rows[0][0] - x[2], 0.02))
+            out["challengers"][lab][str(t)] = dict(record_age=round(rows[0][0], 2), holder=out[lab][str(t)][0][0], target=target,
+                                                   players=[x for i, x in enumerate(c) if i < 40 or x[4] <= 100])
+    for x in dirs:
+        (x / "world_milestones.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
+    add_players(db, dirs, keys)
+    log("youngest to each world rank written")
+
+
 def export_histories(db, dirs: list[Path], data_dir: Path | None, log=print) -> None:
     """player_eras.json: for every rating point on the player pages, the prodigy
-    rank in the player's own time (only lists up to then), and the world rank."""
+    rank in the player's own time (only lists up to then; open, girls), the world
+    rank, and the prodigy rank by world rank in their own time (open, girls)."""
     wr = world_ranks(data_dir) if data_dir else (lambda ld, r: None)
     peaks, girls = Peaks(db.history), Peaks(db.history, girls=True)
+    hist = world_history(db, wr) if data_dir else []
+    wpeaks, wgirls = Peaks(hist), Peaks(hist, girls=True)
     ages = {(k, f"{ld:%Y-%m}"): (ld, a) for (ld, k, a, rt, sx) in db.history}
     for x in dirs:
         out = {}
         for p in json.loads((x / "players.json").read_text()):
-            e, g, w = [], [], []
+            e, g, w, we, wg = [], [], [], [], []
             for a, rt, m in p["pts"]:
                 ld, age = ages.get((p["key"], m), (dt.date(int(m[:4]), int(m[5:]), 1), a))
                 e.append(peaks.rank(p["key"], ld, age, rt)); w.append(wr(ld, rt) or 0)
+                we.append(wpeaks.rank(p["key"], ld, age, -w[-1]) if w[-1] else 0)
                 if p.get("sex") == "F":
                     g.append(girls.rank(p["key"], ld, age, rt))
-            out[p["key"]] = [e, g, w if any(w) else []]
+                    wg.append(wgirls.rank(p["key"], ld, age, -w[-1]) if w[-1] else 0)
+            out[p["key"]] = [e, g, w, we, wg] if any(w) else [e, g, [], [], []]
         (x / "player_eras.json").write_text(json.dumps(out, separators=(",", ":")))
     log(f"ranks in their own time: {len(out)} players")
 
@@ -289,20 +338,26 @@ def personal_bests_low(history) -> list[tuple]:
 AGES, AGES_TOP = range(6, 18), 25
 
 
-def export_ages(db, dirs: list[Path], log=print) -> None:
-    """ages.json: the highest rating anyone has had while 6, 7, ... 17 years old."""
-    best: dict[tuple, tuple] = {}
-    for (ld, k, a, rt, sx) in db.history:
-        t = (int(a), k)
-        if t not in best or (rt, -a) > (best[t][0], -best[t][1]):
-            best[t] = (rt, a, ld, sx)
-    out, keys = {"open": {}, "girls": {}}, set()
-    for which in out:
-        for age in AGES:
-            rows = sorted(((v, k) for (y, k), v in best.items() if y == age and (which == "open" or v[3] == "F")),
-                          key=lambda x: (-x[0][0], x[0][1]))[:AGES_TOP]
-            out[which][str(age)] = [[db.meta[k]["name"], db.meta[k]["fed"], v[0], int(v[1] * 100) / 100, f"{v[2]:%Y-%m}", k] for v, k in rows]
-            keys |= {k for _, k in rows}
+def export_ages(db, dirs: list[Path], data_dir: Path | None = None, log=print) -> None:
+    """ages.json: the highest rating (and, with data_dir, the best world rank)
+    anyone has had while 6, 7, ... 17 years old."""
+    out, keys = {}, set()
+    for pre, history in (("", db.history), ("w_", world_history(db, world_ranks(data_dir)) if data_dir else [])):
+        if not history:
+            continue
+        best: dict[tuple, tuple] = {}
+        for (ld, k, a, s, sx) in history:
+            t = (int(a), k)
+            if t not in best or (s, -a) > (best[t][0], -best[t][1]):
+                best[t] = (s, a, ld, sx)
+        for which in ("open", "girls"):
+            tab = out[pre + which] = {}
+            for age in AGES:
+                rows = sorted(((v, k) for (y, k), v in best.items() if y == age and (which == "open" or v[3] == "F")),
+                              key=lambda x: (-x[0][0], x[0][1]))[:AGES_TOP]
+                tab[str(age)] = [[db.meta[k]["name"], db.meta[k]["fed"], int(abs(v[0])), int(v[1] * 100) / 100, f"{v[2]:%Y-%m}", k]
+                                 for v, k in rows]
+                keys |= {k for _, k in rows}
     for d in dirs:
         (d / "ages.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
     add_players(db, dirs, keys)

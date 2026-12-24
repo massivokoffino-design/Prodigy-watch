@@ -656,6 +656,8 @@ def update(folder: Path, today: dt.date | None = None, log=print, fetch_now=True
                 e = dict(id=int(fid), age=round(age, 2), rank=rank)
                 if byworld:
                     e["world"] = place(live)
+                    if evs:
+                        e["was"] = place(k["rating"])             # before the live games
                 if evs:
                     days = sorted(g["at"] for x, _ in evs for g in x["games"] or [] if g["at"])
                     if days:                                          # when the counted games were played

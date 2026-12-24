@@ -105,8 +105,8 @@ def build_site(full=False):
         parts.done("live base standard")
 
     # Highest rating at each age, and juniors ranked by their place in the world.
-    if parts.stale("ages", Parts.of(tables, world.export_ages, world.add_players), SITE / "data" / "ages.json"):
-        world.export_ages(database(), [cc / "data", SITE / "data"])
+    if parts.stale("ages", Parts.of(tables, world.export_ages, world.add_players, DATA / "world_counts.npz"), SITE / "data" / "ages.json"):
+        world.export_ages(database(), [cc / "data", SITE / "data"], DATA)
         parts.done("ages")
     try:
         if parts.stale("world rank", Parts.of(tables, ROOT / "pipeline" / "world.py", DATA / "world_counts.npz"), SITE / "data" / "world" / "index.json"):
@@ -121,9 +121,11 @@ def build_site(full=False):
     # same model: the chances in "Who could beat it". Never let them stop the site.
     model = Parts.of(tables, ROOT / "pipeline" / "forecast.py", ROOT / "pipeline" / "young.py")
     try:
-        if parts.stale("records", Parts.of(model, ROOT / "pipeline" / "exact.py", DATA / "exact_dates.json"),
+        if parts.stale("records", Parts.of(model, ROOT / "pipeline" / "exact.py", DATA / "exact_dates.json",
+                                             world.export_milestones, world.PLACES, DATA / "world_counts.npz"),
                        cc / "data" / "milestones.json"):
             exact.enrich(database(), [cc, SITE], DATA)
+            world.export_milestones(database(), [cc / "data", SITE / "data"], DATA)
             pr = prepared()
             forecast.add_challenger_chances(pr["S"], pr["tr"], pr["P1"], [cc, SITE])
             parts.done("records")
