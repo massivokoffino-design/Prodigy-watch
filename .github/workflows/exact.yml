@@ -10,7 +10,7 @@ on:
     - cron: "37 3,9,15,21 * * *"
   push:
     branches: [main]
-    paths: ["pipeline/exact.py", "data/exact_manual.csv", ".github/workflows/exact.yml"]
+    paths: ["pipeline/exact.py", "pipeline/titles.py", "data/exact_manual.csv", ".github/workflows/exact.yml"]
   workflow_dispatch:
 
 permissions:
@@ -31,6 +31,9 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -q numpy pyarrow pillow zstandard
+      # norms and titles from FIDE's register (GM Watch)
+      - run: python -u run.py titles
+        continue-on-error: true
       - run: python -u run.py exact
       - name: Keep what was found
         if: always()
@@ -40,7 +43,7 @@ jobs:
           git config user.name "prodigy-bot"; git config user.email "actions@users.noreply.github.com"
           git add data
           git diff --cached --quiet && { echo "nothing new"; exit 0; }
-          dates=$(git diff --cached --name-only | grep -c exact_dates.json || true)
+          dates=$(git diff --cached --name-only | grep -cE 'exact_dates.json|titles_fide.json' || true)
           git commit -qm "Record dates" && git pull -q --rebase && git push -q
           # commits made by a workflow do not start other workflows by themselves
           if [ "$dates" != "0" ]; then gh workflow run monthly.yml --ref main; fi

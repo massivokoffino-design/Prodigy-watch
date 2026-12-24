@@ -55,7 +55,7 @@ jobs:
         run: |
           mkdir -p .cache/live
           if ! git fetch -q --depth 1 origin live; then echo "No live branch yet (the monthly build makes it)"; exit 0; fi
-          for f in live_base.json events.json live.json; do git show FETCH_HEAD:$f > .cache/live/$f 2>/dev/null || rm -f .cache/live/$f; done
+          for f in live_base.json events.json live.json norms.json; do git show FETCH_HEAD:$f > .cache/live/$f 2>/dev/null || rm -f .cache/live/$f; done
           updated=$(jq -r '.updated // empty' .cache/live/live.json 2>/dev/null | sed 's/Z$/:00Z/')
           age=$(( ( $(date +%s) - $(date -d "${updated:-2000-01-01}" +%s) ) / 60 ))
           echo "live ratings are $age minutes old"
@@ -82,7 +82,7 @@ jobs:
         if: steps.base.outputs.ok == 'true'
         run: |
           cd .cache/live
-          git init -q && git checkout -q -b live && git add live_base.json live.json events.json && (git add games.json || true)
+          git init -q && git checkout -q -b live && git add live_base.json live.json events.json && (git add games.json norms.json || true)
           git -c user.name="github-actions" -c user.email="actions@github.com" commit -qm "Live ratings"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" live
       - name: Book the next run

@@ -1,0 +1,115 @@
+__HEAD__<body class="gm">
+<style>
+.gm .home{font-weight:700;font-size:17px;color:var(--ink);text-decoration:none}.gm .home:hover{text-decoration:underline}
+.gm h2{font-size:26px;font-weight:800;letter-spacing:-.025em;margin:44px 0 4px}.gm h2+p{margin:0 0 12px;color:var(--muted);max-width:72ch;font-size:15px}
+.gm th,.gm td{text-align:left}.gm th.n,.gm td.n{text-align:right}
+.race{border-top:3px solid var(--record);border-bottom:1px solid var(--rule);margin-top:28px;padding:16px 0 18px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr);gap:18px 40px}
+.race .who{font-weight:900;font-size:clamp(26px,4vw,40px);line-height:1.05;letter-spacing:-.03em}.race .who .flag{margin-right:12px;transform:scale(1.4);transform-origin:left center;margin-right:20px}
+.race .who a{text-decoration:none}.race p{margin:6px 0 0;color:var(--muted);font-size:15px;max-width:46ch}
+.race .pstats{border:0;margin:0;padding:0;align-content:start}.race .rec1{color:var(--record)}
+.dots{display:inline-flex;gap:4px;vertical-align:-1px;margin-right:8px}.dots i{width:11px;height:11px;border:1.5px solid var(--ink);border-radius:50%}.dots i.on{background:var(--ink)}
+.nlist{margin:0;padding:0;list-style:none;font-size:14px;white-space:normal}.nlist li{padding:3px 0}.nlist small{color:var(--muted)}
+td.w{white-space:normal;min-width:220px}td .need{font-weight:600}
+.tag{font-size:12px;font-weight:700;padding:1px 6px;border-radius:3px;white-space:nowrap}.tag.ok{background:#d9f0e1;color:#0b5a2b}.tag.dif{background:#fbe8d0;color:#8a4b00}.tag.one{background:#eceef3;color:var(--muted)}
+.srcs a{color:var(--blue);margin-right:8px}.note{display:block;font-size:13px;color:var(--muted);white-space:normal;max-width:52ch}
+.gm .sh{display:none}.gm .fidebadge{margin-right:10px}.race .fidebadge{font-size:14px;vertical-align:middle}.gm .seg[hidden]{display:none}.gm .seg{flex-wrap:wrap;margin:6px 0 10px}.more{all:unset;cursor:pointer;color:var(--blue);font-weight:600;font-size:15px;padding:12px 0}.more:hover{text-decoration:underline}.more:focus-visible{outline:2px solid var(--blue)}
+.quiet{background:var(--wash);padding:12px 14px;font-size:15px;color:var(--muted);max-width:72ch}
+@media (max-width:760px){.race{grid-template-columns:minmax(0,1fr)}
+.gm table.stack thead{display:none}.gm table.stack tr{display:block;border-bottom:1px solid var(--ink);padding:10px 0}.gm table.stack td{display:block;border:0;padding:2px 0;text-align:left;white-space:normal}.gm table.stack td.n{text-align:left}.gm table.stack td[data-l]::before{content:attr(data-l) ": ";color:var(--muted)}
+.gm #recs td,.gm #recs th{padding-left:6px;padding-right:6px}.gm #recs td{white-space:normal}.gm #recs .hide-sm,.gm .lg{display:none}.gm .sh{display:inline;white-space:nowrap}.gm #recs th.rk,.gm #recs td.rk{width:34px}}
+</style>
+<div class="wrap">
+<header class="mast"><h1>GM Watch</h1><div class="issue"><a class="home" href="../">Prodigy Index</a><br><span id="upd"></span></div></header>
+<p class="lede">Which juniors are close to a title, what they still need, and how old the youngest ever were when they got there.</p>
+
+<div id="races"></div>
+
+<h2>Playing at norm level now</h2>
+<p>Results by juniors in tournaments broadcast on Lichess, checked against FIDE's norm rules: at least nine games, the performance, and the ratings, titles and federations of the opponents. FIDE decides whether a result becomes a norm.</p>
+<div id="live"><p class="quiet">Loading the latest games.</p></div>
+
+<h2>Norms so far</h2>
+<p id="chNote"></p>
+<div class="seg" id="chSeg" role="group" aria-label="Title"></div>
+<div id="chase"></div>
+
+<h2>The youngest ever</h2>
+<p id="recNote"></p>
+<div class="seg" id="recSeg" role="group" aria-label="Record list"></div>
+<div class="scroll"><table id="recs"><thead><tr><th class="rk">#</th><th>Player</th><th>Age</th><th>Date</th><th class="hide-sm">Checked against</th></tr></thead><tbody></tbody></table></div>
+
+<section class="notes">
+  <div><h2>What a title takes</h2><p>Three norms from at least 27 games, and a rating that has reached 2500 for GM, 2400 for IM, 2300 for WGM or 2200 for WIM. Since 2022 at least one norm must normally come from a large individual open tournament.</p></div>
+  <div><h2>What counts as a norm</h2><p>A performance of 2600 for GM, 2450 for IM, 2400 for WGM or 2250 for WIM over nine games or more, against enough titled players from enough countries. The rating limits for the opponents are in FIDE's title regulations.</p></div>
+  <div><h2>How ages are counted</h2><p>To the day the last requirement was met, not the day FIDE awarded the title. We work the age out from the birthday and the date. When two sources give different ages, both are shown.</p></div>
+</section>
+<footer><p>Norms come from FIDE's title register. A norm that FIDE has not registered yet is marked with its source. Found a mistake or a missing norm? <a id="rep" href="__REPORT_URL__" target="_blank" rel="noopener">Tell us</a>, with a link to where you saw it.</p></footer>
+</div>
+<script id="d" type="application/json">__DATA__</script>
+<script>
+__FLAGS__
+const D=JSON.parse(document.getElementById('d').textContent), KNOWN=new Set(__KNOWN__), LIVE='__LIVE_URL__';
+const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const day=s=>new Date(s+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`, ageTxt=a=>`${a[0]} years, ${plural(a[1],'month')}, ${plural(a[2],'day')}`, ageCell=a=>`<span class="lg">${ageTxt(a)}</span><span class="sh">${a[0]}y ${a[1]}m ${a[2]}d</span>`;
+const link=(id,n)=>KNOWN.has(String(id))||rated.has(id)?`<a href="../#player=${id}">${esc(n)}</a>`:esc(n);
+const pts=x=>x==null?'':(x%1?(Math.floor(x)||'')+'½':String(x));
+const today=new Date().toISOString().slice(0,10), rated=new Map();
+const now=c=>Math.round((rated.get(c.id)||{}).live||c.rating);
+const age=c=>c.age+(Date.parse(today)-Date.parse(D.date))/31557600000;
+const TITLES=['GM','IM','WGM','WIM']; let chT='GM', recT='GM', all=false;
+
+function missing(c){
+  const m=[], top=Math.max(c.peak,now(c)), k=c.norms.length;
+  if(k<3) m.push(plural(3-k,'norm')); if(k>=3&&c.games<27) m.push(`${27-c.games} more norm games`);
+  if(top<c.need) m.push(plural(c.need-top,'rating point'));
+  if(k>=3&&!c.swiss) m.push('a norm from an open tournament');
+  return m;
+}
+const from=n=>n.src==='FIDE'?'<small>registered with FIDE</small>':`<small>not found in FIDE's register yet, <a href="${esc(n.src)}" target="_blank" rel="noopener">source</a></small>`;
+const normLi=n=>`<li>${esc(n.event||n.city)}${n.fed?' ('+esc(n.fed)+')':''}, ${day(n.end)}${n.score!=null?`, ${pts(n.score)}/${n.games}`:''} ${from(n)}</li>`;
+const dots=k=>`<span class="dots" role="img" aria-label="${k} of 3 norms">${[0,1,2].map(i=>`<i class="${i<k?'on':''}"></i>`).join('')}</span>`;
+
+function races(){
+  // players with a norm who can still become the youngest ever
+  const L=D.chasers.filter(c=>c.until&&c.until>=today&&(c.title==='GM'||c.title==='IM')&&c.norms.length);
+  $('#races').innerHTML=L.slice(0,3).map(c=>{const r=D.records[c.title][0], left=Math.round((Date.parse(c.until)-Date.parse(today))/864e5), m=missing(c);
+    return `<section class="race"><div><div class="who">${flag(c.fed)}${link(c.id,c.name)}</div><p>Can become the youngest ${c.title} ever until ${day(c.until)}. The record is ${esc(r.name)}'s, ${ageTxt(r.age)}.</p></div>
+    <div class="pstats"><div>${c.title} norms<b>${c.norms.length} of 3</b></div><div>rating${rated.has(c.id)&&rated.get(c.id).live?', live':''}<b>${now(c)}</b>${c.need} needed${c.peak>now(c)?`, best list ${c.peak}`:''}</div><div>days left<b class="rec1">${left}</b></div><div>still needs<b style="font-size:19px;line-height:1.5">${m.length?m.join(' and '):'nothing we can see'}</b></div></div></section>`}).join('');
+}
+function chase(){
+  const n=t=>D.chasers.filter(c=>c.title===t).length, T=TITLES.filter(n); if(!T.includes(chT)) chT=T[0];
+  $('#chNote').textContent=D.fetched?`Juniors under 18 with norms that have not led to the title yet. FIDE's register was last read on ${day(D.fetched)}. FIDE often adds a norm only when the tournament has been reported, or when the player applies for the title.${D.waiting?` ${D.waiting} records are still waiting to be read.`:''}`:"FIDE's title register has not answered since we started this page, so only norms we have confirmed elsewhere are listed. The rest will be added as soon as it does.";
+  $('#chSeg').hidden=T.length<2; $('#chSeg').innerHTML=T.map(t=>`<button data-t="${t}" class="${t===chT?'on':''}" aria-pressed="${t===chT}">${t} <span class="sub" style="color:inherit">${n(t)}</span></button>`).join('');
+  const L=D.chasers.filter(c=>c.title===chT).map(c=>({c,m:missing(c)})), show=all?L:L.slice(0,25);
+  $('#chase').innerHTML=!L.length?'<p class="quiet">No norms on file.</p>':`<table class="stack"><thead><tr><th>Player</th><th class="n">Age</th><th>${chT} norms</th><th class="n">Rating</th><th>Still needs</th></tr></thead><tbody>${show.map(({c,m})=>`<tr><td class="nm">${flag(c.fed)}<span class="ttl">${esc(c.has||'')}</span>${link(c.id,c.name)}</td><td class="n" data-l="Age">${age(c).toFixed(1)}${c.bk?'':'<span class="est" title="Only the birth year is known, so this is the oldest possible age"> or less</span>'}</td><td class="w">${dots(Math.min(c.norms.length,3))}<ul class="nlist">${c.norms.map(normLi).join('')}</ul></td><td class="n" data-l="Rating"><span class="rt">${now(c)}</span>${Math.max(c.peak,now(c))>now(c)?`<span class="note">best ${Math.max(c.peak,now(c))}</span>`:''}</td><td class="w need">${m.length?m.join('<br>'):'<span class="tag ok">Nothing we can see</span>'}</td></tr>`).join('')}</tbody></table>${L.length>25?`<button class="more" id="more">${all?'Show fewer':`Show all ${L.length}`}</button>`:''}`;
+  const b=$('#more'); if(b) b.onclick=()=>{all=!all;chase()};
+}
+const NAMES={GM:'GM',IM:'IM',WGM:'WGM',WIM:'WIM',GMW:'GM, women',GMN:'First GM norm'};
+const INTRO={GM:'Everyone who became a grandmaster before 14 years and 7 months.',IM:'International masters before or just after their 12th birthday.',WGM:'Woman grandmasters.',WIM:'Only the record holder: we have not found a longer list that can be checked.',GMW:'The youngest women to earn the full grandmaster title, each a record when it was set.',GMN:'Youngest to score a first grandmaster norm. There is only one source for this list, so treat it as less certain.'};
+const host=u=>{const h=new URL(u).hostname.replace(/^www\.|^en\./,'');return h.includes('wikipedia')?'Wikipedia':h.includes('chess.com')?'Chess.com':h.includes('guinness')?'Guinness':h.includes('chessbase')?'ChessBase':h};
+function recs(){
+  $('#recSeg').innerHTML=Object.keys(NAMES).filter(k=>D.records[k].length).map(k=>`<button data-t="${k}" class="${k===recT?'on':''}" aria-pressed="${k===recT}">${NAMES[k]}</button>`).join('');
+  $('#recNote').textContent=INTRO[recT]+' Ages are to the day the last requirement was met.';
+  if(recT==='GMN') $('#recNote').textContent=INTRO.GMN;
+  $('#recs tbody').innerHTML=D.records[recT].map((e,i)=>{
+    const agree=e.src.filter(s=>s[1]).length, bad=e.src.length-agree, near=e.fide&&e.fide[1]<=10;
+    const tag=e.fide&&near?`<span class="tag ok">FIDE's register agrees</span>`:bad?'<span class="tag dif">Sources differ</span>':agree>1?'<span class="tag ok">Two sources agree</span>':'<span class="tag one">One source</span>';
+    return `<tr class="${i?'':'r1'}"><td class="rk">${i+1}</td><td class="nm">${flag(e.fed)}${link(e.id,e.name)}${e.note?`<span class="note">${esc(e.note)}</span>`:''}${e.fide&&!near?`<span class="note">The last norm in FIDE's register ended on ${day(e.fide[0])}.</span>`:''}</td><td>${e.text||ageCell(e.age)}</td><td>${e.date?(recT==='GMN'?new Date(e.date+'T12:00:00Z').toLocaleDateString('en-GB',{month:'short',year:'numeric'}):day(e.date)):'–'}</td><td class="hide-sm srcs">${tag} ${e.src.map(s=>`<a href="${esc(s[0])}" target="_blank" rel="noopener">${host(s[0])}</a>`).join('')}</td></tr>`}).join('');
+}
+function live(N){
+  const L=N.norms.filter(x=>x.level==='pace'||Date.parse(today)-Date.parse(x.end)<60*864e5);
+  const P=L.filter(x=>x.level==='pace'), R=L.filter(x=>x.level==='reached');
+  const row=x=>`<tr><td class="nm">${flag(x.fed)}<span class="ttl">${esc(x.has||'')}</span>${link(x.id,x.name)}</td><td><b>${x.title}</b></td><td class="n" data-l="Score">${pts(x.score)}/${x.games}</td><td class="n" data-l="Performance"><span class="rt">${x.perf}</span></td><td class="w">${x.level==='pace'?x.goal>x.score?`Needs ${pts(x.goal-x.score)} from ${9-x.games} more to reach ${pts(x.goal)}/9`:`Has the points already (${pts(x.goal)}/9), but must play nine games`:day(x.end)}</td><td class="w"><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.event)}</a></td></tr>`;
+  const table=(A,h)=>`<table class="stack"><thead><tr><th>Player</th><th>Level</th><th class="n">Score</th><th class="n">Performance</th><th>${h}</th><th>Tournament</th></tr></thead><tbody>${A.map(row).join('')}</tbody></table>`;
+  $('#live').innerHTML=(P.length?`<h3 class="ph">On course, still playing</h3>${table(P,'If the opponents stay as strong')}`:'<p class="quiet">Nobody we follow is on course for a norm in a tournament right now.</p>')+(R.length?`<h3 class="ph">Norm level reached in the last two months</h3>${table(R,'Finished')}`:'')+'<p class="small">Not every tournament is broadcast, and we follow juniors who are on our tables or could get there, so some results will be missing.</p>';
+}
+document.addEventListener('click',e=>{const b=e.target.closest('.seg button');if(!b)return;if(b.parentNode.id==='chSeg'){chT=b.dataset.t;all=false;chase()}else{recT=b.dataset.t;recs()}});
+const draw=()=>{races();chase();recs()}; draw();
+$('#upd').textContent=`Ratings from the ${new Date(D.date+'T12:00:00Z').toLocaleDateString('en-GB',{month:'long',year:'numeric'})} list`;
+const bust='?t='+Math.floor(Date.now()/3e5);
+fetch(LIVE+bust).then(r=>r.json()).then(l=>{for(const e of [...l.kinds.standard.lists.open,...l.kinds.standard.lists.girls]) rated.set(e.id,e);
+  $('#upd').textContent=`Live ratings from ${new Date(l.updated.replace('Z',':00Z')).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}`;draw()}).catch(()=>{});
+fetch(LIVE.replace('live.json','norms.json')+bust).then(r=>r.ok?r.json():Promise.reject()).then(live).catch(()=>{$('#live').innerHTML='<p class="quiet">The live results could not be loaded. Try again in a few minutes.</p>'});
+</script>
+</body></html>

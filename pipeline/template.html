@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prodigy Index: junior chess players against the all-time record at their age</title>
 <meta name="description" content="__OG_DESC__">
+<link rel="canonical" href="__PAGE_URL__">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Prodigy Index">
 <meta property="og:title" content="__OG_TITLE__">
@@ -40,6 +41,8 @@ a{color:inherit}
 .tc a{color:var(--muted);text-decoration:none;padding-bottom:3px;border-bottom:3px solid transparent}
 .tc a:hover{color:var(--ink)}
 .tc a[aria-current]{color:var(--ink);border-bottom-color:var(--record)}
+.tc a{white-space:nowrap}@media (max-width:420px){.tc{gap:15px}.tc a.gmw{margin-left:0!important;padding-left:14px!important}}
+.tc a.gmw{margin-left:14px;padding-left:22px;color:var(--blue);position:relative}.tc a.gmw::before{content:'';position:absolute;left:0;top:4px;bottom:8px;border-left:1px solid var(--rule)}
 .tcnote{max-width:62ch;margin:14px 0 0;padding:10px 14px;border-left:4px solid var(--record);background:var(--wash);font-size:15px}
 .method[hidden],.viewby[hidden]{display:none}
 .viewby{display:flex;flex-wrap:wrap;align-items:center;margin-bottom:18px;font-size:14px}.viewby span{color:var(--muted);margin-right:10px}
@@ -228,10 +231,11 @@ footer a{color:var(--muted)}
   <h1>Prodigy Index</h1>
   <div class="issue"><strong id="issue"></strong>__TC_LABEL__</div>
 </header>
-<nav class="tc" aria-label="Time control">
+<nav class="tc" aria-label="Time control and GM Watch">
   <a href="__TC_CLASSICAL__" __CUR_CLASSICAL__>Classical</a>
   <a href="__TC_RAPID__" __CUR_RAPID__>Rapid</a>
   <a href="__TC_BLITZ__" __CUR_BLITZ__>Blitz</a>
+  <a class="gmw" href="__TC_CLASSICAL__gm-watch/">GM Watch</a>
 </nav>
 <nav class="method" id="methodNav" aria-label="Record line" __METHOD_HIDDEN__>
   <span class="lbl">Show the record line as:</span>
@@ -347,7 +351,7 @@ __TC_NOTE__
   <h3 class="ph" id="pChartTitle">Rating by age</h3>
   <div class="chartbox"><canvas id="pChart"></canvas></div>
   <p class="small" id="pChartNote"></p>
-  <h3 class="ph">Prodigy rank in their own time</h3>
+  <h3 class="ph">Prodigy rank then and today</h3>
   <div class="chartbox short"><canvas id="pRank"></canvas></div>
   <p class="small" id="pRankNote"></p>
   <button class="imgbtn" id="pImage">Save both graphs as an image</button>
@@ -376,6 +380,7 @@ __TC_NOTE__
 
 <footer>
   <p>Ratings: <a href="https://ratings.fide.com/download_lists.phtml">FIDE rating lists</a>. Lists 1971 to 2000: <a href="https://www.olimpbase.org/Elo/summary.html">OlimpBase</a>. Lists 2001 to 2012 and backup copies: <a href="https://github.com/ianrastall/fide-db-archive">FIDE database archive</a> by Ian Rastall. Birthdays: <a href="https://www.wikidata.org">Wikidata</a> and FIDE.</p>
+  <p><a href="__TC_CLASSICAL__gm-watch/">GM Watch: who is close to a title</a>. <a href="__TC_CLASSICAL__players/">All players by name</a>.</p>
   <p>Spotted a wrong birthday, a missing player or an odd rank? <a href="__REPORT_URL__">Report it here</a>. It takes a minute and no account beyond GitHub.</p>
   <p>Inspired by Prodigy Watch by ChessNumbers on Chess.com, which stopped updating in October 2026. Not affiliated with FIDE or Chess.com. <span id="gen"></span></p>
 </footer>
@@ -865,17 +870,18 @@ async function openPlayer(id,push=true){
   // rank in their own time: against everyone up to each list
   const er=eras[id]||[[],[],[]], base=p?byKey[id].pts:[], own=(E,which)=>{const d=base.map((x,i)=>({x:x[0],y:E[i],m:x[2]})).filter(x=>x.y);
     const e=lv&&lv.live&&(livePart().lists[(W?'w_':'')+which]||[]).find(e=>e.id===Number(id)); if(e) d.push({x:e.age,y:e.rank,m:'live'}); return d};
-  const eOpen=own(er[W?3:0]||[],'open'), eGirls=own(er[W?4:1]||[],'girls');
+  const eOpen=own(er[W?3:0]||[],'open'), eGirls=own(er[W?4:1]||[],'girls'), nOpen=own(er[W?7:5]||[],'open'), nGirls=own(er[W?8:6]||[],'girls');
+  const rl=(label,data,col,now)=>({label,data,borderColor:C(col),backgroundColor:C(col),pointRadius:now?0:2.5,pointHitRadius:6,pointHoverRadius:5,borderWidth:now?1.75:2.25,borderDash:now?[5,4]:[],pointStyle:'line'});
   const cfg2=()=>({type:'line',data:{datasets:[
-      {label:'Open',data:eOpen,borderColor:C('--blue'),backgroundColor:C('--blue'),pointRadius:2.5,pointHoverRadius:5,borderWidth:2},
-      ...(eGirls.length?[{label:'Girls',data:eGirls,borderColor:C('--record'),backgroundColor:C('--record'),pointRadius:2.5,pointHoverRadius:5,borderWidth:2}]:[])]},
+      rl(eGirls.length?'Open, then':'Then',eOpen,'--blue'), rl(eGirls.length?'Open, today':'Today',nOpen,'--blue',true),
+      ...(eGirls.length?[rl('Girls, then',eGirls,'--record'),rl('Girls, today',nGirls,'--record',true)]:[])]},
     options:{maintainAspectRatio:false,animation:false,interaction:{mode:'nearest',intersect:false},
       scales:{x:xs(),y:{...rankScale('Prodigy rank',mut),min:1,grid}},
-      plugins:{legend:{display:eGirls.length>0,labels:{color:mut,boxWidth:12}},tooltip:{backgroundColor:C('--ink'),displayColors:false,
-        callbacks:{title:()=>'',label:c=>`${eGirls.length?c.dataset.label+': ':''}rank ${nf(c.raw.y)} at ${c.raw.x.toFixed(2)} (${monthLabel(c.raw.m)})`}}}}});
+      plugins:{legend:{display:true,labels:{color:mut,usePointStyle:true,pointStyleWidth:28,generateLabels:ch=>ch.data.datasets.map((d,i)=>({text:d.label,datasetIndex:i,fontColor:mut,strokeStyle:d.borderColor,fillStyle:d.borderColor,lineWidth:d.borderWidth,lineDash:d.borderDash,pointStyle:'line',hidden:!ch.isDatasetVisible(i)}))}},tooltip:{backgroundColor:C('--ink'),displayColors:false,
+        callbacks:{title:()=>'',label:c=>`${c.dataset.label}: rank ${nf(c.raw.y)} at ${c.raw.x.toFixed(2)} (${monthLabel(c.raw.m)})`}}}}});
   if(pRankChart) pRankChart.destroy(); pRankChart=new Chart($('#pRank'),cfg2());
   const top=eOpen.reduce((a,b)=>!a||b.y<a.y?b:a,null);
-  $('#pRankNote').textContent=top?`Rank = 1 + the players who had ${W?'stood higher in the world':'been rated higher'} at the same age or younger, on any list up to that date. Best: ${nf(top.y)} at age ${top.x.toFixed(2)} (${top.m==='live'?'live':fmtMonth(top.m+'-01')}).${LIVE_KIND==='standard'?' Players from before 2001 are counted only if they reached 2400 before 18.':''}`:'No ranks on file for this player.';
+  $('#pRankNote').textContent=top?`Rank = 1 + the players who had ${W?'stood higher in the world':'been rated higher'} at the same age or younger. The solid line counts only lists up to that date. The dashed line is what the same result would rank today, with everyone who came later. Best then: ${nf(top.y)} at age ${top.x.toFixed(2)} (${top.m==='live'?'live':fmtMonth(top.m+'-01')})${(t=>t?`, today that would be rank ${nf(t.y)}`:'')(nOpen.find(q=>q.m===top.m))}.${LIVE_KIND==='standard'?' Players from before 2001 are counted only if they reached 2400 before 18.':''}`:'No ranks on file for this player.';
   $('#pImage').hidden=!top||!pts.length;
   $('#pImage').onclick=()=>saveGraphs(name,cfg1(),cfg2(),W,top);
   const fid=p&&p.id>0?p.id:(/^\d+$/.test(id)?id:null);
@@ -894,8 +900,8 @@ async function saveGraphs(name,c1,c2,W,top){
   const draw=(c,y,ht)=>{const cv=document.createElement('canvas');cv.width=1080;cv.height=ht;
     c.options={...c.options,responsive:false,devicePixelRatio:k,font:{size:15}};const ch=new Chart(cv,c);g.drawImage(cv,60,y,1080,ht);ch.destroy()};
   text(W?'World rank by age':'Rating by age, with the record line',60,156,22,700,'#141a2e'); draw(c1,172,440);
-  text('Prodigy rank in their own time',60,668,22,700,'#141a2e'); draw(c2,684,420);
-  text(`Rank = 1 + the players who had ${W?'stood higher in the world':'been rated higher'} at the same age or younger, on any FIDE list up to that date.`,60,1146,15,400,'#5d6478');
+  text('Prodigy rank then (solid) and today (dashed)',60,668,22,700,'#141a2e'); draw(c2,684,420);
+  text(`Rank = 1 + the players who had ${W?'stood higher in the world':'been rated higher'} at the same age or younger: on lists up to that date (then), or on all lists (today).`,60,1146,15,400,'#5d6478');
   const blob=await new Promise(r=>out.toBlob(r,'image/png')), file=new File([blob],name.replace(/[^\p{L}\d]+/gu,'_')+'_prodigy_rank.png',{type:'image/png'});
   if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]})}catch(e){}return}
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=file.name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),5000);

@@ -300,24 +300,31 @@ def export_milestones(db, dirs: list[Path], data_dir: Path, log=print, write=Tru
 def export_histories(db, dirs: list[Path], data_dir: Path | None, log=print) -> None:
     """player_eras.json: for every rating point on the player pages, the prodigy
     rank in the player's own time (only lists up to then; open, girls), the world
-    rank, and the prodigy rank by world rank in their own time (open, girls)."""
+    rank, and the prodigy rank by world rank in their own time (open, girls);
+    then the same four ranks counted today, against everyone who came later too."""
     wr = world_ranks(data_dir) if data_dir else (lambda ld, r: None)
     peaks, girls = Peaks(db.history), Peaks(db.history, girls=True)
     hist = world_history(db, wr) if data_dir else []
     wpeaks, wgirls = Peaks(hist), Peaks(hist, girls=True)
     ages = {(k, f"{ld:%Y-%m}"): (ld, a) for (ld, k, a, rt, sx) in db.history}
+    today = max(h[0] for h in db.history)
     for x in dirs:
         out = {}
         for p in json.loads((x / "players.json").read_text()):
             e, g, w, we, wg = [], [], [], [], []
+            ne, ng, nwe, nwg = [], [], [], []
             for a, rt, m in p["pts"]:
                 ld, age = ages.get((p["key"], m), (dt.date(int(m[:4]), int(m[5:]), 1), a))
                 e.append(peaks.rank(p["key"], ld, age, rt)); w.append(wr(ld, rt) or 0)
                 we.append(wpeaks.rank(p["key"], ld, age, -w[-1]) if w[-1] else 0)
+                ne.append(peaks.rank(p["key"], today, age, rt))
+                nwe.append(wpeaks.rank(p["key"], today, age, -w[-1]) if w[-1] else 0)
                 if p.get("sex") == "F":
                     g.append(girls.rank(p["key"], ld, age, rt))
                     wg.append(wgirls.rank(p["key"], ld, age, -w[-1]) if w[-1] else 0)
-            out[p["key"]] = [e, g, w, we, wg] if any(w) else [e, g, [], [], []]
+                    ng.append(girls.rank(p["key"], today, age, rt))
+                    nwg.append(wgirls.rank(p["key"], today, age, -w[-1]) if w[-1] else 0)
+            out[p["key"]] = [e, g, w, we, wg, ne, ng, nwe, nwg] if any(w) else [e, g, [], [], [], ne, ng, [], []]
         (x / "player_eras.json").write_text(json.dumps(out, separators=(",", ":")))
     log(f"ranks in their own time: {len(out)} players")
 

@@ -675,6 +675,13 @@ def update(folder: Path, today: dt.date | None = None, log=print, fetch_now=True
     doc = dict(v=2, updated=stamp, today=today.isoformat(), source="Lichess broadcasts", sizes=SIZES, kinds=kinds)
     (folder / "live.json").write_text(json.dumps(doc, separators=(",", ":")))
     (folder / "games.json").write_text(json.dumps(dict(updated=stamp, kinds=played), separators=(",", ":"), ensure_ascii=False))
+    if "standard" in played:                      # results good enough for a title norm (GM Watch)
+        from . import norms
+        np_ = folder / "norms.json"
+        old = json.loads(np_.read_text())["norms"] if np_.exists() else []
+        found = norms.scan(played["standard"], everyone["standard"], today, old)
+        np_.write_text(json.dumps(dict(updated=stamp, norms=found), separators=(",", ":"), ensure_ascii=False))
+        log(f"live: {len(found)} results at norm level or on the way")
     for k, l in kinds.items():
         log(f"live: {k}: {len(played[k])} juniors with games, {sum('row' in e for w in SIZES for e in l['lists'][w])} new on the tables")
     return True

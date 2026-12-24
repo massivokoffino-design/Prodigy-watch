@@ -93,6 +93,7 @@ class Birthdays:
     def __init__(self, path: Path):
         self.by_id, self.by_name = {}, {}
         self.manual_ids: set[int] = set()
+        self.rough: set = set()          # hand-kept, but only right to within a few days
         self.wiki: dict[int, dt.date] = {}
         wiki = path.with_name("birthdays_wikidata.csv")
         if wiki.exists():
@@ -113,6 +114,8 @@ class Birthdays:
                         self.manual_ids.add(int(r["fide_id"]))
                     if r.get("name", "").strip():
                         self.by_name[(norm_name(r["name"]), d.year)] = d
+                        if (r.get("source") or "").startswith("approx"):
+                            self.rough.add((norm_name(r["name"]), d.year))
 
     def is_manual(self, fide_id, name, byear) -> bool:
         """True when the birthday comes from the hand-kept data/birthdays.csv."""
@@ -125,6 +128,9 @@ class Birthdays:
         d = self.by_id.get(fide_id) or self.by_name.get((norm_name(name), byear))
         if not d and use_wiki:
             d = self.wiki.get(fide_id)
+        elif d and use_wiki and (norm_name(name), byear) in self.rough:      # an exact date beats a rough one
+            w = self.wiki.get(fide_id)
+            d = w if w and abs((w - d).days) <= 5 else d
         if d and d.year == byear:
             return d, True
         # conservative default: 1 January of the birth year (oldest possible)

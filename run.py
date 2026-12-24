@@ -12,7 +12,7 @@
 import sys
 from pathlib import Path
 
-from pipeline import build, exact, fide, forecast, live, olimpbase, site, wikidata, world, young
+from pipeline import build, exact, fide, forecast, gmwatch, live, olimpbase, playerpages, site, titles, wikidata, world, young
 
 from pipeline.parts import Parts
 
@@ -117,6 +117,18 @@ def build_site(full=False):
     except Exception as e:  # tried again with the next build
         print("world rank skipped:", e)
 
+    # GM Watch: norms, titles and the youngest ever to each title.
+    try:
+        gm = Parts.of(tables, ROOT / "pipeline" / "gmwatch.py", *[DATA / f for f in ("title_records.csv", "norms_manual.csv", "titles_fide.json")
+                                                                  if (DATA / f).exists()])
+        if parts.stale("gm watch", gm, SITE / "data" / "gmwatch.json"):
+            gmwatch.collect(database(), SITE, DATA)
+            parts.done("gm watch")
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        print("gm watch skipped:", e)
+
     # Experimental forecasts (GitHub Pages only) and what is worked out with the
     # same model: the chances in "Who could beat it". Never let them stop the site.
     model = Parts.of(tables, ROOT / "pipeline" / "forecast.py", ROOT / "pipeline" / "young.py")
@@ -173,6 +185,10 @@ def main(cmd: str):
         new = exact.collect(db, json.loads((tmp / "milestones.json").read_text()), DATA)
         print("new dates:", new)
 
+    if cmd == "titles":
+        # a few times a day: norms and titles from FIDE's register (GM Watch)
+        titles.fetch(DATA)
+
     if cmd == "live":
         # hourly: classical games juniors have played since the list (Lichess broadcasts)
         live.update(Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / ".cache" / "live")
@@ -186,6 +202,8 @@ def main(cmd: str):
                 print("site written to", site.render(SITE, kind))
             else:
                 print("no", kind, "tables yet:", site.render_placeholder(SITE, kind))
+        print("site written to", gmwatch.render(SITE, site.site_url(), site.live_url(), site.report_url()))
+        playerpages.write(SITE, site.site_url(), site.report_url())
         if (SITE / "forecast" / "index.json").exists():
             print("site written to", forecast.render(SITE / "forecast"))
 
