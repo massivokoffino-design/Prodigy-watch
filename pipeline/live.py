@@ -38,7 +38,14 @@ UA = "prodigy-index (github.com/massivokoffino-design/Prodigy-watch)"
 REACH = 200           # points a junior could gain in a month (who is kept in the base)
 SPARE = 1.6           # how far below the tables' last rank the comparison data goes
 SIZES = {"open": 100, "girls": 50}
-MAX_DETAILS = 260     # player pages asked from Lichess per run (one a second)
+MAX_DETAILS = 400     # player pages asked from Lichess per run, at most
+BUDGET = 13 * 60      # seconds a run may use before it stops asking and saves what it has
+_T0 = time.time()
+
+
+def spent() -> float:
+    return time.time() - _T0
+
 LONG = 30             # days: longer events are rated in parts
 KINDS = ("standard", "rapid", "blitz")
 
@@ -132,7 +139,7 @@ def closing_of(d: dt.date) -> dt.datetime:
     return dt.datetime.combine(d - dt.timedelta(days=3), dt.time(23, 59), dt.timezone.utc)
 
 
-def fetch(since: dt.datetime, log=print) -> dict[str, dict]:
+def fetch(since: dt.datetime, log=print, store=None) -> dict[str, dict]:
     """Broadcasts that are live or ended after `since`:
     tour id -> {name, url, end (ISO or None), players: {kind: {fide id: [change, games]}}}."""
     def ended(b):
@@ -165,6 +172,9 @@ def fetch(since: dt.datetime, log=print) -> dict[str, dict]:
         end = ended(b)
         if end is not None and end <= since and not b.get("extra"):
             continue
+        old = (store or {}).get(t["id"])
+        if old and "start" in old and end and end < dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=2):
+            continue                      # finished and already known
         players = _get(f"/broadcast/{t['id']}/players")
         time.sleep(1)                     # be gentle with Lichess
         if not players:
@@ -181,7 +191,7 @@ def fetch(since: dt.datetime, log=print) -> dict[str, dict]:
                 if kind in KINDS and diff is not None:
                     ev["players"].setdefault(kind, {})[str(fid)] = [float(diff), int(p.get("played") or 0)]
         out[t["id"]] = ev
-    log(f"live: {len(out)} broadcasts fetched from Lichess")
+    log(f"live: {len(out)} broadcasts fetched from Lichess ({spent():.0f} s)")
     return out
 
 
@@ -278,9 +288,11 @@ class Lists:
         p = self.dir / f"{kind}-{month}.npz"
         if not p.exists() and not self.down:
             was, fide.KIND = fide.KIND, kind
+            t0 = time.time()
             try:
                 y, m = int(month[:4]), int(month[5:])
-                z = fide.download_month(y, m)
+                z = next((x for x in (fide.fetch(fide.HOSTS[0] + n, timeout=40, tries=1)
+                                      for n in fide.candidate_files(y, m)) if x), None)
                 rows = [r for r in fide.parse_zip(z, y) if r["fide_id"] and r["rating"]] if z else []
                 if rows:
                     self.dir.mkdir(parents=True, exist_ok=True)
@@ -291,7 +303,7 @@ class Lists:
                     young = {r["fide_id"]: [r["name"], r["title"], r["fed"], int(r["sex"] == "F"), r["byear"]]
                              for r in rows if (r["byear"] or 0) >= y - 18}
                     (self.dir / f"{kind}-{month}.json").write_text(json.dumps(young))
-                    self.log(f"live: FIDE's {kind} list for {month}: {len(rows)} players")
+                    self.log(f"live: FIDE's {kind} list for {month}: {len(rows)} players ({time.time() - t0:.0f} s)")
             except Exception as e:  # noqa: BLE001 - Lichess' own numbers are used until FIDE answers
                 self.log(f"live: FIDE's {kind} list for {month} not available: {e}")
                 self.down = isinstance(e, fide.Unreachable)
@@ -333,7 +345,7 @@ def details(store: dict, wanted: list[tuple[str, str]], log=print, limit=MAX_DET
         old = ev.setdefault("detail", {}).get(fid)
         if old and old["sig"] == sig:
             continue
-        if asked >= limit:
+        if asked >= limit or spent() > BUDGET:
             break
         page = _get(f"/broadcast/{tid}/players/{fid}")
         asked += 1
@@ -355,7 +367,7 @@ def details(store: dict, wanted: list[tuple[str, str]], log=print, limit=MAX_DET
             time.sleep(1)
             ev["rounds"] = [dict(id=r.get("id"), name=r.get("name") or "", at=r.get("startsAt")) for r in t.get("rounds") or []]
         ev["detail"][fid] = dict(sig=sig, games=games)
-    log(f"live: {asked} questions to Lichess about single players")
+    log(f"live: {asked} questions to Lichess about single players, {len(wanted)} wanted ({spent():.0f} s)")
     return asked
 
 
@@ -489,7 +501,8 @@ def update(folder: Path, today: dt.date | None = None, log=print, fetch_now=True
     today = today or dt.datetime.now(dt.timezone.utc).date()
     earliest = min(dt.date.fromisoformat(p_["month"] + "-01") for p_ in parts.values())
     since = closing_of((earliest.replace(day=1) - dt.timedelta(days=1)).replace(day=1))
-    store = remember(folder, fetch(since, log) if fetch_now else {})
+    known = folder / "events.json"
+    store = remember(folder, fetch(since, log, json.loads(known.read_text()) if known.exists() else {}) if fetch_now else {})
     lists = lists or Lists(folder, log)
     birthdays = Birthdays(Path(__file__).resolve().parent.parent / "data" / "birthdays.csv")
 
@@ -506,6 +519,7 @@ def update(folder: Path, today: dt.date | None = None, log=print, fetch_now=True
                     if fid in kids:
                         r = min(kids[fid]["rank"].values(), default=999)
                         want[(tid, fid)] = min(want.get((tid, fid), 9999), r)
+        log(f"live: {len(want)} tournaments of juniors near the tables ({spent():.0f} s)")
         details(store, sorted(want, key=lambda x: want[x]), log)
         (folder / "events.json").write_text(json.dumps(store, separators=(",", ":")))
 
