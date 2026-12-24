@@ -63,8 +63,50 @@ def _cutoffs(pk, size: int, step=0.1) -> list[float]:
     return out
 
 
-def export_base(db, site_dir: Path, out: Path, kind: str = "standard", log=print) -> None:
-    from .build import personal_bests, display_name, change, months_back, JUNIOR_AGE
+BIG = 1_000_000       # world ranks are stored as BIG - rank, so that higher is better
+
+
+def _add_world(part, db, data_dir, juniors, newest, year) -> None:
+    """The same comparison data for the tables by world rank (classical only)."""
+    from . import world
+    from .build import change
+    wr = world.world_ranks(data_dir)
+    if wr(newest, 2500) is None:
+        return
+    hist = [(ld, k, a, BIG + s, sx) for (ld, k, a, s, sx) in world.world_history(db, wr)]
+    part["world"] = {"low": world.LOW, "counts": world.load(data_dir)[f"{newest:%Y-%m}"].tolist(), "peaks": {}}
+    prev = {k: rt for (ld, k, a, rt, sx) in db.history if ld == sorted(db.months)[-2]}
+    for which, size in SIZES.items():
+        girls = which == "girls"
+        P = world.Peaks(hist, girls)
+        cut = _cutoffs(P.p, int(size * SPARE))
+        rows = [(round(p[0], 4), p[1], int(P.k[i]), int(p[2]) if p[2].isdigit() else 0)
+                for i, p in enumerate(P.p) if p[1] >= cut[max(0, int(p[0] * 10))] - 500]
+        part["world"]["peaks"][which] = {n: [r[i] for r in rows] for i, n in enumerate(("a", "r", "k", "id"))}
+
+        def ranks(d):
+            normal = db.ranks(d, girls)
+            return {str(r["fide_id"]): P.rank(str(r["fide_id"]), d, r["age"], BIG - w) for r in db.eligible(d)
+                    if normal.get(str(r["fide_id"]), 10**6) <= world.CANDIDATES[which] and (w := wr(d, r["rating"])) is not None}
+        now = ranks(newest)
+        ago = ranks(year) if year and year != newest and wr(year, 2500) is not None else None
+        for r in juniors:
+            key = str(r["fide_id"])
+            if key not in now or (key not in part["kids"] and now[key] > size):
+                continue
+            e = part["kids"].setdefault(key, _kid(r, prev.get(key)))
+            e["rank"]["w_" + which] = now[key]
+            e["year"]["w_" + which] = change(now[key], ago, key)
+
+
+def _kid(r, prev) -> dict:
+    from .build import display_name
+    return dict(name=display_name(r["name"]), title=r["title"], fed=r["fed"], f=int(r["sex"] == "F"),
+                age=round(r["age"], 4), bk=int(bool(r["bday_known"])), rating=r["rating"], prev=prev, rank={}, year={})
+
+
+def export_base(db, site_dir: Path, out: Path, kind: str = "standard", log=print, data_dir: Path | None = None) -> None:
+    from .build import personal_bests, change, months_back, JUNIOR_AGE
     from .rank import Point, prodigy_ranks
     newest = max(db.months)
     if not hasattr(db, "_peaks"):
@@ -95,12 +137,12 @@ def export_base(db, site_dir: Path, out: Path, kind: str = "standard", log=print
             key = str(r["fide_id"])
             if key not in alive or could[key] > size:
                 continue
-            e = part["kids"].setdefault(key, dict(
-                name=display_name(r["name"]), title=r["title"], fed=r["fed"], f=int(r["sex"] == "F"),
-                age=round(r["age"], 4), bk=int(bool(r["bday_known"])), rating=r["rating"], prev=prev.get(key), rank={}, year={}))
+            e = part["kids"].setdefault(key, _kid(r, prev.get(key)))
             if key in now:
                 e["rank"][which] = now[key]
                 e["year"][which] = change(now[key], ago, key)
+    if data_dir and kind == "standard":
+        _add_world(part, db, data_dir, juniors, newest, year)
     out.mkdir(parents=True, exist_ok=True)
     p = out / "live_base.json"
     base = json.loads(p.read_text()) if p.exists() else {}
@@ -566,7 +608,7 @@ def update(folder: Path, today: dt.date | None = None, log=print, fetch_now=True
             for tid, ev in store.items():
                 for fid in ev["players"].get(kind, {}):
                     if fid in kids:
-                        r = min(kids[fid]["rank"].values(), default=999)
+                        r = min((v for w, v in kids[fid]["rank"].items() if w in SIZES), default=999)
                         want[(tid, fid)] = min(want.get((tid, fid), 9999), r)
         log(f"live: {len(want)} tournaments of juniors near the tables ({spent():.0f} s)")
         details(store, want, log)
@@ -595,20 +637,29 @@ def update(folder: Path, today: dt.date | None = None, log=print, fetch_now=True
                                                               g["diff"], g["round"], g["at"], g["url"]] for g in e["games"]])
                                   for e, late in evs]
         kinds[kind] = {"month": part["month"], "lists": {}}
-        for which, size in SIZES.items():
-            mine = {f: v for f, v in now.items() if which == "open" or kids[f]["f"]}
-            ranker = Ranker(part["peaks"][which], {int(f): (v[0], v[1]) for f, v in mine.items() if v[3]})
+        W = part.get("world")
+        place = lambda x: 1 + W["counts"][min(max(int(round(x)) + 1 - W["low"], 0), len(W["counts"]) - 1)]
+        for which, size in [(p + w, n) for p in (("", "w_") if W else ("",)) for w, n in SIZES.items()]:
+            byworld, sex = which.startswith("w_"), which.removeprefix("w_")
+            score = (lambda x: BIG - place(x)) if byworld else (lambda x: x)
+            mine = {f: v for f, v in now.items() if sex == "open" or kids[f]["f"]}
+            ranker = Ranker((W if byworld else part)["peaks"][sex], {int(f): (v[0], score(v[1])) for f, v in mine.items() if v[3]})
             out = []
             for fid, (age, live, diff, evs) in mine.items():
                 k = kids[fid]
                 was = k["rank"].get(which)
                 if live < 1800 or (was is None and not evs):      # inactive players return when they play
                     continue
-                rank = ranker.rank(int(fid), age, live)
+                rank = ranker.rank(int(fid), age, score(live))
                 if rank > size and not evs:
                     continue
                 e = dict(id=int(fid), age=round(age, 2), rank=rank)
+                if byworld:
+                    e["world"] = place(live)
                 if evs:
+                    days = sorted(g["at"] for x, _ in evs for g in x["games"] or [] if g["at"])
+                    if days:                                          # when the counted games were played
+                        e["days"] = [days[0], days[-1]]
                     e.update(live=round(live, 1), diff=diff, games=sum(x[0]["n"] for x in evs),
                              events=[[x["name"], x["url"], round(x["diff"], 1), x["n"], late] for x, late in evs[:6]])
                 if rank <= size and (was is None or was > size):        # not on the monthly table
@@ -623,5 +674,5 @@ def update(folder: Path, today: dt.date | None = None, log=print, fetch_now=True
     (folder / "live.json").write_text(json.dumps(doc, separators=(",", ":")))
     (folder / "games.json").write_text(json.dumps(dict(updated=stamp, kinds=played), separators=(",", ":"), ensure_ascii=False))
     for k, l in kinds.items():
-        log(f"live: {k}: {len(played[k])} juniors with games, {sum('row' in e for v in l['lists'].values() for e in v)} new on the tables")
+        log(f"live: {k}: {len(played[k])} juniors with games, {sum('row' in e for w in SIZES for e in l['lists'][w])} new on the tables")
     return True

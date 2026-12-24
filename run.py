@@ -86,10 +86,22 @@ def build_site(full=False):
                 build.PRE2001_MIN_PEAK = 0
                 world.export_ages(build.Database(DATA), [SITE / kind / "data"])
                 parts.done(f"ages {kind}")
+            fe = Parts.of(fa, world.export_histories, world.Peaks)
+            if parts.stale(f"eras {kind}", fe, SITE / kind / "data" / "player_eras.json"):
+                build.use_method("chesscom")
+                build.PRE2001_MIN_PEAK = 0
+                world.export_histories(build.Database(DATA), [SITE / kind / "data"], None)
+                parts.done(f"eras {kind}")
         finally:
             fide.KIND = "standard"
-    if parts.stale("live base standard", Parts.of(tables, live.export_base, live._cutoffs, live.REACH, live.SPARE), LIVE / "live_base.json"):
-        live.export_base(database(), cc, LIVE, kind="standard")
+    try:
+        if {f"{d:%Y-%m}" for d in fide.stored_months(DATA)} - set(world.load(DATA)):
+            world.refresh(DATA)
+    except Exception as e:  # tried again with the next build
+        print("world counts skipped:", e)
+    if parts.stale("live base standard", Parts.of(tables, live.export_base, live._add_world, live._cutoffs, live.REACH, live.SPARE,
+                                                  world.Peaks, DATA / "world_counts.npz"), LIVE / "live_base.json"):
+        live.export_base(database(), cc, LIVE, kind="standard", data_dir=DATA)
         parts.done("live base standard")
 
     # Highest rating at each age, and juniors ranked by their place in the world.
@@ -97,10 +109,10 @@ def build_site(full=False):
         world.export_ages(database(), [cc / "data", SITE / "data"])
         parts.done("ages")
     try:
-        if {f"{d:%Y-%m}" for d in fide.stored_months(DATA)} - set(world.load(DATA)):
-            world.refresh(DATA)
-        if parts.stale("world rank", Parts.of(tables, ROOT / "pipeline" / "world.py", DATA / "world_counts.npz"), SITE / "data" / "world.json"):
+        if parts.stale("world rank", Parts.of(tables, ROOT / "pipeline" / "world.py", DATA / "world_counts.npz"), SITE / "data" / "world" / "index.json"):
             world.export(database(), [cc / "data", SITE / "data"], DATA)
+            world.export_histories(database(), [cc / "data", SITE / "data"], DATA)
+            (SITE / "data" / "world" / "index.json").write_text("[]")
             parts.done("world rank")
     except Exception as e:  # tried again with the next build
         print("world rank skipped:", e)

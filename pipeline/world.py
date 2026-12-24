@@ -115,13 +115,54 @@ def add_players(db, dirs: list[Path], keys: set) -> None:
         p.write_text(json.dumps(have, ensure_ascii=False, separators=(",", ":")))
 
 
-def export(db, dirs: list[Path], data_dir: Path, log=print) -> None:
-    """world.json: the newest list's juniors ranked by world rank at their age."""
-    from .build import display_name
+class Peaks:
+    """Every time a player beat their own best score, in age order, with the
+    score they beat. For any score s, a player's first peak above it is the one
+    with prev <= s < score, so counting those peaks counts players."""
+
+    def __init__(self, history, girls=False):
+        """history: (list date, key, age, score, sex), higher score = better."""
+        self.p = P = [p for p in personal_bests_low(history) if not girls or p[4] == "F"]
+        prev, last = [], {}
+        for p in P:
+            prev.append(last.get(p[2], -10**9)); last[p[2]] = p[1]
+        self.age = np.array([p[0] for p in P]); self.score = np.array([p[1] for p in P])
+        self.prev = np.array(prev); self.day = np.array([p[3].toordinal() for p in P])
+        self.key = [p[2] for p in P]
+        names, self.k = np.unique(self.key, return_inverse=True) if P else ([], np.array([], int))
+        self.index = {n: i for i, n in enumerate(names)}
+        self.cross: dict = {}
+
+    def rank(self, key: str, day: dt.date, age: float, score) -> int:
+        """1 + the others whose best score by that age, on lists up to `day`, was higher."""
+        if score not in self.cross:                  # the peaks that crossed this score
+            i = np.nonzero((self.score > score) & (self.prev <= score))[0]
+            self.cross[score] = (self.age[i], self.day[i], self.k[i])
+        a, d, k = self.cross[score]
+        hit = (a <= age + 1e-9) & (d <= day.toordinal())
+        return 1 + int(hit.sum()) - int((hit & (k == self.index.get(key, -1))).any())
+
+    def above(self, key: str, day: dt.date, age: float, score) -> list[tuple]:
+        """Those others, each with their best peak, best first."""
+        hit = np.nonzero((self.score > score) & (self.age <= age + 1e-9) & (self.day <= day.toordinal()))[0]
+        best = {self.key[i]: i for i in hit}            # age order: the last one is the best
+        best.pop(key, None)
+        return [self.p[i] for i in sorted(best.values(), key=lambda i: -self.score[i])]
+
+    def record(self, day: dt.date) -> list[tuple]:
+        out, top = [], -10**9
+        for i in np.nonzero(self.day <= day.toordinal())[0]:
+            if self.score[i] > top:
+                top = self.score[i]
+                if out and out[-1][0] == self.age[i]:
+                    out.pop()
+                out.append(self.p[i])
+        return out
+
+
+def world_ranks(data_dir: Path):
+    """A function (list date, rating) -> world rank, or None where it is unknown."""
     counts = load(data_dir)
-    newest = max(db.months)
-    if f"{newest:%Y-%m}" not in counts:
-        raise RuntimeError(f"no world counts for {newest:%Y-%m} yet")
 
     def wr(ld, rating) -> int | None:
         m = f"{ld:%Y-%m}"
@@ -131,56 +172,102 @@ def export(db, dirs: list[Path], data_dir: Path, log=print) -> None:
         if c is None or rating < (2200 if m < "1993-07" else 2000 if m < "2001-01" else LOW):
             return None
         return 1 + int(c[min(rating, HIGH - 1) + 1 - LOW])
+    return wr
 
-    # the ranking code wants "higher is better": BIG - world rank, on a scale it can hold
-    hist, missing = [], set()
-    for (ld, k, a, rt, sx) in db.history:
-        w = wr(ld, rt)
-        if w is None:
-            if f"{ld:%Y-%m}" not in counts:
-                missing.add(f"{ld:%Y-%m}")
-        else:
-            hist.append((ld, k, a, -w, sx))
-    if missing:
-        log("world rank: lists without counts:", ", ".join(sorted(missing)))
-    pk = personal_bests_low(hist)
-    out = {"month": f"{newest:%Y-%m}", "missing": sorted(missing), "lists": {}}
-    keys = set()
-    for which, size in (("open", OPEN_SIZE), ("girls", GIRLS_SIZE)):
-        girls = which == "girls"
-        P = [p for p in pk if not girls or p[4] == "F"]
-        A = np.array([p[0] for p in P]); W = np.array([-p[1] for p in P]); K = [p[2] for p in P]
-        KI = np.unique(K, return_inverse=True)[1]
-        normal = db.ranks(newest, girls)
-        rows = []
-        for r in db.eligible(newest):
-            key = str(r["fide_id"])
-            if (girls and r["sex"] != "F") or key not in normal:
-                continue
-            w = wr(newest, r["rating"])
-            hit = (W < w) & (A <= r["age"] + 1e-9)
-            others = np.unique(KI[hit])
-            if len(others) - 1 >= size or w is None:
-                continue
-            best: dict[str, int] = {}
-            for i in np.nonzero(hit)[0]:
-                if K[i] != key and (K[i] not in best or W[i] < W[best[K[i]]]):
-                    best[K[i]] = i
-            if len(best) >= size:
-                continue
-            top = sorted(best.values(), key=lambda i: W[i])
-            keys.add(key)
-            rows.append(dict(fide_id=r["fide_id"], name=display_name(r["name"]), title=r["title"], fed=r["fed"],
-                             rating=r["rating"], age=round(r["age"], 2), bday_known=r["bday_known"], world=w,
-                             rank=1 + len(best), normal=normal[key],
-                             above=[[db.meta[K[i]]["name"], db.meta[K[i]]["fed"], int(W[i]), round(float(A[i]), 2),
-                                     f"{P[i][3]:%Y-%m}"] for i in top[:40]]))
-        rows.sort(key=lambda r: (r["rank"], r["age"]))
-        out["lists"][which] = rows
-    for d in dirs:
-        (d / "world.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
+
+def world_history(db, wr) -> list[tuple]:
+    return [(ld, k, a, -w, sx) for (ld, k, a, rt, sx) in db.history if (w := wr(ld, rt)) is not None]
+
+
+CANDIDATES = {"open": 600, "girls": 300}     # rank by rating a junior must have to be looked at
+
+
+def export(db, dirs: list[Path], data_dir: Path, log=print) -> None:
+    """data/world/YYYY-MM.json: every month's tables ranked by world rank at the
+    age, in the same form as the normal tables, and data/world/above/ with who
+    stood higher. The page switches between the two."""
+    from .build import change, display_name
+    wr = world_ranks(data_dir)
+    if wr(max(db.months), 2500) is None:
+        raise RuntimeError("no world counts for the newest list yet")
+    hist = world_history(db, wr)
+    peaks = {"open": Peaks(hist), "girls": Peaks(hist, girls=True)}
+    keys: set[str] = set()
+    months = json.loads((dirs[0] / "index.json").read_text())
+    by = {f"{d:%Y-%m}": d for d in db.months}
+    ranks: dict[tuple, dict] = {}
+
+    def ranked(m: str, which: str) -> dict:
+        if (m, which) not in ranks:
+            d, out = by[m], {}
+            if wr(d, 2500) is not None:
+                normal = db.ranks(d, which == "girls")
+                for r in db.eligible(d):
+                    key = str(r["fide_id"])
+                    if normal.get(key, 10**6) <= CANDIDATES[which] and (w := wr(d, r["rating"])) is not None:
+                        out[key] = peaks[which].rank(key, d, r["age"], -w)
+            ranks[(m, which)] = out
+        return ranks[(m, which)]
+
+    done = []
+    for m in months:
+        d = by.get(m)
+        if d is None or wr(d, 2500) is None:
+            log(f"world rank: no counts for {m}")
+            continue
+        page = json.loads((dirs[0] / f"{m}.json").read_text())
+        cmp = page.get("compared_to") or {}
+        out = {"date": page["date"], "generated": page["generated"], "compared_to": cmp}
+        above = {}
+        info = {str(r["fide_id"]): r for r in db.eligible(d)}
+        for which, size in (("open", OPEN_SIZE), ("girls", GIRLS_SIZE)):
+            now, before = ranked(m, which), {}
+            for span in ("month", "year"):
+                pm = (cmp.get(span) or "")[:7]
+                before[span] = ranked(pm, which) or None if pm in by else None
+            rows, above[which] = [], {}
+            for key, rank in now.items():
+                if rank > size:
+                    continue
+                r = info[key]; w = wr(d, r["rating"])
+                rows.append(dict(fide_id=r["fide_id"], name=display_name(r["name"]), title=r["title"], fed=r["fed"],
+                                 rating=r["rating"], world=w, age=round(r["age"], 2), bday_known=r["bday_known"], rank=rank,
+                                 d_month=change(rank, before["month"], key), d_year=change(rank, before["year"], key)))
+                if rank > 1:
+                    above[which][key] = [[db.meta[p[2]]["name"], db.meta[p[2]]["fed"], int(-p[1]), round(p[0], 2), f"{p[3]:%Y-%m}"]
+                                         for p in peaks[which].above(key, d, r["age"], -w)[:size]]
+                if m == months[-1]:
+                    keys.add(key)
+            rows.sort(key=lambda r: (r["rank"], r["world"]))
+            out[which] = rows
+            out[which + "_record"] = [[round(p[0], 2), int(-p[1]), db.meta[p[2]]["name"]] for p in peaks[which].record(d)]
+        for x in dirs:
+            (x / "world" / "above").mkdir(parents=True, exist_ok=True)
+            (x / "world" / f"{m}.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
+            (x / "world" / "above" / f"{m}.json").write_text(json.dumps(above, ensure_ascii=False, separators=(",", ":")))
+        done.append(m)
     add_players(db, dirs, keys)
-    log("world rank:", ", ".join(f"{k} {len(v)}" for k, v in out["lists"].items()))
+    log(f"world rank: {len(done)} months, newest {done[-1]}: {len(out['open'])} open, {len(out['girls'])} girls")
+
+
+def export_histories(db, dirs: list[Path], data_dir: Path | None, log=print) -> None:
+    """player_eras.json: for every rating point on the player pages, the prodigy
+    rank in the player's own time (only lists up to then), and the world rank."""
+    wr = world_ranks(data_dir) if data_dir else (lambda ld, r: None)
+    peaks, girls = Peaks(db.history), Peaks(db.history, girls=True)
+    ages = {(k, f"{ld:%Y-%m}"): (ld, a) for (ld, k, a, rt, sx) in db.history}
+    for x in dirs:
+        out = {}
+        for p in json.loads((x / "players.json").read_text()):
+            e, g, w = [], [], []
+            for a, rt, m in p["pts"]:
+                ld, age = ages.get((p["key"], m), (dt.date(int(m[:4]), int(m[5:]), 1), a))
+                e.append(peaks.rank(p["key"], ld, age, rt)); w.append(wr(ld, rt) or 0)
+                if p.get("sex") == "F":
+                    g.append(girls.rank(p["key"], ld, age, rt))
+            out[p["key"]] = [e, g, w if any(w) else []]
+        (x / "player_eras.json").write_text(json.dumps(out, separators=(",", ":")))
+    log(f"ranks in their own time: {len(out)} players")
 
 
 def personal_bests_low(history) -> list[tuple]:
