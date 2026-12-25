@@ -5,6 +5,10 @@ name: World ranks for rapid and blitz
 # there is one new list a month.
 on:
   workflow_dispatch:
+    inputs:
+      attempt:
+        description: "Machines tried so far (set by the workflow itself)"
+        default: "0"
   schedule:
     - cron: "23 7,15 1-6 * *"
 
@@ -21,13 +25,41 @@ jobs:
       matrix:
         kind: [rapid, blitz]
     steps:
+      - name: Can this machine reach FIDE?
+        id: reach
+        run: |
+          # some of GitHub's machines never get an answer from FIDE; others do at once
+          for i in 1 2; do
+            curl -sIm 25 https://ratings.fide.com/download/players_list.zip >/dev/null && { echo "ok=true" >> "$GITHUB_OUTPUT"; exit 0; }
+          done
+          echo "FIDE does not answer from here"; echo "ok=false" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v5
+      - name: Is anything missing?
+        id: need
+        run: |
+          pip install -q numpy
+          python - <<'P' >> "$GITHUB_OUTPUT"
+          import sys; sys.path.insert(0, ".")
+          from pathlib import Path
+          from pipeline import fide, world
+          fide.KIND = "${{ matrix.kind }}"; d = Path("data")
+          print("ok=" + str(bool({f"{m:%Y-%m}" for m in fide.stored_months(d)} - set(world.load(d)))).lower())
+          P
+      - name: Try another machine
+        if: steps.need.outputs.ok == 'true' && steps.reach.outputs.ok != 'true' && fromJSON(inputs.attempt || '0') < 8
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run counts.yml --ref main -f attempt=$(( ${{ inputs.attempt || '0' }} + 1 ))
       - uses: actions/setup-python@v6
+        if: steps.need.outputs.ok == 'true' && steps.reach.outputs.ok == 'true'
         with:
           python-version: "3.12"
-      - run: pip install -q pyarrow numpy pillow lightgbm scikit-learn
-      - run: python -u run.py counts ${{ matrix.kind }} 110
+      - if: steps.need.outputs.ok == 'true' && steps.reach.outputs.ok == 'true'
+        run: pip install -q pyarrow numpy pillow lightgbm scikit-learn
+      - if: steps.need.outputs.ok == 'true' && steps.reach.outputs.ok == 'true'
+        run: python -u run.py counts ${{ matrix.kind }} 110
       - name: Commit
+        if: steps.need.outputs.ok == 'true' && steps.reach.outputs.ok == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
