@@ -179,6 +179,12 @@ def main(cmd: str):
         new = exact.collect(db, json.loads((tmp / "milestones.json").read_text()), DATA)
         print("new dates:", new)
 
+    if cmd == "counts":
+        # run.py counts rapid|blitz <minutes>: places in the world on those lists
+        fide.KIND = sys.argv[2]
+        world.fill(DATA, float(sys.argv[3]) if len(sys.argv) > 3 else 10)
+        fide.KIND = "standard"
+
     if cmd == "titles":
         # a few times a day: norms and titles from FIDE's register (GM Watch)
         titles.fetch(DATA)

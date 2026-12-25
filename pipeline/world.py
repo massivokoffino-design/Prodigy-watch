@@ -29,7 +29,7 @@ PARTIAL = {"1971-07": "1972-07", "1978-07": "1978-01", "1979-07": "1979-01", "19
 
 
 def _path(data_dir: Path) -> Path:
-    return data_dir / "world_counts.npz"
+    return data_dir / ("world_counts.npz" if fide.KIND == "standard" else f"world_counts_{fide.KIND}.npz")
 
 
 def load(data_dir: Path) -> dict[str, np.ndarray]:
@@ -164,6 +164,42 @@ class Peaks:
                     out.pop()
                 out.append(self.p[i])
         return out
+
+
+def fill(data_dir: Path, minutes: float, log=print) -> int:
+    """Rapid and blitz (fide.KIND): count the full lists, newest first. The open
+    archive has classical lists only, so these come from FIDE, one at a time and
+    within a time limit; what is missing is fetched next time."""
+    import time
+    stop, new, failed = time.time() + minutes * 60, 0, 0
+    counts = load(data_dir)
+    for d in sorted(fide.stored_months(data_dir), reverse=True):
+        m = f"{d:%Y-%m}"
+        if m in counts:
+            continue
+        if time.time() > stop or failed >= 6:
+            break
+        try:
+            z = fide.download_month(d.year, d.month)
+            rows = fide.parse_zip(z, d.year) if z else None
+            failed = 0
+        except Exception as e:  # noqa: BLE001 - tried again next time
+            log(f"  ! {fide.KIND} {m}: {e}")
+            fide._dead_hosts.clear()
+            failed += 1
+            time.sleep(60)
+            continue
+        if not rows:
+            log(f"  {fide.KIND} {m}: no list at FIDE")
+            continue
+        counts[m] = count([r["fide_id"] for r in rows], [r["rating"] for r in rows], [r["flag"] for r in rows])
+        new += 1
+        save(data_dir, counts)
+        log(f"  {fide.KIND} {m}: {int(counts[m][0])} active players rated {LOW} or more, best {LOW + int(np.nonzero(counts[m])[0].max())}")
+        time.sleep(1)
+    left = len({f"{d:%Y-%m}" for d in fide.stored_months(data_dir)} - set(counts))
+    log(f"world counts, {fide.KIND}: {new} new lists, {left} still missing")
+    return new
 
 
 def world_ranks(data_dir: Path):
