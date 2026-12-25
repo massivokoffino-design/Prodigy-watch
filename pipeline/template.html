@@ -50,6 +50,7 @@ a{color:inherit}
 .viewby button{all:unset;cursor:pointer;padding:6px 14px;border:1.5px solid var(--ink);font-weight:600;color:var(--ink)}.viewby button+button{border-left:0}.viewby button.on{background:var(--ink);color:#fff}.viewby button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .sub{font-size:12px;font-weight:400;color:var(--muted);white-space:nowrap}
 .imgbtn{all:unset;cursor:pointer;border:1.5px solid var(--ink);padding:7px 14px;font-weight:600;font-size:14px;margin:4px 0 16px}.imgbtn:hover{background:var(--ink);color:#fff}.imgbtn[hidden]{display:none}.imgbtn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.holders div span:last-child{white-space:nowrap}
 .method{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;font-size:14px}
 .method span{color:var(--muted)}@media (max-width:640px){.method .lbl{flex-basis:100%}}
 .method .lbl{font-size:13px;cursor:default}
@@ -282,7 +283,7 @@ __TC_NOTE__
 
 <div id="tablecard">
   <div class="status"><span id="caption"></span><span id="cmp"></span></div>
-  <p id="worldnote" class="small" hidden>World rank is a player's place among all active players of any age on that month's FIDE list. A prodigy rank of 1 means no other junior had stood higher in the world by the same age. __WORLD_NOTE__</p>
+  <p id="worldnote" class="small" hidden>World rank is a player's place among all active players of any age on that month's FIDE __KIND_LIST__. A prodigy rank of 1 means no other junior had stood higher in the world by the same age. __WORLD_NOTE__</p>
   <p id="livenote" class="livenote" hidden></p>
 <p class="swipe">Swipe the table sideways to see all columns.</p>
   <div class="scroll"><table>
@@ -819,7 +820,7 @@ function drawRecords(){
   $('#recSex').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.sex===msSex));
   // Players over 18 are only known when they were among the best 1000 in the world
   const older=W&&msAge!=='18'&&ms.by&&ms.by[msAge];
-  $('#recAge').hidden=!(W&&ms.by);
+  $('#recAge').hidden=!(W&&ms.by&&ms.by['21']);
   $('#recAge').querySelectorAll('button').forEach(b=>{const on=b.dataset.age===msAge;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
   $('#thr').querySelectorAll('button').forEach(b=>b.hidden=!!older&&!older.open[b.dataset.t]);
   $('#thr').classList.toggle('g7',!!older);
@@ -838,8 +839,8 @@ function drawRecords(){
     if(pick>30&&msEvery) rows=msEvery[older?msAge:'18'][msSex][msT].slice(0,pick).map(([i,a,w,m])=>{const p=msEvery.players[i];return [p[0],p[1],a,w,`${1970+Math.floor(m/12)}-${String(m%12+1).padStart(2,'0')}`,p[2]]});
   }
   const anyExact=rows.some(r=>r.length>6);
-  $('#recNote').textContent=`The ${nf(rows.length)} youngest ${msSex==='girls'?'girls':'players'} to reach ${W?`the top ${nf(+msT)} in the world`:`a FIDE rating of ${msT}`} before turning ${older?msAge:18}. `+(W&&ms.targets?`On the newest list that takes a rating of about ${ms.targets[msT]}. `:'')+
-    (W?'Ages are on the first day of the first list where the player stood that high.':anyExact?'Ages marked exact are on the day of the game that first took the player to the rating, worked out game by game within the rating period that put it on the list. Where only the tournament\'s dates are known, the age shows how many days it can be off. The others are on the first day of the list where the rating first appeared.':'Ages are on the first day of the list where the rating first appeared.');
+  $('#recNote').textContent=!rows.length?'':`The ${nf(rows.length)} youngest ${msSex==='girls'?'girls':'players'} to reach ${W?`the top ${nf(+msT)} in the world`:`a FIDE rating of ${msT}`} before turning ${older?msAge:18}. `+(W&&ms.targets?`On the newest list that takes a rating of about ${ms.targets[msT]}. `:'')+
+    (W?'Ages are on the first day of the first list where the player stood that high.'+(LIVE_KIND!=='standard'&&rows.some(r=>r[4]==='2013-07')?' World ranks start in July 2013 here, so those listed with that month may have got there earlier.':''):anyExact?'Ages marked exact are on the day of the game that first took the player to the rating, worked out game by game within the rating period that put it on the list. Where only the tournament\'s dates are known, the age shows how many days it can be off. The others are on the first day of the list where the rating first appeared.':'Ages are on the first day of the list where the rating first appeared.');
   $('#recTable tbody').innerHTML=rows.length?rows.map((r,i)=>{
     const ex=r.length>6, age=ex?r[6]:r[2], off=ex?(r[11]||0):0;
     const tip=ex?`Reached in game ${r[9]} of ${r[10]} at ${r[8]}, ${off?`on about ${fmtDay(r[7])} (FIDE gives only the tournament\'s dates, so it can be ${off} day${off===1?'':'s'} off)`:`on ${fmtDay(r[7])}`}. On the ${fmtMonth(r[4]+'-01')} list the age was ${r[2].toFixed(2)}.`:'';
@@ -976,7 +977,7 @@ function drawAges(){
   $('#ageBtns').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.a===ageNow));
   $('#ageSex').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.sex===ageSex));
   const W=isWorld(), rows=(agesData[(W?'w_':'')+ageSex]||{})[ageNow]||[]; $('#ageVal').textContent=W?'World rank':'Rating';
-  $('#ageNote').textContent=`The ${W?'best places in the world':'highest FIDE ratings'} ${ageSex==='girls'?'girls':'players'} have had while they were ${ageNow} years old, on any monthly list${LIVE_KIND==='standard'?' since 1971':' since 2012'}. Each player counts once, with their best ${W?'place':'rating'} at that age. Where the birthday is unknown we use 1 January, so some players may have been a little younger.`;
+  $('#ageNote').textContent=`The ${W?'best places in the world':'highest FIDE ratings'} ${ageSex==='girls'?'girls':'players'} have had while they were ${ageNow} years old, on any monthly list${LIVE_KIND==='standard'?' since 1971':W?' since July 2013':' since 2012'}. Each player counts once, with their best ${W?'place':'rating'} at that age. Where the birthday is unknown we use 1 January, so some players may have been a little younger.`;
   $('#ageRows').innerHTML=rows.length?rows.map((r,i)=>`<tr${i===0?' class="r1"':''}><td class="rk">${i+1}</td><td class="nm"><span class="fed" style="margin-right:8px">${flag(r[1])}</span>${plink(r[5],r[0])}</td><td class="rt">${W?nf(r[2]):r[2]}</td><td>${r[3].toFixed(2)}</td><td class="hide-sm">${fmtMonth(r[4]+'-01')}</td></tr>`).join(''):`<tr><td colspan="5" class="empty">${W?'No world ranks on file for this age.':'No one has been rated 1800 or more at this age.'}</td></tr>`;
 }
 // ------------------------------------------------------------- routing

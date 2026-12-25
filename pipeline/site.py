@@ -67,8 +67,8 @@ for _kind, _label in (("rapid", "Rapid"), ("blitz", "Blitz")):
 WORLD_NOTE = {
     True: "This makes different times easier to compare, because 2500 was a rarer rating in 1990 than it is today. "
           "It works best above about 2200, since many more club players have ratings now.",
-    False: "Far fewer players had a {kind} rating in the first years after 2012, so the same place was easier to "
-           "reach then than it is today.",
+    False: "World ranks start in July 2013 here. Before that, most strong players had no {kind} rating yet, so a "
+           "place on the list meant much less.",
 }
 TC_LABEL = {"rapid": "FIDE rapid ratings", "blitz": "FIDE blitz ratings"}
 
@@ -146,7 +146,7 @@ def render(site_dir: Path, variant: str = "same-age") -> Path:
         "__CUR_CLASSICAL__": cur if kind == "classical" else "", "__CUR_RAPID__": cur if kind == "rapid" else "",
         "__CUR_BLITZ__": cur if kind == "blitz" else "",
         "__WORLD_HIDDEN__": "" if any((data / "world").glob("????-??.json")) else "hidden",
-        "__LINE__": "best" if variant == "chesscom" else "held", "__WORLD_NOTE__": WORLD_NOTE[kind == "classical"].format(kind=kind),
+        "__KIND_LIST__": "list" if kind == "classical" else f"{kind} list", "__LINE__": "best" if variant == "chesscom" else "held", "__WORLD_NOTE__": WORLD_NOTE[kind == "classical"].format(kind=kind),
         "__TC_NOTE__": v.get("tc_note", ""),
         "__ASSETS__": v["assets"], 
         "__LEDE__": v["lede"], "__LEGEND__": v["legend"], "__ASIDE__": v["aside"],

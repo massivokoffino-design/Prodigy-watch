@@ -202,6 +202,12 @@ def fill(data_dir: Path, minutes: float, log=print) -> int:
     return new
 
 
+# In the first year of rapid and blitz ratings most strong players had none yet, so a
+# place in the world meant little: number 1000 was rated 2263 in September 2012 and
+# about 2400 from the summer of 2013 on
+FROM = "2013-07"
+
+
 def ready(data_dir: Path) -> bool:
     """Whether (nearly) every stored list of this kind is counted, the newest one too:
     with gaps, someone could hold a record only because a rival's list is missing."""
@@ -218,7 +224,7 @@ def world_ranks(data_dir: Path):
         c = counts.get(PARTIAL.get(m, m))
         # men below the lists' floor were not published, so a lower rating (only
         # women had one) has no honest place on the world ranking
-        if c is None or rating < (2200 if m < "1993-07" else 2000 if m < "2001-01" else LOW):
+        if c is None or (fide.KIND != "standard" and m < FROM) or rating < (2200 if m < "1993-07" else 2000 if m < "2001-01" else LOW):
             return None
         return 1 + int(c[min(rating, HIGH - 1) + 1 - LOW])
     return wr
