@@ -812,7 +812,8 @@ function drawRecords(){
   const total=W&&ms.totals?((ms.totals[older?msAge:'18']||{})[msSex]||{})[msT]||0:0, more=$('#recMore');
   more.hidden=total<=30;
   if(total>30){
-    const sizes=[30,50,100].filter(n=>n<total).concat(Infinity), pick=sizes.find(n=>n>=msShow);
+    const sizes=[30,50,100,250].filter(n=>n<total); if(total<=250) sizes.push(Infinity);      // never more than 250
+    const pick=sizes.find(n=>n>=msShow)||sizes[sizes.length-1];
     more.innerHTML=sizes.map(n=>`<button data-n="${n}" class="${n===pick?'on':''}" aria-pressed="${n===pick}">${n===Infinity?`All ${nf(total)}`:(n===30?'Show 30':n)}</button>`).join('');
     more.querySelectorAll('button').forEach(b=>b.onclick=async()=>{
       msShow=+b.dataset.n;

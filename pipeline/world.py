@@ -277,7 +277,7 @@ def export_milestones(db, dirs: list[Path], data_dir: Path, log=print, write=Tru
            "list_date": f"{newest:%Y-%m-%d}"}
     keys = set()
     people: dict = {}
-    full: dict = {a: {"open": {}, "girls": {}} for a in ("18", "21", "25")}      # everyone, for "Show all"
+    full: dict = {a: {"open": {}, "girls": {}} for a in ("18", "21", "25")}      # everyone, for the longer lists
     for t in PLACES:
         target = next(r for r in range(LOW, HIGH) if wr(newest, r) <= t)
         out["targets"][str(t)] = target
@@ -307,10 +307,11 @@ def export_milestones(db, dirs: list[Path], data_dir: Path, log=print, write=Tru
 
 
 SHOWN = 30             # rows that come with the page; the rest is in world_all.json
+MOST = 250             # the longest list anyone can ask for
 
 
 def everyone(db, full: dict, people: dict, pages: set) -> str:
-    """All rows of all lists, small: {"players": [[name, fed, key or ""]], age: {list:
+    """The first MOST rows of all lists, small: {"players": [[name, fed, key or ""]], age: {list:
     {place: [[player, age, rank, month], ...]}}}. Months count from January 1970."""
     from .build import display_name
     at: dict = {}
@@ -322,7 +323,7 @@ def everyone(db, full: dict, people: dict, pages: set) -> str:
             m = db.meta.get(k)
             names.append([m["name"], m["fed"], k if k in pages else ""] if m else [display_name(people[k]["name"]), people[k]["fed"], ""])
         return at[k]
-    out = {a: {lab: {t: [[index(k), round(age, 2), int(w), (ld.year - 1970) * 12 + ld.month - 1] for age, k, w, ld, sx in v]
+    out = {a: {lab: {t: [[index(k), round(age, 2), int(w), (ld.year - 1970) * 12 + ld.month - 1] for age, k, w, ld, sx in v[:MOST]]
                      for t, v in x.items()} for lab, x in y.items()} for a, y in full.items()}
     return json.dumps(dict(out, players=names), ensure_ascii=False, separators=(",", ":"))
 
