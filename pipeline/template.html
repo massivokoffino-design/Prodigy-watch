@@ -141,6 +141,13 @@ tr:hover .cmpbtn,.cmpbtn:focus-visible{opacity:1}
 .diff dt{font-weight:700;font-size:16px;margin:0 0 4px}
 .diff dd{margin:0;font-size:15px;color:var(--muted);max-width:56ch}
 @media (max-width:860px){.diff dl{grid-template-columns:1fr}}
+.flag.f-URS{background:#cd0000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 21 15'%3E%3Cg fill='none' stroke='%23ffd900' stroke-width='1' stroke-linecap='round'%3E%3Cpath d='M3 6.6C5 7.6 7 6.300 6.400 3.900'/%3E%3Cpath d='M3.400 4.300 6.500 7.300'/%3E%3C/g%3E%3Cpath fill='%23ffd900' d='m5 .9.35 1h1.050l-.85.640.32 1L5 2.900l-.87.640.32-1L3.600 1.900h1.050z'/%3E%3C/svg%3E") 0 0/100% 100%}
+.flag.f-YUG{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 21 15'%3E%3Cpath fill='%23003893' d='M0 0h21v5H0z'/%3E%3Cpath fill='%23de0000' d='M0 10h21v5H0z'/%3E%3Cpath fill='%23de0000' stroke='%23fcd115' stroke-width='.6' d='m10.500 2.200 1.250 3.850h4.050l-3.280 2.380 1.250 3.850-3.270-2.380-3.270 2.380 1.250-3.850L5.200 6.050h4.050z'/%3E%3C/svg%3E") 0 0/100% 100%}
+.seg[hidden],.seg button[hidden]{display:none}
+@media (max-width:640px){#thr.g5.g7{grid-template-columns:repeat(7,auto)}#thr.g5.g7 button{padding-left:4px;padding-right:4px}}
+.flag.f-SCG{background:linear-gradient(#003893 33.300%,#fff 33.300% 66.600%,#de0000 66.600%)}
+.flag.f-GDR,.flag.f-FRG{background:linear-gradient(#000 33.300%,#d00 33.300% 66.600%,#ffce00 66.600%)}
+.flag.f-TCH,.flag.f-CSR{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 21 15'%3E%3Cpath fill='%23fff' d='M0 0h21v7.500H0z'/%3E%3Cpath fill='%23d7141a' d='M0 7.500h21V15H0z'/%3E%3Cpath fill='%2311457e' d='m0 0 10.500 7.500L0 15z'/%3E%3C/svg%3E") 0 0/100% 100%}
 .nm .flag{margin-right:8px;vertical-align:-2px}
 .rkbtn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font:inherit}
 .rkbtn::after{content:"";width:6px;height:6px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg) translateY(-3px);transition:transform .15s}
@@ -323,6 +330,9 @@ __TC_NOTE__
 <div id="records" hidden>
   <div class="rec-top">
     <div class="seg" id="thr" role="group" aria-label="Rating"></div>
+    <div class="seg" id="recAge" role="group" aria-label="Age limit" hidden>
+      <button data-age="18" class="on" aria-pressed="true">Before 18</button><button data-age="21" aria-pressed="false">21</button><button data-age="25" aria-pressed="false">25</button>
+    </div>
     <div class="seg" id="recSex" role="group" aria-label="List">
       <button data-sex="open" class="on">Open</button><button data-sex="girls">Girls</button>
     </div>
@@ -414,7 +424,8 @@ const $=s=>document.querySelector(s);
 const fmtMonth=iso=>{const [y,m]=iso.split('-');return MONTHS[+m-1]+' '+y};
 const ISO={AFG:"af",ALB:"al",ALG:"dz",AND:"ad",ANG:"ao",ANT:"ag",ARG:"ar",ARM:"am",ARU:"aw",AUS:"au",AUT:"at",AZE:"az",BAH:"bs",BRN:"bh",BAN:"bd",BAR:"bb",BLR:"by",BEL:"be",BIZ:"bz",BEN:"bj",BER:"bm",BHU:"bt",BOL:"bo",BIH:"ba",BOT:"bw",BRA:"br",IVB:"vg",BRU:"bn",BUL:"bg",BUR:"bf",BDI:"bi",CAM:"kh",CMR:"cm",CAN:"ca",CPV:"cv",CAY:"ky",CAF:"cf",CHA:"td",CHI:"cl",CHN:"cn",TPE:"tw",COL:"co",COM:"km",CGO:"cg",COD:"cd",CRC:"cr",CIV:"ci",CRO:"hr",CUB:"cu",CYP:"cy",CZE:"cz",DEN:"dk",DJI:"dj",DMA:"dm",DOM:"do",ECU:"ec",EGY:"eg",ESA:"sv",ENG:"gb-eng",GEQ:"gq",ERI:"er",EST:"ee",ETH:"et",FAI:"fo",FIJ:"fj",FIN:"fi",FRA:"fr",GAB:"ga",GAM:"gm",GEO:"ge",GER:"de",GHA:"gh",GRE:"gr",GRN:"gd",GUM:"gu",GUA:"gt",GCI:"gg",GUY:"gy",HAI:"ht",HON:"hn",HKG:"hk",HUN:"hu",ISL:"is",IND:"in",INA:"id",IRI:"ir",IRQ:"iq",IRL:"ie",IOM:"im",ISR:"il",ITA:"it",JAM:"jm",JPN:"jp",JCI:"je",JOR:"jo",KAZ:"kz",KEN:"ke",KOS:"xk",KUW:"kw",KGZ:"kg",LAO:"la",LAT:"lv",LBN:"lb",LES:"ls",LBR:"lr",LBA:"ly",LIE:"li",LTU:"lt",LUX:"lu",MAC:"mo",MKD:"mk",MAD:"mg",MAW:"mw",MAS:"my",MDV:"mv",MLI:"ml",MLT:"mt",MTN:"mr",MRI:"mu",MEX:"mx",MDA:"md",MNC:"mc",MGL:"mn",MNE:"me",MAR:"ma",MOZ:"mz",MYA:"mm",NAM:"na",NRU:"nr",NEP:"np",NED:"nl",AHO:"cw",NZL:"nz",NCA:"ni",NIG:"ne",NGR:"ng",NOR:"no",OMA:"om",PAK:"pk",PLW:"pw",PLE:"ps",PAN:"pa",PNG:"pg",PAR:"py",PER:"pe",PHI:"ph",POL:"pl",POR:"pt",PUR:"pr",QAT:"qa",ROU:"ro",RUS:"ru",RWA:"rw",SKN:"kn",LCA:"lc",VIN:"vc",SMR:"sm",STP:"st",KSA:"sa",SCO:"gb-sct",SEN:"sn",SRB:"rs",SEY:"sc",SLE:"sl",SGP:"sg",SVK:"sk",SLO:"si",SOL:"sb",SOM:"so",RSA:"za",KOR:"kr",SSD:"ss",ESP:"es",SRI:"lk",SUD:"sd",SUR:"sr",SWZ:"sz",SWE:"se",SUI:"ch",SYR:"sy",TJK:"tj",TAN:"tz",THA:"th",TLS:"tl",TOG:"tg",TGA:"to",TTO:"tt",TUN:"tn",TUR:"tr",TKM:"tm",UGA:"ug",UKR:"ua",UAE:"ae",USA:"us",URU:"uy",ISV:"vi",UZB:"uz",VAN:"vu",VEN:"ve",VIE:"vn",WLS:"gb-wls",YEM:"ye",ZAM:"zm",ZIM:"zw",PRK:"kp"};
 const FLAGS='ad,ae,af,ag,al,am,ao,ar,at,au,aw,az,ba,bb,bd,be,bf,bg,bh,bi,bj,bm,bn,bo,br,bs,bt,bw,by,bz,ca,cd,cf,cg,ch,ci,cl,cm,cn,co,cr,cu,cv,cw,cy,cz,de,dj,dk,dm,do,dz,ec,ee,eg,er,es,et,fi,fj,fo,fr,ga,gb-eng,gb-sct,gb-wls,gd,ge,gg,gh,gm,gq,gr,gt,gu,gy,hk,hn,hr,ht,hu,id,ie,il,im,in,iq,ir,is,it,je,jm,jo,jp,ke,kg,kh,km,kn,kp,kr,kw,ky,kz,la,lb,lc,li,lk,lr,ls,lt,lu,lv,ly,ma,mc,md,me,mg,mk,ml,mm,mn,mo,mr,mt,mu,mv,mw,mx,my,mz,na,ne,ng,ni,nl,no,np,nr,nz,om,pa,pe,pg,ph,pk,pl,pr,ps,pt,pw,py,qa,ro,rs,ru,rw,sa,sb,sc,sd,se,sg,si,sk,sl,sm,sn,so,sr,ss,st,sv,sy,sz,td,tg,th,tj,tl,tm,tn,to,tr,tt,tw,tz,ua,ug,us,uy,uz,vc,ve,vg,vi,vn,vu,xk,ye,za,zm,zw'.split(',');
-const flag=f=>{const c=ISO[f],i=c?FLAGS.indexOf(c):-1;if(i>=0)return `<span class="flag" role="img" aria-label="${f}" style="background-position:${-(i%16)*21}px ${-Math.floor(i/16)*15}px"></span>`;if(f==='FID')return '<span class="fidebadge" title="Plays under the FIDE flag">FIDE</span>';return ''};
+const OLDNAME={URS:'Soviet Union',YUG:'Yugoslavia',SCG:'Serbia and Montenegro',GDR:'East Germany',TCH:'Czechoslovakia',CSR:'Czechoslovakia',FRG:'West Germany'}, OLDFLAG=Object.keys(OLDNAME); ISO.ROM=ISO.ROU;
+const flag=f=>{const c=ISO[f],i=c?FLAGS.indexOf(c):-1;if(i>=0)return `<span class="flag" role="img" aria-label="${f}" style="background-position:${-(i%16)*21}px ${-Math.floor(i/16)*15}px"></span>`;if(OLDFLAG.includes(f))return `<span class="flag f-${f}" role="img" aria-label="${f}" title="${OLDNAME[f]}"></span>`;if(f==='FID')return '<span class="fidebadge" title="Plays under the FIDE flag">FIDE</span>';return ''};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function delta(v){
   if(v===null||v===undefined||v===0) return '<span class="flat">–</span>';
@@ -729,7 +740,7 @@ function drawTable(){
 }
 $('#age').addEventListener('input',()=>{$('#age').dataset.set=1;drawTable();chart&&chart.draw()});
 // ------------------------------------------------------------- records
-let ms=null, msT='2500', msSex='open';
+let ms=null, msT='2500', msSex='open', msAge='18';      // msAge: only for world ranks
 const msAll={}, msPick={rating:'2500',world:'1000'};      // both views keep their own table and choice
 async function openRecords(){
   const at=view;
@@ -743,6 +754,7 @@ async function openRecords(){
   $('#thr').innerHTML=ms.thresholds.map(t=>`<button data-t="${t}">${isWorld()?nf(t):t}</button>`).join('');
   $('#thr').querySelectorAll('button').forEach(b=>b.onclick=()=>{msT=b.dataset.t;drawRecords()});
   $('#recSex').querySelectorAll('button').forEach(b=>b.onclick=()=>{msSex=b.dataset.sex;drawRecords()});
+  $('#recAge').querySelectorAll('button').forEach(b=>b.onclick=()=>{msAge=b.dataset.age;drawRecords()});
   drawRecords();
 }
 const fmtDay=d=>new Date(d+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
@@ -787,16 +799,23 @@ function drawRecords(){
   $('#recVal').textContent=W?'World rank':'Rating';
   $('#thr').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===msT));
   $('#recSex').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.sex===msSex));
-  const rows=(ms[msSex]||{})[msT]||[];
+  // Players over 18 are only known when they were among the best 1000 in the world
+  const older=W&&msAge!=='18'&&ms.by&&ms.by[msAge];
+  $('#recAge').hidden=!(W&&ms.by);
+  $('#recAge').querySelectorAll('button').forEach(b=>{const on=b.dataset.age===msAge;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  $('#thr').querySelectorAll('button').forEach(b=>b.hidden=!!older&&!older.open[b.dataset.t]);
+  $('#thr').classList.toggle('g7',!!older);
+  if(older&&!older.open[msT]){msT=Object.keys(older.open).map(Number).sort((a,b)=>b-a)[0]+'';return drawRecords()}
+  const rows=((older||ms)[msSex]||{})[msT]||[];
   const anyExact=rows.some(r=>r.length>6);
-  $('#recNote').textContent=`The ${rows.length} youngest ${msSex==='girls'?'girls':'players'} to reach ${W?`the top ${nf(+msT)} in the world`:`a FIDE rating of ${msT}`} before turning 18. `+(W&&ms.targets?`On the newest list that takes a rating of about ${ms.targets[msT]}. `:'')+
+  $('#recNote').textContent=`The ${rows.length} youngest ${msSex==='girls'?'girls':'players'} to reach ${W?`the top ${nf(+msT)} in the world`:`a FIDE rating of ${msT}`} before turning ${older?msAge:18}. `+(W&&ms.targets?`On the newest list that takes a rating of about ${ms.targets[msT]}. `:'')+
     (W?'Ages are on the first day of the first list where the player stood that high.':anyExact?'Ages marked exact are on the day of the game that first took the player to the rating, worked out game by game within the rating period that put it on the list. Where only the tournament\'s dates are known, the age shows how many days it can be off. The others are on the first day of the list where the rating first appeared.':'Ages are on the first day of the list where the rating first appeared.');
   $('#recTable tbody').innerHTML=rows.length?rows.map((r,i)=>{
     const ex=r.length>6, age=ex?r[6]:r[2], off=ex?(r[11]||0):0;
     const tip=ex?`Reached in game ${r[9]} of ${r[10]} at ${r[8]}, ${off?`on about ${fmtDay(r[7])} (FIDE gives only the tournament\'s dates, so it can be ${off} day${off===1?'':'s'} off)`:`on ${fmtDay(r[7])}`}. On the ${fmtMonth(r[4]+'-01')} list the age was ${r[2].toFixed(2)}.`:'';
     return `<tr${i===0?' class="r1"':''}><td class="rk">${i+1}</td>
     <td class="nm"><span class="fed" style="margin-right:8px">${flag(r[1])}</span>${r[5]?`<a class="pl" href="#player=${r[5]}" onclick="openPlayer('${r[5]}');return false">${esc(r[0])}</a>`:esc(r[0])}</td>
-    <td>${age.toFixed(2)}${ex?` <span class="exact${off?' near':''}" title="${esc(tip)}">${off?`± ${off} day${off===1?'':'s'}`:'exact'}</span>`:''}</td><td class="rt">${W?nf(r[3]):r[3]}</td><td class="hide-sm">${ex?fmtDay(r[7]):fmtMonth(r[4]+'-01')}</td></tr>`}).join(''):`<tr><td colspan="5" class="empty">No one has reached this ${W?'place':'rating'} before 18 yet.</td></tr>`;
+    <td>${age.toFixed(2)}${ex?` <span class="exact${off?' near':''}" title="${esc(tip)}">${off?`± ${off} day${off===1?'':'s'}`:'exact'}</span>`:''}</td><td class="rt">${W?nf(r[3]):r[3]}</td><td class="hide-sm">${ex?fmtDay(r[7]):fmtMonth(r[4]+'-01')}</td></tr>`}).join(''):`<tr><td colspan="5" class="empty">No one has reached this ${W?'place':'rating'} before ${older?msAge:18} yet.</td></tr>`;
   drawChallengers();
 }
 // ------------------------------------------------------------- player page

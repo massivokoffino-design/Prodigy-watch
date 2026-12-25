@@ -202,7 +202,7 @@ def shared(template: str, assets: str) -> tuple[str, str]:
     """The main page's styles and flag code, so that all pages look the same."""
     import re
     css = re.search(r"<style>(.*?)</style>", template, re.S).group(1).replace("__ASSETS__", assets)
-    js = "\n".join(l for l in template.splitlines() if l.startswith(("const FLAGS=", "const ISO=", "const flag=")))
+    js = "\n".join(l for l in template.splitlines() if l.startswith(("const FLAGS=", "const ISO=", "const OLDNAME=", "const flag=")))
     return css, js
 
 

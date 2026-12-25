@@ -60,7 +60,7 @@ def count(ids, ratings, flags) -> np.ndarray:
 
 def refresh(data_dir: Path, log=print) -> int:
     """Count every stored classical list that has no counts yet."""
-    from . import archive
+    from . import archive, youngadults
     import pyarrow.parquet as pq
     counts = load(data_dir)
     want = [f"{d:%Y-%m}" for d in fide.stored_months(data_dir)]
@@ -73,13 +73,16 @@ def refresh(data_dir: Path, log=print) -> int:
         except Exception as e:  # noqa: BLE001 - try FIDE instead
             log(f"  ! archive: {e}"); f = None
         if f:
-            t = pq.read_table(f, columns=["list_date", "fide_id", "rating", "flag", "rating_type"])
+            t = pq.read_table(f, columns=["list_date", "fide_id", "rating", "flag", "rating_type", "name", "fed", "sex", "title", "birth_year", "birth_date"])
             f.unlink()
             import pyarrow.compute as pc
             for m in list(months):
                 s = t.filter(pc.and_(pc.equal(t["list_date"], m), pc.equal(t["rating_type"], "standard")))
                 if s.num_rows:
                     counts[m] = count(s["fide_id"].to_pylist(), s["rating"].to_pylist(), s["flag"].to_pylist())
+                    top = s.filter(pc.greater_equal(pc.cast(s["rating"], "int32"), 2200)).to_pylist()
+                    youngadults.add(data_dir, m, [dict(r, byear=r["birth_year"], bdate=str(r["birth_date"] or ""), rating=int(r["rating"]))
+                                                  for r in top if r["name"]], log)
                     months.remove(m); new += 1
         for m in months:
             rows = None
@@ -90,6 +93,7 @@ def refresh(data_dir: Path, log=print) -> int:
                 log(f"  ! {m}: {e}")
             if rows:
                 counts[m] = count([r["fide_id"] for r in rows], [r["rating"] for r in rows], [r["flag"] for r in rows])
+                youngadults.add(data_dir, m, [r for r in rows if r["rating"] >= 2200], log)
                 new += 1
             else:
                 log(f"  world counts: nothing for {m} yet")
@@ -289,12 +293,56 @@ def export_milestones(db, dirs: list[Path], data_dir: Path, log=print, write=Tru
             c.sort(key=lambda x: x[4] / max(rows[0][0] - x[2], 0.02))
             out["challengers"][lab][str(t)] = dict(record_age=round(rows[0][0], 2), holder=out[lab][str(t)][0][0], target=target,
                                                    players=[x for i, x in enumerate(c) if i < 40 or x[4] <= 100])
+    out["by"] = {str(limit): older(db, first, data_dir, limit, keys) for limit in (21, 25)}
     add_players(db, dirs, keys)
     if not write:                       # only give them player pages (before export_histories)
         return
     for x in dirs:
         (x / "world_milestones.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
     log("youngest to each world rank written")
+
+
+OLDER_TOP = 30
+
+
+def older(db, first: dict, data_dir: Path, limit: int, keys: set) -> dict:
+    """The same lists with a higher age limit. What happened before 18 comes from
+    the junior lists, the years after that from data/young_adults.csv."""
+    from . import youngadults
+    from .build import display_name
+    from .rank import age_at, norm_name
+    known = {(v[0], v[1]): k for k, v in db.ident.items() if k in db.meta}
+    people: dict = {}
+    got = {(t, k): v for (t, k), v in first.items() if t <= youngadults.PLACE}
+    for r in youngadults.load(data_dir):
+        nm = norm_name(r["name"])
+        fid = str(r["fide_id"])
+        k = known.get((nm, r["byear"])) or (fid if r["month"] >= "2001" and fid in db.ident and db.ident[fid][1] == r["byear"] else f"{nm}|{r['byear']}")
+        b, exact = db.bdays.get(int(r["fide_id"]) if str(r["fide_id"]).isdigit() else -1, r["name"], r["byear"])
+        if not exact and r["bdate"]:
+            b = dt.date.fromisoformat(r["bdate"])
+        ld = dt.date(int(r["month"][:4]), int(r["month"][5:7]), 1)
+        a = age_at(b, ld)
+        if a >= limit:
+            continue
+        people.setdefault(k, r)
+        for t in PLACES:
+            if t <= youngadults.PLACE and r["rank"] <= t and ((t, k) not in got or a < got[t, k][0]):
+                got[t, k] = (a, k, r["rank"], ld, r["sex"])
+    out: dict = {"open": {}, "girls": {}}
+    for t in PLACES:
+        if t > youngadults.PLACE:
+            continue
+        for lab in out:
+            rows = sorted(v for (tt, k), v in got.items() if tt == t and (lab == "open" or v[4] == "F"))[:OLDER_TOP]
+            out[lab][str(t)] = []
+            for a, k, w, ld, sx in rows:
+                m = db.meta.get(k)
+                name, fed = (m["name"], m["fed"]) if m else (display_name(people[k]["name"]), people[k]["fed"])
+                out[lab][str(t)].append([name, fed, round(a, 2), int(w), f"{ld:%Y-%m}", k if m else ""])
+                if m:
+                    keys.add(k)
+    return out
 
 
 def export_histories(db, dirs: list[Path], data_dir: Path | None, log=print) -> None:
