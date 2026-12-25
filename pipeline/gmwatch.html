@@ -72,7 +72,7 @@ function chall(){
   }).filter(x=>x.days>0).sort((a,b)=>(b.ch??-1)-(a.ch??-1)||b.r-a.r).slice(0,10);
   const cls={'Very likely':'vl','Likely':'l','Unlikely':'u','Very unlikely':'vu'}, h=D.records[T][0];
   const pct=c=>c<.01?'Under 1%':c>.99?'Over 99%':`About ${Math.round(c*100)}%`;
-  const N=D.graphs?`the graphs of ${D.graphs.toLocaleString('en-US')} past juniors`:'the graphs of past juniors';
+  const N=D.graphs?`the graphs of ${D.graphs.toLocaleString('en-US')} other juniors`:'the graphs of other juniors';
   const how=c=>T==='GMN'?`${pct(c)}. An estimate from how often past juniors with a similar rating have scored norms.`:`${pct(c)}. A machine learning estimate that compares this player's rating graph with ${N}${C.norms?', and adds how long norms usually take':''}.`;
   if(!rows.length){box.innerHTML=`<h3>Who could beat it</h3><p class="small">No junior on the current list is both younger than ${esc(C.holder)} was and within reach.</p>`;return}
   box.innerHTML=`<h3>Who could beat it</h3>

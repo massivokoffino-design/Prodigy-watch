@@ -801,7 +801,7 @@ function drawChallengers(){
     return {name:p[0],fed:p[1],key:p[5],rating,live:!!(lv&&lv.live),need:goal-rating,ageNow,days,exact:p[6],by,lists,ch,lab};
   }).filter(r=>r.days>0).sort((a,b)=>(b.ch??-1)-(a.ch??-1)||a.need-b.need).filter((r,i)=>i<10||r.need<=60);
   const cls={'Very likely':'vl','Likely':'l','Unlikely':'u','Very unlikely':'vu'};
-  const graphs=`the graphs of ${ms.graphs?nf(ms.graphs)+' ':''}past juniors`;
+  const graphs=`the graphs of ${ms.graphs?nf(ms.graphs)+' ':''}other juniors`;
   box.innerHTML=`<h3>Who could beat it</h3>
     <p class="small">${esc(C.holder)} was ${C.record_age.toFixed(2)}. These juniors are younger today and have not reached ${what} yet, most likely first${liveOn?'. Ratings and chances include live games':''}.${W?` ${nf(+msT)}th in the world takes about ${goal} today, so that is what they need. It moves a little with every list.`:''}</p>
     <div class="scroll"><table class="chtab"><thead><tr><th>Player</th><th>Chance</th><th>Age today</th><th>Rating</th><th>Needs</th><th>Days left</th><th>${byList?'Last list that counts':'Deadline'}</th></tr></thead><tbody>${rows.map(r=>`
