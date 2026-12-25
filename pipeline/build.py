@@ -576,6 +576,8 @@ def build_all(data_dir: Path, site_dir: Path, only_latest=False, log=print,
             if not src.exists():
                 continue
             res = json.loads(src.read_text())
+            # the page can show either line; the tables' own method gives the best by each age
+            res["open_best"], res["girls_best"] = res["open_record"], res["girls_record"]
             res["open_record"] = record_line(db, d, False)
             res["girls_record"] = record_line(db, d, True)
             (out_dir / f"{d:%Y-%m}.json").write_text(json.dumps(res, ensure_ascii=False))

@@ -184,13 +184,13 @@ def challengers(db, data_dir: Path, register: dict, rec: dict, prep: dict, log=p
 
 
 def collect(db, site: Path, data_dir: Path, prep: dict, log=print) -> None:
-    from .forecast import LIKELY
+    from .forecast import LIKELY, graphs
     p = data_dir / "titles_fide.json"
     register = json.loads(p.read_text()) if p.exists() else {}
     rec = records(data_dir, register)
     rec.update(rating_titles(db, json.loads((site / "data" / "milestones.json").read_text())))
     ch = challengers(db, data_dir, register, rec, prep, log)
-    doc = dict(date=max(db.months).isoformat(), fetched=register.get("fetched"), records=rec, challengers=ch, labels=[list(x) for x in LIKELY])
+    doc = dict(date=max(db.months).isoformat(), fetched=register.get("fetched"), records=rec, challengers=ch, labels=[list(x) for x in LIKELY], graphs=graphs(prep["S"]))
     (site / "data" / "gmwatch.json").write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")))
     log(f"GM Watch: {sum(len(v) for v in rec.values())} records, {sum('fide' in e for v in rec.values() for e in v)} of them found in FIDE's register, "
         f"{sum(len(c['players']) for c in ch.values())} challengers")

@@ -72,17 +72,19 @@ function chall(){
   }).filter(x=>x.days>0).sort((a,b)=>(b.ch??-1)-(a.ch??-1)||b.r-a.r).slice(0,10);
   const cls={'Very likely':'vl','Likely':'l','Unlikely':'u','Very unlikely':'vu'}, h=D.records[T][0];
   const pct=c=>c<.01?'Under 1%':c>.99?'Over 99%':`About ${Math.round(c*100)}%`;
+  const N=D.graphs?`the graphs of ${D.graphs.toLocaleString('en-US')} past juniors`:'the graphs of past juniors';
+  const how=c=>T==='GMN'?`${pct(c)}. An estimate from how often past juniors with a similar rating have scored norms.`:`${pct(c)}. A machine learning estimate that compares this player's rating graph with ${N}${C.norms?', and adds how long norms usually take':''}.`;
   if(!rows.length){box.innerHTML=`<h3>Who could beat it</h3><p class="small">No junior on the current list is both younger than ${esc(C.holder)} was and within reach.</p>`;return}
   box.innerHTML=`<h3>Who could beat it</h3>
   <p class="small">${esc(C.holder)} was ${h.text||ageTxt(h.age)}. These juniors are younger today and ${T==='GMN'?'have no grandmaster norm that we know of':'do not have the title yet'}, most likely first.</p>
   <p class="swipe">Swipe the table sideways to see all columns.</p>
   <div class="scroll"><table class="chtab"><thead><tr><th>Player</th><th>Chance</th>${C.norms?'<th class="l">Norms</th>':''}<th class="l">Still needs</th><th>Rating</th><th>Age today</th><th>Days left</th><th>Last day</th></tr></thead><tbody>${rows.map(x=>`
   <tr><td class="nm">${flag(x.p.fed)}${link(x.p.id,x.p.name)}${x.on?`<span class="note">On course for a norm in <a href="${esc(x.on.url)}" target="_blank" rel="noopener">${esc(x.on.event)}</a></span>`:''}</td>
-  <td>${x.lab?`<span class="lk ${cls[x.lab]}" title="${pct(x.ch)}">${x.lab}</span>`:'–'}</td>
+  <td>${x.lab?`<span class="lk ${cls[x.lab]}" title="${esc(how(x.ch))}">${x.lab}</span>`:'–'}</td>
   ${!C.norms?'':`<td class="l">`+(x.k?`<button class="dotbtn" data-n="${x.p.id}" aria-expanded="${openNorms===x.p.id}" aria-label="${x.k} of ${C.norms} norms, show them">${dots(x.k,C.norms)}</button>`:dots(0,C.norms))+'</td>'}
   <td class="l">${x.need.join('<br>')||'nothing we can see'}</td><td class="rt">${x.live?x.r.toFixed(1):x.r}${x.p.passed?`<span class="note">passed ${x.p.passed[0]} on ${day(x.p.passed[1]).replace(/ \d{4}$/,'')}</span>`:''}</td><td>${x.p.bk?'':'<span class="est" title="Only the birth year is known, so this is the oldest possible age">'}${x.age.toFixed(2)}${x.p.bk?'':'</span>'}</td><td>${x.days}</td><td>${x.p.bk?'':'about '}${day(x.p.until)}</td></tr>${openNorms===x.p.id&&x.k?`<tr><td class="nl" colspan="8"><ul>${x.p.norms.map(normLi).join('')}</ul></td></tr>`:''}`).join('')}</tbody></table></div>
   <p class="small" ${C.norms?'':'hidden'}>${D.fetched?`Norms are from FIDE's title register, read on ${day(D.fetched)}. FIDE often registers a norm late, so some can be missing.`:"FIDE's title register is not answering at the moment, so an empty circle means we have not found a norm, not that there is none."} Press filled circles to see the tournaments.</p>
-  <p class="small">Chance: ${T==='GMN'?'how often juniors with a rating like theirs score a norm, in the time left':!C.norms?'how many similar juniors in the past reached the rating in the time left':'how many similar juniors in the past reached the rating in time, together with how long the norms usually take'}. Very likely means 60% or more, likely 30 to 60%, unlikely 10 to 30%, very unlikely under 10%. It is an estimate. "About" means FIDE has only the birth year.</p>`;
+  <p class="small">${T==='GMN'?'Chance is an estimate from how often past juniors with a similar rating have scored norms, and the time left.':`Chance is a machine learning estimate. It compares each player's rating graph with ${N} and gives most weight to those closest in age, rating and progress${C.norms?', then adds how long the norms usually take':''}. For the very best there are few or no players to compare with, so their numbers are less certain.`} Very likely means 60% or more, likely 30 to 60%, unlikely 10 to 30%, very unlikely under 10%. "About" means FIDE has only the birth year.</p>`;
 }
 const dots=(k,n)=>`<span class="dots" role="img" aria-label="${k} of ${n} norms">${Array.from({length:n},(_,i)=>`<i class="${i<k?'on':''}"></i>`).join('')}</span>`;
 const draw=()=>{recs();chall()};

@@ -67,7 +67,7 @@ BIG = 1_000_000       # world ranks are stored as BIG - rank, so that higher is 
 
 
 def _add_world(part, db, data_dir, juniors, newest, year) -> None:
-    """The same comparison data for the tables by world rank (classical only)."""
+    """The same comparison data for the tables by world rank ."""
     from . import world
     from .build import change
     wr = world.world_ranks(data_dir)
@@ -141,7 +141,7 @@ def export_base(db, site_dir: Path, out: Path, kind: str = "standard", log=print
             if key in now:
                 e["rank"][which] = now[key]
                 e["year"][which] = change(now[key], ago, key)
-    if data_dir and kind == "standard":
+    if data_dir:
         _add_world(part, db, data_dir, juniors, newest, year)
     out.mkdir(parents=True, exist_ok=True)
     p = out / "live_base.json"

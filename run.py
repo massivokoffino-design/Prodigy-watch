@@ -75,23 +75,32 @@ def build_site(full=False):
                 build.use_method("same-age")
                 build.build_all(DATA, SITE / kind, table_from=SITE / kind / "data")
                 parts.done(kind)
-            if parts.stale(f"live base {kind}", Parts.of(fp, live.export_base, live._cutoffs, live.REACH, live.SPARE), LIVE / "live_base.json"):
+            # places in the world, once the full lists are counted (counts.yml)
+            counts = DATA / f"world_counts_{kind}.npz"
+            wd = DATA if world.ready(DATA) else None
+            fw = Parts.of(fp, ROOT / "pipeline" / "world.py", *([counts] if wd else []))
+            out = [SITE / kind / "data"]
+            kdb = {}
+
+            def kind_db():
                 build.use_method("chesscom")
                 build.PRE2001_MIN_PEAK = 0
-                live.export_base(build.Database(DATA), SITE / kind, LIVE, kind=kind)
+                if not kdb:
+                    kdb[0] = build.Database(DATA)
+                return kdb[0]
+            if parts.stale(f"live base {kind}", Parts.of(fw, live.export_base, live._add_world, live._cutoffs, live.REACH, live.SPARE), LIVE / "live_base.json"):
+                live.export_base(kind_db(), SITE / kind, LIVE, kind=kind, data_dir=wd)
                 parts.done(f"live base {kind}")
-            fa = Parts.of(fp, world.export_ages, world.add_players)
-            if parts.stale(f"ages {kind}", fa, SITE / kind / "data" / "ages.json"):
-                build.use_method("chesscom")
-                build.PRE2001_MIN_PEAK = 0
-                world.export_ages(build.Database(DATA), [SITE / kind / "data"])
+            if parts.stale(f"ages {kind}", fw, out[0] / "ages.json"):
+                world.export_ages(kind_db(), out, wd)
                 parts.done(f"ages {kind}")
-            fe = Parts.of(fa, world.export_histories, world.Peaks)
-            if parts.stale(f"eras {kind}", fe, SITE / kind / "data" / "player_eras.json"):
-                build.use_method("chesscom")
-                build.PRE2001_MIN_PEAK = 0
-                world.export_histories(build.Database(DATA), [SITE / kind / "data"], None)
-                parts.done(f"eras {kind}")
+            if parts.stale(f"world rank {kind}", fw, out[0] / "player_eras.json"):
+                if wd:
+                    world.export(kind_db(), out, DATA)
+                    world.export_milestones(kind_db(), out, DATA)
+                    (out[0] / "world" / "index.json").write_text("[]")
+                world.export_histories(kind_db(), out, wd)
+                parts.done(f"world rank {kind}")
         finally:
             fide.KIND = "standard"
     try:

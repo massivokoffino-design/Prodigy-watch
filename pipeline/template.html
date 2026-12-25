@@ -45,17 +45,18 @@ a{color:inherit}
 .tc a.gmw{margin-left:14px;padding-left:22px;color:var(--blue);position:relative}.tc a.gmw::before{content:'';position:absolute;left:0;top:4px;bottom:8px;border-left:1px solid var(--rule)}
 .tcnote{max-width:62ch;margin:14px 0 0;padding:10px 14px;border-left:4px solid var(--record);background:var(--wash);font-size:15px}
 .method[hidden],.viewby[hidden]{display:none}
-.viewby{display:flex;flex-wrap:wrap;align-items:center;margin-bottom:18px;font-size:14px}.viewby span{color:var(--muted);margin-right:10px}
+.views{display:flex;flex-wrap:wrap;align-items:center;gap:14px 40px;margin-top:30px}
+.viewby{display:flex;flex-wrap:wrap;align-items:center;font-size:14px}.viewby span{color:var(--muted);margin-right:10px}
 .viewby button{all:unset;cursor:pointer;padding:6px 14px;border:1.5px solid var(--ink);font-weight:600;color:var(--ink)}.viewby button+button{border-left:0}.viewby button.on{background:var(--ink);color:#fff}.viewby button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .sub{font-size:12px;font-weight:400;color:var(--muted);white-space:nowrap}
 .imgbtn{all:unset;cursor:pointer;border:1.5px solid var(--ink);padding:7px 14px;font-weight:600;font-size:14px;margin:4px 0 16px}.imgbtn:hover{background:var(--ink);color:#fff}.imgbtn[hidden]{display:none}.imgbtn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.method{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;margin-top:12px;font-size:14px}
-.method span{color:var(--muted)}
+.method{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;font-size:14px}
+.method span{color:var(--muted)}@media (max-width:640px){.method .lbl{flex-basis:100%}}
 .method .lbl{font-size:13px;cursor:default}
-.method a{text-decoration:none}
-.method a{color:var(--muted);text-decoration:none;border-bottom:2px solid transparent;padding-bottom:2px}
-.method a:hover{color:var(--ink)}
-.method a[aria-current]{color:var(--ink);font-weight:700;border-bottom-color:var(--ink)}
+.method button{all:unset;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent;padding-bottom:2px}
+.method button:hover{color:var(--ink)}
+.method button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.method button.on{color:var(--ink);font-weight:700;border-bottom-color:var(--ink)}
 .lede{max-width:62ch;font-size:18px;line-height:1.5;margin:18px 0 0}
 
 /* the record line */
@@ -235,7 +236,6 @@ footer a{color:var(--muted)}
 <body>
 <!-- Prodigy Index -->
 <div class="wrap">
-<div class="viewby" id="viewBy" role="group" aria-label="Rank players by" __METHOD_HIDDEN__><span>Rank players by</span><button data-v="rating" class="on" aria-pressed="true">Rating</button><button data-v="world" aria-pressed="false">World rank</button></div>
 <header class="mast">
   <h1>Prodigy Index</h1>
   <div class="issue"><strong id="issue"></strong>__TC_LABEL__</div>
@@ -246,11 +246,10 @@ footer a{color:var(--muted)}
   <a href="__TC_BLITZ__" __CUR_BLITZ__>Blitz</a>
   <a class="gmw" href="__TC_CLASSICAL__gm-watch/">GM Watch</a>
 </nav>
-<nav class="method" id="methodNav" aria-label="Record line" __METHOD_HIDDEN__>
-  <span class="lbl">Show the record line as:</span>
-  <a href="__LINK_SAME__" __CUR_SAME__>Rating held at each age</a>
-  <a href="__LINK_CC__" __CUR_CC__>Best rating by each age</a>
-</nav>
+<div class="views">
+  <div class="viewby" id="viewBy" role="group" aria-label="Rank players by" __WORLD_HIDDEN__><span>Rank players by</span><button data-v="rating" class="on" aria-pressed="true">Rating</button><button data-v="world" aria-pressed="false">World rank</button></div>
+  <div class="method" id="lineBy" role="group" aria-label="Record line"><span class="lbl">Record line</span><button data-l="held"></button><button data-l="best"></button></div>
+</div>
 <p class="lede" id="lede">__LEDE__</p>
 __TC_NOTE__
 
@@ -283,7 +282,7 @@ __TC_NOTE__
 
 <div id="tablecard">
   <div class="status"><span id="caption"></span><span id="cmp"></span></div>
-  <p id="worldnote" class="small" hidden>World rank is a player's place among all active players of any age on that month's FIDE list. A prodigy rank of 1 means no other junior had stood higher in the world by the same age. This makes different times easier to compare, because 2500 was a rarer rating in 1990 than it is today. It works best above about 2200, since many more club players have ratings now.</p>
+  <p id="worldnote" class="small" hidden>World rank is a player's place among all active players of any age on that month's FIDE list. A prodigy rank of 1 means no other junior had stood higher in the world by the same age. __WORLD_NOTE__</p>
   <p id="livenote" class="livenote" hidden></p>
 <p class="swipe">Swipe the table sideways to see all columns.</p>
   <div class="scroll"><table>
@@ -409,13 +408,26 @@ const cache={[latest.date.slice(0,7)]:latest};
 let cur=latest, list='open', hero=null;
 let view='rating', ratingCur=latest;           // 'rating' or 'world': what the tables and Compare rank by
 const isWorld=()=>view==='world';
+// The red line: what was held at each age (it can go down), or the best reached by each age
+const LINES={rating:{held:['Rating held at each age','Highest rating anyone held at that age',"The red line shows the rating players actually held at each age, so it dips when a record holder's rating fell. Point at it to see who held the record. The table counts each player's best rating by that age.",'highest rating held at age'],
+    best:['Best rating by each age','Best rating anyone had reached by that age','The red line shows the best rating anyone had reached by each age, so it never goes down. A dot on it is a record. Point at the line to see who set it.','best rating reached by age']},
+  world:{held:['World rank held at each age','Best place in the world anyone held at that age',"The red line shows the place in the world players actually held at each age, so it dips when a record holder fell back. Point at it to see who held the record. The table counts each player's best place by that age.",'best place held at age'],
+    best:['Best world rank by each age','Best place in the world anyone had reached by that age','The red line shows the best place anyone had reached by each age, so it never goes down. A dot on it is a record. Point at the line to see who set it.','best place reached by age']}};
+const PAGELINE='__LINE__', asked=new URLSearchParams(location.search);      // rating tables come with this line; the other has its own name
+let line=asked.get('line')==='best'||asked.get('line')==='held'?asked.get('line'):PAGELINE;
+const lineKey=which=>isWorld()?(line==='best'&&cur[which+'_best']?'best':'held'):PAGELINE==='best'?'best':line==='best'&&cur[which+'_best']?'best':'held';
+function keepView(){                           // Classical, Rapid and Blitz open with the same choices
+  const q=[isWorld()?'by=world':'',line!==PAGELINE?'line='+line:''].filter(Boolean).join('&');
+  document.querySelectorAll('nav.tc a:not(.gmw)').forEach(a=>{a.dataset.o??=a.getAttribute('href');a.setAttribute('href',a.dataset.o+(q?'?'+q:''))});
+  if(location.search&&!window.OWN_PLAYER) history.replaceState(history.state,'',location.pathname+(q?'?'+q:'')+location.hash);
+}
 const nf=n=>n.toLocaleString('en-US');
 // a scale for ranks: 1 at the top, equal steps for equal factors
 const rankScale=(title,col)=>({type:'logarithmic',reverse:true,title:{display:true,text:title,color:col},
   ticks:{color:col,autoSkip:false,callback:v=>{const l=Math.log10(v)%1;return [0,Math.log10(2),Math.log10(5)].some(x=>Math.abs(l-x)<.001)?nf(v):null}}});
 function setViewBy(v,go=true){
   view=v; document.querySelectorAll('#viewBy button').forEach(b=>{const on=b.dataset.v===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});
-  $('#methodNav').style.display=isWorld()?'none':''; $('#worldnote').hidden=!isWorld();
+  keepView(); $('#worldnote').hidden=!isWorld();
   $('#tabRec').textContent=isWorld()?'Youngest to each rank':'Youngest to each rating';
   const ld=$('#lede'); ld.dataset.o??=ld.innerHTML;
   ld.innerHTML=isWorld()?'Each month, every junior under 18 is compared with the best place in the world any player in history had reached by the same age. Rank 1 means no one else had ever stood higher in the world by that age.':ld.dataset.o;
@@ -436,11 +448,11 @@ function delta(v){
 }
 function drawHero(){
   const which=list==='girls'?'girls':'open';
-  const rec=cur[which+'_record']||[], rows=liveRows(cur[which]||[],which)||cur[which]||[];
+  const kind=lineKey(which), txt=LINES[view][kind];
+  document.querySelectorAll('#lineBy button').forEach(b=>{const on=b.dataset.l===kind;b.textContent=LINES[view][b.dataset.l][0];b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  const rec=cur[which+(kind==='best'&&cur[which+'_best']?'_best':'_record')]||[], rows=liveRows(cur[which]||[],which)||cur[which]||[];
   $('#heroTitle').textContent=which==='girls'?'The record line, girls':'The record line';
-  const W=isWorld(), lg=$('#legendTxt'), as=$('#asideTxt'); lg.dataset.o??=lg.innerHTML; as.dataset.o??=as.innerHTML;
-  lg.innerHTML=W?'The best place in the world anyone had reached by each age':lg.dataset.o;
-  as.innerHTML=W?'A player on the line stands higher in the world than any junior before them did by that age.':as.dataset.o;
+  const W=isWorld(); $('#legendTxt').textContent=txt[1]; $('#asideTxt').textContent=txt[2];
   const css=getComputedStyle(document.documentElement);
   const C=n=>css.getPropertyValue(n).trim();
   const line=rec.filter(r=>r[0]>=6).map(r=>({x:r[0],y:r[1],n:r[2]}));
@@ -468,7 +480,7 @@ function drawHero(){
         const r=(!onDot&&e.x>=c.chartArea.left&&e.x<=c.chartArea.right)?recordAt(age):null;
         hoverAge=r?age:null;
         if(r){const y=c.scales.y.getPixelForValue(r[1]);
-          tip.innerHTML=W?`<b>No. ${nf(r[1])}</b> ${esc(r[2])}<br><span>highest in the world by age ${age.toFixed(2)}</span>`:`<b>${r[1]}</b> ${esc(r[2])}<br><span>highest rating held at age ${age.toFixed(2)}</span>`;
+          tip.innerHTML=W?`<b>No. ${nf(r[1])}</b> ${esc(r[2])}<br><span>${txt[3]} ${age.toFixed(2)}</span>`:`<b>${r[1]}</b> ${esc(r[2])}<br><span>${txt[3]} ${age.toFixed(2)}</span>`;
           tip.style.top=y+'px';tip.hidden=false;const hw=tip.offsetWidth/2;tip.style.left=Math.max(hw,Math.min(c.width-hw,e.x))+'px'}
         else tip.hidden=true;
         c.draw();
@@ -479,6 +491,9 @@ function drawHero(){
   const holders=rows.filter(r=>r.rank===1);
   $('#holders').innerHTML=holders.length?holders.map(r=>`<div><span>${esc(r.name)}, ${r.age.toFixed(2)}</span><span>${W?'no. '+nf(r.world):r.rating}</span></div>`).join(''):'<div><span>No age records this month</span><span></span></div>';
 }
+document.querySelectorAll('#lineBy button').forEach(b=>b.onclick=()=>{
+  if(PAGELINE==='best'&&b.dataset.l==='held'&&!isWorld()){location.href='../';return}
+  line=b.dataset.l; keepView(); drawHero()});
 let LIVE=null, liveOn=false;
 const LIVE_KIND='__LIVE_KIND__';
 $('#cmpKind').textContent=LIVE_KIND==='standard'?'classical':LIVE_KIND;
@@ -785,15 +800,16 @@ function drawChallengers(){
     return {name:p[0],fed:p[1],key:p[5],rating,live:!!(lv&&lv.live),need:goal-rating,ageNow,days,exact:p[6],by,lists,ch,lab};
   }).filter(r=>r.days>0).sort((a,b)=>(b.ch??-1)-(a.ch??-1)||a.need-b.need).filter((r,i)=>i<10||r.need<=60);
   const cls={'Very likely':'vl','Likely':'l','Unlikely':'u','Very unlikely':'vu'};
+  const graphs=`the graphs of ${ms.graphs?nf(ms.graphs)+' ':''}past juniors`;
   box.innerHTML=`<h3>Who could beat it</h3>
     <p class="small">${esc(C.holder)} was ${C.record_age.toFixed(2)}. These juniors are younger today and have not reached ${what} yet, most likely first${liveOn?'. Ratings and chances include live games':''}.${W?` ${nf(+msT)}th in the world takes about ${goal} today, so that is what they need. It moves a little with every list.`:''}</p>
     <div class="scroll"><table class="chtab"><thead><tr><th>Player</th><th>Chance</th><th>Age today</th><th>Rating</th><th>Needs</th><th>Days left</th><th>${byList?'Last list that counts':'Deadline'}</th></tr></thead><tbody>${rows.map(r=>`
       <tr><td class="nm"><span class="fed" style="margin-right:8px">${flag(r.fed)}</span><a class="pl" href="#player=${r.key}" onclick="openPlayer('${r.key}');return false">${esc(r.name)}</a></td>
-      <td>${r.lab?`<span class="lk ${cls[r.lab]}" title="About ${Math.round(r.ch*100)}% of the most similar past juniors got there in time">${r.lab}</span>`:'–'}</td>
+      <td>${r.lab?`<span class="lk ${cls[r.lab]}" title="${r.ch<.01?'Under 1%':r.ch>.99?'Over 99%':`About ${Math.round(r.ch*100)}%`}. A machine learning estimate that compares this player's rating graph with ${graphs}.">${r.lab}</span>`:'–'}</td>
       <td>${r.ageNow.toFixed(2)}</td><td class="rt">${r.live?r.rating.toFixed(1):r.rating}</td>
       <td>${r.need<=0?'<b class="up">reached it live</b>':'+'+Math.ceil(r.need)}</td><td>${r.days}</td>
       <td>${r.exact?'':'about '}${r.by.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',...(byList?{timeZone:'UTC'}:{})})}${byList?` <span class="sub">${r.lists} list${r.lists===1?'':'s'} left</span>`:''}</td></tr>`).join('')}</tbody></table></div>
-    <p class="small">Chance: how many of the past juniors most like them (same age, similar rating and progress) reached ${W?'a rating of '+goal:msT} in the time left. Very likely means 60% or more, likely 30 to 60%, unlikely 10 to 30%, very unlikely under 10%. ${byList?`${esc(C.holder)}'s record is from a monthly list, so it can only be beaten on one. The last list that counts is the last one where the player is still younger, and the rating has to be reached a few days before it comes out.`:`The deadline is the day they will be as old as ${esc(C.holder)} was.`} "About" means FIDE has only their birth year.</p>`;
+    <p class="small">Chance is a machine learning estimate of who reaches ${W?'a rating of '+goal:msT} in time. It compares each player's rating graph with ${graphs} and gives most weight to those closest in age, rating and progress. For the very best there are few or no players to compare with, so their numbers are less certain. Very likely means 60% or more, likely 30 to 60%, unlikely 10 to 30%, very unlikely under 10%. ${byList?`${esc(C.holder)}'s record is from a monthly list, so it can only be beaten on one. The last list that counts is the last one where the player is still younger, and the rating has to be reached a few days before it comes out.`:`The deadline is the day they will be as old as ${esc(C.holder)} was.`} "About" means FIDE has only their birth year.</p>`;
 }
 function drawRecords(){
   const W=isWorld(); msPick[view]=msT;
@@ -978,7 +994,8 @@ window.addEventListener('popstate',async e=>{
   await route();
   if(e.state&&e.state.scroll!=null) requestAnimationFrame(()=>scrollTo(0,e.state.scroll));
 });
-if(location.hash) route(); else if(window.OWN_PLAYER) openPlayer(window.OWN_PLAYER,false);
+if(asked.get('by')==='world'&&!$('#viewBy').hidden) setViewBy('world').then(()=>{if(location.hash)route()});
+else if(location.hash) route(); else if(window.OWN_PLAYER) openPlayer(window.OWN_PLAYER,false);
 </script>
 </body>
 </html>

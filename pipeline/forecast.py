@@ -520,6 +520,11 @@ def chance_by(S, tr, P, i, target, by_age, offset=0.0):
     return p0 + (max(p1, p0) - p0) * (left - hs[j]) / (hs[j + 1] - hs[j])
 
 
+def graphs(S) -> int:
+    """How many past juniors' rating histories the chances are worked out from."""
+    return int(len(np.unique(S["k"])))
+
+
 def add_challenger_chances(S, tr, P, site_dirs, log=print):
     """Label each player in "Who could beat it" with how likely that is."""
     n = 0
@@ -527,6 +532,7 @@ def add_challenger_chances(S, tr, P, site_dirs, log=print):
         if not f.exists():
             continue
         ms = json.loads(f.read_text())
+        ms["graphs"] = graphs(S)
         for lab, by_t in (ms.get("challengers") or {}).items():
             for t, C in by_t.items():
                 goal = C.get("target") or int(t)

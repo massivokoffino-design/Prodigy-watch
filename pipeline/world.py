@@ -202,6 +202,13 @@ def fill(data_dir: Path, minutes: float, log=print) -> int:
     return new
 
 
+def ready(data_dir: Path) -> bool:
+    """Whether (nearly) every stored list of this kind is counted, the newest one too:
+    with gaps, someone could hold a record only because a rival's list is missing."""
+    have, want = load(data_dir), {f"{d:%Y-%m}" for d in fide.stored_months(data_dir)}
+    return bool(want) and max(want) in have and len(want - set(have)) <= 0.03 * len(want)
+
+
 def world_ranks(data_dir: Path):
     """A function (list date, rating) -> world rank, or None where it is unknown."""
     counts = load(data_dir)
@@ -221,6 +228,45 @@ def world_history(db, wr) -> list[tuple]:
     return [(ld, k, a, -w, sx) for (ld, k, a, rt, sx) in db.history if (w := wr(ld, rt)) is not None]
 
 
+class Held:
+    """The best place in the world held at each age (it can go down), like
+    build.record_line does for ratings."""
+
+    def __init__(self, db, wr):
+        self.db, iv = db, db._intervals()
+        known: dict = {}
+        self.w = np.array([known[q] if q in known else known.setdefault(q, wr(q[0], q[1]) or 0)
+                           for q in zip(iv["dates"], iv["rating"].tolist())], np.int64)
+
+    def line(self, d: dt.date, girls: bool) -> list:
+        from . import build
+        iv, days = self.db._intervals(), build.MAX_DAYS + 2
+        idx, start, end, _ = self.db._active(d, girls)
+        start, end = np.maximum(start, 0), np.minimum(end, days)
+        ok = (self.w[idx] > 0) & (end > start)
+        idx, start, end = idx[ok], start[ok], end[ok]
+        code = self.w[idx] * (1 << 32) + idx                  # the lowest code is the best place
+        none = np.iinfo(np.int64).max
+        level = np.frexp(end - start)[1] - 1                  # each stretch = two overlapping powers of two
+        best = np.full(days, none)
+        for k in range(int(level.max(initial=0)), -1, -1):
+            m, size = level == k, 1 << k
+            if k < int(level.max(initial=0)):                  # hand the longer stretches down
+                best[size:] = np.minimum(best[size:], up[:-size].copy())
+            np.minimum.at(best, start[m], code[m])
+            np.minimum.at(best, end[m] - size, code[m])
+            up = best.copy()
+        out, prev = [], None
+        for day in range(int(build.MIN_AGE * 365.25), build.MAX_DAYS + 1):
+            if best[day] == none:
+                continue
+            w, i = int(best[day] >> 32), int(best[day] & 0xFFFFFFFF)
+            if w != prev:
+                prev = w
+                out.append([round(day / 365.25, 2), w, self.db.meta.get(iv["keys"][iv["key"][i]], {}).get("name", "")])
+        return out
+
+
 CANDIDATES = {"open": 600, "girls": 300}     # rank by rating a junior must have to be looked at
 
 
@@ -233,7 +279,7 @@ def export(db, dirs: list[Path], data_dir: Path, log=print) -> None:
     if wr(max(db.months), 2500) is None:
         raise RuntimeError("no world counts for the newest list yet")
     hist = world_history(db, wr)
-    peaks = {"open": Peaks(hist), "girls": Peaks(hist, girls=True)}
+    peaks, held = {"open": Peaks(hist), "girls": Peaks(hist, girls=True)}, Held(db, wr)
     keys: set[str] = set()
     months = json.loads((dirs[0] / "index.json").read_text())
     by = {f"{d:%Y-%m}": d for d in db.months}
@@ -282,7 +328,8 @@ def export(db, dirs: list[Path], data_dir: Path, log=print) -> None:
                     keys.add(key)
             rows.sort(key=lambda r: (r["rank"], r["world"]))
             out[which] = rows
-            out[which + "_record"] = [[round(p[0], 2), int(-p[1]), db.meta[p[2]]["name"]] for p in peaks[which].record(d)]
+            out[which + "_record"] = held.line(d, which == "girls")
+            out[which + "_best"] = [[round(p[0], 2), int(-p[1]), db.meta[p[2]]["name"]] for p in peaks[which].record(d)]
         for x in dirs:
             (x / "world" / "above").mkdir(parents=True, exist_ok=True)
             (x / "world" / f"{m}.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
@@ -323,7 +370,7 @@ def export_milestones(db, dirs: list[Path], data_dir: Path, log=print, write=Tru
             full["18"][lab][str(t)] = every
             out[lab][str(t)] = [[db.meta[k]["name"], db.meta[k]["fed"], round(a, 2), int(w), f"{ld:%Y-%m}", k] for a, k, w, ld, sx in rows]
             keys |= {v[1] for v in rows}
-            if not rows or t == PLACES[0]:          # as for 2100: too little data that low for a fair list
+            if not rows or t == PLACES[0] or fide.KIND != "standard":   # no forecasts for rapid and blitz          # as for 2100: too little data that low for a fair list
                 continue
             c = [[db.meta[k]["name"], db.meta[k]["fed"], round(a, 3), int(rt), target - int(rt), k, bool(db.meta[k].get("bk"))]
                  for k, (a, rt, sx) in now.items()
@@ -331,7 +378,8 @@ def export_milestones(db, dirs: list[Path], data_dir: Path, log=print, write=Tru
             c.sort(key=lambda x: x[4] / max(rows[0][0] - x[2], 0.02))
             out["challengers"][lab][str(t)] = dict(record_age=round(rows[0][0], 2), holder=out[lab][str(t)][0][0], target=target,
                                                    players=[x for i, x in enumerate(c) if i < 40 or x[4] <= 100])
-    out["by"] = {str(limit): older(db, first, data_dir, limit, keys, people, full[str(limit)]) for limit in (21, 25)}
+    # the years after 18 are only filled in for classical chess
+    out["by"] = {} if fide.KIND != "standard" else {str(limit): older(db, first, data_dir, limit, keys, people, full[str(limit)]) for limit in (21, 25)}
     out["totals"] = {a: {lab: {t: len(v) for t, v in x.items()} for lab, x in y.items()} for a, y in full.items()}
     add_players(db, dirs, keys)
     if not write:                       # only give them player pages (before export_histories)
