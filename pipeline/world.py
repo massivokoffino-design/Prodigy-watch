@@ -264,7 +264,6 @@ def export_milestones(db, dirs: list[Path], data_dir: Path, log=print, write=Tru
     """world_milestones.json: the youngest to reach each place in the world, and
     who could beat them, in the form of milestones.json. The chances are for the
     rating that place takes on the newest list ("target")."""
-    from .build import MILESTONE_TOP
     wr = world_ranks(data_dir)
     newest = max(db.months)
     first: dict[tuple, tuple] = {}
@@ -277,12 +276,15 @@ def export_milestones(db, dirs: list[Path], data_dir: Path, log=print, write=Tru
     out = {"thresholds": PLACES, "open": {}, "girls": {}, "challengers": {"open": {}, "girls": {}}, "targets": {},
            "list_date": f"{newest:%Y-%m-%d}"}
     keys = set()
+    people: dict = {}
+    full: dict = {a: {"open": {}, "girls": {}} for a in ("18", "21", "25")}      # everyone, for "Show all"
     for t in PLACES:
         target = next(r for r in range(LOW, HIGH) if wr(newest, r) <= t)
         out["targets"][str(t)] = target
         for lab in ("open", "girls"):
             every = sorted(v for (tt, k), v in first.items() if tt == t and (lab == "open" or v[4] == "F"))
-            rows = every[:MILESTONE_TOP]
+            rows = every[:SHOWN]
+            full["18"][lab][str(t)] = every
             out[lab][str(t)] = [[db.meta[k]["name"], db.meta[k]["fed"], round(a, 2), int(w), f"{ld:%Y-%m}", k] for a, k, w, ld, sx in rows]
             keys |= {v[1] for v in rows}
             if not rows or t == PLACES[0]:          # as for 2100: too little data that low for a fair list
@@ -293,26 +295,45 @@ def export_milestones(db, dirs: list[Path], data_dir: Path, log=print, write=Tru
             c.sort(key=lambda x: x[4] / max(rows[0][0] - x[2], 0.02))
             out["challengers"][lab][str(t)] = dict(record_age=round(rows[0][0], 2), holder=out[lab][str(t)][0][0], target=target,
                                                    players=[x for i, x in enumerate(c) if i < 40 or x[4] <= 100])
-    out["by"] = {str(limit): older(db, first, data_dir, limit, keys) for limit in (21, 25)}
+    out["by"] = {str(limit): older(db, first, data_dir, limit, keys, people, full[str(limit)]) for limit in (21, 25)}
+    out["totals"] = {a: {lab: {t: len(v) for t, v in x.items()} for lab, x in y.items()} for a, y in full.items()}
     add_players(db, dirs, keys)
     if not write:                       # only give them player pages (before export_histories)
         return
     for x in dirs:
+        (x / "world_all.json").write_text(everyone(db, full, people, {p["key"] for p in json.loads((x / "players.json").read_text())}))
         (x / "world_milestones.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
     log("youngest to each world rank written")
 
 
-OLDER_TOP = 30
+SHOWN = 30             # rows that come with the page; the rest is in world_all.json
 
 
-def older(db, first: dict, data_dir: Path, limit: int, keys: set) -> dict:
+def everyone(db, full: dict, people: dict, pages: set) -> str:
+    """All rows of all lists, small: {"players": [[name, fed, key or ""]], age: {list:
+    {place: [[player, age, rank, month], ...]}}}. Months count from January 1970."""
+    from .build import display_name
+    at: dict = {}
+    names = []
+
+    def index(k):
+        if k not in at:
+            at[k] = len(names)
+            m = db.meta.get(k)
+            names.append([m["name"], m["fed"], k if k in pages else ""] if m else [display_name(people[k]["name"]), people[k]["fed"], ""])
+        return at[k]
+    out = {a: {lab: {t: [[index(k), round(age, 2), int(w), (ld.year - 1970) * 12 + ld.month - 1] for age, k, w, ld, sx in v]
+                     for t, v in x.items()} for lab, x in y.items()} for a, y in full.items()}
+    return json.dumps(dict(out, players=names), ensure_ascii=False, separators=(",", ":"))
+
+
+def older(db, first: dict, data_dir: Path, limit: int, keys: set, people: dict, full: dict) -> dict:
     """The same lists with a higher age limit. What happened before 18 comes from
     the junior lists, the years after that from data/young_adults.csv."""
     from . import youngadults
     from .build import display_name
     from .rank import age_at, norm_name
     known = {(v[0], v[1]): k for k, v in db.ident.items() if k in db.meta}
-    people: dict = {}
     got = {(t, k): v for (t, k), v in first.items() if t <= youngadults.PLACE}
     for r in youngadults.load(data_dir):
         nm = norm_name(r["name"])
@@ -334,7 +355,8 @@ def older(db, first: dict, data_dir: Path, limit: int, keys: set) -> dict:
         if t > youngadults.PLACE:
             continue
         for lab in out:
-            rows = sorted(v for (tt, k), v in got.items() if tt == t and (lab == "open" or v[4] == "F"))[:OLDER_TOP]
+            full[lab][str(t)] = sorted(v for (tt, k), v in got.items() if tt == t and (lab == "open" or v[4] == "F"))
+            rows = full[lab][str(t)][:SHOWN]
             out[lab][str(t)] = []
             for a, k, w, ld, sx in rows:
                 m = db.meta.get(k)

@@ -143,6 +143,7 @@ tr:hover .cmpbtn,.cmpbtn:focus-visible{opacity:1}
 @media (max-width:860px){.diff dl{grid-template-columns:1fr}}
 .flag.f-URS{background:#cd0000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 21 15'%3E%3Cg fill='none' stroke='%23ffd900' stroke-width='1' stroke-linecap='round'%3E%3Cpath d='M3 6.6C5 7.6 7 6.300 6.400 3.900'/%3E%3Cpath d='M3.400 4.300 6.500 7.300'/%3E%3C/g%3E%3Cpath fill='%23ffd900' d='m5 .9.35 1h1.050l-.85.640.32 1L5 2.900l-.87.640.32-1L3.600 1.900h1.050z'/%3E%3C/svg%3E") 0 0/100% 100%}
 .flag.f-YUG{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 21 15'%3E%3Cpath fill='%23003893' d='M0 0h21v5H0z'/%3E%3Cpath fill='%23de0000' d='M0 10h21v5H0z'/%3E%3Cpath fill='%23de0000' stroke='%23fcd115' stroke-width='.6' d='m10.500 2.200 1.250 3.850h4.050l-3.280 2.380 1.250 3.850-3.270-2.380-3.270 2.380 1.250-3.850L5.200 6.050h4.050z'/%3E%3C/svg%3E") 0 0/100% 100%}
+.seg#recMore{margin:2px 0 10px}#recMore button{padding:4px 11px;font-size:14px}
 .seg[hidden],.seg button[hidden]{display:none}
 @media (max-width:640px){#thr.g5.g7{grid-template-columns:repeat(7,auto)}#thr.g5.g7 button{padding-left:4px;padding-right:4px}}
 .flag.f-SCG{background:linear-gradient(#003893 33.300%,#fff 33.300% 66.600%,#de0000 66.600%)}
@@ -338,6 +339,7 @@ __TC_NOTE__
     </div>
   </div>
   <p class="small" id="recNote"></p>
+  <div class="seg" id="recMore" role="group" aria-label="Number of players to show" hidden></div>
 <p class="swipe">Swipe the table sideways to see all columns.</p>
   <div class="scroll"><table id="recTable"><thead><tr><th class="rk">#</th><th>Player</th><th>Age reached</th><th id="recVal">Rating</th><th class="hide-sm">Date</th></tr></thead><tbody></tbody></table></div>
   <div class="challwrap"><button class="livebtn livetoggle" aria-pressed="false" hidden title="Use live ratings in this table">Live ratings</button><div id="chall" class="chall"></div></div>
@@ -740,7 +742,7 @@ function drawTable(){
 }
 $('#age').addEventListener('input',()=>{$('#age').dataset.set=1;drawTable();chart&&chart.draw()});
 // ------------------------------------------------------------- records
-let ms=null, msT='2500', msSex='open', msAge='18';      // msAge: only for world ranks
+let ms=null, msT='2500', msSex='open', msAge='18', msShow=30, msEvery=null;      // msAge: only for world ranks
 const msAll={}, msPick={rating:'2500',world:'1000'};      // both views keep their own table and choice
 async function openRecords(){
   const at=view;
@@ -806,9 +808,20 @@ function drawRecords(){
   $('#thr').querySelectorAll('button').forEach(b=>b.hidden=!!older&&!older.open[b.dataset.t]);
   $('#thr').classList.toggle('g7',!!older);
   if(older&&!older.open[msT]){msT=Object.keys(older.open).map(Number).sort((a,b)=>b-a)[0]+'';return drawRecords()}
-  const rows=((older||ms)[msSex]||{})[msT]||[];
+  let rows=((older||ms)[msSex]||{})[msT]||[];
+  const total=W&&ms.totals?((ms.totals[older?msAge:'18']||{})[msSex]||{})[msT]||0:0, more=$('#recMore');
+  more.hidden=total<=30;
+  if(total>30){
+    const sizes=[30,50,100].filter(n=>n<total).concat(Infinity), pick=sizes.find(n=>n>=msShow);
+    more.innerHTML=sizes.map(n=>`<button data-n="${n}" class="${n===pick?'on':''}" aria-pressed="${n===pick}">${n===Infinity?`All ${nf(total)}`:(n===30?'Show 30':n)}</button>`).join('');
+    more.querySelectorAll('button').forEach(b=>b.onclick=async()=>{
+      msShow=+b.dataset.n;
+      if(msShow>30&&!msEvery){b.textContent='Loading';try{msEvery=await (await fetch('data/world_all.json')).json()}catch(e){msShow=30}}
+      drawRecords()});
+    if(pick>30&&msEvery) rows=msEvery[older?msAge:'18'][msSex][msT].slice(0,pick).map(([i,a,w,m])=>{const p=msEvery.players[i];return [p[0],p[1],a,w,`${1970+Math.floor(m/12)}-${String(m%12+1).padStart(2,'0')}`,p[2]]});
+  }
   const anyExact=rows.some(r=>r.length>6);
-  $('#recNote').textContent=`The ${rows.length} youngest ${msSex==='girls'?'girls':'players'} to reach ${W?`the top ${nf(+msT)} in the world`:`a FIDE rating of ${msT}`} before turning ${older?msAge:18}. `+(W&&ms.targets?`On the newest list that takes a rating of about ${ms.targets[msT]}. `:'')+
+  $('#recNote').textContent=`The ${nf(rows.length)} youngest ${msSex==='girls'?'girls':'players'} to reach ${W?`the top ${nf(+msT)} in the world`:`a FIDE rating of ${msT}`} before turning ${older?msAge:18}. `+(W&&ms.targets?`On the newest list that takes a rating of about ${ms.targets[msT]}. `:'')+
     (W?'Ages are on the first day of the first list where the player stood that high.':anyExact?'Ages marked exact are on the day of the game that first took the player to the rating, worked out game by game within the rating period that put it on the list. Where only the tournament\'s dates are known, the age shows how many days it can be off. The others are on the first day of the list where the rating first appeared.':'Ages are on the first day of the list where the rating first appeared.');
   $('#recTable tbody').innerHTML=rows.length?rows.map((r,i)=>{
     const ex=r.length>6, age=ex?r[6]:r[2], off=ex?(r[11]||0):0;
