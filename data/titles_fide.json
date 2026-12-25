@@ -1,0 +1,14452 @@
+{
+"fetched": "2026-12-25",
+"meetings": {
+"84": 97,
+"85": 146,
+"86": 137,
+"87": 0
+},
+"norms": {
+"229737|IM": {
+"by": 2010,
+"fed": "AZE",
+"high": 2088,
+"id": 287763,
+"list": [
+{
+"cells": [
+"SS",
+"2381",
+"5.5",
+"5.5",
+"9",
+"3",
+"3",
+"3",
+"9",
+"0",
+"5",
+"4"
+],
+"city": "Nakhchivan",
+"end": "2022-05-20",
+"event": "Second Sunday",
+"fed": "AZE",
+"start": "2022-05-15"
+}
+],
+"name": "Azadaliyev, Jahandar",
+"rec": "229737",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"229792|IM": {
+"by": 2011,
+"fed": "IND",
+"high": 2380,
+"id": 285967,
+"list": [
+{
+"cells": [
+"RR",
+"2262",
+"7",
+"7",
+"9",
+"2",
+"2",
+"4",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Backi Petrovac",
+"end": "2022-05-07",
+"event": "IM Dani Petrovca 2022",
+"fed": "SRB",
+"start": "2022-05-03"
+},
+{
+"cells": [
+"SS",
+"2382",
+"5.5",
+"6",
+"9",
+"1",
+"3",
+"4",
+"9",
+"0",
+"2",
+"7"
+],
+"city": "Senta",
+"end": "2026-01-15",
+"event": "GM Mix 12 Fantastico 10-15. jan 2026 SENTA",
+"fed": "SRB",
+"start": "2026-01-10"
+},
+{
+"cells": [
+"RR",
+"2386",
+"5.5",
+"6",
+"9",
+"3",
+"3",
+"3",
+"9",
+"0",
+"2",
+"7"
+],
+"city": "Pozarevac",
+"end": "2026-02-06",
+"event": "RUDAR XXIXB - GM ROUND ROBIN",
+"fed": "SRB",
+"start": "2026-01-30"
+}
+],
+"name": "Rosh Jain",
+"rec": "229792",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"229797|WIM": {
+"by": 2008,
+"fed": "USA",
+"high": 2098,
+"name": "Tang, Zoey",
+"rec": "229797",
+"title": "WIM"
+},
+"230093|IM": {
+"by": 2009,
+"fed": "COL",
+"high": 2255,
+"id": 270539,
+"list": [
+{
+"cells": [
+"SS",
+"Bron",
+"IM",
+"Norm",
+"9",
+"2",
+"1",
+"2",
+"9",
+"9",
+"0",
+"9"
+],
+"city": "Pereira",
+"end": "2021-11-28",
+"event": "Subzonal 2.3.4 Absoluto",
+"fed": "COL",
+"start": "2021-11-23"
+},
+{
+"cells": [
+"SS",
+"2303",
+"7",
+"7",
+"10",
+"1",
+"3",
+"3",
+"10",
+"0",
+"0",
+"10"
+],
+"city": "Durres",
+"end": "2025-10-16",
+"event": "World Youth Chess Championship 2025 - U16",
+"fed": "ALB",
+"start": "2025-10-03"
+}
+],
+"name": "Lopez Rayo, Santiago",
+"rec": "230093",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"230382|IM": {
+"by": 2008,
+"fed": "USA",
+"high": 2067,
+"id": 300664,
+"list": [
+{
+"cells": [
+"SS",
+"2475",
+"4.5",
+"5.5",
+"9",
+"3",
+"4",
+"2",
+"9",
+"0",
+"3",
+"5"
+],
+"city": "Los Angeles, CA",
+"end": "2022-10-30",
+"event": "1000GM Hollywood Masters",
+"fed": "USA",
+"start": "2022-10-26"
+},
+{
+"cells": [
+"SS",
+"2412",
+"5",
+"5",
+"9",
+"4",
+"1",
+"2",
+"9",
+"0",
+"4",
+"5"
+],
+"city": "Sunnyvale, CA",
+"end": "2023-09-04",
+"event": "2023 1000GM Fall Super Swiss",
+"fed": "USA",
+"start": "2023-08-31"
+}
+],
+"name": "Gutla, Aryan",
+"rec": "230382",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"230602|IM": {
+"by": 2008,
+"fed": "FID",
+"high": 2315,
+"id": 312852,
+"list": [
+{
+"cells": [
+"SS",
+"2404",
+"5.5",
+"5.5",
+"9",
+"2",
+"4",
+"3",
+"9",
+"0",
+"4",
+"5"
+],
+"city": "Chelyabinsk",
+"end": "2023-02-05",
+"event": "Memorial Lozovatsky 2023 - A",
+"fed": "RUS",
+"start": "2023-01-27"
+}
+],
+"name": "Zhapova, Yana",
+"rec": "230602",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"230704|GM": {
+"by": 2008,
+"fed": "BOL",
+"high": 2262,
+"id": 308842,
+"list": [
+{
+"cells": [
+"SS",
+"Gold",
+"GM",
+"Norm",
+"9",
+"0",
+"0",
+"3",
+"9",
+"9",
+"0",
+"9"
+],
+"city": "Santa Cruz, Bolivia",
+"end": "2022-12-19",
+"event": "XVII Campeonato Sudamericano Sub-20 Absoluto",
+"fed": "BOL",
+"start": "2022-12-14"
+}
+],
+"name": "Ticona Rocabado, Licael Roderick",
+"rec": "230704",
+"seen": "2026-12-25",
+"title": "GM"
+},
+"230713|GM": {
+"by": 2008,
+"fed": "RSA",
+"high": 2292,
+"id": 308001,
+"list": [
+{
+"cells": [
+"SS",
+"Gold",
+"GM",
+"Norm",
+"9",
+"0",
+"1",
+"1",
+"9",
+"9",
+"0",
+"9"
+],
+"city": "Bejaia",
+"end": "2022-11-19",
+"event": "African Juniors Championship 2022 Open",
+"fed": "ALG",
+"start": "2022-11-13"
+}
+],
+"name": "Karsten, Jan",
+"rec": "230713",
+"seen": "2026-12-25",
+"title": "GM"
+},
+"230717|WGM": {
+"by": 2008,
+"fed": "ITA",
+"high": 2145,
+"name": "Shvedova, Alexandra",
+"rec": "230717",
+"title": "WGM"
+},
+"230718|WIM": {
+"by": 2010,
+"fed": "FID",
+"high": 1811,
+"name": "Goriachkina, Oksana",
+"rec": "230718",
+"title": "WIM"
+},
+"230799|WGM": {
+"by": 2009,
+"fed": "USA",
+"high": 2093,
+"name": "Mou, Iris",
+"rec": "230799",
+"title": "WGM"
+},
+"231073|IM": {
+"by": 2008,
+"fed": "IND",
+"high": 2214,
+"id": 321774,
+"list": [
+{
+"cells": [
+"SS",
+"2382",
+"5",
+"5",
+"8",
+"2",
+"3",
+"1",
+"8",
+"0",
+"1",
+"5"
+],
+"city": "Silver Lake",
+"end": "2023-06-25",
+"event": "SILVER LAKE 2023 OPEN A",
+"fed": "SRB",
+"start": "2023-06-18"
+}
+],
+"name": "Aswath, S",
+"rec": "231073",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"231128|IM": {
+"by": 2008,
+"fed": "KAZ",
+"high": 2213,
+"id": 325240,
+"list": [
+{
+"cells": [
+"SS",
+"Gold",
+"IM",
+"Norm",
+"9",
+"0",
+"0",
+"4",
+"9",
+"9",
+"0",
+"9"
+],
+"city": "Korumdu, Issyk-Kul",
+"end": "2023-07-09",
+"event": "Western Asia Youth Chess Championship 2023 U16",
+"fed": "KGZ",
+"start": "2023-07-02"
+},
+{
+"cells": [
+"SS",
+"2451",
+"4.5",
+"5",
+"9",
+"3",
+"5",
+"1",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Tashkent",
+"end": "2024-11-29",
+"event": "3rd International President Cup \"A\"",
+"fed": "UZB",
+"start": "2024-11-21"
+},
+{
+"cells": [
+"SS",
+"2415",
+"6",
+"6",
+"11",
+"1",
+"7",
+"0",
+"11",
+"0",
+"2",
+"8"
+],
+"city": "Petrovac",
+"end": "2025-03-07",
+"event": "FIDE World Junior Championship 2025 - Open",
+"fed": "MNE",
+"start": "2025-02-24"
+},
+{
+"cells": [
+"SS",
+"2513",
+"4",
+"5",
+"9",
+"4",
+"5",
+"0",
+"9",
+"0",
+"2",
+"7"
+],
+"city": "Al Ain",
+"end": "2025-05-15",
+"event": "Asian Individual Men's Chess Championships",
+"fed": "UAE",
+"start": "2025-05-06"
+}
+],
+"name": "Akhilbay, Imangali",
+"rec": "231128",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"231141|IM": {
+"by": 2008,
+"fed": "IRI",
+"high": 2379,
+"id": 328673,
+"list": [
+{
+"cells": [
+"SS",
+"2365",
+"6.5",
+"6.5",
+"10",
+"2/1w",
+"4",
+"1w",
+"10",
+"0",
+"0",
+"8"
+],
+"city": "Astana",
+"end": "2023-07-18",
+"event": "International Chess Festival Astana Zhuldyzdary tournament A",
+"fed": "KAZ",
+"start": "2023-07-11"
+},
+{
+"cells": [
+"SS",
+"2506",
+"4",
+"5.5",
+"9",
+"6",
+"3",
+"0",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Doha",
+"end": "2023-10-20",
+"event": "Qatar Masters 2023",
+"fed": "QAT",
+"start": "2023-10-11"
+}
+],
+"name": "Ashraf, Artin",
+"rec": "231141",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"231257|IM": {
+"by": 2008,
+"fed": "CHN",
+"high": 2316,
+"id": 337699,
+"list": [
+{
+"cells": [
+"RR",
+"2383",
+"5.5",
+"6",
+"9",
+"3/1w",
+"3",
+"1",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Budapest",
+"end": "2023-09-17",
+"event": "Six Days Budapest September 2023 GM",
+"fed": "HUN",
+"start": "2023-09-12"
+},
+{
+"cells": [
+"SS",
+"2511",
+"4",
+"4.5",
+"9",
+"5",
+"1",
+"3",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Doha",
+"end": "2023-10-20",
+"event": "Qatar Masters 2023",
+"fed": "QAT",
+"start": "2023-10-11"
+},
+{
+"cells": [
+"SS",
+"2366",
+"6.5",
+"6.5",
+"10",
+"1/1w",
+"5/1w",
+"2",
+"10",
+"0",
+"0",
+"10"
+],
+"city": "Biel",
+"end": "2024-07-25",
+"event": "Biel Chess Festival 2024 - MTO",
+"fed": "SUI",
+"start": "2024-07-15"
+}
+],
+"name": "Xiao, Tong(QD)",
+"rec": "231257",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"231271|GM": {
+"by": 2008,
+"fed": "TUR",
+"high": 2433,
+"id": 336802,
+"list": [
+{
+"cells": [
+"RR",
+"2434",
+"6.5",
+"6.5",
+"9",
+"3/1w",
+"4",
+"1",
+"9",
+"0",
+"3",
+"6"
+],
+"city": "Balikesir",
+"end": "2023-09-09",
+"event": "Caissa Hotel Chess Tournament - Lemon Group",
+"fed": "TUR",
+"start": "2023-09-04"
+}
+],
+"name": "Celik, Hasan Huseyin",
+"rec": "231271",
+"seen": "2026-12-25",
+"title": "GM"
+},
+"231312|WIM": {
+"by": 2009,
+"fed": "USA",
+"high": 2119,
+"name": "Bian, Erin",
+"rec": "231312",
+"title": "WIM"
+},
+"231343|IM": {
+"by": 2009,
+"fed": "USA",
+"high": 2330,
+"id": 327235,
+"list": [
+{
+"cells": [
+"SS",
+"2325",
+"6",
+"6",
+"9",
+"3",
+"2",
+"1",
+"9",
+"0",
+"5",
+"4"
+],
+"city": "Las Vegas, Nevada",
+"end": "2023-06-12",
+"event": "1000GM Las Vegas Summer Super Swiss 2023",
+"fed": "USA",
+"start": "2023-06-08"
+}
+],
+"name": "Guo, Andrew",
+"rec": "231343",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"231439|IM": {
+"by": 2008,
+"fed": "UKR",
+"high": 2337,
+"id": 329798,
+"list": [
+{
+"cells": [
+"SS",
+"2394",
+"5.5",
+"5.5",
+"9",
+"2",
+"4",
+"2",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Pardubice",
+"end": "2023-07-29",
+"event": "CZECH OPEN 2023 - A",
+"fed": "CZE",
+"start": "2023-07-21"
+}
+],
+"name": "Berin, Artem",
+"rec": "231439",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"231558|WIM": {
+"by": 2009,
+"fed": "USA",
+"high": 2393,
+"name": "Lee, Alice",
+"rec": "231558",
+"title": "WIM"
+},
+"231569|WIM": {
+"by": 2009,
+"fed": "FID",
+"high": 2238,
+"name": "Shukhman, Anna",
+"rec": "231569",
+"title": "WIM"
+},
+"231600|IM": {
+"by": 2010,
+"fed": "RUS",
+"high": 2368,
+"id": 344226,
+"list": [
+{
+"cells": [
+"SS",
+"2411",
+"5",
+"6.5",
+"9",
+"3",
+"1",
+"5",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Pozarevac",
+"end": "2023-11-16",
+"event": "RUDAR 2 - GM SCHILLER",
+"fed": "SRB",
+"start": "2023-11-09"
+},
+{
+"cells": [
+"OP",
+"2420",
+"5",
+"7",
+"9",
+"3",
+"2",
+"2",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Pozarevac",
+"end": "2024-01-30",
+"event": "RUDAR IV - GM SCHILLER",
+"fed": "SRB",
+"start": "2024-01-24"
+},
+{
+"cells": [
+"OP",
+"2424",
+"5",
+"5",
+"9",
+"3",
+"2",
+"2",
+"9",
+"0",
+"1",
+"7"
+],
+"city": "Pozarevac",
+"end": "2024-02-07",
+"event": "RUDAR V - GM SCHILLER",
+"fed": "SRB",
+"start": "2024-01-31"
+},
+{
+"cells": [
+"RR",
+"2394",
+"5.5",
+"8",
+"9",
+"3",
+"2",
+"2",
+"9",
+"0",
+"1",
+"7"
+],
+"city": "Pozarevac",
+"end": "2024-02-15",
+"event": "RUDAR VI - GM ROUND ROBIN",
+"fed": "SRB",
+"start": "2024-02-08"
+},
+{
+"cells": [
+"SS",
+"2454",
+"4.5",
+"5.5",
+"9",
+"3",
+"1",
+"5",
+"9",
+"0",
+"2",
+"3"
+],
+"city": "Moscow",
+"end": "2024-03-07",
+"event": "Aeroflot Open 2024",
+"fed": "RUS",
+"start": "2024-03-03"
+}
+],
+"name": "Zemlyanskii, Ivan",
+"rec": "231600",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"231613|WIM": {
+"by": 2009,
+"fed": "IRI",
+"high": 2133,
+"name": "Davari, Sara",
+"rec": "231613",
+"title": "WIM"
+},
+"231721|IM": {
+"by": 2008,
+"fed": "UKR",
+"high": 2177,
+"id": 349997,
+"list": [
+{
+"cells": [
+"SS",
+"2449",
+"5",
+"5.5",
+"9",
+"3",
+"3",
+"3",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Krakow",
+"end": "2024-01-04",
+"event": "XXXIV Miedzynarodowy Festiwal Szachowy CRACOVIA 2023 Grupa A",
+"fed": "POL",
+"start": "2023-12-27"
+}
+],
+"name": "Podolskyi, Mykhailo",
+"rec": "231721",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"231737|WIM": {
+"by": 2009,
+"fed": "USA",
+"high": 2220,
+"name": "Atwell, Rose",
+"rec": "231737",
+"title": "WIM"
+},
+"231738|IM": {
+"by": 2008,
+"fed": "USA",
+"high": 2364,
+"id": 348174,
+"list": [
+{
+"cells": [
+"SS",
+"2299",
+"6.5",
+"6.5",
+"9",
+"2",
+"6",
+"1",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Sunnyvale, CA",
+"end": "2024-01-06",
+"event": "2023 1000GM Winter IM Norm 2024 #2",
+"fed": "USA",
+"start": "2024-01-02"
+}
+],
+"name": "Sivakumar, Shaaketh",
+"rec": "231738",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"231784|IM": {
+"by": 2009,
+"fed": "UZB",
+"high": 2329,
+"id": 327289,
+"list": [
+{
+"cells": [
+"SS",
+"2405",
+"5.5",
+"5.5",
+"9",
+"1/1w",
+"4",
+"2",
+"9",
+"0",
+"1",
+"8"
+],
+"city": "Sant Boi de Llobregat (Barcelona)",
+"end": "2023-12-08",
+"event": "IV elllobregat Open Chess Tournament 2023 Group A",
+"fed": "ESP",
+"start": "2023-11-30"
+},
+{
+"cells": [
+"RR",
+"2301",
+"6.5",
+"6.5",
+"9",
+"0",
+"3/1w",
+"3",
+"9",
+"0",
+"4",
+"5"
+],
+"city": "TASHKENT",
+"end": "2025-08-26",
+"event": "Memorial - \"G.Borisenko 2025\"",
+"fed": "UZB",
+"start": "2025-08-21"
+}
+],
+"name": "Abdukhakimov, Akbarali",
+"rec": "231784",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"231812|GM": {
+"by": 2009,
+"fed": "VIE",
+"high": 2416,
+"id": 347169,
+"list": [
+{
+"cells": [
+"RR",
+"2400",
+"7",
+"7",
+"9",
+"3",
+"2",
+"4",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Budapest",
+"end": "2024-02-01",
+"event": "Six Days Budapest January 2024 GM A",
+"fed": "HUN",
+"start": "2024-01-27"
+}
+],
+"name": "Pham Tran Gia Phuc",
+"rec": "231812",
+"seen": "2026-12-25",
+"title": "GM"
+},
+"231831|IM": {
+"by": 2008,
+"fed": "USA",
+"high": 2355,
+"id": 336899,
+"list": [
+{
+"cells": [
+"SS",
+"Silv",
+"IM",
+"Norm",
+"9",
+"0",
+"0",
+"1",
+"9",
+"9",
+"0",
+"9"
+],
+"city": "Dulles, VA",
+"end": "2023-12-23",
+"event": "2023 North American Junior U20 - Open",
+"fed": "USA",
+"start": "2023-12-19"
+}
+],
+"name": "Zhao, Erick",
+"rec": "231831",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"231832|IM": {
+"by": 2008,
+"fed": "CAN",
+"high": 2309,
+"id": 336899,
+"list": [
+{
+"cells": [
+"SS",
+"Bron",
+"IM",
+"Norm",
+"9",
+"0",
+"1",
+"1",
+"9",
+"9",
+"0",
+"9"
+],
+"city": "Dulles, VA",
+"end": "2023-12-23",
+"event": "2023 North American Junior U20 - Open",
+"fed": "USA",
+"start": "2023-12-19"
+}
+],
+"name": "Xu, Daniel",
+"rec": "231832",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"231844|IM": {
+"by": 2008,
+"fed": "RUS",
+"high": 2357,
+"id": 296992,
+"list": [
+{
+"cells": [
+"SS",
+"2458",
+"5",
+"5.5",
+"10",
+"5",
+"4",
+"1",
+"10",
+"0",
+"9",
+"1"
+],
+"city": "Chelyabinsk",
+"end": "2022-09-21",
+"event": "Memorial Panchenko 2022 - A",
+"fed": "RUS",
+"start": "2022-09-12"
+},
+{
+"cells": [
+"SS",
+"2468",
+"4.5",
+"6",
+"9",
+"3",
+"3",
+"2",
+"9",
+"0",
+"6",
+"3"
+],
+"city": "Moscow",
+"end": "2025-03-06",
+"event": "Aeroflot Open 2025",
+"fed": "RUS",
+"start": "2025-03-01"
+},
+{
+"cells": [
+"SS",
+"2336",
+"7",
+"7",
+"10",
+"1",
+"5",
+"0",
+"10",
+"0",
+"4",
+"6"
+],
+"city": "Krasnogorsk",
+"end": "2026-02-26",
+"event": "Russian Chess Crown standard A",
+"fed": "RUS",
+"start": "2026-02-19"
+}
+],
+"name": "Volkov, Maksim",
+"rec": "231844",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"231879|GM": {
+"by": 2008,
+"fed": "USA",
+"high": 2472,
+"id": 359214,
+"list": [
+{
+"cells": [
+"RR",
+"2383",
+"7",
+"7",
+"9",
+"3/2w",
+"2",
+"1",
+"9",
+"0",
+"5",
+"4"
+],
+"city": "St. Louis, MO",
+"end": "2024-02-25",
+"event": "1000GM St. Louis GM Norm #1",
+"fed": "USA",
+"start": "2024-02-21"
+},
+{
+"cells": [
+"RR",
+"2439",
+"6.5",
+"6.5",
+"9",
+"3",
+"6",
+"0",
+"9",
+"0",
+"5",
+"4"
+],
+"city": "New York, NY",
+"end": "2025-01-20",
+"event": "2025 Blitz Fuel Invitational GM A",
+"fed": "USA",
+"start": "2025-01-16"
+}
+],
+"name": "Mardov, Dimitar",
+"rec": "231879",
+"seen": "2026-12-25",
+"title": "GM"
+},
+"231882|IM": {
+"by": 2008,
+"fed": "POL",
+"high": 2288,
+"id": 346001,
+"list": [
+{
+"cells": [
+"SS",
+"2301",
+"6.5",
+"6.5",
+"9",
+"3",
+"1",
+"1",
+"9",
+"0",
+"2",
+"7"
+],
+"city": "Graz",
+"end": "2024-02-23",
+"event": "Graz Open 2024 - A",
+"fed": "AUT",
+"start": "2024-02-17"
+}
+],
+"name": "Krawczyk, Flawian",
+"rec": "231882",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"231939|WIM": {
+"by": 2008,
+"fed": "FID",
+"high": 1936,
+"name": "Liavonava, Yuliya",
+"rec": "231939",
+"title": "WIM"
+},
+"231948|WIM": {
+"by": 2008,
+"fed": "IND",
+"high": 2063,
+"name": "Mrittika Mallick",
+"rec": "231948",
+"title": "WIM"
+},
+"231962|WIM": {
+"by": 2009,
+"fed": "USA",
+"high": 1929,
+"name": "Gaw, Chloe",
+"rec": "231962",
+"title": "WIM"
+},
+"232096|IM": {
+"by": 2008,
+"fed": "NED",
+"high": 2270,
+"id": 338629,
+"list": [
+{
+"cells": [
+"TM",
+"2361",
+"6",
+"6",
+"9",
+"1",
+"5",
+"2/1w",
+"9",
+"0",
+"5",
+"4"
+],
+"city": "Various",
+"end": "2024-04-20",
+"event": "Dutch Team Competition 2023-2024 - Meesterklasse Round 9",
+"fed": "NED",
+"start": "2024-04-20"
+}
+],
+"name": "Smeets, Kobe",
+"rec": "232096",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"232153|GM": {
+"by": 2008,
+"fed": "UKR",
+"high": 2458,
+"id": 391803,
+"list": [
+{
+"cells": [
+"SS",
+"2437",
+"6.5",
+"7",
+"9",
+"4",
+"3",
+"1",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Stavanger",
+"end": "2024-05-30",
+"event": "Norway Chess Open 2024",
+"fed": "NOR",
+"start": "2024-05-24"
+},
+{
+"cells": [
+"TM",
+"2437",
+"6.5",
+"6.5",
+"9",
+"5",
+"3",
+"0",
+"9",
+"0",
+"2",
+"7"
+],
+"city": "Daventry",
+"end": "2025-05-05",
+"event": "2024-25 4NCL Division 1 Rounds 9-11",
+"fed": "ENG",
+"start": "2025-05-03"
+}
+],
+"name": "Bazakutsa, Svyatoslav",
+"rec": "232153",
+"seen": "2026-12-25",
+"title": "GM"
+},
+"232160|IM": {
+"by": 2008,
+"fed": "IND",
+"high": 1835,
+"id": 368018,
+"list": [
+{
+"cells": [
+"SS",
+"2419",
+"5.5",
+"5.5",
+"10",
+"2",
+"4",
+"4",
+"10",
+"0",
+"1",
+"9"
+],
+"city": "Gandhinagar",
+"end": "2024-06-13",
+"event": "FIDE World Junior Open Chess Championship 2024",
+"fed": "IND",
+"start": "2024-06-02"
+}
+],
+"name": "Nandish V S",
+"rec": "232160",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"232194|IM": {
+"by": 2009,
+"fed": "KAZ",
+"high": 2056,
+"id": 373638,
+"list": [
+{
+"cells": [
+"SS",
+"Gold",
+"IM",
+"Norm",
+"9",
+"0",
+"0",
+"2",
+"9",
+"9",
+"0",
+"9"
+],
+"city": "Almaty",
+"end": "2024-06-19",
+"event": "26th Asian Youth Chess Championship U16 group",
+"fed": "KAZ",
+"start": "2024-06-12"
+}
+],
+"name": "Dumanuly, Sultanbeibarys",
+"rec": "232194",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"232222|IM": {
+"by": 2010,
+"fed": "TUR",
+"high": 2008,
+"id": 373730,
+"list": [
+{
+"cells": [
+"SS",
+"2421",
+"5",
+"6",
+"9",
+"3",
+"5",
+"0",
+"9",
+"0",
+"6",
+"3"
+],
+"city": "Izmir",
+"end": "2024-06-30",
+"event": "10th Cesme International Open Chess Tournament",
+"fed": "TUR",
+"start": "2024-06-23"
+},
+{
+"cells": [
+"SS",
+"2330",
+"6",
+"6",
+"9",
+"2",
+"3",
+"0",
+"9",
+"0",
+"2",
+"6"
+],
+"city": "Beograd",
+"end": "2026-07-22",
+"event": "Serbia Open 2026 - Masters",
+"fed": "SRB",
+"start": "2026-07-13"
+}
+],
+"name": "Zerey, Demhat",
+"rec": "232222",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"232227|IM": {
+"by": 2008,
+"fed": "IND",
+"high": 1802,
+"id": 335994,
+"list": [
+{
+"cells": [
+"SS",
+"2324",
+"5.5",
+"5.5",
+"8",
+"2",
+"2",
+"2/1w",
+"8",
+"0",
+"1",
+"7"
+],
+"city": "Reykjavik",
+"end": "2024-03-21",
+"event": "Reykjavik Open 2024",
+"fed": "ISL",
+"start": "2024-03-15"
+}
+],
+"name": "Sushanth Kamabathula",
+"rec": "232227",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"232232|WIM": {
+"by": 2008,
+"fed": "FID",
+"high": 1913,
+"name": "Vlasova, Olesia",
+"rec": "232232",
+"title": "WIM"
+},
+"232250|GM": {
+"by": 2008,
+"fed": "IND",
+"high": 2397,
+"id": 357446,
+"list": [
+{
+"cells": [
+"RR",
+"2413",
+"7",
+"7",
+"9",
+"3",
+"3",
+"3",
+"9",
+"0",
+"1",
+"8"
+],
+"city": "Piraeus",
+"end": "2024-05-02",
+"event": "Piraeus GM Norm Tournament",
+"fed": "GRE",
+"start": "2024-04-25"
+}
+],
+"name": "Sahib Singh",
+"rec": "232250",
+"seen": "2026-12-25",
+"title": "GM"
+},
+"232330|GM": {
+"by": 2010,
+"fed": "USA",
+"high": 2425,
+"id": 370111,
+"list": [
+{
+"cells": [
+"RR",
+"2401",
+"7",
+"7",
+"9",
+"3",
+"2",
+"3",
+"9",
+"0",
+"5",
+"4"
+],
+"city": "Austin, TX",
+"end": "2024-05-28",
+"event": "2024 AGCA GM Invitational - Spring Edition",
+"fed": "USA",
+"start": "2024-05-24"
+},
+{
+"cells": [
+"SS",
+"2442",
+"6.5",
+"6.5",
+"9",
+"5",
+"2",
+"1",
+"9",
+"0",
+"4",
+"5"
+],
+"city": "Irving, TX",
+"end": "2025-02-17",
+"event": "16th annual Southwest Class Championships - Master",
+"fed": "USA",
+"start": "2025-02-13"
+}
+],
+"name": "Chen, Ryo",
+"rec": "232330",
+"seen": "2026-12-25",
+"title": "GM"
+},
+"232346|IM": {
+"by": 2008,
+"fed": "CHN",
+"high": 2455,
+"id": 358153,
+"list": [
+{
+"cells": [
+"SS",
+"2328",
+"6",
+"6",
+"9",
+"3",
+"0",
+"2",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Benasque (Huesca)",
+"end": "2024-07-14",
+"event": "XLIII OPEN INTERNACIONAL",
+"fed": "ESP",
+"start": "2024-07-05"
+},
+{
+"cells": [
+"SS",
+"2417",
+"5.5",
+"7",
+"10",
+"5",
+"1/1w",
+"2",
+"10",
+"0",
+"0",
+"10"
+],
+"city": "Biel",
+"end": "2024-07-25",
+"event": "Biel Chess Festival 2024 - MTO",
+"fed": "SUI",
+"start": "2024-07-15"
+}
+],
+"name": "Xue, Haowen",
+"rec": "232346",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"232350|GM": {
+"by": 2011,
+"fed": "VIE",
+"high": 2309,
+"id": 372805,
+"list": [
+{
+"cells": [
+"RR",
+"2396",
+"7",
+"7",
+"9",
+"3",
+"4",
+"1",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Budapest",
+"end": "2024-07-27",
+"event": "2nd Levente Lengyel Memorial GM",
+"fed": "HUN",
+"start": "2024-07-22"
+}
+],
+"name": "Dau Khuong Duy",
+"rec": "232350",
+"seen": "2026-12-25",
+"title": "GM"
+},
+"232467|GM": {
+"by": 2010,
+"fed": "POL",
+"high": 2469,
+"id": 363095,
+"list": [
+{
+"cells": [
+"SS",
+"2430",
+"7",
+"7",
+"9",
+"4/2w",
+"1",
+"2",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Piestany",
+"end": "2024-07-17",
+"event": "Slovakia Chess Open PIESTANY 2024 - OPEN A",
+"fed": "SVK",
+"start": "2024-07-09"
+},
+{
+"cells": [
+"SS",
+"2559",
+"5",
+"5",
+"9",
+"8",
+"1",
+"0",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Katowice",
+"end": "2026-04-20",
+"event": "European Individual Chess Championship 2026",
+"fed": "POL",
+"start": "2026-04-06"
+}
+],
+"name": "Sowinski, Pawel",
+"rec": "232467",
+"seen": "2026-12-25",
+"title": "GM"
+},
+"232487|WIM": {
+"by": 2011,
+"fed": "IND",
+"high": 2200,
+"id": 382501,
+"list": [
+{
+"cells": [
+"RR",
+"2250",
+"4.5",
+"4.5",
+"9",
+"4",
+"1",
+"1",
+"9",
+"0",
+"1",
+"8"
+],
+"city": "Budapest",
+"end": "2024-09-05",
+"event": "Vezerkepzo IM August 2024",
+"fed": "HUN",
+"start": "2024-08-28"
+}
+],
+"name": "Kolagatla Alana Meenakshi",
+"rec": "232487",
+"seen": "2026-12-25",
+"title": "WIM"
+},
+"232527|WIM": {
+"by": 2011,
+"fed": "KAZ",
+"high": 1952,
+"name": "Kholyavko, Mariya",
+"rec": "232527",
+"title": "WIM"
+},
+"232554|WIM": {
+"by": 2008,
+"fed": "POL",
+"high": 2101,
+"name": "Szczotka, Klara",
+"rec": "232554",
+"title": "WIM"
+},
+"232555|WGM": {
+"by": 2012,
+"fed": "SRI",
+"high": 2069,
+"id": 380149,
+"list": [
+{
+"cells": [
+"SS",
+"Gold",
+"WGM",
+"Norm",
+"9",
+"0",
+"0",
+"0",
+"9",
+"9",
+"0",
+"9"
+],
+"city": "Kaluthara",
+"end": "2024-07-22",
+"event": "Western Asian Junior Girls Chess Championships 2024 - Under 20 Years",
+"fed": "SRI",
+"start": "2024-07-16"
+}
+],
+"name": "Gunawardhana, Devindya Oshini",
+"rec": "232555",
+"seen": "2026-12-25",
+"title": "WGM"
+},
+"232561|WIM": {
+"by": 2008,
+"fed": "BAN",
+"high": 2059,
+"name": "Wadifa, Ahmed",
+"rec": "232561",
+"title": "WIM"
+},
+"232569|WIM": {
+"by": 2008,
+"fed": "BIH",
+"high": 2227,
+"name": "Babic, Milana",
+"rec": "232569",
+"title": "WIM"
+},
+"232585|IM": {
+"by": 2008,
+"fed": "NOR",
+"high": 2264,
+"id": 389593,
+"list": [
+{
+"cells": [
+"SS",
+"2426",
+"5",
+"5",
+"9",
+"5",
+"3",
+"0",
+"9",
+"0",
+"4",
+"5"
+],
+"city": "Fagernes",
+"end": "2024-10-13",
+"event": "Fagernes International Autumn 2024 GM",
+"fed": "NOR",
+"start": "2024-10-06"
+},
+{
+"cells": [
+"SS",
+"2422",
+"5",
+"5",
+"9",
+"2",
+"4",
+"2",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "AIX EN PROVENCE",
+"end": "2025-07-27",
+"event": "Open International d'Aix en Provence - Trophee Dole 2025 - Tournoi Masters (p2100 elo)",
+"fed": "FRA",
+"start": "2025-07-19"
+}
+],
+"name": "Fiskaaen, Martin Holten",
+"rec": "232585",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"232608|WIM": {
+"by": 2008,
+"fed": "CUB",
+"high": 1993,
+"name": "Valdes Boza, Aliett",
+"rec": "232608",
+"title": "WIM"
+},
+"232653|WGM": {
+"by": 2009,
+"fed": "FID",
+"high": 2281,
+"name": "Shukhman, Anna",
+"rec": "232653",
+"title": "WGM"
+},
+"232654|WIM": {
+"by": 2009,
+"fed": "IND",
+"high": 2063,
+"name": "Sneha Halder",
+"rec": "232654",
+"title": "WIM"
+},
+"232679|IM": {
+"by": 2008,
+"fed": "USA",
+"high": 2348,
+"id": 383823,
+"list": [
+{
+"cells": [
+"RR",
+"2284",
+"6.5",
+"6.5",
+"9",
+"2",
+"1",
+"3",
+"9",
+"0",
+"5",
+"4"
+],
+"city": "Seattle, WA",
+"end": "2024-10-20",
+"event": "PNWCC Monthly IM Norm RR - Oct 2024",
+"fed": "USA",
+"start": "2024-10-11"
+},
+{
+"cells": [
+"SS",
+"Bron",
+"IM",
+"Norm",
+"9",
+"0",
+"2",
+"4",
+"9",
+"9",
+"0",
+"9"
+],
+"city": "Asuncion",
+"end": "2025-06-19",
+"event": "Panamericano U20 Absoluto 2025",
+"fed": "PAR",
+"start": "2025-06-14"
+}
+],
+"name": "Tang, Zoey",
+"rec": "232679",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"232711|IM": {
+"by": 2012,
+"fed": "CAN",
+"high": 2328,
+"id": 388180,
+"list": [
+{
+"cells": [
+"RR",
+"2399",
+"5.5",
+"5.5",
+"9",
+"3",
+"4",
+"2",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "New York, NY",
+"end": "2024-11-11",
+"event": "2024 NY Fall Invitational GM B",
+"fed": "USA",
+"start": "2024-11-07"
+}
+],
+"name": "Mendes Aaron Reeve",
+"rec": "232711",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"232721|IM": {
+"by": 2009,
+"fed": "GEO",
+"high": 2304,
+"id": 395106,
+"list": [
+{
+"cells": [
+"SS",
+"2407",
+"5",
+"5",
+"9",
+"0",
+"5",
+"3",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Florianopolis SC",
+"end": "2024-11-09",
+"event": "FIDE World Youth Chess Championship 2024 U16 Open",
+"fed": "BRA",
+"start": "2024-10-29"
+},
+{
+"cells": [
+"SS",
+"2467",
+"4",
+"4.5",
+"8",
+"3",
+"2",
+"3",
+"8",
+"0",
+"0",
+"8"
+],
+"city": "Batumi",
+"end": "2025-10-14",
+"event": "European Team Ch 2025",
+"fed": "GEO",
+"start": "2025-10-05"
+},
+{
+"cells": [
+"RR",
+"2482",
+"4.5",
+"5",
+"9",
+"7",
+"2",
+"0",
+"9",
+"0",
+"9",
+"0"
+],
+"city": "Tbilisi",
+"end": "2026-02-05",
+"event": "GEO 85th Ch",
+"fed": "GEO",
+"start": "2026-01-27"
+}
+],
+"name": "kiladze, Luka",
+"rec": "232721",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"232781|WIM": {
+"by": 2008,
+"fed": "MEX",
+"high": 1945,
+"name": "Diaz Bartolo, Elizabeth Schahrazad",
+"rec": "232781",
+"title": "WIM"
+},
+"232790|WIM": {
+"by": 2008,
+"fed": "MGL",
+"high": 2184,
+"name": "Enkhrii Enkh-Amgalan",
+"rec": "232790",
+"title": "WIM"
+},
+"232804|IM": {
+"by": 2010,
+"fed": "IND",
+"high": 2357,
+"id": 398487,
+"list": [
+{
+"cells": [
+"SS",
+"2361",
+"6",
+"6",
+"9",
+"3/1w",
+"2",
+"2",
+"9",
+"0",
+"1",
+"8"
+],
+"city": "Figueira da Foz",
+"end": "2024-11-16",
+"event": "XVIII Festival Internacional da Figueira da Foz",
+"fed": "POR",
+"start": "2024-11-09"
+},
+{
+"cells": [
+"SS",
+"2370",
+"5.5",
+"6",
+"9",
+"1",
+"2",
+"5",
+"9",
+"0",
+"5",
+"4"
+],
+"city": "PARIS",
+"end": "2025-07-18",
+"event": "Championnat de Paris 2025 Masters",
+"fed": "FRA",
+"start": "2025-07-12"
+}
+],
+"name": "Raghav V",
+"rec": "232804",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"232820|IM": {
+"by": 2008,
+"fed": "ISR",
+"high": 2354,
+"id": 392476,
+"list": [
+{
+"cells": [
+"SS",
+"2275",
+"5.5",
+"5.5",
+"7",
+"2",
+"1",
+"1/1w",
+"7",
+"0",
+"0",
+"7"
+],
+"city": "Vrnjacka Banja",
+"end": "2024-10-26",
+"event": "39th European Club Cup",
+"fed": "SRB",
+"start": "2024-10-20"
+},
+{
+"cells": [
+"SS",
+"2326",
+"6",
+"6",
+"9",
+"4",
+"1",
+"1",
+"9",
+"0",
+"9",
+"0"
+],
+"city": "Acco",
+"end": "2026-01-27",
+"event": "Israeli Open Chess Championship 2026",
+"fed": "ISR",
+"start": "2026-01-19"
+}
+],
+"name": "Uritsky, Yonathan",
+"rec": "232820",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"232839|IM": {
+"by": 2011,
+"fed": "IRI",
+"high": 2355,
+"id": 406623,
+"list": [
+{
+"cells": [
+"SS",
+"2472",
+"4.5",
+"4.5",
+"9",
+"4",
+"5",
+"0",
+"9",
+"0",
+"1",
+"8"
+],
+"city": "Moscow",
+"end": "2025-03-06",
+"event": "Aeroflot Open 2025",
+"fed": "RUS",
+"start": "2025-03-01"
+},
+{
+"cells": [
+"SS",
+"2294",
+"6.5",
+"6.5",
+"9",
+"3",
+"1w",
+"2",
+"9",
+"0",
+"0",
+"7"
+],
+"city": "Izmir - Cesme",
+"end": "2026-07-04",
+"event": "12th Cesme International Open Chess Tournament - A",
+"fed": "TUR",
+"start": "2026-06-29"
+}
+],
+"name": "Yeganegi, Barad",
+"rec": "232839",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"232887|WIM": {
+"by": 2010,
+"fed": "UKR",
+"high": 2116,
+"name": "Toroptseva, Yevheniia",
+"rec": "232887",
+"title": "WIM"
+},
+"232888|WIM": {
+"by": 2010,
+"fed": "UKR",
+"high": 2218,
+"name": "Hnatyshyn, Anastasiia",
+"rec": "232888",
+"title": "WIM"
+},
+"232905|WIM": {
+"by": 2009,
+"fed": "ROU",
+"high": 2119,
+"name": "Iordache, Alexia-Andreea",
+"rec": "232905",
+"title": "WIM"
+},
+"232960|IM": {
+"by": 2011,
+"fed": "USA",
+"high": 2312,
+"id": 400275,
+"list": [
+{
+"cells": [
+"RR",
+"2289",
+"6.5",
+"6.5",
+"9",
+"1",
+"3",
+"2",
+"9",
+"0",
+"5",
+"4"
+],
+"city": "New York, NY",
+"end": "2025-01-20",
+"event": "2025 Blitz Fuel Invitational IM C",
+"fed": "USA",
+"start": "2025-01-16"
+},
+{
+"cells": [
+"SS",
+"2316",
+"6.5",
+"6.5",
+"9",
+"2",
+"4",
+"0",
+"9",
+"0",
+"8",
+"1"
+],
+"city": "Philadelphia, PA",
+"end": "2025-06-30",
+"event": "18th Annual Philadelphia International",
+"fed": "USA",
+"start": "2025-06-26"
+}
+],
+"name": "Sun, Ryan",
+"rec": "232960",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"232970|IM": {
+"by": 2008,
+"fed": "USA",
+"high": 2363,
+"id": 399027,
+"list": [
+{
+"cells": [
+"RR",
+"2389",
+"5.5",
+"5.5",
+"9",
+"3",
+"5",
+"1",
+"9",
+"0",
+"5",
+"4"
+],
+"city": "Austin, TX",
+"end": "2025-01-20",
+"event": "2025 AGCA GM Invitational - Winter Edition",
+"fed": "USA",
+"start": "2025-01-15"
+}
+],
+"name": "Sheehan, Ethan",
+"rec": "232970",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"232975|WIM": {
+"by": 2009,
+"fed": "ARG",
+"high": 1990,
+"name": "Tobares Dilascio, Oriana Helena",
+"rec": "232975",
+"title": "WIM"
+},
+"232980|IM": {
+"by": 2008,
+"fed": "CZE",
+"high": 2321,
+"id": 378738,
+"list": [
+{
+"cells": [
+"RR",
+"2244",
+"7",
+"7",
+"9",
+"0",
+"3",
+"2/1w",
+"9",
+"0",
+"2",
+"7"
+],
+"city": "Marianske Lazne",
+"end": "2025-01-25",
+"event": "MARIENBAD OPEN 2025 - B1",
+"fed": "CZE",
+"start": "2025-01-18"
+}
+],
+"name": "Prazak, Daniel",
+"rec": "232980",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"233019|WIM": {
+"by": 2010,
+"fed": "FID",
+"high": 2119,
+"name": "Khafizova, Diana",
+"rec": "233019",
+"title": "WIM"
+},
+"233091|IM": {
+"by": 2008,
+"fed": "PER",
+"high": 2173,
+"id": 396048,
+"list": [
+{
+"cells": [
+"SS",
+"Gold",
+"IM",
+"Norm",
+"9",
+"0",
+"0",
+"0",
+"9",
+"9",
+"0",
+"9"
+],
+"city": "Colonia del Sacramento",
+"end": "2024-12-13",
+"event": "FESTIVAL DE AJEDREZ DE LA JUVENTUD 2024 - Sub 16 Absoluto",
+"fed": "URU",
+"start": "2024-12-07"
+}
+],
+"name": "Ramirez Sifuentes, Luis Angel",
+"rec": "233091",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"233115|GM": {
+"by": 2011,
+"fed": "CHN",
+"high": 2470,
+"id": 404384,
+"list": [
+{
+"cells": [
+"RR",
+"2393",
+"7",
+"7",
+"9",
+"3",
+"2",
+"1",
+"9",
+"0",
+"2",
+"7"
+],
+"city": "Senta",
+"end": "2025-02-21",
+"event": "GM RR Fantastico Winter 2025 SENTA",
+"fed": "SRB",
+"start": "2025-02-16"
+},
+{
+"cells": [
+"SS",
+"2389",
+"7",
+"7",
+"9",
+"3",
+"4",
+"0",
+"9",
+"0",
+"1",
+"8"
+],
+"city": "Kuala Lumpur",
+"end": "2026-09-06",
+"event": "21st Dato Arthur Tan Merdeka Open Chess Championship",
+"fed": "MAS",
+"start": "2026-08-31"
+}
+],
+"name": "Jiang, Haochen",
+"rec": "233115",
+"seen": "2026-12-25",
+"title": "GM"
+},
+"233123|WIM": {
+"by": 2008,
+"fed": "KAZ",
+"high": 1905,
+"name": "Nauanova Zhaniya",
+"rec": "233123",
+"title": "WIM"
+},
+"233147|GM": {
+"by": 2009,
+"fed": "IND",
+"high": 2424,
+"id": 410535,
+"list": [
+{
+"cells": [
+"RR",
+"2393",
+"7",
+"7",
+"9",
+"3",
+"2",
+"4",
+"9",
+"0",
+"1",
+"8"
+],
+"city": "Budapest",
+"end": "2025-03-29",
+"event": "SixDays Budapest March 2025 GM-A",
+"fed": "HUN",
+"start": "2025-03-24"
+}
+],
+"name": "Borgaonkar Akshay",
+"rec": "233147",
+"seen": "2026-12-25",
+"title": "GM"
+},
+"233148|IM": {
+"by": 2008,
+"fed": "HUN",
+"high": 2346,
+"id": 410546,
+"list": [
+{
+"cells": [
+"RR",
+"2237",
+"7",
+"7",
+"9",
+"0",
+"3",
+"2/1w",
+"9",
+"0",
+"1",
+"8"
+],
+"city": "Budapest",
+"end": "2025-03-29",
+"event": "SixDays Budapest March 2025 IM-B",
+"fed": "HUN",
+"start": "2025-03-24"
+}
+],
+"name": "Kolimar, Kristof Pal",
+"rec": "233148",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"233149|IM": {
+"by": 2011,
+"fed": "GER",
+"high": 2321,
+"id": 378745,
+"list": [
+{
+"cells": [
+"RR",
+"2236",
+"7",
+"7",
+"9",
+"0",
+"3",
+"2/1w",
+"9",
+"0",
+"3",
+"6"
+],
+"city": "Plzen",
+"end": "2025-03-22",
+"event": "PILSEN OPEN 2025 B1 - IM round robin tournament",
+"fed": "CZE",
+"start": "2025-03-15"
+},
+{
+"cells": [
+"RR",
+"2439",
+"5",
+"5",
+"9",
+"4/1w",
+"3",
+"1",
+"9",
+"0",
+"2",
+"7"
+],
+"city": "Weissenhorn",
+"end": "2026-03-08",
+"event": "3. Viktor-Kortschnoi-Memorial",
+"fed": "GER",
+"start": "2026-03-03"
+},
+{
+"cells": [
+"SS",
+"2338",
+"6",
+"6",
+"9",
+"2",
+"3",
+"1/1w",
+"9",
+"0",
+"1",
+"8"
+],
+"city": "Spilimbergo",
+"end": "2026-08-15",
+"event": "FE 24 Spilimbergo - Master",
+"fed": "ITA",
+"start": "2026-08-08"
+}
+],
+"name": "Nemitz, Alfred",
+"rec": "233149",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"233158|GM": {
+"by": 2008,
+"fed": "ARM",
+"high": 2451,
+"id": 406623,
+"list": [
+{
+"cells": [
+"SS",
+"2585",
+"5",
+"5",
+"9",
+"8",
+"1",
+"0",
+"9",
+"0",
+"1",
+"8"
+],
+"city": "Moscow",
+"end": "2025-03-06",
+"event": "Aeroflot Open 2025",
+"fed": "RUS",
+"start": "2025-03-01"
+}
+],
+"name": "Sukiasyan, Vahe A.",
+"rec": "233158",
+"seen": "2026-12-25",
+"title": "GM"
+},
+"233159|GM": {
+"by": 2008,
+"fed": "RUS",
+"high": 2466,
+"id": 406623,
+"list": [
+{
+"cells": [
+"SS",
+"2547",
+"5.5",
+"5.5",
+"9",
+"7",
+"0",
+"2",
+"9",
+"0",
+"4",
+"5"
+],
+"city": "Moscow",
+"end": "2025-03-06",
+"event": "Aeroflot Open 2025",
+"fed": "RUS",
+"start": "2025-03-01"
+}
+],
+"name": "Pingin, Artem",
+"rec": "233159",
+"seen": "2026-12-25",
+"title": "GM"
+},
+"233163|WIM": {
+"by": 2010,
+"fed": "IND",
+"high": 2067,
+"name": "Shubhi Gupta",
+"rec": "233163",
+"title": "WIM"
+},
+"233181|IM": {
+"by": 2009,
+"fed": "IND",
+"high": 2317,
+"id": 385508,
+"list": [
+{
+"cells": [
+"SS",
+"2317",
+"6.5",
+"6.5",
+"9",
+"4",
+"1",
+"1/1w",
+"9",
+"0",
+"1",
+"8"
+],
+"city": "Reykjavik",
+"end": "2025-04-15",
+"event": "Reykjavik Open 2025",
+"fed": "ISL",
+"start": "2025-04-09"
+},
+{
+"cells": [
+"SS",
+"2352",
+"6",
+"6",
+"9",
+"4",
+"0",
+"1",
+"9",
+"0",
+"3",
+"6"
+],
+"city": "Wroclaw",
+"end": "2025-12-19",
+"event": "Wroclaw Chess Festival 2025 - Open A",
+"fed": "POL",
+"start": "2025-12-13"
+}
+],
+"name": "Priansh Das",
+"rec": "233181",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"233183|IM": {
+"by": 2009,
+"fed": "CAN",
+"high": 2315,
+"id": 409594,
+"list": [
+{
+"cells": [
+"RR",
+"2339",
+"6",
+"6",
+"9",
+"3",
+"0",
+"5",
+"9",
+"0",
+"1",
+"8"
+],
+"city": "Seattle, WA",
+"end": "2025-03-30",
+"event": "PNWCC IM Norm RR - Spring 2025",
+"fed": "USA",
+"start": "2025-03-26"
+}
+],
+"name": "Song, Ethan",
+"rec": "233183",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"233229|GM": {
+"by": 2010,
+"fed": "IND",
+"high": 2368,
+"id": 415717,
+"list": [
+{
+"cells": [
+"DR",
+"2409",
+"7.5",
+"7.5",
+"10",
+"3",
+"1",
+"1",
+"5",
+"0",
+"1",
+"4"
+],
+"city": "Budapest",
+"end": "2025-04-20",
+"event": "Farago Ivan Memorial GM",
+"fed": "HUN",
+"start": "2025-04-14"
+}
+],
+"name": "Sriram Adarsh Uppala",
+"rec": "233229",
+"seen": "2026-12-25",
+"title": "GM"
+},
+"233230|IM": {
+"by": 2011,
+"fed": "FRA",
+"high": 2273,
+"id": 385508,
+"list": [
+{
+"cells": [
+"SS",
+"2348",
+"6",
+"6.5",
+"9",
+"4",
+"2",
+"1",
+"9",
+"0",
+"1",
+"8"
+],
+"city": "Reykjavik",
+"end": "2025-04-15",
+"event": "Reykjavik Open 2025",
+"fed": "ISL",
+"start": "2025-04-09"
+}
+],
+"name": "Borne, Felix",
+"rec": "233230",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"233240|IM": {
+"by": 2009,
+"fed": "GEO",
+"high": 2218,
+"id": 420651,
+"list": [
+{
+"cells": [
+"SS",
+"2384",
+"6",
+"6.5",
+"10",
+"1/1w",
+"8",
+"0",
+"10",
+"0",
+"1",
+"9"
+],
+"city": "Rhodes",
+"end": "2025-04-11",
+"event": "25th European Women's Chess Championship 2025",
+"fed": "GRE",
+"start": "2025-03-31"
+}
+],
+"name": "Kirtadze, Anastasia",
+"rec": "233240",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"233241|WGM": {
+"by": 2009,
+"fed": "GEO",
+"high": 2218,
+"name": "Kirtadze, Anastasia",
+"rec": "233241",
+"title": "WGM"
+},
+"233243|WIM": {
+"by": 2008,
+"fed": "TUR",
+"high": 2160,
+"name": "Yildiz, Elif Zeren",
+"rec": "233243",
+"title": "WIM"
+},
+"233246|WIM": {
+"by": 2010,
+"fed": "SRI",
+"high": 1896,
+"name": "Rathnayake, R M Dulinma Hemalni",
+"rec": "233246",
+"title": "WIM"
+},
+"233252|IM": {
+"by": 2009,
+"fed": "IND",
+"high": 2339,
+"id": 413108,
+"list": [
+{
+"cells": [
+"SS",
+"2385",
+"6",
+"6",
+"10",
+"1",
+"6",
+"3",
+"10",
+"0",
+"8",
+"2"
+],
+"city": "Pune",
+"end": "2025-04-28",
+"event": "3rd Maharashtra International Grandmaster Chess Tournament 2025",
+"fed": "IND",
+"start": "2025-04-20"
+},
+{
+"cells": [
+"RR",
+"2268",
+"7",
+"7",
+"9",
+"1",
+"4",
+"3/1w",
+"9",
+"0",
+"4",
+"5"
+],
+"city": "Chennai",
+"end": "2025-10-27",
+"event": "33rd Tamil Nadu IM Norm Closed Circuit Chess Tournament - Chennai",
+"fed": "IND",
+"start": "2025-10-21"
+}
+],
+"name": "Samyak Dharewa",
+"rec": "233252",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"233266|IM": {
+"by": 2008,
+"fed": "GER",
+"high": 2381,
+"id": 416142,
+"list": [
+{
+"cells": [
+"SS",
+"2349",
+"6",
+"6",
+"9",
+"2",
+"3",
+"0",
+"9",
+"0",
+"3",
+"6"
+],
+"city": "Karlsruhe",
+"end": "2025-04-21",
+"event": "grenke Chess Open 2025 A-Open",
+"fed": "GER",
+"start": "2025-04-17"
+}
+],
+"name": "von Mettenheim, Johannes",
+"rec": "233266",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"233267|WGM": {
+"by": 2009,
+"fed": "KAZ",
+"high": 2265,
+"name": "Nurgaliyeva, Zarina",
+"rec": "233267",
+"title": "WGM"
+},
+"233283|IM": {
+"by": 2008,
+"fed": "TUR",
+"high": 2374,
+"id": 416438,
+"list": [
+{
+"cells": [
+"SS",
+"2375",
+"5.5",
+"6",
+"9",
+"3",
+"2",
+"3",
+"9",
+"0",
+"1",
+"8"
+],
+"city": "Manisa",
+"end": "2025-04-26",
+"event": "Manisa Metropolitan Municipality Mesir International Open Chess Tournament - A",
+"fed": "TUR",
+"start": "2025-04-21"
+},
+{
+"cells": [
+"TM",
+"2455",
+"4.5",
+"6.5",
+"9",
+"6",
+"2",
+"1",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Petrovac",
+"end": "2026-05-09",
+"event": "Montenegro Premier League 2026",
+"fed": "MNE",
+"start": "2026-05-01"
+}
+],
+"name": "Erten, Kerem",
+"rec": "233283",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"233369|IM": {
+"by": 2008,
+"fed": "CZE",
+"high": 2321,
+"id": 390874,
+"list": [
+{
+"cells": [
+"TM",
+"2402",
+"5.5",
+"6",
+"9",
+"1",
+"4",
+"4",
+"9",
+"0",
+"7",
+"2"
+],
+"city": "Various",
+"end": "2025-03-29",
+"event": "Extraliga 2024-2025 r9-11",
+"fed": "CZE",
+"start": "2025-03-28"
+}
+],
+"name": "Brozka, Karel",
+"rec": "233369",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"233400|WIM": {
+"by": 2010,
+"fed": "RUS",
+"high": 1932,
+"name": "Fefelova, Ekaterina",
+"rec": "233400",
+"title": "WIM"
+},
+"233421|IM": {
+"by": 2008,
+"fed": "USA",
+"high": 2351,
+"id": 404377,
+"list": [
+{
+"cells": [
+"SS",
+"2239",
+"7",
+"7",
+"9",
+"3",
+"0",
+"2",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Pula",
+"end": "2025-06-23",
+"event": "S: International Chess Tournament 37th Open Pula 2025",
+"fed": "CRO",
+"start": "2025-06-15"
+}
+],
+"name": "Lee, Jayden",
+"rec": "233421",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"233442|IM": {
+"by": 2015,
+"fed": "SGP",
+"high": 2092,
+"id": 413429,
+"list": [
+{
+"cells": [
+"SS",
+"2350",
+"6",
+"6",
+"9",
+"1",
+"4",
+"1",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Grosseto Prugna",
+"end": "2025-07-04",
+"event": "10e Open International Marina Viva",
+"fed": "FRA",
+"start": "2025-06-28"
+}
+],
+"name": "Ashwath Kaushik",
+"rec": "233442",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"233446|IM": {
+"by": 2011,
+"fed": "IND",
+"high": 2346,
+"id": 418265,
+"list": [
+{
+"cells": [
+"RR",
+"2247",
+"7",
+"7.5",
+"9",
+"1",
+"3",
+"3",
+"9",
+"0",
+"1",
+"8"
+],
+"city": "Zupanja",
+"end": "2025-06-16",
+"event": "S: Zupanja Celebrates Chess- 70 Years of Pride and Tradition- IM Tournament 2",
+"fed": "CRO",
+"start": "2025-06-10"
+}
+],
+"name": "Adharsh K",
+"rec": "233446",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"233452|GM": {
+"by": 2008,
+"fed": "CUB",
+"high": 2405,
+"id": 412344,
+"list": [
+{
+"cells": [
+"SS",
+"Gold",
+"GM",
+"Norm",
+"9",
+"0",
+"1",
+"4",
+"9",
+"9",
+"0",
+"9"
+],
+"city": "Matanzas",
+"end": "2025-05-17",
+"event": "Campeonato Centroamericano y del Caribe U20 Absoluto",
+"fed": "CUB",
+"start": "2025-05-12"
+}
+],
+"name": "Hidalgo Diaz, Daniel",
+"rec": "233452",
+"seen": "2026-12-25",
+"title": "GM"
+},
+"233453|WGM": {
+"by": 2009,
+"fed": "CUB",
+"high": 2167,
+"name": "Rodriguez Rivero, Jinela de Cari",
+"rec": "233453",
+"title": "WGM"
+},
+"233455|IM": {
+"by": 2008,
+"fed": "KAZ",
+"high": 2257,
+"id": 426958,
+"list": [
+{
+"cells": [
+"SS",
+"Silv",
+"IM",
+"Norm",
+"9",
+"0",
+"2",
+"2",
+"9",
+"9",
+"0",
+"9"
+],
+"city": "Kaluthara",
+"end": "2025-06-11",
+"event": "Western Asian Junior Chess Championships 2025",
+"fed": "SRI",
+"start": "2025-06-05"
+}
+],
+"name": "Bayantas, Asman",
+"rec": "233455",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"233463|WIM": {
+"by": 2011,
+"fed": "SRB",
+"high": 2187,
+"name": "Mijic, Sara",
+"rec": "233463",
+"title": "WIM"
+},
+"233486|WIM": {
+"by": 2012,
+"fed": "IND",
+"high": 1887,
+"id": 426959,
+"list": [
+{
+"cells": [
+"SS",
+"Bron",
+"WIM",
+"Norm",
+"9",
+"0",
+"0",
+"0",
+"9",
+"9",
+"0",
+"9"
+],
+"city": "Kaluthara",
+"end": "2025-06-11",
+"event": "Western Asian Junior Chess Championships 2025 - Girls",
+"fed": "SRI",
+"start": "2025-06-05"
+}
+],
+"name": "Saranya Devi Narahari",
+"rec": "233486",
+"seen": "2026-12-25",
+"title": "WIM"
+},
+"233493|GM": {
+"by": 2009,
+"fed": "USA",
+"high": 2394,
+"id": 426750,
+"list": [
+{
+"cells": [
+"RR",
+"2387",
+"7",
+"7",
+"9",
+"3",
+"4",
+"1",
+"9",
+"0",
+"2",
+"7"
+],
+"city": "Budapest",
+"end": "2025-07-12",
+"event": "First Saturday 2025 July GM",
+"fed": "HUN",
+"start": "2025-07-05"
+}
+],
+"name": "Kunka, Harshid",
+"rec": "233493",
+"seen": "2026-12-25",
+"title": "GM"
+},
+"233524|IM": {
+"by": 2011,
+"fed": "MAS",
+"high": 2180,
+"id": 433046,
+"list": [
+{
+"cells": [
+"SS",
+"2407",
+"5",
+"5",
+"9",
+"4",
+"1",
+"2",
+"9",
+"0",
+"2",
+"7"
+],
+"city": "Kuala Lumpur",
+"end": "2025-08-03",
+"event": "Chess Hub – MCF 1st GM IM Invitational Chess Championship 2025",
+"fed": "MAS",
+"start": "2025-07-28"
+},
+{
+"cells": [
+"SS",
+"2251",
+"7",
+"7",
+"9",
+"1",
+"3",
+"2",
+"9",
+"0",
+"2",
+"7"
+],
+"city": "Kuala Lumpur",
+"end": "2025-09-21",
+"event": "20th Dato Arthur Tan Malaysian Open Chess Championship",
+"fed": "MAS",
+"start": "2025-09-15"
+}
+],
+"name": "Kavin Mohan",
+"rec": "233524",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"233556|IM": {
+"by": 2010,
+"fed": "FID",
+"high": 2303,
+"id": 415118,
+"list": [
+{
+"cells": [
+"TM",
+"2457",
+"4.5",
+"4.5",
+"9",
+"4",
+"2",
+"3",
+"9",
+"0",
+"8",
+"1"
+],
+"city": "Sochi",
+"end": "2025-05-05",
+"event": "Team men PL chess final 2025",
+"fed": "RUS",
+"start": "2025-04-26"
+},
+{
+"cells": [
+"SS",
+"2341",
+"6",
+"6",
+"9",
+"5",
+"2",
+"0",
+"9",
+"0",
+"2",
+"7"
+],
+"city": "Poti",
+"end": "2025-08-17",
+"event": "18th Poti Int.Festival (Open-A)",
+"fed": "GEO",
+"start": "2025-08-09"
+}
+],
+"name": "Prokhorov, Aleksey",
+"rec": "233556",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"233592|WIM": {
+"by": 2010,
+"fed": "KGZ",
+"high": 1961,
+"name": "Sezdbekova, Aizhan",
+"rec": "233592",
+"title": "WIM"
+},
+"233618|IM": {
+"by": 2010,
+"fed": "USA",
+"high": 2315,
+"id": 427640,
+"list": [
+{
+"cells": [
+"SS",
+"Gold",
+"IM",
+"Norm",
+"9",
+"0",
+"0",
+"0",
+"9",
+"9",
+"0",
+"9"
+],
+"city": "Kingston, ON",
+"end": "2025-08-23",
+"event": "2025 North American Youth Chess Ch. - Open U16",
+"fed": "CAN",
+"start": "2025-08-18"
+}
+],
+"name": "Colville, Julian",
+"rec": "233618",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"233619|WIM": {
+"by": 2009,
+"fed": "CAN",
+"high": 1984,
+"name": "Jiang, Hanxi (Hancy)",
+"rec": "233619",
+"title": "WIM"
+},
+"233626|WIM": {
+"by": 2008,
+"fed": "GER",
+"high": 2227,
+"name": "Peglau, Charis",
+"rec": "233626",
+"title": "WIM"
+},
+"233646|WIM": {
+"by": 2014,
+"fed": "KAZ",
+"high": 2241,
+"id": 415020,
+"list": [
+{
+"cells": [
+"SS",
+"2207",
+"5",
+"5",
+"9",
+"1/1w",
+"0",
+"3",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Izmir",
+"end": "2025-06-29",
+"event": "11th Cesme International Open Chess Tournament - A",
+"fed": "TUR",
+"start": "2025-06-23"
+},
+{
+"cells": [
+"SS",
+"2229",
+"7",
+"7",
+"13",
+"3w",
+"1/4w",
+"2w",
+"13",
+"0",
+"13",
+"0"
+],
+"city": "",
+"end": "2026-05-12",
+"event": "KAZ Final CC Women 2026",
+"fed": "KAZ",
+"start": "2026-05-02"
+}
+],
+"name": "Berikkyzy Alanna",
+"rec": "233646",
+"seen": "2026-12-25",
+"title": "WIM"
+},
+"233648|IM": {
+"by": 2010,
+"fed": "UZB",
+"high": 2101,
+"id": 431549,
+"list": [
+{
+"cells": [
+"SS",
+"Gold",
+"IM",
+"Norm",
+"9",
+"0",
+"0",
+"0",
+"9",
+"9",
+"0",
+"9"
+],
+"city": "Cholpon-Ata",
+"end": "2025-08-28",
+"event": "Central Asian Youth Championship 2025 - U16",
+"fed": "KGZ",
+"start": "2025-07-21"
+}
+],
+"name": "Hamzaev, Shahzodbek",
+"rec": "233648",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"233743|IM": {
+"by": 2008,
+"fed": "TUR",
+"high": 2445,
+"id": 415020,
+"list": [
+{
+"cells": [
+"SS",
+"2372",
+"5.5",
+"5.5",
+"9",
+"3",
+"4",
+"1",
+"9",
+"0",
+"5",
+"4"
+],
+"city": "Izmir",
+"end": "2025-06-29",
+"event": "11th Cesme International Open Chess Tournament - A",
+"fed": "TUR",
+"start": "2025-06-23"
+},
+{
+"cells": [
+"SS",
+"2378",
+"5.5",
+"6.5",
+"9",
+"2",
+"3",
+"2",
+"9",
+"0",
+"1",
+"8"
+],
+"city": "Kavala",
+"end": "2025-08-04",
+"event": "34th OPEN CHESS TOURNAMENT OF KAVALA VASILIS THEODORIDIS A",
+"fed": "GRE",
+"start": "2025-07-28"
+}
+],
+"name": "Yildiz, Serdar Murat",
+"rec": "233743",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"233750|IM": {
+"by": 2011,
+"fed": "FID",
+"high": 2391,
+"id": 430883,
+"list": [
+{
+"cells": [
+"SS",
+"2294",
+"6.5",
+"6.5",
+"9",
+"4",
+"1",
+"1/2w",
+"9",
+"0",
+"3",
+"6"
+],
+"city": "Beograd",
+"end": "2025-07-23",
+"event": "SERBIA OPEN 2025 - MASTERS",
+"fed": "SRB",
+"start": "2025-07-14"
+}
+],
+"name": "Vasilkov, Nikolay",
+"rec": "233750",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"233753|IM": {
+"by": 2009,
+"fed": "SRB",
+"high": 2296,
+"id": 425196,
+"list": [
+{
+"cells": [
+"RR",
+"2237",
+"7",
+"7",
+"9",
+"1",
+"2",
+"3",
+"9",
+"0",
+"2",
+"7"
+],
+"city": "Novi Sad",
+"end": "2025-07-12",
+"event": "IM RR SPENS 4",
+"fed": "SRB",
+"start": "2025-07-08"
+},
+{
+"cells": [
+"SS",
+"2400",
+"5.5",
+"5.5",
+"9",
+"5",
+"1/1w",
+"2",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Senta",
+"end": "2026-01-08",
+"event": "GM Mix 11 Fantastico 3-8. jan 2026 SENTA",
+"fed": "SRB",
+"start": "2026-01-03"
+}
+],
+"name": "Gusev, Mikhail",
+"rec": "233753",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"233755|WIM": {
+"by": 2008,
+"fed": "VIE",
+"high": 2091,
+"name": "Nguyen, Binh Vy",
+"rec": "233755",
+"title": "WIM"
+},
+"233774|IM": {
+"by": 2010,
+"fed": "IND",
+"high": 2348,
+"id": 428148,
+"list": [
+{
+"cells": [
+"RR",
+"2284",
+"6.5",
+"6.5",
+"9",
+"1",
+"4",
+"3",
+"9",
+"0",
+"4",
+"5"
+],
+"city": "Chennai",
+"end": "2025-10-19",
+"event": "32nd Tamil Nadu IM Norm Closed Circuit Chess Tournament - Chennai",
+"fed": "IND",
+"start": "2025-10-13"
+}
+],
+"name": "Aakash G",
+"rec": "233774",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"233775|IM": {
+"by": 2012,
+"fed": "IND",
+"high": 2216,
+"id": 428148,
+"list": [
+{
+"cells": [
+"RR",
+"2299",
+"6.5",
+"6.5",
+"9",
+"1",
+"4",
+"4",
+"9",
+"0",
+"4",
+"5"
+],
+"city": "Chennai",
+"end": "2025-10-19",
+"event": "32nd Tamil Nadu IM Norm Closed Circuit Chess Tournament - Chennai",
+"fed": "IND",
+"start": "2025-10-13"
+}
+],
+"name": "Siddhanth Poonja",
+"rec": "233775",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"233790|IM": {
+"by": 2008,
+"fed": "ROU",
+"high": 2384,
+"id": 420533,
+"list": [
+{
+"cells": [
+"SS",
+"2420",
+"5",
+"6",
+"9",
+"2",
+"3",
+"4",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "PARIS",
+"end": "2025-07-18",
+"event": "Championnat de Paris 2025 Masters",
+"fed": "FRA",
+"start": "2025-07-12"
+}
+],
+"name": "Vedmediuc, Artiom",
+"rec": "233790",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"233793|GM": {
+"by": 2009,
+"fed": "TUR",
+"high": 2490,
+"id": 428514,
+"list": [
+{
+"cells": [
+"TM",
+"2437",
+"9",
+"9.5",
+"12",
+"5",
+"2",
+"3",
+"12",
+"0",
+"7",
+"5"
+],
+"city": "Ankara",
+"end": "2025-08-16",
+"event": "Isbank of Turkiye Chess Super League - 2025",
+"fed": "TUR",
+"start": "2025-08-04"
+}
+],
+"name": "Camlar, Arda",
+"rec": "233793",
+"seen": "2026-12-25",
+"title": "GM"
+},
+"233794|GM": {
+"by": 2008,
+"fed": "IRI",
+"high": 2492,
+"id": 428514,
+"list": [
+{
+"cells": [
+"TM",
+"2464",
+"8.5",
+"8.5",
+"12",
+"7",
+"3",
+"1",
+"12",
+"0",
+"0",
+"12"
+],
+"city": "Ankara",
+"end": "2025-08-16",
+"event": "Isbank of Turkiye Chess Super League - 2025",
+"fed": "TUR",
+"start": "2025-08-04"
+},
+{
+"cells": [
+"RR",
+"2384",
+"7",
+"7",
+"9",
+"3",
+"3",
+"2",
+"9",
+"0",
+"1",
+"8"
+],
+"city": "Balikesir",
+"end": "2026-05-20",
+"event": "Caissa Hotel IM-GM Chess Tournament - Drum Group - A",
+"fed": "TUR",
+"start": "2026-05-15"
+}
+],
+"name": "Mahdavi, Reza",
+"rec": "233794",
+"seen": "2026-12-25",
+"title": "GM"
+},
+"233811|IM": {
+"by": 2008,
+"fed": "NZL",
+"high": 2389,
+"id": 419639,
+"list": [
+{
+"cells": [
+"SS",
+"2454",
+"4.5",
+"6",
+"9",
+"1",
+"7",
+"1",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Abu Dhabi",
+"end": "2025-08-24",
+"event": "31st AbuDhabi International Chess Festival-Masters",
+"fed": "UAE",
+"start": "2025-08-15"
+}
+],
+"name": "Xie, Felix",
+"rec": "233811",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"233819|GM": {
+"by": 2010,
+"fed": "FID",
+"high": 2446,
+"id": 411587,
+"list": [
+{
+"cells": [
+"SS",
+"2449",
+"6.5",
+"6.5",
+"9",
+"3",
+"5",
+"0",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Spilimbergo",
+"end": "2025-08-15",
+"event": "FE 23 Spilimbergo - Master",
+"fed": "ITA",
+"start": "2025-08-09"
+}
+],
+"name": "Averin, Nikolay",
+"rec": "233819",
+"seen": "2026-12-25",
+"title": "GM"
+},
+"233831|IM": {
+"by": 2008,
+"fed": "HUN",
+"high": 2342,
+"id": 430965,
+"list": [
+{
+"cells": [
+"RR",
+"2284",
+"6.5",
+"7",
+"9",
+"0",
+"3",
+"3",
+"9",
+"0",
+"4",
+"5"
+],
+"city": "Hajduszoboszlo",
+"end": "2025-09-10",
+"event": "Golden Horse IM",
+"fed": "HUN",
+"start": "2025-09-05"
+}
+],
+"name": "Turcsanyi, Vince Gergo",
+"rec": "233831",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"233833|IM": {
+"by": 2011,
+"fed": "KAZ",
+"high": 2332,
+"id": 435813,
+"list": [
+{
+"cells": [
+"RR",
+"2345",
+"6",
+"6",
+"9",
+"3",
+"1",
+"4",
+"9",
+"0",
+"5",
+"4"
+],
+"city": "Atyrau",
+"end": "2025-09-14",
+"event": "Atyrau Chess Masters (B group)",
+"fed": "KAZ",
+"start": "2025-09-06"
+},
+{
+"cells": [
+"RR",
+"2259",
+"7",
+"7",
+"9",
+"2",
+"1",
+"4",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Beograd",
+"end": "2026-04-30",
+"event": "RADNICKICHESS IM Round Robin 2026 April",
+"fed": "SRB",
+"start": "2026-04-23"
+},
+{
+"cells": [
+"RR",
+"2236",
+"7",
+"7",
+"9",
+"2",
+"1",
+"5",
+"9",
+"0",
+"1",
+"8"
+],
+"city": "Beograd",
+"end": "2026-07-31",
+"event": "RADNICKICHESS IM Round Robin July 2026",
+"fed": "SRB",
+"start": "2026-07-23"
+}
+],
+"name": "Zhauynbay Aldiyar",
+"rec": "233833",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"233837|IM": {
+"by": 2009,
+"fed": "POR",
+"high": 2296,
+"id": 432937,
+"list": [
+{
+"cells": [
+"SS",
+"2334",
+"6",
+"6",
+"9",
+"2/1w",
+"1",
+"4",
+"9",
+"0",
+"2",
+"7"
+],
+"city": "Maia",
+"end": "2025-08-30",
+"event": "Maia Chess Open 2025 - Maia Masters",
+"fed": "POR",
+"start": "2025-08-22"
+}
+],
+"name": "Farias, David Nuno M E",
+"rec": "233837",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"233839|IM": {
+"by": 2008,
+"fed": "ESP",
+"high": 2345,
+"id": 432937,
+"list": [
+{
+"cells": [
+"SS",
+"2332",
+"6",
+"6",
+"9",
+"4",
+"1",
+"2",
+"9",
+"0",
+"3",
+"6"
+],
+"city": "Maia",
+"end": "2025-08-30",
+"event": "Maia Chess Open 2025 - Maia Masters",
+"fed": "POR",
+"start": "2025-08-22"
+}
+],
+"name": "Domene Mulyukov, Alexander",
+"rec": "233839",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"233847|IM": {
+"by": 2009,
+"fed": "SGP",
+"high": 2334,
+"id": 437359,
+"list": [
+{
+"cells": [
+"RR",
+"2404",
+"5.5",
+"6",
+"9",
+"3/1w",
+"4",
+"1",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Mosonmagyarovar",
+"end": "2025-10-02",
+"event": "White Horse GM Tournament 2025",
+"fed": "HUN",
+"start": "2025-09-25"
+},
+{
+"cells": [
+"SS",
+"2247",
+"7",
+"7",
+"9",
+"3",
+"0",
+"3",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Sevilla",
+"end": "2026-01-17",
+"event": "51 Abierto Internacional Ciudad de Sevilla 2026",
+"fed": "ESP",
+"start": "2026-01-09"
+}
+],
+"name": "Goh, Zi Han",
+"rec": "233847",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"233866|WIM": {
+"by": 2008,
+"fed": "VIE",
+"high": 2113,
+"name": "Ton, Nu Quynh Duong",
+"rec": "233866",
+"title": "WIM"
+},
+"233868|IM": {
+"by": 2012,
+"fed": "CHN",
+"high": 2388,
+"id": 405201,
+"list": [
+{
+"cells": [
+"SS",
+"2547",
+"3.5",
+"5",
+"9",
+"7",
+"2",
+"0",
+"9",
+"0",
+"2",
+"7"
+],
+"city": "Al Ain",
+"end": "2025-05-15",
+"event": "Asian Individual Men's Chess Championships",
+"fed": "UAE",
+"start": "2025-05-06"
+}
+],
+"name": "Yang, Zilong",
+"rec": "233868",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"233922|WIM": {
+"by": 2008,
+"fed": "TUR",
+"high": 2195,
+"name": "Tirpan, Ceren",
+"rec": "233922",
+"title": "WIM"
+},
+"233927|IM": {
+"by": 2011,
+"fed": "MDA",
+"high": 2275,
+"id": 445609,
+"list": [
+{
+"cells": [
+"SS",
+"2425",
+"4",
+"4.5",
+"7",
+"4",
+"1",
+"1",
+"7",
+"0",
+"0",
+"7"
+],
+"city": "Batumi",
+"end": "2025-10-14",
+"event": "European Team Ch 2025",
+"fed": "GEO",
+"start": "2025-10-05"
+}
+],
+"name": "Gubin, Dmitrii",
+"rec": "233927",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"233932|GM": {
+"by": 2008,
+"fed": "HUN",
+"high": 2481,
+"id": 436620,
+"list": [
+{
+"cells": [
+"RR",
+"2406",
+"7",
+"7",
+"9",
+"3/1w",
+"3",
+"2",
+"9",
+"0",
+"2",
+"7"
+],
+"city": "Budapest",
+"end": "2025-10-11",
+"event": "First Saturday 2025 October - GM",
+"fed": "HUN",
+"start": "2025-10-04"
+},
+{
+"cells": [
+"RR",
+"2385",
+"7",
+"7",
+"9",
+"3",
+"1",
+"5",
+"9",
+"0",
+"3",
+"6"
+],
+"city": "Budapest",
+"end": "2026-12-12",
+"event": "First Saturday 2026 December - GM",
+"fed": "HUN",
+"start": "2026-12-05"
+}
+],
+"name": "Bodrogi, Bendeguz",
+"rec": "233932",
+"seen": "2026-12-25",
+"title": "GM"
+},
+"233933|IM": {
+"by": 2012,
+"fed": "IND",
+"high": 2208,
+"id": 439769,
+"list": [
+{
+"cells": [
+"RR",
+"2270",
+"6",
+"6",
+"8",
+"2",
+"2",
+"3",
+"8",
+"0",
+"1",
+"7"
+],
+"city": "Bijeljina",
+"end": "2025-10-06",
+"event": "IM1_Festival saha",
+"fed": "BIH",
+"start": "2025-09-30"
+}
+],
+"name": "Pavan Karthikeya Varma Gunturi",
+"rec": "233933",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"233944|IM": {
+"by": 2011,
+"fed": "CHN",
+"high": 2236,
+"id": 439773,
+"list": [
+{
+"cells": [
+"RR",
+"2268",
+"6",
+"6",
+"8",
+"4",
+"0",
+"2/1w",
+"8",
+"0",
+"0",
+"8"
+],
+"city": "Bijeljina",
+"end": "2025-10-22",
+"event": "IM3_Festival saha",
+"fed": "BIH",
+"start": "2025-10-16"
+}
+],
+"name": "Xie, Jiaxiang",
+"rec": "233944",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"233952|GM": {
+"by": 2008,
+"fed": "ECU",
+"high": 2289,
+"id": 445655,
+"list": [
+{
+"cells": [
+"SS",
+"Gold",
+"GM",
+"Norm",
+"9",
+"0",
+"0",
+"2",
+"9",
+"9",
+"0",
+"9"
+],
+"city": "GUAYAQUIL",
+"end": "2025-10-26",
+"event": "XX CAMPEONATO SUDAMERICANO DE AJEDREZ SUB-20 ABSOLUTO GUAYAQUIL-ECUADOR",
+"fed": "ECU",
+"start": "2025-10-20"
+}
+],
+"name": "Garzon Zapatanga, Christopher Leonel",
+"rec": "233952",
+"seen": "2026-12-25",
+"title": "GM"
+},
+"233955|IM": {
+"by": 2010,
+"fed": "VEN",
+"high": 2163,
+"id": 445655,
+"list": [
+{
+"cells": [
+"SS",
+"Silv",
+"IM",
+"Norm",
+"9",
+"0",
+"0",
+"4",
+"9",
+"9",
+"0",
+"9"
+],
+"city": "GUAYAQUIL",
+"end": "2025-10-26",
+"event": "XX CAMPEONATO SUDAMERICANO DE AJEDREZ SUB-20 ABSOLUTO GUAYAQUIL-ECUADOR",
+"fed": "ECU",
+"start": "2025-10-20"
+}
+],
+"name": "Casares Ugueto, Santiago de Jesus",
+"rec": "233955",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"233959|IM": {
+"by": 2010,
+"fed": "GEQ",
+"high": 2341,
+"id": 430697,
+"list": [
+{
+"cells": [
+"SS",
+"Bron",
+"IM",
+"Norm",
+"9",
+"0",
+"1",
+"2",
+"9",
+"9",
+"0",
+"9"
+],
+"city": "Cidade Velha",
+"end": "2025-09-25",
+"event": "2025 African Junior Chess Championship - Open",
+"fed": "CPV",
+"start": "2025-09-17"
+}
+],
+"name": "Mompel Ferruz, Xavier",
+"rec": "233959",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"233960|WGM": {
+"by": 2009,
+"fed": "EGY",
+"high": 2023,
+"name": "Mohamed Zaki, Jana",
+"rec": "233960",
+"title": "WGM"
+},
+"233961|WIM": {
+"by": 2008,
+"fed": "UGA",
+"high": 1986,
+"name": "Sana Omprakash Kayyar",
+"rec": "233961",
+"title": "WIM"
+},
+"233962|WIM": {
+"by": 2010,
+"fed": "KEN",
+"high": 1865,
+"name": "Kaloki, Zuri",
+"rec": "233962",
+"title": "WIM"
+},
+"233972|IM": {
+"by": 2011,
+"fed": "IND",
+"high": 2316,
+"id": 424210,
+"list": [
+{
+"cells": [
+"RR",
+"2399",
+"5.5",
+"5.5",
+"9",
+"3",
+"2",
+"3",
+"9",
+"0",
+"1",
+"8"
+],
+"city": "Budapest",
+"end": "2025-11-25",
+"event": "Vezerkepzo GM November 2025",
+"fed": "HUN",
+"start": "2025-11-18"
+}
+],
+"name": "Binu, Devdutt",
+"rec": "233972",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"233973|WIM": {
+"by": 2010,
+"fed": "USA",
+"high": 2306,
+"name": "Su, Jasmine Zhixin",
+"rec": "233973",
+"title": "WIM"
+},
+"233974|IM": {
+"by": 2010,
+"fed": "USA",
+"high": 2338,
+"id": 424927,
+"list": [
+{
+"cells": [
+"SS",
+"2375",
+"5.5",
+"6",
+"9",
+"4",
+"2",
+"0",
+"9",
+"0",
+"5",
+"4"
+],
+"city": "Philadelphia, PA",
+"end": "2025-06-30",
+"event": "18th Annual Philadelphia International",
+"fed": "USA",
+"start": "2025-06-26"
+}
+],
+"name": "Deng, Henry",
+"rec": "233974",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234026|WIM": {
+"by": 2011,
+"fed": "IND",
+"high": 2154,
+"id": 438513,
+"list": [
+{
+"cells": [
+"SS",
+"2136",
+"7.5",
+"7.5",
+"11",
+"4w",
+"2w",
+"3w",
+"11",
+"0",
+"11",
+"0"
+],
+"city": "Kolkata",
+"end": "2025-12-03",
+"event": "51st National Women Chess Championship 2025",
+"fed": "IND",
+"start": "2025-12-03"
+},
+{
+"cells": [
+"RR",
+"2255",
+"4.5",
+"4.5",
+"9",
+"2",
+"2/2w",
+"0",
+"9",
+"0",
+"4",
+"5"
+],
+"city": "Chennai",
+"end": "2026-01-14",
+"event": "44th Tamil Nadu IM Norm Closed Circuit Chess Tournament - Chennai",
+"fed": "IND",
+"start": "2026-01-09"
+},
+{
+"cells": [
+"SS",
+"Bron",
+"WIM",
+"Norm",
+"9",
+"0",
+"0",
+"0",
+"9",
+"9",
+"0",
+"9"
+],
+"city": "Mumbai",
+"end": "2026-08-25",
+"event": "Asian Junior Girls Chess Championship 2026",
+"fed": "IND",
+"start": "2026-08-19"
+}
+],
+"name": "Nivedita V C",
+"rec": "234026",
+"seen": "2026-12-25",
+"title": "WIM"
+},
+"234029|WIM": {
+"by": 2009,
+"fed": "FRA",
+"high": 2207,
+"name": "Stoll, Lucia",
+"rec": "234029",
+"title": "WIM"
+},
+"234034|IM": {
+"by": 2008,
+"fed": "EGY",
+"high": 2334,
+"id": 375552,
+"list": [
+{
+"cells": [
+"SS",
+"Gold",
+"IM",
+"Norm",
+"9",
+"0",
+"0",
+"0",
+"9",
+"9",
+"0",
+"9"
+],
+"city": "Benoni",
+"end": "2024-06-22",
+"event": "2024 African Youth Chess Championship (U16 Open)",
+"fed": "RSA",
+"start": "2024-06-16"
+},
+{
+"cells": [
+"SS",
+"Silv",
+"IM",
+"Norm",
+"9",
+"0",
+"0",
+"3",
+"9",
+"9",
+"0",
+"9"
+],
+"city": "HARARE",
+"end": "2025-12-12",
+"event": "16th AFRICAN YOUTH CHESS CHAMPIONSHIP 2025 UNDER 18 OPEN",
+"fed": "ZIM",
+"start": "2025-12-07"
+}
+],
+"name": "Kandil, Ahmed",
+"rec": "234034",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234051|WIM": {
+"by": 2008,
+"fed": "IND",
+"high": 2131,
+"name": "Pragnya H G",
+"rec": "234051",
+"title": "WIM"
+},
+"234066|GM": {
+"by": 2010,
+"fed": "IRI",
+"high": 2426,
+"id": 362790,
+"list": [
+{
+"cells": [
+"SS",
+"2503",
+"6",
+"6",
+"9",
+"5",
+"3",
+"0",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Abu Dhabi",
+"end": "2024-08-25",
+"event": "30th Abu Dhabi INT. Chess Festival 2024(Masters)",
+"fed": "UAE",
+"start": "2024-08-14"
+}
+],
+"name": "Yadegar, Radin",
+"rec": "234066",
+"seen": "2026-12-25",
+"title": "GM"
+},
+"234073|IM": {
+"by": 2009,
+"fed": "POL",
+"high": 2294,
+"id": 427996,
+"list": [
+{
+"cells": [
+"SS",
+"2342",
+"6",
+"6",
+"9",
+"2",
+"1",
+"4",
+"9",
+"0",
+"1",
+"8"
+],
+"city": "Pardubice",
+"end": "2025-08-02",
+"event": "CZECH OPEN 2025 - A - GM open",
+"fed": "CZE",
+"start": "2025-07-25"
+}
+],
+"name": "Rekuc, Patryk",
+"rec": "234073",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234074|IM": {
+"by": 2010,
+"fed": "FID",
+"high": 2401,
+"id": 432009,
+"list": [
+{
+"cells": [
+"RR",
+"2254",
+"7",
+"7",
+"9",
+"1",
+"2",
+"1/1w",
+"9",
+"0",
+"2",
+"7"
+],
+"city": "Rogachev",
+"end": "2025-08-10",
+"event": "Rogachev Open 2025 Masters",
+"fed": "BLR",
+"start": "2025-08-05"
+},
+{
+"cells": [
+"SS",
+"Bron",
+"IM",
+"Norm",
+"10",
+"0",
+"4",
+"1",
+"10",
+"0",
+"1",
+"9"
+],
+"city": "Durres",
+"end": "2025-10-16",
+"event": "World Youth Chess Championship 2025 - U16",
+"fed": "ALB",
+"start": "2025-10-03"
+}
+],
+"name": "Volodin, Alexandr E.",
+"rec": "234074",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234075|IM": {
+"by": 2010,
+"fed": "FID",
+"high": 2349,
+"id": 432009,
+"list": [
+{
+"cells": [
+"RR",
+"2270",
+"7",
+"7",
+"9",
+"1",
+"2",
+"2/1w",
+"9",
+"0",
+"1",
+"8"
+],
+"city": "Rogachev",
+"end": "2025-08-10",
+"event": "Rogachev Open 2025 Masters",
+"fed": "BLR",
+"start": "2025-08-05"
+}
+],
+"name": "Rumyantsev, Semen",
+"rec": "234075",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234077|IM": {
+"by": 2009,
+"fed": "IND",
+"high": 2276,
+"id": 428150,
+"list": [
+{
+"cells": [
+"RR",
+"2303",
+"6.5",
+"6.5",
+"9",
+"0",
+"5",
+"3",
+"9",
+"0",
+"4",
+"5"
+],
+"city": "Chennai",
+"end": "2025-11-04",
+"event": "34th Tamil Nadu IM Norm Closed Circuit Chess Tournament - Chennai",
+"fed": "IND",
+"start": "2025-10-29"
+}
+],
+"name": "Pranav K P",
+"rec": "234077",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234079|WIM": {
+"by": 2008,
+"fed": "ARM",
+"high": 2077,
+"name": "Hayrapetyan, Nvard",
+"rec": "234079",
+"title": "WIM"
+},
+"234080|WIM": {
+"by": 2008,
+"fed": "FID",
+"high": 2289,
+"name": "Kleymenova, Valeria",
+"rec": "234080",
+"title": "WIM"
+},
+"234081|IM": {
+"by": 2009,
+"fed": "GRE",
+"high": 2343,
+"id": 437693,
+"list": [
+{
+"cells": [
+"SS",
+"2397",
+"5.5",
+"5.5",
+"9",
+"1",
+"3",
+"5",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Durres",
+"end": "2025-10-16",
+"event": "World Youth Chess Championship 2025 - U18",
+"fed": "ALB",
+"start": "2025-10-03"
+}
+],
+"name": "Papaioannou, Dimitrios",
+"rec": "234081",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234082|WIM": {
+"by": 2010,
+"fed": "FID",
+"high": 2176,
+"name": "Vlasova, Mariya N",
+"rec": "234082",
+"title": "WIM"
+},
+"234087|IM": {
+"by": 2010,
+"fed": "CHN",
+"high": 2322,
+"id": 425680,
+"list": [
+{
+"cells": [
+"SS",
+"2342",
+"6",
+"6",
+"9",
+"1",
+"6",
+"0",
+"9",
+"0",
+"1",
+"8"
+],
+"city": "Poti",
+"end": "2025-08-17",
+"event": "18th Poti Int.Festival (Open-A)",
+"fed": "GEO",
+"start": "2025-08-09"
+}
+],
+"name": "Dong, Hongfu",
+"rec": "234087",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234088|IM": {
+"by": 2011,
+"fed": "GEO",
+"high": 2285,
+"id": 425680,
+"list": [
+{
+"cells": [
+"SS",
+"2340",
+"6",
+"6",
+"9",
+"3",
+"4",
+"0",
+"9",
+"0",
+"4",
+"5"
+],
+"city": "Poti",
+"end": "2025-08-17",
+"event": "18th Poti Int.Festival (Open-A)",
+"fed": "GEO",
+"start": "2025-08-09"
+}
+],
+"name": "Kviriashvili, Andria",
+"rec": "234088",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234096|GM": {
+"by": 2010,
+"fed": "AUT",
+"high": 2483,
+"id": 447586,
+"list": [
+{
+"cells": [
+"TM",
+"2407",
+"7",
+"7",
+"9",
+"3",
+"4",
+"2",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Veli Losinj",
+"end": "2025-11-23",
+"event": "34. ekipno prvenstvo RH 1. B seniorska sahovska liga",
+"fed": "CRO",
+"start": "2025-11-15"
+},
+{
+"cells": [
+"RR",
+"2463",
+"6.5",
+"6.5",
+"9",
+"3",
+"4",
+"2",
+"9",
+"0",
+"4",
+"5"
+],
+"city": "Vienna",
+"end": "2025-12-23",
+"event": "Vienna GM 2025",
+"fed": "AUT",
+"start": "2025-12-16"
+}
+],
+"name": "Dotzer, Lukas",
+"rec": "234096",
+"seen": "2026-12-25",
+"title": "GM"
+},
+"234101|IM": {
+"by": 2010,
+"fed": "FID",
+"high": 2354,
+"id": 452318,
+"list": [
+{
+"cells": [
+"SS",
+"Gold",
+"IM",
+"Norm",
+"9",
+"0",
+"1",
+"1",
+"9",
+"9",
+"0",
+"9"
+],
+"city": "Bangkok",
+"end": "2025-11-29",
+"event": "27th Asian Youth Chess Championships 2025 - U16",
+"fed": "THA",
+"start": "2025-11-22"
+},
+{
+"cells": [
+"SS",
+"2472",
+"4.5",
+"4.5",
+"9",
+"3/1w",
+"4",
+"1",
+"9",
+"0",
+"2",
+"7"
+],
+"city": "Moscow",
+"end": "2026-03-05",
+"event": "Aeroflot Open 2026",
+"fed": "RUS",
+"start": "2026-02-28"
+}
+],
+"name": "Scheglov, Gleb",
+"rec": "234101",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234102|WIM": {
+"by": 2009,
+"fed": "MGL",
+"high": 2177,
+"name": "Emujin Enkh-Amgalan",
+"rec": "234102",
+"title": "WIM"
+},
+"234103|WIM": {
+"by": 2010,
+"fed": "ECU",
+"high": 1878,
+"name": "Calderon Guerra,Odalys Lisbeth",
+"rec": "234103",
+"title": "WIM"
+},
+"234105|IM": {
+"by": 2009,
+"fed": "PER",
+"high": 2075,
+"id": 447412,
+"list": [
+{
+"cells": [
+"SS",
+"Gold",
+"IM",
+"Norm",
+"9",
+"0",
+"0",
+"0",
+"9",
+"9",
+"0",
+"9"
+],
+"city": "Cali - VAL",
+"end": "2025-12-11",
+"event": "Festival Sudamericano de la Juventud 2025 - Sub 16 Abs Ajedrez Clasico",
+"fed": "COL",
+"start": "2025-12-06"
+}
+],
+"name": "Ortiz Menacho, Sebastian Alonso",
+"rec": "234105",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234106|GM": {
+"by": 2010,
+"fed": "USA",
+"high": 2358,
+"id": 453491,
+"list": [
+{
+"cells": [
+"SS",
+"Gold",
+"GM",
+"Norm",
+"9",
+"0",
+"0",
+"6",
+"9",
+"9",
+"0",
+"9"
+],
+"city": "MOR, Oaxtepec",
+"end": "2025-12-06",
+"event": "Torneo North American Junior Chess Championship U20 Abs",
+"fed": "MEX",
+"start": "2025-12-01"
+}
+],
+"name": "Colville, Julian",
+"rec": "234106",
+"seen": "2026-12-25",
+"title": "GM"
+},
+"234107|IM": {
+"by": 2009,
+"fed": "CAN",
+"high": 2373,
+"id": 453491,
+"list": [
+{
+"cells": [
+"SS",
+"Bron",
+"IM",
+"Norm",
+"9",
+"0",
+"0",
+"5",
+"9",
+"9",
+"0",
+"9"
+],
+"city": "MOR, Oaxtepec",
+"end": "2025-12-06",
+"event": "Torneo North American Junior Chess Championship U20 Abs",
+"fed": "MEX",
+"start": "2025-12-01"
+},
+{
+"cells": [
+"SS",
+"Bron",
+"IM",
+"Norm",
+"9",
+"0",
+"0",
+"4",
+"9",
+"9",
+"0",
+"9"
+],
+"city": "Medellin - ANT",
+"end": "2026-08-01",
+"event": "XXXVI Festival Panamericano de Ajedrez de la Juventud Sub 18 Absoluto 2026",
+"fed": "COL",
+"start": "2026-07-27"
+}
+],
+"name": "Yang, Jingyun (ryan)",
+"rec": "234107",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234108|WGM": {
+"by": 2013,
+"fed": "USA",
+"high": 2085,
+"id": 453492,
+"list": [
+{
+"cells": [
+"SS",
+"Gold",
+"WGM",
+"Norm",
+"9",
+"0",
+"0",
+"0",
+"9",
+"9",
+"0",
+"9"
+],
+"city": "MOR, Oaxtepec",
+"end": "2025-12-06",
+"event": "Torneo North American Junior Chess Championship U20 Fem",
+"fed": "MEX",
+"start": "2025-12-01"
+}
+],
+"name": "Qiu, Laurie",
+"rec": "234108",
+"seen": "2026-12-25",
+"title": "WGM"
+},
+"234109|WIM": {
+"by": 2009,
+"fed": "CAN",
+"high": 1965,
+"name": "Gao, Lucy",
+"rec": "234109",
+"title": "WIM"
+},
+"234110|WIM": {
+"by": 2011,
+"fed": "MEX",
+"high": 1981,
+"name": "Duarte Cramer, Lily Jeanette",
+"rec": "234110",
+"title": "WIM"
+},
+"234111|IM": {
+"by": 2010,
+"fed": "KEN",
+"high": 1924,
+"id": 449698,
+"list": [
+{
+"cells": [
+"SS",
+"Gold",
+"IM",
+"Norm",
+"7",
+"0",
+"0",
+"0",
+"7",
+"9",
+"0",
+"9"
+],
+"city": "HARARE",
+"end": "2025-12-13",
+"event": "16th AFRICAN YOUTH CHESS CHAMPIONSHIP 2025 UNDER 16 OPEN",
+"fed": "ZIM",
+"start": "2025-12-07"
+}
+],
+"name": "Mbaabu Cyprian",
+"rec": "234111",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234112|IM": {
+"by": 2014,
+"fed": "GUA",
+"high": 2134,
+"id": 448066,
+"list": [
+{
+"cells": [
+"SS",
+"Silv",
+"IM",
+"Norm",
+"9",
+"0",
+"0",
+"3",
+"9",
+"9",
+"0",
+"9"
+],
+"city": "Dorado",
+"end": "2025-12-20",
+"event": "XX Festival de Ajedrez Centroamericano y del Caribe de la Juventud - Sub 18 Absoluto",
+"fed": "PUR",
+"start": "2025-12-15"
+}
+],
+"name": "Ordonez Bonilla, Ricardo Andres",
+"rec": "234112",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234113|IM": {
+"by": 2009,
+"fed": "ESA",
+"high": 2110,
+"id": 448068,
+"list": [
+{
+"cells": [
+"SS",
+"Gold",
+"IM",
+"Norm",
+"8",
+"0",
+"0",
+"0",
+"8",
+"9",
+"0",
+"9"
+],
+"city": "Dorado",
+"end": "2025-12-20",
+"event": "XX Festival de Ajedrez Centroamericano y del Caribe de la Juventud - Sub 16 Absoluto",
+"fed": "PUR",
+"start": "2025-12-15"
+}
+],
+"name": "Guevara Ruiz, Marvin Andres",
+"rec": "234113",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234114|WIM": {
+"by": 2011,
+"fed": "CUR",
+"high": 1800,
+"id": 448069,
+"list": [
+{
+"cells": [
+"SS",
+"Gold",
+"WIM",
+"Norm",
+"8",
+"0",
+"0",
+"0",
+"8",
+"9",
+"0",
+"9"
+],
+"city": "Dorado",
+"end": "2025-12-20",
+"event": "XX Festival de Ajedrez Centroamericano y del Caribe de la Juventud - Sub 16 Femenino",
+"fed": "PUR",
+"start": "2025-12-15"
+}
+],
+"name": "Pieter, Liana",
+"rec": "234114",
+"seen": "2026-12-25",
+"title": "WIM"
+},
+"234126|IM": {
+"by": 2009,
+"fed": "IND",
+"high": 2150,
+"id": 428127,
+"list": [
+{
+"cells": [
+"SS",
+"2294",
+"6.5",
+"6.5",
+"9",
+"2",
+"1",
+"2",
+"9",
+"0",
+"8",
+"1"
+],
+"city": "Madurai",
+"end": "2025-12-31",
+"event": "Athens of the East 5th International Grandmaster Open Chess tournament (Category - A Above 2000)",
+"fed": "IND",
+"start": "2025-12-24"
+}
+],
+"name": "Sharnarthi Shlok",
+"rec": "234126",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234143|GM": {
+"by": 2011,
+"fed": "BEL",
+"high": 2433,
+"id": 450355,
+"list": [
+{
+"cells": [
+"SS",
+"2447",
+"6.5",
+"7",
+"9",
+"5",
+"2",
+"2",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Groningen",
+"end": "2025-12-30",
+"event": "Chessfestival Groningen 2025 Open A",
+"fed": "NED",
+"start": "2025-12-21"
+}
+],
+"name": "Ruzhansky, Elias",
+"rec": "234143",
+"seen": "2026-12-25",
+"title": "GM"
+},
+"234155|WGM": {
+"by": 2011,
+"fed": "CHN",
+"high": 2325,
+"id": 437694,
+"list": [
+{
+"cells": [
+"SS",
+"Gold",
+"WGM",
+"Norm",
+"11",
+"0",
+"0",
+"0",
+"11",
+"11",
+"0",
+"11"
+],
+"city": "Durres",
+"end": "2025-10-16",
+"event": "World Youth Chess Championship 2025 - G18",
+"fed": "ALB",
+"start": "2025-10-03"
+},
+{
+"cells": [
+"SS",
+"2357",
+"5",
+"5",
+"9",
+"3",
+"2/1w",
+"1",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Senta",
+"end": "2026-01-15",
+"event": "GM Mix 12 Fantastico 10-15. jan 2026 SENTA",
+"fed": "SRB",
+"start": "2026-01-10"
+}
+],
+"name": "Gao, Muziyan",
+"rec": "234155",
+"seen": "2026-12-25",
+"title": "WGM"
+},
+"234156|WIM": {
+"by": 2011,
+"fed": "FID",
+"high": 2155,
+"id": 437690,
+"list": [
+{
+"cells": [
+"SS",
+"Gold",
+"WIM",
+"Norm",
+"11",
+"0",
+"0",
+"0",
+"11",
+"11",
+"0",
+"11"
+],
+"city": "Durres",
+"end": "2025-10-16",
+"event": "World Youth Chess Championship 2025 - G14",
+"fed": "ALB",
+"start": "2025-10-03"
+}
+],
+"name": "Smirnova, Polina A",
+"rec": "234156",
+"seen": "2026-12-25",
+"title": "WIM"
+},
+"234164|IM": {
+"by": 2008,
+"fed": "IND",
+"high": 2293,
+"id": 454354,
+"list": [
+{
+"cells": [
+"RR",
+"2295",
+"6.5",
+"6.5",
+"9",
+"2",
+"2",
+"3",
+"9",
+"0",
+"5",
+"4"
+],
+"city": "Chennai",
+"end": "2026-01-14",
+"event": "42nd Tamil Nadu IM Norm Closed Circuit Chess Tournament - Chennai",
+"fed": "IND",
+"start": "2026-01-09"
+}
+],
+"name": "Jaidambareesh N R",
+"rec": "234164",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234167|WIM": {
+"by": 2012,
+"fed": "CHN",
+"high": 2136,
+"id": 453971,
+"list": [
+{
+"cells": [
+"SS",
+"Bron",
+"WIM",
+"Norm",
+"8",
+"0",
+"0",
+"0",
+"8",
+"9",
+"0",
+"9"
+],
+"city": "Hong Kong",
+"end": "2025-12-29",
+"event": "Eastern Asia Juniors and Girls 2025 - Girls",
+"fed": "HKG",
+"start": "2025-12-23"
+}
+],
+"name": "Wu, Shuang(HLJ)",
+"rec": "234167",
+"seen": "2026-12-25",
+"title": "WIM"
+},
+"234169|IM": {
+"by": 2009,
+"fed": "MGL",
+"high": 2363,
+"id": 451189,
+"list": [
+{
+"cells": [
+"SS",
+"Bron",
+"IM",
+"Norm",
+"9",
+"0",
+"1",
+"3",
+"9",
+"9",
+"0",
+"9"
+],
+"city": "Hong Kong",
+"end": "2025-12-29",
+"event": "Eastern Asia Juniors and Girls 2025 - Open",
+"fed": "HKG",
+"start": "2025-12-23"
+}
+],
+"name": "Sodbilegt, Naranbold",
+"rec": "234169",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234182|IM": {
+"by": 2012,
+"fed": "USA",
+"high": 2360,
+"id": 429000,
+"list": [
+{
+"cells": [
+"RR",
+"2391",
+"5.5",
+"5.5",
+"9",
+"3",
+"2",
+"4",
+"9",
+"0",
+"5",
+"4"
+],
+"city": "Charlotte, NC",
+"end": "2025-11-25",
+"event": "2025 Fall CCC GM Norm Invitational (36) - B",
+"fed": "USA",
+"start": "2025-11-21"
+},
+{
+"cells": [
+"RR",
+"2451",
+"4.5",
+"5",
+"9",
+"3",
+"6",
+"0",
+"9",
+"0",
+"5",
+"4"
+],
+"city": "Sunnyvale, CA",
+"end": "2025-12-31",
+"event": "2025 Cornerstone Holiday Norm Invitationals #1 - GM",
+"fed": "USA",
+"start": "2025-12-26"
+}
+],
+"name": "Jing, Andrew",
+"rec": "234182",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234183|IM": {
+"by": 2014,
+"fed": "USA",
+"high": 2320,
+"id": 428999,
+"list": [
+{
+"cells": [
+"RR",
+"2407",
+"5",
+"5",
+"9",
+"3",
+"4",
+"2",
+"9",
+"0",
+"4",
+"5"
+],
+"city": "Charlotte, NC",
+"end": "2025-11-25",
+"event": "2025 Fall CCC GM Norm Invitational (36) - A",
+"fed": "USA",
+"start": "2025-11-21"
+},
+{
+"cells": [
+"SS",
+"2423",
+"5",
+"5",
+"9",
+"6",
+"1",
+"0",
+"9",
+"0",
+"1",
+"8"
+],
+"city": "Las Vegas, NV",
+"end": "2025-12-30",
+"event": "35th Annual North American Open",
+"fed": "USA",
+"start": "2025-12-26"
+}
+],
+"name": "Zhu, Linxi",
+"rec": "234183",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234212|IM": {
+"by": 2013,
+"fed": "PAR",
+"high": 2199,
+"id": 428386,
+"list": [
+{
+"cells": [
+"SS",
+"2295",
+"6.5",
+"6.5",
+"9",
+"1/1w",
+"3/3w",
+"0",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Florianopolis SC",
+"end": "2026-01-25",
+"event": "Brazil Chess Series - Floripa 2026",
+"fed": "BRA",
+"start": "2026-01-17"
+}
+],
+"name": "Vinales Gonzalez, Enzo Mathias",
+"rec": "234212",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234214|WIM": {
+"by": 2011,
+"fed": "FID",
+"high": 2251,
+"id": 434616,
+"list": [
+{
+"cells": [
+"SS",
+"2394",
+"3",
+"4",
+"8",
+"4",
+"1",
+"3",
+"8",
+"0",
+"0",
+"8"
+],
+"city": "Senta",
+"end": "2026-01-22",
+"event": "GM Mix 13 Fantastico 17-22. jan 2026 SENTA",
+"fed": "SRB",
+"start": "2026-01-17"
+},
+{
+"cells": [
+"SS",
+"2400",
+"3",
+"3",
+"8",
+"0",
+"4",
+"4",
+"8",
+"0",
+"3",
+"5"
+],
+"city": "Moscow",
+"end": "2026-03-05",
+"event": "Aeroflot Open 2026",
+"fed": "RUS",
+"start": "2026-02-28"
+}
+],
+"name": "Preobrazhenskaya, Diana",
+"rec": "234214",
+"seen": "2026-12-25",
+"title": "WIM"
+},
+"234215|IM": {
+"by": 2013,
+"fed": "FID",
+"high": 2360,
+"id": 434614,
+"list": [
+{
+"cells": [
+"SS",
+"2403",
+"5.5",
+"5.5",
+"9",
+"2",
+"3",
+"3",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Senta",
+"end": "2026-01-08",
+"event": "GM Mix 11 Fantastico 3-8. jan 2026 SENTA",
+"fed": "SRB",
+"start": "2026-01-03"
+}
+],
+"name": "Kudrin, Ivan",
+"rec": "234215",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234235|GM": {
+"by": 2009,
+"fed": "CHN",
+"high": 2502,
+"id": 434616,
+"list": [
+{
+"cells": [
+"SS",
+"2418",
+"7",
+"7.5",
+"9",
+"3",
+"2",
+"4",
+"9",
+"0",
+"2",
+"7"
+],
+"city": "Senta",
+"end": "2026-01-22",
+"event": "GM Mix 13 Fantastico 17-22. jan 2026 SENTA",
+"fed": "SRB",
+"start": "2026-01-17"
+}
+],
+"name": "Meng, Yihan",
+"rec": "234235",
+"seen": "2026-12-25",
+"title": "GM"
+},
+"234239|IM": {
+"by": 2009,
+"fed": "IND",
+"high": 2362,
+"id": 436753,
+"list": [
+{
+"cells": [
+"RR",
+"2402",
+"5.5",
+"5.5",
+"9",
+"3/1w",
+"1/1w",
+"3",
+"9",
+"0",
+"1",
+"8"
+],
+"city": "Pozarevac",
+"end": "2025-12-15",
+"event": "RUDAR XXVII - GM ROUND ROBIN",
+"fed": "SRB",
+"start": "2025-12-08"
+}
+],
+"name": "Kshatriya Nitin Vekhande",
+"rec": "234239",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234241|IM": {
+"by": 2008,
+"fed": "CHN",
+"high": 2456,
+"id": 436750,
+"list": [
+{
+"cells": [
+"RR",
+"2381",
+"5.5",
+"5.5",
+"9",
+"3",
+"1",
+"4",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Pozarevac",
+"end": "2025-12-07",
+"event": "RUDAR XXVI - GM ROUND ROBIN",
+"fed": "SRB",
+"start": "2025-11-30"
+},
+{
+"cells": [
+"RR",
+"2384",
+"5.5",
+"5.5",
+"9",
+"3/1w",
+"1/1w",
+"3",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Pozarevac",
+"end": "2025-12-15",
+"event": "RUDAR XXVII - GM ROUND ROBIN",
+"fed": "SRB",
+"start": "2025-12-08"
+},
+{
+"cells": [
+"RR",
+"2380",
+"5.5",
+"5.5",
+"9",
+"3",
+"2",
+"3",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Pozarevac",
+"end": "2026-07-30",
+"event": "RUDAR XXXIVa - GM ROUND ROBIN",
+"fed": "SRB",
+"start": "2026-07-23"
+}
+],
+"name": "Xu, Ziyuan",
+"rec": "234241",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234243|GM": {
+"by": 2008,
+"fed": "NZL",
+"high": 2407,
+"id": 440501,
+"list": [
+{
+"cells": [
+"SS",
+"Gold",
+"GM",
+"Norm",
+"9",
+"0",
+"1",
+"2",
+"9",
+"9",
+"0",
+"9"
+],
+"city": "Brisbane",
+"end": "2025-12-17",
+"event": "2025 Oceanic Youth Championship U20 Open",
+"fed": "AUS",
+"start": "2025-12-13"
+},
+{
+"cells": [
+"SS",
+"Gold",
+"GM",
+"Norm",
+"9",
+"0",
+"1",
+"3",
+"9",
+"9",
+"0",
+"9"
+],
+"city": "Christchurch",
+"end": "2026-04-13",
+"event": "Oceania Youth Chess Championships 2026 Under 12 - Under 20 Open",
+"fed": "NZL",
+"start": "2026-04-09"
+},
+{
+"cells": [
+"SS",
+"2631",
+"6.5",
+"6.5",
+"9",
+"5",
+"2",
+"0",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Dortmund",
+"end": "2026-08-09",
+"event": "Sparkassen Chess Trophy 2026 A-Open",
+"fed": "GER",
+"start": "2026-08-01"
+}
+],
+"name": "Xie, Felix",
+"rec": "234243",
+"seen": "2026-12-25",
+"title": "GM"
+},
+"234244|IM": {
+"by": 2009,
+"fed": "NZL",
+"high": 2116,
+"id": 440498,
+"list": [
+{
+"cells": [
+"SS",
+"Gold",
+"IM",
+"Norm",
+"9",
+"0",
+"0",
+"0",
+"9",
+"9",
+"0",
+"9"
+],
+"city": "Brisbane",
+"end": "2025-12-17",
+"event": "2025 Oceania Youth Championship U16 Open",
+"fed": "AUS",
+"start": "2025-12-13"
+}
+],
+"name": "Zhang, Kendrick Botong",
+"rec": "234244",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234245|WGM": {
+"by": 2009,
+"fed": "NZL",
+"high": 2117,
+"name": "Ning, Isabelle Yixuan",
+"rec": "234245",
+"title": "WGM"
+},
+"234246|IM": {
+"by": 2014,
+"fed": "AUS",
+"high": 2346,
+"id": 440501,
+"list": [
+{
+"cells": [
+"SS",
+"Bron",
+"IM",
+"Norm",
+"9",
+"0",
+"0",
+"1",
+"9",
+"9",
+"0",
+"9"
+],
+"city": "Brisbane",
+"end": "2025-12-17",
+"event": "2025 Oceanic Youth Championship U20 Open",
+"fed": "AUS",
+"start": "2025-12-13"
+}
+],
+"name": "Chakrabarty, Reyaansh",
+"rec": "234246",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234248|WIM": {
+"by": 2012,
+"fed": "AUS",
+"high": 1842,
+"id": 440506,
+"list": [
+{
+"cells": [
+"SS",
+"Gold",
+"WIM",
+"Norm",
+"9",
+"0",
+"0",
+"0",
+"9",
+"9",
+"0",
+"9"
+],
+"city": "Brisbane",
+"end": "2025-12-17",
+"event": "2025 Oceania Youth Championship U16-U14 Girls",
+"fed": "AUS",
+"start": "2025-12-13"
+}
+],
+"name": "Woon, Ella",
+"rec": "234248",
+"seen": "2026-12-25",
+"title": "WIM"
+},
+"234249|IM": {
+"by": 2009,
+"fed": "IND",
+"high": 2392,
+"id": 454354,
+"list": [
+{
+"cells": [
+"RR",
+"2300",
+"6.5",
+"6.5",
+"9",
+"2",
+"2",
+"2",
+"9",
+"0",
+"5",
+"4"
+],
+"city": "Chennai",
+"end": "2026-01-14",
+"event": "42nd Tamil Nadu IM Norm Closed Circuit Chess Tournament - Chennai",
+"fed": "IND",
+"start": "2026-01-09"
+},
+{
+"cells": [
+"RR",
+"2249",
+"7",
+"7",
+"9",
+"0",
+"3",
+"2/1w",
+"9",
+"0",
+"2",
+"7"
+],
+"city": "Budapest",
+"end": "2026-03-17",
+"event": "Budapest One Week 2026 March IM-B",
+"fed": "HUN",
+"start": "2026-03-11"
+}
+],
+"name": "Jaiveer Mahendru",
+"rec": "234249",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234250|IM": {
+"by": 2013,
+"fed": "IND",
+"high": 2353,
+"id": 454356,
+"list": [
+{
+"cells": [
+"RR",
+"2239",
+"7",
+"7",
+"9",
+"2",
+"2/2w",
+"1w",
+"9",
+"0",
+"4",
+"5"
+],
+"city": "Chennai",
+"end": "2026-01-14",
+"event": "44th Tamil Nadu IM Norm Closed Circuit Chess Tournament - Chennai",
+"fed": "IND",
+"start": "2026-01-09"
+},
+{
+"cells": [
+"SS",
+"2433",
+"5",
+"5",
+"9",
+"5",
+"1",
+"2/1w",
+"9",
+"0",
+"6",
+"3"
+],
+"city": "Chennai",
+"end": "2026-11-07",
+"event": "1st Chola Chess Open International Grandmasters Chess Tournament 2026",
+"fed": "IND",
+"start": "2026-10-30"
+}
+],
+"name": "Madhvendra Pratap Sharma",
+"rec": "234250",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234251|IM": {
+"by": 2011,
+"fed": "IND",
+"high": 2165,
+"id": 450579,
+"list": [
+{
+"cells": [
+"SS",
+"2336",
+"6",
+"6",
+"9",
+"5",
+"2",
+"1",
+"9",
+"0",
+"4",
+"5"
+],
+"city": "SOA University, Bhubaneswar",
+"end": "2026-01-24",
+"event": "ODISHA OPEN (THE 16TH INTERNATIONAL GRANDMASTERS CHESS FESTIVAL 2025-26 Category 'A' 1900 & Above)",
+"fed": "IND",
+"start": "2026-01-16"
+}
+],
+"name": "Vivaan Vijay Saraogi",
+"rec": "234251",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234279|IM": {
+"by": 2009,
+"fed": "USA",
+"high": 2315,
+"id": 450800,
+"list": [
+{
+"cells": [
+"RR",
+"2302",
+"6.5",
+"6.5",
+"9",
+"4",
+"1w",
+"2",
+"9",
+"0",
+"4",
+"5"
+],
+"city": "Austin, TX",
+"end": "2025-12-30",
+"event": "2025 AGCA Winter - Classic",
+"fed": "USA",
+"start": "2025-12-26"
+}
+],
+"name": "Melillo, Lucius",
+"rec": "234279",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234298|IM": {
+"by": 2009,
+"fed": "SLO",
+"high": 2334,
+"id": 434834,
+"list": [
+{
+"cells": [
+"SS",
+"2347",
+"6",
+"6",
+"9",
+"0",
+"5",
+"3",
+"9",
+"0",
+"1",
+"8"
+],
+"city": "Graz",
+"end": "2026-02-20",
+"event": "Int. Graz Open 2026 - A",
+"fed": "AUT",
+"start": "2026-02-14"
+}
+],
+"name": "Kozlovic, Jernej",
+"rec": "234298",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234299|IM": {
+"by": 2010,
+"fed": "TUR",
+"high": 2374,
+"id": 434834,
+"list": [
+{
+"cells": [
+"SS",
+"2339",
+"6",
+"6.5",
+"9",
+"3",
+"2",
+"1",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Graz",
+"end": "2026-02-20",
+"event": "Int. Graz Open 2026 - A",
+"fed": "AUT",
+"start": "2026-02-14"
+},
+{
+"cells": [
+"SS",
+"2393",
+"5.5",
+"6",
+"9",
+"2",
+"5",
+"0",
+"9",
+"0",
+"1",
+"8"
+],
+"city": "Muenchen",
+"end": "2026-05-29",
+"event": "Internationales Pfingst-Open 2026 A im 4. Muenchner Schachfestival",
+"fed": "GER",
+"start": "2026-05-23"
+}
+],
+"name": "Oktem, Ege Tuna",
+"rec": "234299",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234300|IM": {
+"by": 2008,
+"fed": "LAT",
+"high": 2295,
+"id": 434834,
+"list": [
+{
+"cells": [
+"SS",
+"2371",
+"5.5",
+"5.5",
+"9",
+"1/1w",
+"2",
+"3",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Graz",
+"end": "2026-02-20",
+"event": "Int. Graz Open 2026 - A",
+"fed": "AUT",
+"start": "2026-02-14"
+}
+],
+"name": "Paikens, Reinis",
+"rec": "234300",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234318|IM": {
+"by": 2011,
+"fed": "USA",
+"high": 2385,
+"id": 432334,
+"list": [
+{
+"cells": [
+"SS",
+"2335",
+"6",
+"6",
+"9",
+"1/1w",
+"4",
+"1",
+"9",
+"0",
+"3",
+"6"
+],
+"city": "Las Vegas, NV",
+"end": "2025-12-30",
+"event": "35th Annual North American Open",
+"fed": "USA",
+"start": "2025-12-26"
+},
+{
+"cells": [
+"RR",
+"2464",
+"4.5",
+"4.5",
+"9",
+"3",
+"5",
+"1",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Kisujszallas",
+"end": "2026-02-25",
+"event": "3rd Kumania - GM",
+"fed": "HUN",
+"start": "2026-02-18"
+},
+{
+"cells": [
+"SS",
+"2313",
+"6.5",
+"6.5",
+"9",
+"2",
+"3",
+"2",
+"9",
+"0",
+"1",
+"8"
+],
+"city": "Andujar (Jaen)",
+"end": "2026-07-03",
+"event": "II Lince Andujar Chess Festival 2026",
+"fed": "ESP",
+"start": "2026-06-27"
+},
+{
+"cells": [
+"SS",
+"2263",
+"7",
+"7.5",
+"9",
+"3",
+"1",
+"1",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Barbera del Valles (Barcelona)",
+"end": "2026-07-12",
+"event": "XLVIII Open Internacional Escacs Barbera del Valles 2026",
+"fed": "ESP",
+"start": "2026-07-04"
+},
+{
+"cells": [
+"SS",
+"2279",
+"6",
+"6.5",
+"8",
+"2",
+"4",
+"1",
+"8",
+"0",
+"0",
+"8"
+],
+"city": "Badalona (Barcelona)",
+"end": "2026-08-10",
+"event": "Obert Internacional d'Escacs Ciutat de Badalona 2026",
+"fed": "ESP",
+"start": "2026-08-02"
+}
+],
+"name": "Singh, Siddharth",
+"rec": "234318",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234416|WGM": {
+"by": 2010,
+"fed": "IND",
+"high": 2330,
+"name": "Arshiya Das",
+"rec": "234416",
+"title": "WGM"
+},
+"234419|WIM": {
+"by": 2010,
+"fed": "LAT",
+"high": 2314,
+"name": "Kuznecova, Marija",
+"rec": "234419",
+"title": "WIM"
+},
+"234439|GM": {
+"by": 2009,
+"fed": "RUS",
+"high": 2396,
+"id": 462223,
+"list": [
+{
+"cells": [
+"SS",
+"2551",
+"5.5",
+"5.5",
+"9",
+"6",
+"3",
+"0",
+"9",
+"0",
+"4",
+"5"
+],
+"city": "Moscow",
+"end": "2026-03-05",
+"event": "Aeroflot Open 2026",
+"fed": "RUS",
+"start": "2026-02-28"
+}
+],
+"name": "Chertkov, Maksim",
+"rec": "234439",
+"seen": "2026-12-25",
+"title": "GM"
+},
+"234440|GM": {
+"by": 2010,
+"fed": "KAZ",
+"high": 2461,
+"id": 462223,
+"list": [
+{
+"cells": [
+"SS",
+"2539",
+"5.5",
+"6.5",
+"9",
+"8",
+"1w",
+"0",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Moscow",
+"end": "2026-03-05",
+"event": "Aeroflot Open 2026",
+"fed": "RUS",
+"start": "2026-02-28"
+}
+],
+"name": "Nurgaliyev, Sauat",
+"rec": "234440",
+"seen": "2026-12-25",
+"title": "GM"
+},
+"234442|IM": {
+"by": 2011,
+"fed": "RUS",
+"high": 2346,
+"id": 462223,
+"list": [
+{
+"cells": [
+"SS",
+"2430",
+"5",
+"5",
+"9",
+"3/1w",
+"3",
+"2",
+"9",
+"0",
+"5",
+"4"
+],
+"city": "Moscow",
+"end": "2026-03-05",
+"event": "Aeroflot Open 2026",
+"fed": "RUS",
+"start": "2026-02-28"
+}
+],
+"name": "Ganiev, Artur",
+"rec": "234442",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234443|IM": {
+"by": 2011,
+"fed": "FID",
+"high": 2367,
+"id": 462223,
+"list": [
+{
+"cells": [
+"SS",
+"2424",
+"5",
+"5",
+"9",
+"1",
+"6",
+"1",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Moscow",
+"end": "2026-03-05",
+"event": "Aeroflot Open 2026",
+"fed": "RUS",
+"start": "2026-02-28"
+}
+],
+"name": "Lebedev, Artem S.",
+"rec": "234443",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234444|IM": {
+"by": 2010,
+"fed": "FID",
+"high": 2351,
+"id": 462223,
+"list": [
+{
+"cells": [
+"SS",
+"2501",
+"4",
+"5",
+"9",
+"5",
+"4",
+"0",
+"9",
+"0",
+"4",
+"5"
+],
+"city": "Moscow",
+"end": "2026-03-05",
+"event": "Aeroflot Open 2026",
+"fed": "RUS",
+"start": "2026-02-28"
+}
+],
+"name": "Melnikov, Fedor",
+"rec": "234444",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234473|GM": {
+"by": 2008,
+"fed": "ROU",
+"high": 2486,
+"id": 463108,
+"list": [
+{
+"cells": [
+"SS",
+"2394",
+"7",
+"7",
+"9",
+"3",
+"2",
+"2",
+"9",
+"0",
+"9",
+"0"
+],
+"city": "Timisoara",
+"end": "2026-02-22",
+"event": "Romania National Open Championship 2026",
+"fed": "ROU",
+"start": "2026-02-14"
+}
+],
+"name": "Magold, Filip",
+"rec": "234473",
+"seen": "2026-12-25",
+"title": "GM"
+},
+"234474|WIM": {
+"by": 2009,
+"fed": "GEO",
+"high": 2252,
+"name": "Tsetskhladze, Mariam",
+"rec": "234474",
+"title": "WIM"
+},
+"234492|GM": {
+"by": 2008,
+"fed": "GER",
+"high": 2468,
+"id": 387155,
+"list": [
+{
+"cells": [
+"TM",
+"2414",
+"7.5",
+"9",
+"10",
+"4",
+"4",
+"2",
+"10",
+"0",
+"7",
+"3"
+],
+"city": "Deggendorf",
+"end": "2025-04-27",
+"event": "1. Schachbundesliga 2024-2025 April 2025",
+"fed": "GER",
+"start": "2025-04-25"
+},
+{
+"cells": [
+"RR",
+"2548",
+"5.5",
+"5.5",
+"9",
+"7",
+"1",
+"1",
+"9",
+"0",
+"9",
+"0"
+],
+"city": "Dresden",
+"end": "2026-07-25",
+"event": "97. Deutsche Schachmeisterschaft 2026 (Meisterklasse)",
+"fed": "GER",
+"start": "2026-07-17"
+}
+],
+"name": "Hagner, Bennet",
+"rec": "234492",
+"seen": "2026-12-25",
+"title": "GM"
+},
+"234493|IM": {
+"by": 2008,
+"fed": "IND",
+"high": 2304,
+"id": 452107,
+"list": [
+{
+"cells": [
+"RR",
+"2285",
+"6.5",
+"6.5",
+"9",
+"3",
+"0",
+"4/1w",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Novi Sad",
+"end": "2026-01-28",
+"event": "IM2 RR 100 Putnik",
+"fed": "SRB",
+"start": "2026-01-23"
+}
+],
+"name": "Rupesh Reddy Y",
+"rec": "234493",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234494|IM": {
+"by": 2009,
+"fed": "UZB",
+"high": 2282,
+"id": 468946,
+"list": [
+{
+"cells": [
+"RR",
+"2423",
+"5",
+"5",
+"9",
+"3",
+"3",
+"1",
+"9",
+"0",
+"3",
+"6"
+],
+"city": "Tashkent",
+"end": "2026-04-02",
+"event": "Tashkent GM Round Robin",
+"fed": "UZB",
+"start": "2026-03-28"
+}
+],
+"name": "Matyakubov, Miraziz",
+"rec": "234494",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234500|IM": {
+"by": 2009,
+"fed": "ROU",
+"high": 2341,
+"id": 475283,
+"list": [
+{
+"cells": [
+"SS",
+"2333",
+"6",
+"6",
+"9",
+"3",
+"3",
+"0",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Reykjavik",
+"end": "2026-03-31",
+"event": "Reykjavik Open 2026",
+"fed": "ISL",
+"start": "2026-03-25"
+},
+{
+"cells": [
+"SS",
+"2416",
+"5",
+"5",
+"9",
+"4",
+"1",
+"3",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Nagykanizsa",
+"end": "2026-08-23",
+"event": "Kanizsa Open - Group A",
+"fed": "HUN",
+"start": "2026-08-15"
+}
+],
+"name": "Tamas, Christian-Arrydan",
+"rec": "234500",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234507|IM": {
+"by": 2010,
+"fed": "NED",
+"high": 2347,
+"id": 428593,
+"list": [
+{
+"cells": [
+"TM",
+"2328",
+"6",
+"6.5",
+"9",
+"2",
+"2",
+"4",
+"9",
+"0",
+"6",
+"3"
+],
+"city": "Various",
+"end": "2026-03-28",
+"event": "Dutch Team Competition - Meesterklasse Round 6",
+"fed": "NED",
+"start": "2026-03-28"
+}
+],
+"name": "Grooten, Tommy",
+"rec": "234507",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234510|IM": {
+"by": 2013,
+"fed": "KAZ",
+"high": 2414,
+"id": 469055,
+"list": [
+{
+"cells": [
+"RR",
+"2550",
+"3.5",
+"4",
+"9",
+"5",
+"4",
+"0",
+"9",
+"0",
+"4",
+"5"
+],
+"city": "Shymkent",
+"end": "2026-03-29",
+"event": "KazChess Masters Nauryz 2026",
+"fed": "KAZ",
+"start": "2026-03-21"
+}
+],
+"name": "Kuandykuly, Danis",
+"rec": "234510",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234521|IM": {
+"by": 2010,
+"fed": "NED",
+"high": 2336,
+"id": 467748,
+"list": [
+{
+"cells": [
+"SS",
+"2310",
+"6.5",
+"6.5",
+"9",
+"1",
+"3",
+"1",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Karlsruhe",
+"end": "2026-04-06",
+"event": "grenke Chess Open 2026 A-Open",
+"fed": "GER",
+"start": "2026-04-02"
+}
+],
+"name": "Kurt, Sascha",
+"rec": "234521",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234536|IM": {
+"by": 2010,
+"fed": "FID",
+"high": 2364,
+"id": 462633,
+"list": [
+{
+"cells": [
+"SS",
+"2418",
+"5",
+"5",
+"9",
+"5",
+"2",
+"1",
+"9",
+"0",
+"1",
+"8"
+],
+"city": "St. Petersburg",
+"end": "2026-02-25",
+"event": "Grand-Open in Galeria",
+"fed": "RUS",
+"start": "2026-02-17"
+},
+{
+"cells": [
+"SS",
+"Gold",
+"IM",
+"Norm",
+"9",
+"0",
+"0",
+"2",
+"9",
+"9",
+"0",
+"9"
+],
+"city": "Shenzhen",
+"end": "2026-07-24",
+"event": "28th Asian Youth Chess Championships 2026 - Boys U16",
+"fed": "CHN",
+"start": "2026-07-17"
+}
+],
+"name": "Puzyrevsky, Semyon",
+"rec": "234536",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234537|WIM": {
+"by": 2010,
+"fed": "FID",
+"high": 2243,
+"name": "Dudkina, Uliana",
+"rec": "234537",
+"title": "WIM"
+},
+"234538|WIM": {
+"by": 2010,
+"fed": "RUS",
+"high": 2234,
+"name": "Iudina, Veronika",
+"rec": "234538",
+"title": "WIM"
+},
+"234548|GM": {
+"by": 2008,
+"fed": "CAN",
+"high": 2464,
+"id": 442110,
+"list": [
+{
+"cells": [
+"SS",
+"2563",
+"5",
+"5.5",
+"9",
+"8",
+"1",
+"0",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "St. Louis, MO",
+"end": "2026-03-01",
+"event": "2026 Saint Louis Masters",
+"fed": "USA",
+"start": "2026-02-25"
+}
+],
+"name": "Atanasov, Anthony",
+"rec": "234548",
+"seen": "2026-12-25",
+"title": "GM"
+},
+"234549|IM": {
+"by": 2009,
+"fed": "LTU",
+"high": 2406,
+"id": 472459,
+"list": [
+{
+"cells": [
+"RR",
+"2269",
+"7",
+"7",
+"9",
+"0",
+"3",
+"3",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Warszawa",
+"end": "2026-04-27",
+"event": "MEGA BIG NORMS WARSAW IM ROUND-ROBIN",
+"fed": "POL",
+"start": "2026-04-23"
+}
+],
+"name": "Nainys, Zanas",
+"rec": "234549",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234554|IM": {
+"by": 2013,
+"fed": "ROU",
+"high": 2313,
+"id": 412486,
+"list": [
+{
+"cells": [
+"SS",
+"2298",
+"6.5",
+"6.5",
+"9",
+"1/1w",
+"3",
+"2",
+"9",
+"0",
+"1",
+"8"
+],
+"city": "Grado",
+"end": "2025-06-28",
+"event": "FE 4 Isola del sole - A",
+"fed": "ITA",
+"start": "2025-06-22"
+}
+],
+"name": "Sofronie, Vladimir",
+"rec": "234554",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234566|IM": {
+"by": 2010,
+"fed": "EGY",
+"high": 2302,
+"id": 391683,
+"list": [
+{
+"cells": [
+"SS",
+"Gold",
+"IM",
+"Norm",
+"9",
+"0",
+"0",
+"0",
+"9",
+"9",
+"0",
+"9"
+],
+"city": "Sousse",
+"end": "2024-11-02",
+"event": "Youth Arab Chess Championship Open U16 2024",
+"fed": "TUN",
+"start": "2024-10-27"
+},
+{
+"cells": [
+"SS",
+"Gold",
+"IM",
+"Norm",
+"9",
+"0",
+"0",
+"1",
+"9",
+"9",
+"0",
+"9"
+],
+"city": "Casablanca",
+"end": "2025-07-28",
+"event": "Youth Arab Chess Championship Open U16 2025",
+"fed": "MAR",
+"start": "2025-07-20"
+}
+],
+"name": "Tamer Waguih, Farid",
+"rec": "234566",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234568|GM": {
+"by": 2010,
+"fed": "CUB",
+"high": 2238,
+"id": 463861,
+"list": [
+{
+"cells": [
+"SS",
+"Gold",
+"GM",
+"Norm",
+"9",
+"0",
+"0",
+"2",
+"9",
+"9",
+"0",
+"9"
+],
+"city": "San Jose",
+"end": "2026-04-02",
+"event": "Campeonato Centroamericano y del Caribe U20 Absoluto 2026",
+"fed": "CRC",
+"start": "2026-03-28"
+}
+],
+"name": "Herrera Benitez, Felipe",
+"rec": "234568",
+"seen": "2026-12-25",
+"title": "GM"
+},
+"234569|WGM": {
+"by": 2009,
+"fed": "CUB",
+"high": 2039,
+"name": "Zuaznabal Duarte, Haden",
+"rec": "234569",
+"title": "WGM"
+},
+"234603|IM": {
+"by": 2015,
+"fed": "IND",
+"high": 2274,
+"id": 474921,
+"list": [
+{
+"cells": [
+"SS",
+"2406",
+"5.5",
+"5.5",
+"9",
+"2w",
+"5",
+"2",
+"9",
+"0",
+"3",
+"3"
+],
+"city": "Baku",
+"end": "2026-05-06",
+"event": "Baku Open - 2026",
+"fed": "AZE",
+"start": "2026-04-28"
+},
+{
+"cells": [
+"RR",
+"2439",
+"5",
+"5",
+"9",
+"3",
+"5",
+"1",
+"9",
+"0",
+"5",
+"4"
+],
+"city": "Pune",
+"end": "2026-07-08",
+"event": "Pune International Grandmaster Round Robin Tournament",
+"fed": "IND",
+"start": "2026-06-30"
+}
+],
+"name": "Advik Amit Agrawal",
+"rec": "234603",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234604|IM": {
+"by": 2008,
+"fed": "AZE",
+"high": 2307,
+"id": 474921,
+"list": [
+{
+"cells": [
+"SS",
+"2379",
+"5.5",
+"5.5",
+"9",
+"1",
+"5/1w",
+"1",
+"9",
+"0",
+"1",
+"6"
+],
+"city": "Baku",
+"end": "2026-05-06",
+"event": "Baku Open - 2026",
+"fed": "AZE",
+"start": "2026-04-28"
+}
+],
+"name": "Hamidov, Allahverdi",
+"rec": "234604",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234605|IM": {
+"by": 2008,
+"fed": "RUS",
+"high": 2239,
+"id": 474921,
+"list": [
+{
+"cells": [
+"SS",
+"2450",
+"4.5",
+"5",
+"9",
+"3",
+"5",
+"1",
+"9",
+"0",
+"2",
+"7"
+],
+"city": "Baku",
+"end": "2026-05-06",
+"event": "Baku Open - 2026",
+"fed": "AZE",
+"start": "2026-04-28"
+}
+],
+"name": "Mescheryakov, Artem",
+"rec": "234605",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234607|GM": {
+"by": 2010,
+"fed": "IND",
+"high": 2482,
+"id": 474921,
+"list": [
+{
+"cells": [
+"SS",
+"2465",
+"6.5",
+"6.5",
+"9",
+"4",
+"2",
+"2",
+"9",
+"0",
+"2",
+"5"
+],
+"city": "Baku",
+"end": "2026-05-06",
+"event": "Baku Open - 2026",
+"fed": "AZE",
+"start": "2026-04-28"
+},
+{
+"cells": [
+"RR",
+"2442",
+"6.5",
+"6.5",
+"9",
+"3",
+"4",
+"2",
+"9",
+"0",
+"1",
+"8"
+],
+"city": "Ceske Budejovice",
+"end": "2026-07-08",
+"event": "Chess festival Ceske Budejovice 2026 - GM",
+"fed": "CZE",
+"start": "2026-06-30"
+}
+],
+"name": "Ajay Santhosh Parvathareddy",
+"rec": "234607",
+"seen": "2026-12-25",
+"title": "GM"
+},
+"234609|IM": {
+"by": 2010,
+"fed": "AUS",
+"high": 2216,
+"id": 470990,
+"list": [
+{
+"cells": [
+"SS",
+"Gold",
+"IM",
+"Norm",
+"9",
+"0",
+"0",
+"3",
+"9",
+"9",
+"0",
+"9"
+],
+"city": "Christchurch",
+"end": "2026-04-13",
+"event": "Oceania Youth Chess Championships 2026 Under 12 - Under 20 Open",
+"fed": "NZL",
+"start": "2026-04-09"
+}
+],
+"name": "Ooi, Jayden",
+"rec": "234609",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234610|IM": {
+"by": 2012,
+"fed": "AUS",
+"high": 2280,
+"id": 470990,
+"list": [
+{
+"cells": [
+"SS",
+"Bron",
+"IM",
+"Norm",
+"9",
+"0",
+"1",
+"1",
+"9",
+"9",
+"0",
+"9"
+],
+"city": "Christchurch",
+"end": "2026-04-13",
+"event": "Oceania Youth Chess Championships 2026 Under 12 - Under 20 Open",
+"fed": "NZL",
+"start": "2026-04-09"
+}
+],
+"name": "Hu, Yifei",
+"rec": "234610",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234611|WIM": {
+"by": 2010,
+"fed": "NZL",
+"high": 1896,
+"name": "Gan, Emily Cathay",
+"rec": "234611",
+"title": "WIM"
+},
+"234634|IM": {
+"by": 2010,
+"fed": "IRI",
+"high": 2390,
+"id": 474609,
+"list": [
+{
+"cells": [
+"RR",
+"2394",
+"5.5",
+"6.5",
+"9",
+"3",
+"4",
+"1",
+"9",
+"0",
+"1",
+"8"
+],
+"city": "Istanbul - Kumburgaz",
+"end": "2026-05-20",
+"event": "Fuby Academy Norm Chess Tournament - Series 3 - Cat-A",
+"fed": "TUR",
+"start": "2026-05-15"
+}
+],
+"name": "Mohammadian sechani, Arshia",
+"rec": "234634",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234636|IM": {
+"by": 2009,
+"fed": "TUR",
+"high": 2373,
+"id": 472177,
+"list": [
+{
+"cells": [
+"RR",
+"2406",
+"5.5",
+"5.5",
+"9",
+"3",
+"4",
+"2",
+"9",
+"0",
+"4",
+"5"
+],
+"city": "Istanbul",
+"end": "2026-04-29",
+"event": "Fuby Akademi GM Chess Tournament - Series 1",
+"fed": "TUR",
+"start": "2026-04-24"
+},
+{
+"cells": [
+"SS",
+"2381",
+"5.5",
+"6",
+"9",
+"3",
+"2",
+"4",
+"9",
+"0",
+"0",
+"8"
+],
+"city": "Istanbul",
+"end": "2026-07-25",
+"event": "Fuby Academy Norm Chess Tournament - Series 4 - Cat-A",
+"fed": "TUR",
+"start": "2026-07-20"
+}
+],
+"name": "Dirikolu, Deniz",
+"rec": "234636",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234642|WIM": {
+"by": 2008,
+"fed": "FID",
+"high": 2250,
+"name": "Mikhailina, Olga",
+"rec": "234642",
+"title": "WIM"
+},
+"234643|IM": {
+"by": 2008,
+"fed": "ITA",
+"high": 2369,
+"id": 443755,
+"list": [
+{
+"cells": [
+"TM",
+"2398",
+"5.5",
+"6",
+"9",
+"3",
+"5",
+"1",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Daventry",
+"end": "2026-05-04",
+"event": "2025-26 4NCL Division 1 Rounds 9-11",
+"fed": "ENG",
+"start": "2026-05-02"
+}
+],
+"name": "Fava, Lorenzo",
+"rec": "234643",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234663|WIM": {
+"by": 2009,
+"fed": "PER",
+"high": 1963,
+"name": "Maravi Ceron, Ayme",
+"rec": "234663",
+"title": "WIM"
+},
+"234664|GM": {
+"by": 2008,
+"fed": "KAZ",
+"high": 2465,
+"id": 477081,
+"list": [
+{
+"cells": [
+"SS",
+"2541",
+"5.5",
+"6.5",
+"9",
+"7",
+"1",
+"0",
+"9",
+"0",
+"2",
+"5"
+],
+"city": "Aktobe",
+"end": "2026-06-11",
+"event": "Aktobe Open 2026 Vladimir Dvorkovich Memorial A",
+"fed": "KAZ",
+"start": "2026-06-03"
+}
+],
+"name": "Sapenov, Daniyal",
+"rec": "234664",
+"seen": "2026-12-25",
+"title": "GM"
+},
+"234665|GM": {
+"by": 2013,
+"fed": "ARM",
+"high": 2440,
+"id": 477081,
+"list": [
+{
+"cells": [
+"SS",
+"2537",
+"5.5",
+"6",
+"9",
+"7",
+"1",
+"0",
+"9",
+"0",
+"0",
+"6"
+],
+"city": "Aktobe",
+"end": "2026-06-11",
+"event": "Aktobe Open 2026 Vladimir Dvorkovich Memorial A",
+"fed": "KAZ",
+"start": "2026-06-03"
+}
+],
+"name": "Sklokin-Bagiyan, Sergey",
+"rec": "234665",
+"seen": "2026-12-25",
+"title": "GM"
+},
+"234668|IM": {
+"by": 2011,
+"fed": "USA",
+"high": 2367,
+"id": 447661,
+"list": [
+{
+"cells": [
+"RR",
+"2241",
+"7",
+"7",
+"9",
+"0",
+"3",
+"4",
+"9",
+"0",
+"5",
+"4"
+],
+"city": "Sunnyvale, CA",
+"end": "2025-11-30",
+"event": "2025 Cornerstone Thanksgiving Invitationals - IM A",
+"fed": "USA",
+"start": "2025-11-26"
+},
+{
+"cells": [
+"RR",
+"2398",
+"5.5",
+"5.5",
+"9",
+"3",
+"3/1w",
+"2",
+"9",
+"0",
+"5",
+"4"
+],
+"city": "Sunnyvale, CA",
+"end": "2026-01-04",
+"event": "2025 Cornerstone Holiday Norm Invitationals #2 - GM",
+"fed": "USA",
+"start": "2025-12-31"
+}
+],
+"name": "Jiang, Lucas",
+"rec": "234668",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234669|GM": {
+"by": 2010,
+"fed": "USA",
+"high": 2473,
+"id": 442110,
+"list": [
+{
+"cells": [
+"SS",
+"2515",
+"6",
+"6",
+"9",
+"7/1w",
+"1",
+"0",
+"9",
+"0",
+"4",
+"5"
+],
+"city": "St. Louis, MO",
+"end": "2026-03-01",
+"event": "2026 Saint Louis Masters",
+"fed": "USA",
+"start": "2026-02-25"
+}
+],
+"name": "Adewumi, Tanitoluwa",
+"rec": "234669",
+"seen": "2026-12-25",
+"title": "GM"
+},
+"234672|IM": {
+"by": 2008,
+"fed": "USA",
+"high": 2261,
+"id": 432334,
+"list": [
+{
+"cells": [
+"SS",
+"2361",
+"6",
+"6",
+"9",
+"3",
+"3",
+"2",
+"9",
+"0",
+"4",
+"5"
+],
+"city": "Las Vegas, NV",
+"end": "2025-12-30",
+"event": "35th Annual North American Open",
+"fed": "USA",
+"start": "2025-12-26"
+}
+],
+"name": "Feng, Eric",
+"rec": "234672",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234673|WGM": {
+"by": 2010,
+"fed": "USA",
+"high": 2375,
+"name": "Li, Rachael",
+"rec": "234673",
+"title": "WGM"
+},
+"234675|GM": {
+"by": 2009,
+"fed": "USA",
+"high": 2442,
+"id": 461154,
+"list": [
+{
+"cells": [
+"SS",
+"2390",
+"7",
+"7.5",
+"9",
+"4",
+"2",
+"0",
+"9",
+"0",
+"4",
+"5"
+],
+"city": "Irving, TX",
+"end": "2026-02-16",
+"event": "17th Annual Southwest Class Championship - Master",
+"fed": "USA",
+"start": "2026-02-12"
+}
+],
+"name": "Liu, Eric",
+"rec": "234675",
+"seen": "2026-12-25",
+"title": "GM"
+},
+"234678|GM": {
+"by": 2012,
+"fed": "USA",
+"high": 2389,
+"id": 461174,
+"list": [
+{
+"cells": [
+"SS",
+"2520",
+"5.5",
+"6",
+"9",
+"6",
+"2",
+"1",
+"9",
+"0",
+"6",
+"3"
+],
+"city": "Wheeling, IL",
+"end": "2026-05-25",
+"event": "35th Annual Chicago Open",
+"fed": "USA",
+"start": "2026-05-21"
+}
+],
+"name": "Luger, Sam",
+"rec": "234678",
+"seen": "2026-12-25",
+"title": "GM"
+},
+"234679|IM": {
+"by": 2008,
+"fed": "USA",
+"high": 2339,
+"id": 461174,
+"list": [
+{
+"cells": [
+"SS",
+"2427",
+"5",
+"5",
+"9",
+"4",
+"4",
+"0",
+"9",
+"0",
+"5",
+"3"
+],
+"city": "Wheeling, IL",
+"end": "2026-05-25",
+"event": "35th Annual Chicago Open",
+"fed": "USA",
+"start": "2026-05-21"
+}
+],
+"name": "Chirilov, James A",
+"rec": "234679",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234699|IM": {
+"by": 2008,
+"fed": "CAN",
+"high": 2337,
+"id": 476094,
+"list": [
+{
+"cells": [
+"RR",
+"2267",
+"7",
+"7",
+"9",
+"1",
+"2/1w",
+"1/1w",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Budapest",
+"end": "2026-06-13",
+"event": "First Saturday 2026 June - IM-A",
+"fed": "HUN",
+"start": "2026-06-06"
+}
+],
+"name": "Latorre, Vincent",
+"rec": "234699",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234700|GM": {
+"by": 2009,
+"fed": "IND",
+"high": 2482,
+"id": 476093,
+"list": [
+{
+"cells": [
+"RR",
+"2394",
+"7",
+"7",
+"9",
+"3",
+"3",
+"3",
+"9",
+"0",
+"2",
+"6"
+],
+"city": "Budapest",
+"end": "2026-06-13",
+"event": "First Saturday 2026 June - GM",
+"fed": "HUN",
+"start": "2026-06-06"
+},
+{
+"cells": [
+"RR",
+"2398",
+"7",
+"7",
+"9",
+"3",
+"4",
+"2",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Balatonlelle",
+"end": "2026-06-26",
+"event": "5th Rigo Janos Memorial - GM-A",
+"fed": "HUN",
+"start": "2026-06-20"
+}
+],
+"name": "Md Imran",
+"rec": "234700",
+"seen": "2026-12-25",
+"title": "GM"
+},
+"234701|IM": {
+"by": 2009,
+"fed": "MEX",
+"high": 2229,
+"id": 480011,
+"list": [
+{
+"cells": [
+"SS",
+"Gold",
+"IM",
+"Norm",
+"9",
+"0",
+"0",
+"2",
+"9",
+"9",
+"0",
+"9"
+],
+"city": "Sonsonate",
+"end": "2026-05-18",
+"event": "XV Campeonato Panamericano U7 - U17 de Ajedrez 2026 U17 Absoluto",
+"fed": "ESA",
+"start": "2026-05-12"
+}
+],
+"name": "Salinas Cardenas, Rodrigo Salvador",
+"rec": "234701",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234718|WIM": {
+"by": 2009,
+"fed": "CZE",
+"high": 2148,
+"name": "Zadrapova, Amalie",
+"rec": "234718",
+"title": "WIM"
+},
+"234719|WIM": {
+"by": 2011,
+"fed": "TUR",
+"high": 2120,
+"name": "Kalyoncu, Beren",
+"rec": "234719",
+"title": "WIM"
+},
+"234720|IM": {
+"by": 2009,
+"fed": "POL",
+"high": 2393,
+"id": 483805,
+"list": [
+{
+"cells": [
+"TM",
+"2434",
+"5",
+"5",
+"9",
+"5",
+"3",
+"0",
+"9",
+"0",
+"7",
+"2"
+],
+"city": "Chotowa",
+"end": "2026-06-24",
+"event": "Druzynowe Mistrzostwa Polski - Ekstraliga 2026",
+"fed": "POL",
+"start": "2026-06-16"
+}
+],
+"name": "Terkiewicz, Bruno",
+"rec": "234720",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234723|IM": {
+"by": 2009,
+"fed": "HUN",
+"high": 2321,
+"id": 474435,
+"list": [
+{
+"cells": [
+"RR",
+"2236",
+"7",
+"7",
+"9",
+"1",
+"2",
+"2",
+"9",
+"0",
+"4",
+"5"
+],
+"city": "Balatonlelle",
+"end": "2026-06-26",
+"event": "5th Rigo Janos Memorial - IM-B",
+"fed": "HUN",
+"start": "2026-06-20"
+}
+],
+"name": "Matyassy, Lazar",
+"rec": "234723",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234738|IM": {
+"by": 2012,
+"fed": "EGY",
+"high": 2287,
+"id": 475257,
+"list": [
+{
+"cells": [
+"SS",
+"Silv",
+"IM",
+"Norm",
+"8",
+"0",
+"0",
+"2",
+"8",
+"9",
+"0",
+"9"
+],
+"city": "Imperial Botanical Beach Hotel, Entebbe (Uganda)",
+"end": "2026-05-21",
+"event": "2026 Africa Youth Chess Championship - 17th Edition (U18 Boys)",
+"fed": "UGA",
+"start": "2026-05-15"
+}
+],
+"name": "Elhusseiny, Eyad",
+"rec": "234738",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234739|WIM": {
+"by": 2011,
+"fed": "KEN",
+"high": 1967,
+"name": "Elizabeth Cassidy Maina",
+"rec": "234739",
+"title": "WIM"
+},
+"234740|IM": {
+"by": 2011,
+"fed": "UGA",
+"high": 1983,
+"id": 475256,
+"list": [
+{
+"cells": [
+"SS",
+"Gold",
+"IM",
+"Norm",
+"8",
+"0",
+"0",
+"1",
+"8",
+"9",
+"0",
+"9"
+],
+"city": "Imperial Botanical Beach Hotel, Entebbe (Uganda)",
+"end": "2026-05-21",
+"event": "2026 Africa Youth Chess Championship - 17th Edition (U16 Boys)",
+"fed": "UGA",
+"start": "2026-05-15"
+},
+{
+"cells": [
+"SS",
+"Silv",
+"IM",
+"Norm",
+"8",
+"0",
+"0",
+"1",
+"8",
+"9",
+"1",
+"8"
+],
+"city": "Bujumbura Mairie",
+"end": "2026-08-29",
+"event": "2026 Africa Juniors Individual Chess Championship - Open Section",
+"fed": "BDI",
+"start": "2026-08-23"
+}
+],
+"name": "Muhirwa Alvin",
+"rec": "234740",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234775|IM": {
+"by": 2009,
+"fed": "USA",
+"high": 2203,
+"id": 478260,
+"list": [
+{
+"cells": [
+"RR",
+"2259",
+"7",
+"7",
+"9",
+"1",
+"3",
+"2",
+"9",
+"0",
+"2",
+"7"
+],
+"city": "Budapest",
+"end": "2026-07-11",
+"event": "First Saturday 2026 July - IM-A",
+"fed": "HUN",
+"start": "2026-07-04"
+}
+],
+"name": "Widjaja, Luke",
+"rec": "234775",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234782|IM": {
+"by": 2012,
+"fed": "FID",
+"high": 2339,
+"id": 483719,
+"list": [
+{
+"cells": [
+"RR",
+"2272",
+"7",
+"7",
+"9",
+"2",
+"1/1w",
+"1w",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Baku",
+"end": "2026-07-12",
+"event": "Aslanov Memorial-2026, Master B",
+"fed": "AZE",
+"start": "2026-07-07"
+}
+],
+"name": "Gadzhiev, Ruslan",
+"rec": "234782",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234788|IM": {
+"by": 2011,
+"fed": "CZE",
+"high": 2334,
+"id": 481871,
+"list": [
+{
+"cells": [
+"SS",
+"2334",
+"6",
+"6",
+"9",
+"3",
+"2",
+"1w",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Radenci",
+"end": "2026-06-30",
+"event": "Festival prijateljstva - Odprti turnir",
+"fed": "SLO",
+"start": "2026-06-25"
+},
+{
+"cells": [
+"SS",
+"2313",
+"6.5",
+"6.5",
+"9",
+"3",
+"2",
+"2",
+"9",
+"0",
+"3",
+"6"
+],
+"city": "Pardubice",
+"end": "2026-08-01",
+"event": "CZECH OPEN 2026 - A - GM open",
+"fed": "CZE",
+"start": "2026-07-24"
+}
+],
+"name": "Bouska, Jiri",
+"rec": "234788",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234796|IM": {
+"by": 2011,
+"fed": "USA",
+"high": 2313,
+"id": 462656,
+"list": [
+{
+"cells": [
+"SS",
+"2377",
+"5.5",
+"5.5",
+"9",
+"3",
+"3",
+"1",
+"9",
+"0",
+"5",
+"4"
+],
+"city": "Las Vegas, NV",
+"end": "2026-06-14",
+"event": "2026 National Open",
+"fed": "USA",
+"start": "2026-06-10"
+}
+],
+"name": "Fang, Elbert",
+"rec": "234796",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234802|IM": {
+"by": 2009,
+"fed": "GER",
+"high": 2378,
+"id": 469425,
+"list": [
+{
+"cells": [
+"SS",
+"2469",
+"5.5",
+"5.5",
+"11",
+"7",
+"2",
+"0",
+"11",
+"0",
+"0",
+"11"
+],
+"city": "Katowice",
+"end": "2026-04-20",
+"event": "European Individual Chess Championship 2026",
+"fed": "POL",
+"start": "2026-04-06"
+}
+],
+"name": "Atoyan, Alberto",
+"rec": "234802",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234805|IM": {
+"by": 2013,
+"fed": "ISR",
+"high": 2404,
+"id": 469425,
+"list": [
+{
+"cells": [
+"SS",
+"2458",
+"5.5",
+"6",
+"11",
+"5",
+"2",
+"4",
+"11",
+"0",
+"1",
+"10"
+],
+"city": "Katowice",
+"end": "2026-04-20",
+"event": "European Individual Chess Championship 2026",
+"fed": "POL",
+"start": "2026-04-06"
+}
+],
+"name": "Sason, Noam",
+"rec": "234805",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234806|IM": {
+"by": 2011,
+"fed": "ISR",
+"high": 2371,
+"id": 469425,
+"list": [
+{
+"cells": [
+"SS",
+"2452",
+"5",
+"5",
+"10",
+"2",
+"7",
+"0",
+"10",
+"0",
+"1",
+"9"
+],
+"city": "Katowice",
+"end": "2026-04-20",
+"event": "European Individual Chess Championship 2026",
+"fed": "POL",
+"start": "2026-04-06"
+},
+{
+"cells": [
+"SS",
+"2461",
+"4.5",
+"4.5",
+"9",
+"5",
+"2",
+"1",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Nagykanizsa",
+"end": "2026-08-23",
+"event": "Kanizsa Open - Group A",
+"fed": "HUN",
+"start": "2026-08-15"
+}
+],
+"name": "Zakin, Ilay",
+"rec": "234806",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234812|GM": {
+"by": 2008,
+"fed": "SLO",
+"high": 2495,
+"id": 469425,
+"list": [
+{
+"cells": [
+"SS",
+"2483",
+"7.5",
+"7.5",
+"11",
+"7",
+"0",
+"3",
+"11",
+"0",
+"0",
+"11"
+],
+"city": "Katowice",
+"end": "2026-04-20",
+"event": "European Individual Chess Championship 2026",
+"fed": "POL",
+"start": "2026-04-06"
+}
+],
+"name": "Lavrencic, Matic",
+"rec": "234812",
+"seen": "2026-12-25",
+"title": "GM"
+},
+"234813|IM": {
+"by": 2009,
+"fed": "ROU",
+"high": 2360,
+"id": 469425,
+"list": [
+{
+"cells": [
+"SS",
+"2407",
+"5",
+"5",
+"9",
+"4",
+"2",
+"0",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Katowice",
+"end": "2026-04-20",
+"event": "European Individual Chess Championship 2026",
+"fed": "POL",
+"start": "2026-04-06"
+},
+{
+"cells": [
+"SS",
+"2401",
+"5.5",
+"5.5",
+"9",
+"2",
+"4",
+"1/1w",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Nagykanizsa",
+"end": "2026-08-23",
+"event": "Kanizsa Open - Group A",
+"fed": "HUN",
+"start": "2026-08-15"
+}
+],
+"name": "Coicev, Matei-Andrei",
+"rec": "234813",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234815|GM": {
+"by": 2008,
+"fed": "UKR",
+"high": 2507,
+"id": 469425,
+"list": [
+{
+"cells": [
+"SS",
+"2527",
+"7",
+"9",
+"11",
+"9",
+"0",
+"1",
+"11",
+"0",
+"0",
+"11"
+],
+"city": "Katowice",
+"end": "2026-04-20",
+"event": "European Individual Chess Championship 2026",
+"fed": "POL",
+"start": "2026-04-06"
+}
+],
+"name": "Dehtiarov, Roman",
+"rec": "234815",
+"seen": "2026-12-25",
+"title": "GM"
+},
+"234828|IM": {
+"by": 2013,
+"fed": "IND",
+"high": 2312,
+"id": 471146,
+"list": [
+{
+"cells": [
+"RR",
+"2405",
+"5.5",
+"5.5",
+"9",
+"3",
+"2",
+"3",
+"9",
+"0",
+"2",
+"7"
+],
+"city": "Muenchen",
+"end": "2026-05-14",
+"event": "Muenchner Normenturniere 2026 GM",
+"fed": "GER",
+"start": "2026-05-10"
+}
+],
+"name": "Aarav Sarbalia",
+"rec": "234828",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234829|WGM": {
+"by": 2010,
+"fed": "IND",
+"high": 2426,
+"name": "Shubhi Gupta",
+"rec": "234829",
+"title": "WGM"
+},
+"234835|IM": {
+"by": 2010,
+"fed": "IND",
+"high": 2426,
+"id": 466829,
+"list": [
+{
+"cells": [
+"RR",
+"2242",
+"7",
+"7",
+"9",
+"0",
+"3",
+"1/1w",
+"9",
+"0",
+"2",
+"7"
+],
+"city": "Muenchen",
+"end": "2026-05-21",
+"event": "Wolfgang-Unzicker-Normenturnier 2026 IM2",
+"fed": "GER",
+"start": "2026-05-15"
+}
+],
+"name": "Shubhi Gupta",
+"rec": "234835",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234836|IM": {
+"by": 2008,
+"fed": "IND",
+"high": 2370,
+"id": 466827,
+"list": [
+{
+"cells": [
+"RR",
+"2405",
+"5.5",
+"5.5",
+"9",
+"3",
+"2",
+"4",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Muenchen",
+"end": "2026-05-21",
+"event": "Wolfgang-Unzicker-Normenturnier 2026 GM2",
+"fed": "GER",
+"start": "2026-05-15"
+}
+],
+"name": "Swayham P Das",
+"rec": "234836",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234846|GM": {
+"by": 2008,
+"fed": "CAN",
+"high": 2330,
+"id": 479970,
+"list": [
+{
+"cells": [
+"SS",
+"Silv",
+"GM",
+"Norm",
+"11",
+"1",
+"1",
+"3",
+"11",
+"11",
+"0",
+"11"
+],
+"city": "Montesilvano",
+"end": "2026-06-26",
+"event": "FIDE World Youth Chess Championship 2026 - U18 - Open",
+"fed": "ITA",
+"start": "2026-06-15"
+}
+],
+"name": "Kot, Emanuel",
+"rec": "234846",
+"seen": "2026-12-25",
+"title": "GM"
+},
+"234849|IM": {
+"by": 2010,
+"fed": "KGZ",
+"high": 2217,
+"id": 485056,
+"list": [
+{
+"cells": [
+"SS",
+"Gold",
+"IM",
+"Norm",
+"9",
+"0",
+"0",
+"0",
+"9",
+"9",
+"0",
+"9"
+],
+"city": "Issyk-Kul",
+"end": "2026-07-08",
+"event": "Central and North Asian Chess Championship 2026 (U16)",
+"fed": "KGZ",
+"start": "2026-07-02"
+}
+],
+"name": "Sharshenbekov, Emir",
+"rec": "234849",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234862|IM": {
+"by": 2015,
+"fed": "IND",
+"high": 2334,
+"id": 442614,
+"list": [
+{
+"cells": [
+"SS",
+"2420",
+"5",
+"5",
+"9",
+"3",
+"4",
+"0",
+"9",
+"0",
+"1",
+"8"
+],
+"city": "Menorca",
+"end": "2026-04-12",
+"event": "V Open Chess Menorca 2026",
+"fed": "ESP",
+"start": "2026-04-07"
+},
+{
+"cells": [
+"RR",
+"2402",
+"5.5",
+"6",
+"9",
+"3",
+"3",
+"3",
+"9",
+"0",
+"2",
+"6"
+],
+"city": "Pozarevac",
+"end": "2026-08-07",
+"event": "RUDAR XXXVa - GM ROUND ROBIN",
+"fed": "SRB",
+"start": "2026-07-31"
+},
+{
+"cells": [
+"SS",
+"2495",
+"4",
+"5.5",
+"9",
+"5",
+"4",
+"0",
+"9",
+"0",
+"1",
+"8"
+],
+"city": "Funchal",
+"end": "2026-12-02",
+"event": "Funchal Chess Open 2026",
+"fed": "POR",
+"start": "2026-11-26"
+}
+],
+"name": "Aarit Kapil",
+"rec": "234862",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234864|IM": {
+"by": 2010,
+"fed": "KAZ",
+"high": 2365,
+"id": 483879,
+"list": [
+{
+"cells": [
+"SS",
+"2428",
+"5",
+"5",
+"9",
+"3",
+"4/1w",
+"1",
+"9",
+"0",
+"2",
+"4"
+],
+"city": "Oskemen",
+"end": "2026-07-29",
+"event": "Oskemen Open 2026 MASTERS",
+"fed": "KAZ",
+"start": "2026-07-21"
+}
+],
+"name": "Talgatov, Nazar",
+"rec": "234864",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234866|GM": {
+"by": 2010,
+"fed": "RUS",
+"high": 2436,
+"id": 483879,
+"list": [
+{
+"cells": [
+"SS",
+"2542",
+"5.5",
+"5.5",
+"9",
+"7",
+"2",
+"0",
+"9",
+"0",
+"5",
+"4"
+],
+"city": "Oskemen",
+"end": "2026-07-29",
+"event": "Oskemen Open 2026 MASTERS",
+"fed": "KAZ",
+"start": "2026-07-21"
+}
+],
+"name": "Usov, Aleksandr E.",
+"rec": "234866",
+"seen": "2026-12-25",
+"title": "GM"
+},
+"234867|GM": {
+"by": 2012,
+"fed": "FID",
+"high": 2407,
+"id": 488309,
+"list": [
+{
+"cells": [
+"SS",
+"2408",
+"7",
+"7.5",
+"9",
+"3",
+"3",
+"1",
+"9",
+"0",
+"1",
+"8"
+],
+"city": "Beograd",
+"end": "2026-07-22",
+"event": "Serbia Open 2026 - Masters",
+"fed": "SRB",
+"start": "2026-07-13"
+}
+],
+"name": "Yurasov, Matfey",
+"rec": "234867",
+"seen": "2026-12-25",
+"title": "GM"
+},
+"234868|IM": {
+"by": 2010,
+"fed": "TUR",
+"high": 2301,
+"id": 488309,
+"list": [
+{
+"cells": [
+"SS",
+"2346",
+"6",
+"6",
+"9",
+"2",
+"3",
+"3",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Beograd",
+"end": "2026-07-22",
+"event": "Serbia Open 2026 - Masters",
+"fed": "SRB",
+"start": "2026-07-13"
+},
+{
+"cells": [
+"SS",
+"2299",
+"6.5",
+"6.5",
+"9",
+"2",
+"2",
+"4",
+"9",
+"0",
+"2",
+"7"
+],
+"city": "Skopje",
+"end": "2026-12-10",
+"event": "KARPOSH SKOPJE OPEN 2026 A - BALKAN CHAMPIONSHIP",
+"fed": "MKD",
+"start": "2026-12-04"
+}
+],
+"name": "Durucay, Uygar",
+"rec": "234868",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234874|IM": {
+"by": 2009,
+"fed": "GER",
+"high": 2290,
+"id": 461927,
+"list": [
+{
+"cells": [
+"SS",
+"2443",
+"5",
+"6.5",
+"9",
+"5",
+"2",
+"1",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Escaldes-Engordany",
+"end": "2026-07-26",
+"event": "42 Andorra Chess Open",
+"fed": "AND",
+"start": "2026-07-18"
+}
+],
+"name": "Engel, Bruno",
+"rec": "234874",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234875|GM": {
+"by": 2009,
+"fed": "GER",
+"high": 2290,
+"id": 461927,
+"list": [
+{
+"cells": [
+"SS",
+"2460",
+"6.5",
+"6.5",
+"9",
+"5",
+"2",
+"1",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Escaldes-Engordany",
+"end": "2026-07-26",
+"event": "42 Andorra Chess Open",
+"fed": "AND",
+"start": "2026-07-18"
+}
+],
+"name": "Engel, Bruno",
+"rec": "234875",
+"seen": "2026-12-25",
+"title": "GM"
+},
+"234879|IM": {
+"by": 2014,
+"fed": "IND",
+"high": 2226,
+"id": 462205,
+"list": [
+{
+"cells": [
+"SS",
+"2350",
+"6",
+"6",
+"9",
+"0",
+"6",
+"2/1w",
+"9",
+"0",
+"3",
+"6"
+],
+"city": "LES ROUSSES",
+"end": "2026-07-04",
+"event": "Tournoi international d'echecs Juraflore 2026 - Fort des Rousses - Open Master",
+"fed": "FRA",
+"start": "2026-06-27"
+},
+{
+"cells": [
+"SS",
+"2414",
+"5",
+"5.5",
+"9",
+"3",
+"3",
+"3",
+"9",
+"0",
+"1",
+"7"
+],
+"city": "Pardubice",
+"end": "2026-08-01",
+"event": "CZECH OPEN 2026 - A - GM open",
+"fed": "CZE",
+"start": "2026-07-24"
+}
+],
+"name": "Vyom Malhotra",
+"rec": "234879",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234880|WIM": {
+"by": 2013,
+"fed": "IND",
+"high": 2129,
+"id": 479971,
+"list": [
+{
+"cells": [
+"SS",
+"2151",
+"6",
+"7",
+"9",
+"0",
+"3w",
+"1/4w",
+"9",
+"0",
+"0",
+"5"
+],
+"city": "Montesilvano",
+"end": "2026-06-26",
+"event": "FIDE World Youth Chess Championship 2026 - U18 - Girls",
+"fed": "ITA",
+"start": "2026-06-15"
+},
+{
+"cells": [
+"SS",
+"2299",
+"3.5",
+"4.5",
+"8",
+"1",
+"1/1w",
+"3",
+"9",
+"0",
+"0",
+"8"
+],
+"city": "Pardubice",
+"end": "2026-08-01",
+"event": "CZECH OPEN 2026 - A - GM open",
+"fed": "CZE",
+"start": "2026-07-24"
+}
+],
+"name": "Pratitee Bordoloi",
+"rec": "234880",
+"seen": "2026-12-25",
+"title": "WIM"
+},
+"234885|IM": {
+"by": 2010,
+"fed": "IRI",
+"high": 2300,
+"id": 486004,
+"list": [
+{
+"cells": [
+"SS",
+"2389",
+"5.5",
+"5.5",
+"9",
+"3",
+"2",
+"4",
+"9",
+"0",
+"1",
+"7"
+],
+"city": "Istanbul",
+"end": "2026-07-25",
+"event": "Fuby Academy Norm Chess Tournament - Series 4 - Cat-A",
+"fed": "TUR",
+"start": "2026-07-20"
+}
+],
+"name": "Darvishi, Mohammad Hossein",
+"rec": "234885",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234887|IM": {
+"by": 2009,
+"fed": "BEL",
+"high": 2342,
+"id": 475054,
+"list": [
+{
+"cells": [
+"RR",
+"2412",
+"5",
+"5",
+"9",
+"3",
+"2",
+"4",
+"9",
+"0",
+"9",
+"0"
+],
+"city": "Borgerhout",
+"end": "2026-07-12",
+"event": "Belgian Championships 2026 Experts",
+"fed": "BEL",
+"start": "2026-07-03"
+},
+{
+"cells": [
+"SS",
+"2373",
+"5.5",
+"6.5",
+"9",
+"3",
+"3",
+"0",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Dieren",
+"end": "2026-07-29",
+"event": "Dutch Open 2026",
+"fed": "NED",
+"start": "2026-07-21"
+}
+],
+"name": "Vandenhole, Kobe",
+"rec": "234887",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234888|IM": {
+"by": 2010,
+"fed": "GER",
+"high": 2319,
+"id": 456715,
+"list": [
+{
+"cells": [
+"SS",
+"2355",
+"6",
+"6",
+"9",
+"3",
+"3",
+"0",
+"9",
+"0",
+"1",
+"8"
+],
+"city": "Dieren",
+"end": "2026-07-29",
+"event": "Dutch Open 2026",
+"fed": "NED",
+"start": "2026-07-21"
+}
+],
+"name": "Dordevic, Tom",
+"rec": "234888",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234898|GM": {
+"by": 2012,
+"fed": "TUR",
+"high": 2329,
+"id": 488670,
+"list": [
+{
+"cells": [
+"TM",
+"2419",
+"7",
+"7",
+"9",
+"4",
+"2",
+"1",
+"9",
+"0",
+"4",
+"5"
+],
+"city": "Ankara",
+"end": "2026-08-09",
+"event": "Turkiye Chess First League - 2026",
+"fed": "TUR",
+"start": "2026-08-03"
+}
+],
+"name": "Yilmaz, Baver",
+"rec": "234898",
+"seen": "2026-12-25",
+"title": "GM"
+},
+"234900|IM": {
+"by": 2009,
+"fed": "IND",
+"high": 2338,
+"id": 486654,
+"list": [
+{
+"cells": [
+"RR",
+"2244",
+"7",
+"7",
+"9",
+"0",
+"4",
+"3",
+"9",
+"0",
+"2",
+"6"
+],
+"city": "Budapest",
+"end": "2026-08-08",
+"event": "First Saturday 2026 August - IM-2",
+"fed": "HUN",
+"start": "2026-08-01"
+},
+{
+"cells": [
+"SS",
+"2254",
+"7",
+"7",
+"9",
+"0",
+"3",
+"2",
+"9",
+"0",
+"2",
+"7"
+],
+"city": "Budapest",
+"end": "2026-08-14",
+"event": "Budapest One Week 2026 August IM-A",
+"fed": "HUN",
+"start": "2026-08-08"
+}
+],
+"name": "Jihan Tejas Shah",
+"rec": "234900",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234908|GM": {
+"by": 2008,
+"fed": "KAZ",
+"high": 2393,
+"id": 485054,
+"list": [
+{
+"cells": [
+"SS",
+"Gold",
+"GM",
+"Norm",
+"9",
+"0",
+"2",
+"3",
+"9",
+"9",
+"0",
+"9"
+],
+"city": "Issyk-Kul",
+"end": "2026-07-08",
+"event": "Central and North Asian Chess Championship 2026 (U20)",
+"fed": "KGZ",
+"start": "2026-07-02"
+}
+],
+"name": "Akhilbay, Imangali",
+"rec": "234908",
+"seen": "2026-12-25",
+"title": "GM"
+},
+"234909|WGM": {
+"by": 2011,
+"fed": "KAZ",
+"high": 2240,
+"name": "Kholyavko, Mariya",
+"rec": "234909",
+"title": "WGM"
+},
+"234911|GM": {
+"by": 2009,
+"fed": "MAS",
+"high": 2470,
+"id": 467766,
+"list": [
+{
+"cells": [
+"SS",
+"2469",
+"6.5",
+"6.5",
+"9",
+"5",
+"1",
+"2",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Dortmund",
+"end": "2026-08-09",
+"event": "Sparkassen Chess Trophy 2026 A-Open",
+"fed": "GER",
+"start": "2026-08-01"
+}
+],
+"name": "Poh, Yu Tian",
+"rec": "234911",
+"seen": "2026-12-25",
+"title": "GM"
+},
+"234919|GM": {
+"by": 2011,
+"fed": "AZE",
+"high": 2483,
+"id": 482338,
+"list": [
+{
+"cells": [
+"RR",
+"2530",
+"8",
+"9.5",
+"13",
+"9",
+"3",
+"1",
+"13",
+"0",
+"1",
+"12"
+],
+"city": "Ankara",
+"end": "2026-08-15",
+"event": "Turkiye Chess Super League 2026",
+"fed": "TUR",
+"start": "2026-08-02"
+}
+],
+"name": "Ahmad, Khagan",
+"rec": "234919",
+"seen": "2026-12-25",
+"title": "GM"
+},
+"234926|WIM": {
+"by": 2010,
+"fed": "IND",
+"high": 2304,
+"name": "Sherali Pattnaik",
+"rec": "234926",
+"title": "WIM"
+},
+"234927|WGM": {
+"by": 2010,
+"fed": "IND",
+"high": 2244,
+"name": "Kalyani Sirin",
+"rec": "234927",
+"title": "WGM"
+},
+"234951|IM": {
+"by": 2012,
+"fed": "USA",
+"high": 2308,
+"id": 477105,
+"list": [
+{
+"cells": [
+"SS",
+"2339",
+"6",
+"6",
+"9",
+"2",
+"2/1w",
+"2",
+"9",
+"0",
+"5",
+"4"
+],
+"city": "Washington, DC",
+"end": "2026-06-29",
+"event": "4th annual DC International (in cooperation with the DC Chess Association)",
+"fed": "USA",
+"start": "2026-06-25"
+}
+],
+"name": "Jagirapu, Harshin Reddy",
+"rec": "234951",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234962|IM": {
+"by": 2009,
+"fed": "UZB",
+"high": 2257,
+"id": 485054,
+"list": [
+{
+"cells": [
+"SS",
+"Bron",
+"IM",
+"Norm",
+"8",
+"0",
+"1",
+"2",
+"8",
+"9",
+"1",
+"8"
+],
+"city": "Issyk-Kul",
+"end": "2026-07-08",
+"event": "Central and North Asian Chess Championship 2026 (U20)",
+"fed": "KGZ",
+"start": "2026-07-02"
+}
+],
+"name": "Elmirzaev, Khondamir",
+"rec": "234962",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234967|WIM": {
+"by": 2011,
+"fed": "IND",
+"high": 2103,
+"name": "Yasaswi Krishna Bommi",
+"rec": "234967",
+"title": "WIM"
+},
+"234983|GM": {
+"by": 2008,
+"fed": "TUR",
+"high": 2472,
+"id": 476530,
+"list": [
+{
+"cells": [
+"TM",
+"2455",
+"6.5",
+"6.5",
+"9",
+"6",
+"2",
+"1",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Petrovac",
+"end": "2026-05-09",
+"event": "Montenegro Premier League 2026",
+"fed": "MNE",
+"start": "2026-05-01"
+}
+],
+"name": "Erten, Kerem",
+"rec": "234983",
+"seen": "2026-12-25",
+"title": "GM"
+},
+"234988|IM": {
+"by": 2011,
+"fed": "IRI",
+"high": 2270,
+"id": 481642,
+"list": [
+{
+"cells": [
+"SS",
+"2309",
+"6.5",
+"6.5",
+"9",
+"3",
+"2",
+"2",
+"9",
+"0",
+"1",
+"8"
+],
+"city": "Denizli",
+"end": "2026-07-19",
+"event": "2th International Pamukkale Open Chess Tournament - A",
+"fed": "TUR",
+"start": "2026-07-13"
+}
+],
+"name": "Neshan, Arshiya",
+"rec": "234988",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234989|IM": {
+"by": 2012,
+"fed": "IND",
+"high": 2367,
+"id": 466824,
+"list": [
+{
+"cells": [
+"SS",
+"2378",
+"5.5",
+"5.5",
+"9",
+"1",
+"3",
+"4",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Muenchen",
+"end": "2026-05-29",
+"event": "Internationales Pfingst-Open 2026 A im 4. Muenchner Schachfestival",
+"fed": "GER",
+"start": "2026-05-23"
+}
+],
+"name": "Bhuvan Krishna Prasanth",
+"rec": "234989",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"234991|GM": {
+"by": 2010,
+"fed": "KAZ",
+"high": 2455,
+"id": 463527,
+"list": [
+{
+"cells": [
+"SS",
+"2428",
+"7",
+"7",
+"9",
+"4",
+"1",
+"2",
+"9",
+"0",
+"1",
+"8"
+],
+"city": "San Vicente del Raspeig (Alicante)",
+"end": "2026-04-06",
+"event": "X Open Internacional de Ajedrez Semana Santa San Vicente del Raspeig 2026 A",
+"fed": "ESP",
+"start": "2026-04-01"
+}
+],
+"name": "Bogdanov, Artyom",
+"rec": "234991",
+"seen": "2026-12-25",
+"title": "GM"
+},
+"234998|WIM": {
+"by": 2014,
+"fed": "FID",
+"high": 2060,
+"id": 485064,
+"list": [
+{
+"cells": [
+"SS",
+"Gold",
+"WIM",
+"Norm",
+"9",
+"0",
+"0",
+"0",
+"9",
+"9",
+"0",
+"9"
+],
+"city": "Issyk-Kul",
+"end": "2026-07-08",
+"event": "Central and North Asian Chess Championship 2026 (G16)",
+"fed": "KGZ",
+"start": "2026-07-02"
+}
+],
+"name": "Yunker, Alisa Genrietta",
+"rec": "234998",
+"seen": "2026-12-25",
+"title": "WIM"
+},
+"234999|WIM": {
+"by": 2011,
+"fed": "IND",
+"high": 2062,
+"id": 479777,
+"list": [
+{
+"cells": [
+"SS",
+"Silv",
+"WIM",
+"Norm",
+"9",
+"0",
+"0",
+"0",
+"9",
+"9",
+"0",
+"9"
+],
+"city": "Singapore",
+"end": "2026-08-14",
+"event": "24th ASEAN Plus Age Group Chess Championships Standard U18 Girls and U20 Girls",
+"fed": "SGP",
+"start": "2026-08-08"
+}
+],
+"name": "Shanmathi Sree S",
+"rec": "234999",
+"seen": "2026-12-25",
+"title": "WIM"
+},
+"235000|IM": {
+"by": 2009,
+"fed": "IND",
+"high": 2346,
+"id": 477899,
+"list": [
+{
+"cells": [
+"RR",
+"2408",
+"5",
+"5.5",
+"9",
+"3",
+"3",
+"3",
+"9",
+"0",
+"2",
+"7"
+],
+"city": "Pozarevac",
+"end": "2026-08-07",
+"event": "RUDAR XXXV - GM ROUND ROBIN",
+"fed": "SRB",
+"start": "2026-07-31"
+},
+{
+"cells": [
+"SS",
+"2416",
+"5",
+"5",
+"9",
+"2",
+"4/1w",
+"1w",
+"9",
+"0",
+"1",
+"8"
+],
+"city": "Nagykanizsa",
+"end": "2026-08-23",
+"event": "Kanizsa Open - Group A",
+"fed": "HUN",
+"start": "2026-08-15"
+}
+],
+"name": "Aarav Sinha",
+"rec": "235000",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"235001|IM": {
+"by": 2009,
+"fed": "KAZ",
+"high": 2362,
+"id": 477899,
+"list": [
+{
+"cells": [
+"RR",
+"2415",
+"5",
+"5",
+"9",
+"3",
+"3",
+"3",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Pozarevac",
+"end": "2026-08-07",
+"event": "RUDAR XXXV - GM ROUND ROBIN",
+"fed": "SRB",
+"start": "2026-07-31"
+}
+],
+"name": "Daulet, Alikhan",
+"rec": "235001",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"235002|IM": {
+"by": 2011,
+"fed": "FID",
+"high": 2368,
+"id": 483651,
+"list": [
+{
+"cells": [
+"RR",
+"2405",
+"5.5",
+"5.5",
+"9",
+"3",
+"3",
+"3",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Pozarevac",
+"end": "2026-08-07",
+"event": "RUDAR XXXVa - GM ROUND ROBIN",
+"fed": "SRB",
+"start": "2026-07-31"
+}
+],
+"name": "Karpenko, Anton",
+"rec": "235002",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"235013|WGM": {
+"by": 2013,
+"fed": "IND",
+"high": 2393,
+"id": 486700,
+"list": [
+{
+"cells": [
+"SS",
+"Gold",
+"WGM",
+"Norm",
+"9",
+"0",
+"0",
+"0",
+"9",
+"9",
+"0",
+"9"
+],
+"city": "Mumbai",
+"end": "2026-08-25",
+"event": "Asian Junior Girls Chess Championship 2026",
+"fed": "IND",
+"start": "2026-08-19"
+},
+{
+"cells": [
+"RR",
+"2248",
+"6.5",
+"6.5",
+"9",
+"1",
+"2",
+"4",
+"9",
+"0",
+"1",
+"8"
+],
+"city": "Novi Sad",
+"end": "2026-11-21",
+"event": "IM RR 99 Putnik",
+"fed": "SRB",
+"start": "2026-11-16"
+}
+],
+"name": "Pratitee Bordoloi",
+"rec": "235013",
+"seen": "2026-12-25",
+"title": "WGM"
+},
+"235014|IM": {
+"by": 2008,
+"fed": "IND",
+"high": 2200,
+"id": 486699,
+"list": [
+{
+"cells": [
+"SS",
+"Bron",
+"IM",
+"Norm",
+"9",
+"0",
+"2",
+"3",
+"9",
+"9",
+"0",
+"9"
+],
+"city": "Mumbai",
+"end": "2026-08-25",
+"event": "Asian Junior Chess Championship 2026",
+"fed": "IND",
+"start": "2026-08-19"
+}
+],
+"name": "Daksh Goyal",
+"rec": "235014",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"235015|WGM": {
+"by": 2009,
+"fed": "IND",
+"high": 2271,
+"name": "Sachi Jain",
+"rec": "235015",
+"title": "WGM"
+},
+"235016|IM": {
+"by": 2009,
+"fed": "IND",
+"high": 2358,
+"id": 475283,
+"list": [
+{
+"cells": [
+"SS",
+"2411",
+"5",
+"5",
+"9",
+"1",
+"7",
+"1",
+"9",
+"0",
+"2",
+"7"
+],
+"city": "Nagykanizsa",
+"end": "2026-08-23",
+"event": "Kanizsa Open - Group A",
+"fed": "HUN",
+"start": "2026-08-15"
+}
+],
+"name": "Jyotshnav Talukdar",
+"rec": "235016",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"235027|IM": {
+"by": 2012,
+"fed": "BRA",
+"high": 2380,
+"id": 472674,
+"list": [
+{
+"cells": [
+"SS",
+"2341",
+"6",
+"7",
+"9",
+"4",
+"3",
+"0",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Leca da Palmeira",
+"end": "2026-08-06",
+"event": "Leca Chess Open 2026",
+"fed": "POR",
+"start": "2026-07-31"
+},
+{
+"cells": [
+"SS",
+"2284",
+"6.5",
+"7",
+"9",
+"5",
+"0",
+"0",
+"9",
+"0",
+"5",
+"4"
+],
+"city": "Manaus AM",
+"end": "2026-10-17",
+"event": "V Manaus Chess Open STD",
+"fed": "BRA",
+"start": "2026-10-10"
+}
+],
+"name": "Casalaspro, Mathias Andre",
+"rec": "235027",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"235037|IM": {
+"by": 2012,
+"fed": "IND",
+"high": 2454,
+"id": 468084,
+"list": [
+{
+"cells": [
+"SS",
+"2385",
+"5.5",
+"5.5",
+"9",
+"2",
+"5",
+"1",
+"9",
+"0",
+"1",
+"8"
+],
+"city": "Pontevedra",
+"end": "2026-07-30",
+"event": "XIV Torneo Internacional Cidade de Pontevedra",
+"fed": "ESP",
+"start": "2026-07-24"
+}
+],
+"name": "Modipalli Deekshitha",
+"rec": "235037",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"235046|IM": {
+"by": 2010,
+"fed": "UKR",
+"high": 2352,
+"id": 492867,
+"list": [
+{
+"cells": [
+"RR",
+"2235",
+"7",
+"7",
+"9",
+"1",
+"2",
+"4",
+"9",
+"0",
+"5",
+"4"
+],
+"city": "Lviv",
+"end": "2026-08-24",
+"event": "Yuriy Rastryopin Memorial-2026 (IM norm)",
+"fed": "UKR",
+"start": "2026-08-18"
+}
+],
+"name": "Karvatskyi, Oleksii",
+"rec": "235046",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"235048|IM": {
+"by": 2009,
+"fed": "PAR",
+"high": 2338,
+"id": 483608,
+"list": [
+{
+"cells": [
+"SS",
+"Silv",
+"IM",
+"Norm",
+"9",
+"0",
+"0",
+"6",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Medellin - ANT",
+"end": "2026-08-01",
+"event": "XXXVI Festival Panamericano de Ajedrez de la Juventud Sub 18 Absoluto 2026",
+"fed": "COL",
+"start": "2026-07-27"
+}
+],
+"name": "Caceres Benitez, Arturo Eduardo",
+"rec": "235048",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"235051|IM": {
+"by": 2010,
+"fed": "CHN",
+"high": 2169,
+"id": 493204,
+"list": [
+{
+"cells": [
+"SS",
+"Gold",
+"IM",
+"Norm",
+"9",
+"0",
+"0",
+"1",
+"9",
+"9",
+"0",
+"9"
+],
+"city": "Hainan",
+"end": "2026-08-29",
+"event": "10th Eastern Asia Youth Chess Championships 2026 - Boys U16",
+"fed": "CHN",
+"start": "2026-08-22"
+}
+],
+"name": "Zhong, Taoyu",
+"rec": "235051",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"235053|IM": {
+"by": 2009,
+"fed": "IND",
+"high": 2337,
+"id": 486589,
+"list": [
+{
+"cells": [
+"SS",
+"2385",
+"5.5",
+"5.5",
+"9",
+"4",
+"4",
+"0",
+"9",
+"0",
+"5",
+"4"
+],
+"city": "Johor Bahru",
+"end": "2026-09-14",
+"event": "1st Berjaya Global Chess Open Master 2026",
+"fed": "MAS",
+"start": "2026-09-07"
+}
+],
+"name": "Arshpreet Singh",
+"rec": "235053",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"235069|WIM": {
+"by": 2010,
+"fed": "TKM",
+"high": 2132,
+"name": "Agamuradova, Mahri",
+"rec": "235069",
+"title": "WIM"
+},
+"235077|WGM": {
+"by": 2009,
+"fed": "UKR",
+"high": 2298,
+"name": "Moskalets, Sofiia",
+"rec": "235077",
+"title": "WGM"
+},
+"235078|WIM": {
+"by": 2009,
+"fed": "UKR",
+"high": 2298,
+"name": "Moskalets, Sofiia",
+"rec": "235078",
+"title": "WIM"
+},
+"235080|IM": {
+"by": 2009,
+"fed": "UKR",
+"high": 2440,
+"id": 475283,
+"list": [
+{
+"cells": [
+"SS",
+"2447",
+"5",
+"6",
+"9",
+"1",
+"7/1w",
+"0",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Nagykanizsa",
+"end": "2026-08-23",
+"event": "Kanizsa Open - Group A",
+"fed": "HUN",
+"start": "2026-08-15"
+},
+{
+"cells": [
+"RR",
+"2412",
+"5",
+"6.5",
+"9",
+"3",
+"3",
+"3",
+"9",
+"0",
+"5",
+"4"
+],
+"city": "Morshyn, Lviv region",
+"end": "2026-09-09",
+"event": "Saint Charbel Chess Cup 4",
+"fed": "UKR",
+"start": "2026-09-02"
+},
+{
+"cells": [
+"SS",
+"2455",
+"4",
+"5",
+"8",
+"5",
+"0",
+"3",
+"8",
+"0",
+"1",
+"7"
+],
+"city": "London",
+"end": "2026-12-04",
+"event": "2026 XTX Markets London Chess Classic Swiss",
+"fed": "ENG",
+"start": "2026-11-27"
+}
+],
+"name": "Dubnevych, Maksym",
+"rec": "235080",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"235081|WIM": {
+"by": 2010,
+"fed": "MAS",
+"high": 2006,
+"name": "Mohd Afif, Ainul Mardhiah",
+"rec": "235081",
+"title": "WIM"
+},
+"235082|WIM": {
+"by": 2013,
+"fed": "CAN",
+"high": 2147,
+"id": 483601,
+"list": [
+{
+"cells": [
+"SS",
+"Gold",
+"WIM",
+"Norm",
+"9",
+"0",
+"0",
+"0",
+"9",
+"9",
+"0",
+"9"
+],
+"city": "Medellin - ANT",
+"end": "2026-08-01",
+"event": "XXXVI Festival Panamericano de Ajedrez de la Juventud Sub 18 Femenino 2026",
+"fed": "COL",
+"start": "2026-07-27"
+}
+],
+"name": "Qian, Ashley",
+"rec": "235082",
+"seen": "2026-12-25",
+"title": "WIM"
+},
+"235083|IM": {
+"by": 2012,
+"fed": "USA",
+"high": 2357,
+"id": 483607,
+"list": [
+{
+"cells": [
+"SS",
+"Gold",
+"IM",
+"Norm",
+"9",
+"0",
+"0",
+"2",
+"9",
+"9",
+"0",
+"9"
+],
+"city": "Medellin - ANT",
+"end": "2026-08-01",
+"event": "XXXVI Festival Panamericano de Ajedrez de la Juventud Sub 16 Absoluto 2026",
+"fed": "COL",
+"start": "2026-07-27"
+}
+],
+"name": "Liu, Patrick",
+"rec": "235083",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"235085|WIM": {
+"by": 2010,
+"fed": "TKM",
+"high": 2151,
+"name": "Rejepova, Jahan",
+"rec": "235085",
+"title": "WIM"
+},
+"235088|WIM": {
+"by": 2013,
+"fed": "EGY",
+"high": 1976,
+"id": 487024,
+"list": [
+{
+"cells": [
+"SS",
+"Gold",
+"WIM",
+"Norm",
+"9",
+"0",
+"0",
+"0",
+"9",
+"9",
+"0",
+"9"
+],
+"city": "Giza",
+"end": "2026-08-04",
+"event": "Youth Arab Chess Championship Girls U16 2026",
+"fed": "EGY",
+"start": "2026-07-29"
+}
+],
+"name": "Ahmed Mohamed, Zakaa",
+"rec": "235088",
+"seen": "2026-12-25",
+"title": "WIM"
+},
+"235091|IM": {
+"by": 2010,
+"fed": "TUN",
+"high": 2108,
+"id": 486854,
+"list": [
+{
+"cells": [
+"SS",
+"Gold",
+"IM",
+"Norm",
+"9",
+"0",
+"0",
+"1",
+"9",
+"9",
+"0",
+"9"
+],
+"city": "Giza",
+"end": "2026-08-04",
+"event": "Youth Arab Chess Championship Open U16 2026",
+"fed": "EGY",
+"start": "2026-07-29"
+}
+],
+"name": "Chelly, Yahya",
+"rec": "235091",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"235101|GM": {
+"by": 2015,
+"fed": "FID",
+"high": 2464,
+"id": 504016,
+"list": [
+{
+"cells": [
+"TM",
+"2537",
+"5.5",
+"6",
+"9",
+"6",
+"3",
+"0",
+"9",
+"0",
+"1",
+"8"
+],
+"city": "Vrnjacka Banja",
+"end": "2026-10-14",
+"event": "Super liga Srbije za 2026. godinu",
+"fed": "SRB",
+"start": "2026-10-04"
+}
+],
+"name": "Shogdzhiev, Roman",
+"rec": "235101",
+"seen": "2026-12-25",
+"title": "GM"
+},
+"235102|IM": {
+"by": 2011,
+"fed": "SRB",
+"high": 2349,
+"id": 504016,
+"list": [
+{
+"cells": [
+"TM",
+"2344",
+"6.5",
+"6.5",
+"10",
+"6",
+"2",
+"1",
+"10",
+"0",
+"9",
+"1"
+],
+"city": "Vrnjacka Banja",
+"end": "2026-10-14",
+"event": "Super liga Srbije za 2026. godinu",
+"fed": "SRB",
+"start": "2026-10-04"
+}
+],
+"name": "Dumbelovic, Novak",
+"rec": "235102",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"235118|IM": {
+"by": 2009,
+"fed": "TUR",
+"high": 2305,
+"id": 488668,
+"list": [
+{
+"cells": [
+"SS",
+"2267",
+"7",
+"7",
+"9",
+"1",
+"2",
+"2",
+"9",
+"0",
+"3",
+"6"
+],
+"city": "Istanbul",
+"end": "2026-08-30",
+"event": "9th Istanbul Internatianol Open Chess Tournament - A",
+"fed": "TUR",
+"start": "2026-08-24"
+},
+{
+"cells": [
+"SS",
+"2331",
+"6",
+"6",
+"9",
+"3",
+"2",
+"1/1w",
+"9",
+"0",
+"2",
+"7"
+],
+"city": "Skopje",
+"end": "2026-12-10",
+"event": "KARPOSH SKOPJE OPEN 2026 A - BALKAN CHAMPIONSHIP",
+"fed": "MKD",
+"start": "2026-12-04"
+}
+],
+"name": "Biyiksiz, Ali Batuhan",
+"rec": "235118",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"235123|WIM": {
+"by": 2014,
+"fed": "IND",
+"high": 2329,
+"id": 416991,
+"list": [
+{
+"cells": [
+"SS",
+"2242",
+"5",
+"5",
+"9",
+"2",
+"2",
+"3",
+"9",
+"0",
+"3",
+"6"
+],
+"city": "Benidorm (Alicante)",
+"end": "2025-12-05",
+"event": "XXII Torneo Internacional Gran Hotel Bali Grupo A",
+"fed": "ESP",
+"start": "2025-11-28"
+},
+{
+"cells": [
+"SS",
+"2320",
+"5.5",
+"5.5",
+"9",
+"4",
+"1/1w",
+"2",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Budva",
+"end": "2026-07-11",
+"event": "Montenegro Open & Mediterranean Championship 2026 - Open A",
+"fed": "MNE",
+"start": "2026-07-04"
+},
+{
+"cells": [
+"SS",
+"2384",
+"3.5",
+"3.5",
+"9",
+"0",
+"5",
+"3",
+"9",
+"0",
+"2",
+"7"
+],
+"city": "AIX EN PROVENCE",
+"end": "2026-07-26",
+"event": "Open International d'Aix en Provence - Trophee Dole 2026 - Tournoi Masters (2100 elo)",
+"fed": "FRA",
+"start": "2026-07-18"
+}
+],
+"name": "Charvi A",
+"rec": "235123",
+"seen": "2026-12-25",
+"title": "WIM"
+},
+"235124|WGM": {
+"by": 2014,
+"fed": "IND",
+"high": 2329,
+"id": 476535,
+"list": [
+{
+"cells": [
+"SS",
+"2320",
+"5.5",
+"5.5",
+"9",
+"4",
+"1/1w",
+"2",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Budva",
+"end": "2026-07-11",
+"event": "Montenegro Open & Mediterranean Championship 2026 - Open A",
+"fed": "MNE",
+"start": "2026-07-04"
+}
+],
+"name": "Charvi A",
+"rec": "235124",
+"seen": "2026-12-25",
+"title": "WGM"
+},
+"235128|IM": {
+"by": 2012,
+"fed": "KEN",
+"high": 2212,
+"id": 493805,
+"list": [
+{
+"cells": [
+"SS",
+"Bron",
+"IM",
+"Norm",
+"9",
+"0",
+"0",
+"1",
+"9",
+"9",
+"0",
+"9"
+],
+"city": "Bujumbura Mairie",
+"end": "2026-08-29",
+"event": "2026 Africa Juniors Individual Chess Championship - Open Section",
+"fed": "BDI",
+"start": "2026-08-23"
+}
+],
+"name": "Simiyu Jadon",
+"rec": "235128",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"235140|IM": {
+"by": 2010,
+"fed": "USA",
+"high": 2288,
+"id": 488340,
+"list": [
+{
+"cells": [
+"SS",
+"Silv",
+"IM",
+"Norm",
+"9",
+"0",
+"0",
+"3",
+"9",
+"9",
+"0",
+"9"
+],
+"city": "San Pedro Sula",
+"end": "2026-08-09",
+"event": "Campeonato Panamericano U-20 (Absoluto ) 2026",
+"fed": "HON",
+"start": "2026-08-04"
+}
+],
+"name": "Venkatesh, Narayan",
+"rec": "235140",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"235150|GM": {
+"by": 2011,
+"fed": "GER",
+"high": 2519,
+"id": 495349,
+"list": [
+{
+"cells": [
+"SS",
+"2455",
+"6.5",
+"6.5",
+"9",
+"5",
+"3",
+"1",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Fagernes",
+"end": "2026-10-11",
+"event": "Fagernes International Autumn 2026 GM-group",
+"fed": "NOR",
+"start": "2026-10-03"
+}
+],
+"name": "Gloeckler, Christian",
+"rec": "235150",
+"seen": "2026-12-25",
+"title": "GM"
+},
+"235159|IM": {
+"by": 2012,
+"fed": "UZB",
+"high": 2368,
+"id": 470806,
+"list": [
+{
+"cells": [
+"SS",
+"2422",
+"5",
+"5.5",
+"9",
+"4",
+"4",
+"0",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Spilimbergo",
+"end": "2026-08-15",
+"event": "FE 24 Spilimbergo - Master",
+"fed": "ITA",
+"start": "2026-08-08"
+}
+],
+"name": "Botiraliev, Abdumajid",
+"rec": "235159",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"235161|IM": {
+"by": 2014,
+"fed": "FRA",
+"high": 2361,
+"id": 470806,
+"list": [
+{
+"cells": [
+"SS",
+"2376",
+"5.5",
+"5.5",
+"9",
+"2",
+"4",
+"0",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Spilimbergo",
+"end": "2026-08-15",
+"event": "FE 24 Spilimbergo - Master",
+"fed": "ITA",
+"start": "2026-08-08"
+}
+],
+"name": "Llari, Marc",
+"rec": "235161",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"235162|IM": {
+"by": 2012,
+"fed": "AZE",
+"high": 2333,
+"id": 470806,
+"list": [
+{
+"cells": [
+"SS",
+"2361",
+"6",
+"6",
+"9",
+"1",
+"5",
+"1",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Spilimbergo",
+"end": "2026-08-15",
+"event": "FE 24 Spilimbergo - Master",
+"fed": "ITA",
+"start": "2026-08-08"
+},
+{
+"cells": [
+"RR",
+"2241",
+"7",
+"7",
+"9",
+"1",
+"2",
+"3/1w",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Olomouc",
+"end": "2026-08-23",
+"event": "OLOMOUC CHESS SUMMER 2026 - B1",
+"fed": "CZE",
+"start": "2026-08-16"
+}
+],
+"name": "Garakhanov, Shamsi",
+"rec": "235162",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"235166|IM": {
+"by": 2009,
+"fed": "AZE",
+"high": 2409,
+"id": 471931,
+"list": [
+{
+"cells": [
+"SS",
+"2309",
+"6.5",
+"6.5",
+"9",
+"0",
+"5/1w",
+"1",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Nevsehir",
+"end": "2026-08-23",
+"event": "2nd Kapadokya International Open Chess Tournament - A",
+"fed": "TUR",
+"start": "2026-08-17"
+},
+{
+"cells": [
+"SS",
+"2365",
+"6",
+"6",
+"9",
+"3",
+"4",
+"2",
+"9",
+"0",
+"1",
+"8"
+],
+"city": "Skopje",
+"end": "2026-12-10",
+"event": "KARPOSH SKOPJE OPEN 2026 A - BALKAN CHAMPIONSHIP",
+"fed": "MKD",
+"start": "2026-12-04"
+}
+],
+"name": "Rustamov, Rustam",
+"rec": "235166",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"235168|IM": {
+"by": 2009,
+"fed": "PER",
+"high": 2349,
+"id": 496095,
+"list": [
+{
+"cells": [
+"SS",
+"2316",
+"6.5",
+"6.5",
+"9",
+"2",
+"4",
+"0",
+"9",
+"0",
+"1",
+"8"
+],
+"city": "Lima",
+"end": "2026-10-03",
+"event": "Torneo Selectivo al Sudamericano de Ajedrez Absoluto 2026",
+"fed": "PER",
+"start": "2026-10-01"
+}
+],
+"name": "Sanchez Negreiros, Jose Alberto",
+"rec": "235168",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"235169|WIM": {
+"by": 2009,
+"fed": "ARG",
+"high": 2249,
+"name": "Adam, Ernestina",
+"rec": "235169",
+"title": "WIM"
+},
+"235171|IM": {
+"by": 2010,
+"fed": "IND",
+"high": 2368,
+"id": 490143,
+"list": [
+{
+"cells": [
+"RR",
+"2360",
+"5",
+"5",
+"8",
+"0",
+"3",
+"4",
+"8",
+"0",
+"1",
+"7"
+],
+"city": "Tallinn",
+"end": "2026-11-08",
+"event": "Tallinn IM Norm Tournament 2026",
+"fed": "EST",
+"start": "2026-11-04"
+}
+],
+"name": "Advaitt Srikant Koduri",
+"rec": "235171",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"235178|IM": {
+"by": 2008,
+"fed": "IRI",
+"high": 2330,
+"id": 488115,
+"list": [
+{
+"cells": [
+"SS",
+"Bron",
+"IM",
+"Norm",
+"9",
+"0",
+"2",
+"1",
+"9",
+"9",
+"0",
+"9"
+],
+"city": "Shenzhen",
+"end": "2026-07-24",
+"event": "28th Asian Youth Chess Championships 2026 - Boys U18",
+"fed": "CHN",
+"start": "2026-07-17"
+}
+],
+"name": "Ahmadi, Erfan",
+"rec": "235178",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"235179|WIM": {
+"by": 2012,
+"fed": "CHN",
+"high": 2078,
+"id": 488367,
+"list": [
+{
+"cells": [
+"SS",
+"Gold",
+"WIM",
+"Norm",
+"9",
+"0",
+"0",
+"0",
+"9",
+"9",
+"0",
+"9"
+],
+"city": "Shenzhen",
+"end": "2026-07-24",
+"event": "28th Asian Youth Chess Championships 2026 - Girls U16",
+"fed": "CHN",
+"start": "2026-07-17"
+}
+],
+"name": "Tong, Yiyi",
+"rec": "235179",
+"seen": "2026-12-25",
+"title": "WIM"
+},
+"235207|IM": {
+"by": 2009,
+"fed": "POL",
+"high": 2290,
+"list": [
+{
+"cells": [
+"SS",
+"2404",
+"5.5",
+"6",
+"9",
+"1",
+"4",
+"4",
+"9",
+"0",
+"1",
+"8"
+],
+"city": "Crete",
+"end": "2026-11-12",
+"event": "Euro Youth CC 2026 Open",
+"fed": "GRE",
+"start": "2026-11-03"
+}
+],
+"name": "Jasiulewicz, Dawid",
+"rec": "235207",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"235233|GM": {
+"by": 2009,
+"fed": "LTU",
+"high": 2406,
+"id": 506547,
+"list": [
+{
+"cells": [
+"SS",
+"Gold",
+"GM",
+"Norm",
+"11",
+"0",
+"0",
+"4",
+"11",
+"11",
+"0",
+"11"
+],
+"city": "Roquetas de Mar",
+"end": "2026-10-20",
+"event": "FIDE World O17 Championships 2026",
+"fed": "ESP",
+"start": "2026-10-14"
+}
+],
+"name": "Nainys, Zanas",
+"rec": "235233",
+"seen": "2026-12-25",
+"title": "GM"
+},
+"235234|IM": {
+"by": 2009,
+"fed": "ESP",
+"high": 2264,
+"id": 506547,
+"list": [
+{
+"cells": [
+"SS",
+"Bron",
+"IM",
+"Norm",
+"11",
+"0",
+"0",
+"7",
+"11",
+"11",
+"0",
+"11"
+],
+"city": "Roquetas de Mar",
+"end": "2026-10-20",
+"event": "FIDE World O17 Championships 2026",
+"fed": "ESP",
+"start": "2026-10-14"
+}
+],
+"name": "Fernandez Ramos, Iago",
+"rec": "235234",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"235235|WGM": {
+"by": 2012,
+"fed": "MGL",
+"high": 2212,
+"id": 506551,
+"list": [
+{
+"cells": [
+"SS",
+"Gold",
+"WGM",
+"Norm",
+"11",
+"0",
+"0",
+"0",
+"11",
+"11",
+"0",
+"11"
+],
+"city": "Roquetas de Mar",
+"end": "2026-10-20",
+"event": "FIDE World G17 Championships 2026",
+"fed": "ESP",
+"start": "2026-10-14"
+}
+],
+"name": "Buyankhishig, Batpelden",
+"rec": "235235",
+"seen": "2026-12-25",
+"title": "WGM"
+},
+"235236|GM": {
+"by": 2010,
+"fed": "IND",
+"high": 2361,
+"id": 500328,
+"list": [
+{
+"cells": [
+"SS",
+"Gold",
+"GM",
+"Norm",
+"9",
+"0",
+"0",
+"4",
+"9",
+"9",
+"0",
+"9"
+],
+"city": "Ahmedabad",
+"end": "2026-10-30",
+"event": "Western Asian Junior Chess Championship 2026",
+"fed": "IND",
+"start": "2026-10-23"
+},
+{
+"cells": [
+"SS",
+"2474",
+"6.5",
+"6.5",
+"9",
+"5",
+"2",
+"2",
+"9",
+"0",
+"8",
+"1"
+],
+"city": "Chennai",
+"end": "2026-11-07",
+"event": "1st Chola Chess Open International Grandmasters Chess Tournament 2026",
+"fed": "IND",
+"start": "2026-10-30"
+}
+],
+"name": "Sharnarthi Viresh",
+"rec": "235236",
+"seen": "2026-12-25",
+"title": "GM"
+},
+"235237|IM": {
+"by": 2008,
+"fed": "ESP",
+"high": 2431,
+"id": 468084,
+"list": [
+{
+"cells": [
+"SS",
+"2298",
+"6.5",
+"6.5",
+"9",
+"1",
+"2",
+"2",
+"9",
+"0",
+"2",
+"7"
+],
+"city": "Pontevedra",
+"end": "2026-07-30",
+"event": "XIV Torneo Internacional Cidade de Pontevedra",
+"fed": "ESP",
+"start": "2026-07-24"
+},
+{
+"cells": [
+"RR",
+"2333",
+"6",
+"6",
+"9",
+"3",
+"0",
+"4",
+"9",
+"0",
+"4",
+"5"
+],
+"city": "Carballo (A Coruna)",
+"end": "2026-08-21",
+"event": "IV Maxistral Xiria Carballo",
+"fed": "ESP",
+"start": "2026-08-16"
+}
+],
+"name": "Cacheiro Blanco, Diego",
+"rec": "235237",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"235239|WIM": {
+"by": 2009,
+"fed": "IND",
+"high": 2165,
+"name": "Bhat Sannidhi Ramakrishna",
+"rec": "235239",
+"title": "WIM"
+},
+"235241|WIM": {
+"by": 2008,
+"fed": "IND",
+"high": 2186,
+"name": "Rajanya Datta",
+"rec": "235241",
+"title": "WIM"
+},
+"235242|IM": {
+"by": 2008,
+"fed": "NOR",
+"high": 2338,
+"id": 455258,
+"list": [
+{
+"cells": [
+"SS",
+"2327",
+"6",
+"6",
+"9",
+"1",
+"3",
+"3/1w",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Granada",
+"end": "2026-08-02",
+"event": "Granada Chess Open 2026",
+"fed": "ESP",
+"start": "2026-07-28"
+}
+],
+"name": "Oksendal, Martin",
+"rec": "235242",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"235245|IM": {
+"by": 2016,
+"fed": "IND",
+"high": 2379,
+"id": 500978,
+"list": [
+{
+"cells": [
+"SS",
+"2451",
+"4.5",
+"4.5",
+"9",
+"4",
+"4",
+"1",
+"9",
+"0",
+"5",
+"4"
+],
+"city": "Chennai",
+"end": "2026-11-07",
+"event": "1st Chola Chess Open International Grandmasters Chess Tournament 2026",
+"fed": "IND",
+"start": "2026-10-30"
+}
+],
+"name": "Mani, Sarbartho",
+"rec": "235245",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"235247|IM": {
+"by": 2009,
+"fed": "IND",
+"high": 2423,
+"id": 472826,
+"list": [
+{
+"cells": [
+"SS",
+"2311",
+"6.5",
+"6.5",
+"9",
+"3",
+"1",
+"1",
+"9",
+"0",
+"3",
+"6"
+],
+"city": "Barcelona",
+"end": "2026-07-21",
+"event": "XXVI Obert Internacional Sant Marti 2026 Grup A",
+"fed": "ESP",
+"start": "2026-07-13"
+}
+],
+"name": "Bhoir Paras Dilip",
+"rec": "235247",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"235248|IM": {
+"by": 2009,
+"fed": "IND",
+"high": 2332,
+"id": 484267,
+"list": [
+{
+"cells": [
+"SS",
+"2291",
+"6.5",
+"6.5",
+"9",
+"1",
+"4",
+"1",
+"9",
+"0",
+"1",
+"8"
+],
+"city": "Barbera del Valles (Barcelona)",
+"end": "2026-07-12",
+"event": "XLVIII Open Internacional Escacs Barbera del Valles 2026",
+"fed": "ESP",
+"start": "2026-07-04"
+}
+],
+"name": "Jagesia Daksh",
+"rec": "235248",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"235251|IM": {
+"by": 2010,
+"fed": "IND",
+"high": 2344,
+"id": 500978,
+"list": [
+{
+"cells": [
+"SS",
+"2465",
+"4.5",
+"5",
+"9",
+"6",
+"3",
+"0",
+"9",
+"0",
+"5",
+"4"
+],
+"city": "Chennai",
+"end": "2026-11-07",
+"event": "1st Chola Chess Open International Grandmasters Chess Tournament 2026",
+"fed": "IND",
+"start": "2026-10-30"
+}
+],
+"name": "Yohan Yadav Tarala",
+"rec": "235251",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"235252|IM": {
+"by": 2012,
+"fed": "IND",
+"high": 2382,
+"id": 500978,
+"list": [
+{
+"cells": [
+"SS",
+"2453",
+"4.5",
+"4.5",
+"9",
+"4",
+"4",
+"1",
+"9",
+"0",
+"6",
+"3"
+],
+"city": "Chennai",
+"end": "2026-11-07",
+"event": "1st Chola Chess Open International Grandmasters Chess Tournament 2026",
+"fed": "IND",
+"start": "2026-10-30"
+}
+],
+"name": "Madhesh Kumar S",
+"rec": "235252",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"235253|IM": {
+"by": 2014,
+"fed": "IND",
+"high": 2393,
+"id": 500978,
+"list": [
+{
+"cells": [
+"SS",
+"2460",
+"4.5",
+"5",
+"9",
+"3",
+"5",
+"1",
+"9",
+"0",
+"8",
+"1"
+],
+"city": "Chennai",
+"end": "2026-11-07",
+"event": "1st Chola Chess Open International Grandmasters Chess Tournament 2026",
+"fed": "IND",
+"start": "2026-10-30"
+}
+],
+"name": "Avirat Chauhan",
+"rec": "235253",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"235254|WGM": {
+"by": 2010,
+"fed": "UKR",
+"high": 2465,
+"name": "Hnatyshyn, Anastasiia",
+"rec": "235254",
+"title": "WGM"
+},
+"235257|IM": {
+"by": 2010,
+"fed": "KAZ",
+"high": 2383,
+"id": 475283,
+"list": [
+{
+"cells": [
+"SS",
+"2409",
+"5",
+"5.5",
+"9",
+"1",
+"5",
+"2",
+"9",
+"0",
+"1",
+"8"
+],
+"city": "Nagykanizsa",
+"end": "2026-08-23",
+"event": "Kanizsa Open - Group A",
+"fed": "HUN",
+"start": "2026-08-15"
+}
+],
+"name": "Kaliakhmet, Elnaz",
+"rec": "235257",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"235263|IM": {
+"by": 2015,
+"fed": "SRB",
+"high": 2409,
+"id": 497558,
+"list": [
+{
+"cells": [
+"TM",
+"2236",
+"8",
+"8",
+"10",
+"0",
+"4",
+"3/1w",
+"10",
+"0",
+"10",
+"0"
+],
+"city": "Senta",
+"end": "2026-11-01",
+"event": "Druga liga Srbije - grupa Vojvodina 2026",
+"fed": "SRB",
+"start": "2026-10-24"
+}
+],
+"name": "Ivanovic, Leonid",
+"rec": "235263",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"235266|WIM": {
+"by": 2011,
+"fed": "SRB",
+"high": 2224,
+"name": "Vujovic, Vera",
+"rec": "235266",
+"title": "WIM"
+},
+"235268|IM": {
+"by": 2011,
+"fed": "BLR",
+"high": 2394,
+"id": 495297,
+"list": [
+{
+"cells": [
+"RR",
+"2266",
+"7",
+"7",
+"9",
+"1",
+"3",
+"3",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Mramorak",
+"end": "2026-11-11",
+"event": "IM 8 Round Robin Chess Club",
+"fed": "SRB",
+"start": "2026-11-05"
+}
+],
+"name": "Savelev, Matvei",
+"rec": "235268",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"235280|WIM": {
+"by": 2010,
+"fed": "CRC",
+"high": 2000,
+"name": "Campos Munoz, Valentina",
+"rec": "235280",
+"title": "WIM"
+},
+"235281|IM": {
+"by": 2011,
+"fed": "CRC",
+"high": 1990,
+"id": 487807,
+"list": [
+{
+"cells": [
+"SS",
+"Gold",
+"IM",
+"Norm",
+"9",
+"0",
+"0",
+"0",
+"9",
+"9",
+"0",
+"9"
+],
+"city": "Estadio Nacional, San Jose",
+"end": "2026-11-07",
+"event": "XXI Festival de Ajedrez Centroamericano y del Caribe de la Juventud 2026 U16 Absoluto",
+"fed": "CRC",
+"start": "2026-11-02"
+}
+],
+"name": "Lezcano Martinez, Christopher",
+"rec": "235281",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"235295|IM": {
+"by": 2010,
+"fed": "MAS",
+"high": 2348,
+"id": 510000,
+"list": [
+{
+"cells": [
+"SS",
+"2310",
+"6.5",
+"6.5",
+"9",
+"4",
+"1",
+"0",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Abudhabi",
+"end": "2026-11-17",
+"event": "Asian Nations Chess Cup - Open",
+"fed": "UAE",
+"start": "2026-11-10"
+}
+],
+"name": "Ang, Ern Jie Anderson",
+"rec": "235295",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"235296|IM": {
+"by": 2009,
+"fed": "UZB",
+"high": 2391,
+"id": 510000,
+"list": [
+{
+"cells": [
+"SS",
+"2266",
+"5.5",
+"5.5",
+"7",
+"2",
+"2",
+"0",
+"7",
+"0",
+"0",
+"7"
+],
+"city": "Abudhabi",
+"end": "2026-11-17",
+"event": "Asian Nations Chess Cup - Open",
+"fed": "UAE",
+"start": "2026-11-10"
+}
+],
+"name": "Ravshanov, Sheralijon",
+"rec": "235296",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"235299|IM": {
+"by": 2008,
+"fed": "IRI",
+"high": 2344,
+"id": 507899,
+"list": [
+{
+"cells": [
+"DR",
+"2308",
+"7",
+"7.5",
+"10",
+"1",
+"2",
+"2",
+"5",
+"0",
+"0",
+"5"
+],
+"city": "Kayseri",
+"end": "2026-11-28",
+"event": "Resul Caner Academy Norm Chess Tournament - Cat-A",
+"fed": "TUR",
+"start": "2026-11-23"
+}
+],
+"name": "Golshaani, Taha",
+"rec": "235299",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"235310|IM": {
+"by": 2010,
+"fed": "UKR",
+"high": 2392,
+"id": 506737,
+"list": [
+{
+"cells": [
+"SS",
+"2336",
+"6",
+"6",
+"9",
+"3",
+"1",
+"3",
+"9",
+"0",
+"1",
+"8"
+],
+"city": "London",
+"end": "2026-12-04",
+"event": "2026 XTX Markets London Chess Classic Swiss",
+"fed": "ENG",
+"start": "2026-11-27"
+}
+],
+"name": "Domin, Yan",
+"rec": "235310",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"235311|IM": {
+"by": 2011,
+"fed": "SUI",
+"high": 2372,
+"id": 506737,
+"list": [
+{
+"cells": [
+"SS",
+"2406",
+"5.5",
+"6",
+"9",
+"2/1w",
+"4",
+"1",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "London",
+"end": "2026-12-04",
+"event": "2026 XTX Markets London Chess Classic Swiss",
+"fed": "ENG",
+"start": "2026-11-27"
+}
+],
+"name": "Federer, Colin",
+"rec": "235311",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"235316|IM": {
+"by": 2014,
+"fed": "KAZ",
+"high": 2250,
+"id": 505710,
+"list": [
+{
+"cells": [
+"RR",
+"2242",
+"7",
+"7",
+"9",
+"1",
+"3",
+"3/1w",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Budapest",
+"end": "2026-12-12",
+"event": "First Saturday 2026 December - IM-1",
+"fed": "HUN",
+"start": "2026-12-05"
+}
+],
+"name": "Zhauynbay, Alimzhan",
+"rec": "235316",
+"seen": "2026-12-25",
+"title": "IM"
+},
+"235317|WIM": {
+"by": 2011,
+"fed": "IND",
+"high": 2079,
+"id": 496730,
+"list": [
+{
+"cells": [
+"SS",
+"2074",
+"7.5",
+"7.5",
+"10",
+"4w",
+"1",
+"1w",
+"10",
+"0",
+"10",
+"0"
+],
+"city": "Hyderabad",
+"end": "2026-12-10",
+"event": "52nd NATIONAL WOMEN CHESS CHAMPIONSHIP 2026",
+"fed": "IND",
+"start": "2026-11-30"
+}
+],
+"name": "Archita Agrawal",
+"rec": "235317",
+"seen": "2026-12-25",
+"title": "WIM"
+},
+"235318|WIM": {
+"by": 2012,
+"fed": "IND",
+"high": 2157,
+"id": 496730,
+"list": [
+{
+"cells": [
+"SS",
+"2061",
+"8.5",
+"8.5",
+"11",
+"2w",
+"2w",
+"1/1w",
+"11",
+"0",
+"11",
+"0"
+],
+"city": "Hyderabad",
+"end": "2026-12-10",
+"event": "52nd NATIONAL WOMEN CHESS CHAMPIONSHIP 2026",
+"fed": "IND",
+"start": "2026-11-30"
+}
+],
+"name": "Maitreyi Mondal",
+"rec": "235318",
+"seen": "2026-12-25",
+"title": "WIM"
+},
+"235332|IM": {
+"by": 2009,
+"fed": "TUR",
+"high": 2279,
+"id": 511513,
+"list": [
+{
+"cells": [
+"SS",
+"2155",
+"5",
+"5",
+"9",
+"1",
+"1",
+"1/1w",
+"9",
+"0",
+"3",
+"6"
+],
+"city": "Skopje",
+"end": "2026-12-10",
+"event": "KARPOSH SKOPJE OPEN 2026 A - BALKAN CHAMPIONSHIP",
+"fed": "MKD",
+"start": "2026-12-04"
+}
+],
+"name": "Binboga, Yaman",
+"rec": "235332",
+"seen": "2026-12-25",
+"title": "IM"
+}
+},
+"titles": {
+"230934|GM": {
+"by": 2009,
+"fed": "IND",
+"high": 2508,
+"id": 25659766,
+"list": [
+{
+"cells": [
+"SS",
+"2411",
+"7",
+"7",
+"9",
+"4",
+"4",
+"1w",
+"9",
+"0",
+"2",
+"7"
+],
+"city": "Nagpur",
+"end": "2023-06-09",
+"event": "2nd Maharashtra International Grandmaster Chess Tournament 2023",
+"fed": "IND",
+"start": "2023-06-01"
+},
+{
+"cells": [
+"RR",
+"2393",
+"7",
+"7",
+"9",
+"3",
+"3",
+"3",
+"9",
+"0",
+"1",
+"8"
+],
+"city": "Piraeus",
+"end": "2024-09-01",
+"event": "Piraeus GM Norm Tournament \"Korentinis Memorial\"",
+"fed": "GRE",
+"start": "2024-08-24"
+},
+{
+"cells": [
+"RR",
+"2450",
+"6.5",
+"7",
+"9",
+"3",
+"5",
+"1",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Stockholm",
+"end": "2026-03-14",
+"event": "Unga Talangers GM8",
+"fed": "SWE",
+"start": "2026-03-09"
+}
+],
+"name": "Mayank Chakraborty",
+"pb": 83,
+"publ": "2026-04-13",
+"rec": "230934",
+"title": "GM"
+},
+"232033|GM": {
+"by": 2009,
+"fed": "UZB",
+"high": 2413,
+"id": 14210495,
+"list": [
+{
+"cells": [
+"SS",
+"2521",
+"5.5",
+"5.5",
+"9",
+"7",
+"1",
+"0",
+"9",
+"0",
+"1",
+"7"
+],
+"city": "Tashkent",
+"end": "2024-04-03",
+"event": "17th Tashkent Open, Agzamov Memorial \"A\"",
+"fed": "UZB",
+"start": "2024-03-27"
+},
+{
+"cells": [
+"RR",
+"2530",
+"2530",
+"5.5",
+"6",
+"6",
+"3",
+"0",
+"6",
+"0",
+"3",
+"6"
+],
+"city": "Tashkent",
+"end": "2024-06-14",
+"event": "UzChess Cup Futures 2024",
+"fed": "UZB",
+"start": "2024-06-06"
+},
+{
+"cells": [
+"TM",
+"2435",
+"6.5",
+"7",
+"9",
+"3",
+"7",
+"0",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Denizli",
+"end": "2024-07-21",
+"event": "Turkiye Chess First League - 2024",
+"fed": "TUR",
+"start": "2024-07-15"
+}
+],
+"name": "Suyarov, Mukhammadzokhid",
+"pb": 83,
+"publ": "2026-03-26",
+"rec": "232033",
+"title": "GM"
+},
+"232667|GM": {
+"by": 2010,
+"fed": "ROU",
+"high": 2495,
+"id": 54764998,
+"list": [
+{
+"cells": [
+"SS",
+"2393",
+"5.5",
+"6.5",
+"7",
+"3",
+"2",
+"0",
+"7",
+"0",
+"0",
+"7"
+],
+"city": "Vrnjacka Banja",
+"end": "2024-10-26",
+"event": "39th European Club Cup",
+"fed": "SRB",
+"start": "2024-10-20"
+},
+{
+"cells": [
+"SS",
+"2481",
+"6",
+"6.5",
+"9",
+"6",
+"1/1w",
+"1",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Budapest",
+"end": "2026-03-07",
+"event": "Budapest Spring Festival 2026",
+"fed": "HUN",
+"start": "2026-02-27"
+},
+{
+"cells": [
+"SS",
+"2461",
+"6.5",
+"6.5",
+"9",
+"4",
+"2/1w",
+"1",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "AIX EN PROVENCE",
+"end": "2026-07-26",
+"event": "Open International d'Aix en Provence - Trophee Dole 2026 - Tournoi Masters (2100 elo)",
+"fed": "FRA",
+"start": "2026-07-18"
+},
+{
+"cells": [
+"TM",
+"2436",
+"6.5",
+"6.5",
+"9",
+"3",
+"4",
+"1",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Ankara",
+"end": "2026-08-09",
+"event": "Turkiye Chess First League - 2026",
+"fed": "TUR",
+"start": "2026-08-03"
+}
+],
+"name": "Ilinca, Felix-Antonio",
+"pb": 84,
+"publ": "2026-08-19",
+"rec": "232667",
+"title": "GM"
+},
+"232716|GM": {
+"by": 2011,
+"fed": "TUR",
+"high": 2508,
+"id": 51607948,
+"list": [
+{
+"cells": [
+"SS",
+"2586",
+"9",
+"5",
+"5",
+"9",
+"0",
+"0",
+"9",
+"0",
+"1",
+"8"
+],
+"city": "Petrovac",
+"end": "2024-11-19",
+"event": "European Individual Chess Championship 2024",
+"fed": "MNE",
+"start": "2024-11-08"
+},
+{
+"cells": [
+"SS",
+"2492",
+"6",
+"6.5",
+"9",
+"7",
+"0",
+"1",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Orosei",
+"end": "2026-05-10",
+"event": "FE 3 Sardinia world chess",
+"fed": "ITA",
+"start": "2026-05-03"
+},
+{
+"cells": [
+"SS",
+"2428",
+"7.5",
+"8",
+"10",
+"4",
+"3",
+"3",
+"10",
+"0",
+"0",
+"10"
+],
+"city": "Barcelona",
+"end": "2026-08-30",
+"event": "Obert de Sants - Ciutat de Barcelona 2026 Grup A",
+"fed": "ESP",
+"start": "2026-08-21"
+}
+],
+"name": "Kuru, Atilla",
+"pb": 85,
+"publ": "2026-09-04",
+"rec": "232716",
+"title": "GM"
+},
+"233105|IM": {
+"by": 2012,
+"fed": "IND",
+"high": 2429,
+"id": 25184237,
+"list": [
+{
+"cells": [
+"RR",
+"2415",
+"5",
+"6.5",
+"9",
+"3",
+"3/1w",
+"2",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Pozarevac",
+"end": "2025-02-12",
+"event": "RUDAR XVII - GM ROUND ROBIN",
+"fed": "SRB",
+"start": "2025-02-05"
+},
+{
+"cells": [
+"SS",
+"2407",
+"5",
+"5.5",
+"9",
+"3",
+"4",
+"2",
+"9",
+"0",
+"3",
+"6"
+],
+"city": "Budapest",
+"end": "2026-09-19",
+"event": "SixDays September Open 2026 - Group A",
+"fed": "HUN",
+"start": "2026-09-14"
+},
+{
+"cells": [
+"RR",
+"2402",
+"5.5",
+"5.5",
+"9",
+"3",
+"3",
+"3",
+"9",
+"0",
+"2",
+"7"
+],
+"city": "Budapest",
+"end": "2026-09-25",
+"event": "SixDays September 2026 - GM-A",
+"fed": "HUN",
+"start": "2026-09-20"
+}
+],
+"name": "Vivaan Vishal Shah",
+"pb": 85,
+"publ": "2026-10-19",
+"rec": "233105",
+"title": "IM"
+},
+"233106|GM": {
+"by": 2010,
+"fed": "FID",
+"high": 2495,
+"id": 34220194,
+"list": [
+{
+"cells": [
+"SS",
+"2380",
+"7",
+"7.5",
+"9",
+"3",
+"4",
+"2",
+"9",
+"0",
+"2",
+"7"
+],
+"city": "Senta",
+"end": "2025-02-10",
+"event": "GM Mix for norms Fantastico Winter 2025 group 1 SENTA",
+"fed": "SRB",
+"start": "2025-02-05"
+},
+{
+"cells": [
+"RR",
+"2410",
+"7",
+"7",
+"9",
+"3",
+"4",
+"2",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Bijeljina",
+"end": "2026-01-22",
+"event": "GM i IM Round Robin",
+"fed": "BIH",
+"start": "2026-01-17"
+},
+{
+"cells": [
+"RR",
+"2395",
+"7",
+"7",
+"9",
+"3",
+"3",
+"3",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Pozarevac",
+"end": "2026-08-15",
+"event": "RUDAR XXXVI - GM ROUND ROBIN",
+"fed": "SRB",
+"start": "2026-08-08"
+}
+],
+"name": "Kaufman, David",
+"pb": 86,
+"publ": "2026-10-28",
+"rec": "233106",
+"title": "GM"
+},
+"233153|IM": {
+"by": 2012,
+"fed": "FID",
+"high": 2324,
+"id": 55617603,
+"list": [
+{
+"cells": [
+"SS",
+"2423",
+"5.5",
+"5.5",
+"10",
+"3",
+"4",
+"3",
+"10",
+"0",
+"2",
+"9"
+],
+"city": "Moscow",
+"end": "2025-03-14",
+"event": "Chess Champions League 2025_Ivi Grand Prix Chess II",
+"fed": "RUS",
+"start": "2025-03-08"
+},
+{
+"cells": [
+"SS",
+"2500",
+"4",
+"5.5",
+"9",
+"5",
+"4",
+"0",
+"9",
+"0",
+"3",
+"6"
+],
+"city": "Moscow",
+"end": "2026-03-05",
+"event": "Aeroflot Open 2026",
+"fed": "RUS",
+"start": "2026-02-28"
+},
+{
+"cells": [
+"SS",
+"2402",
+"5.5",
+"7.5",
+"9",
+"3",
+"3",
+"1",
+"9",
+"0",
+"1",
+"8"
+],
+"city": "Beograd",
+"end": "2026-07-22",
+"event": "Serbia Open 2026 - Masters",
+"fed": "SRB",
+"start": "2026-07-13"
+}
+],
+"name": "Yurasov, Matfey",
+"pb": 85,
+"publ": "2026-10-01",
+"rec": "233153",
+"title": "IM"
+},
+"233161|IM": {
+"by": 2011,
+"fed": "FID",
+"high": 2292,
+"id": 34357904,
+"list": [
+{
+"cells": [
+"SS",
+"2457",
+"4.5",
+"4.5",
+"9",
+"3",
+"4",
+"2",
+"9",
+"0",
+"7",
+"2"
+],
+"city": "Moscow",
+"end": "2025-03-06",
+"event": "Aeroflot Open 2025",
+"fed": "RUS",
+"start": "2025-03-01"
+},
+{
+"cells": [
+"SS",
+"2419",
+"5",
+"5",
+"9",
+"3",
+"3",
+"3",
+"9",
+"0",
+"1",
+"8"
+],
+"city": "Moscow",
+"end": "2025-11-27",
+"event": "Champions League 2025_Ivi Grand Prix Chess III",
+"fed": "RUS",
+"start": "2025-11-21"
+},
+{
+"cells": [
+"RR",
+"2318",
+"6.5",
+"8",
+"9",
+"3",
+"0",
+"5",
+"9",
+"0",
+"2",
+"7"
+],
+"city": "Baku",
+"end": "2026-05-12",
+"event": "Fuad Jafarov Memorial - 2026",
+"fed": "AZE",
+"start": "2026-05-07"
+}
+],
+"name": "Temirbekov, Taimaz",
+"pb": 85,
+"publ": "2026-09-05",
+"rec": "233161",
+"title": "IM"
+},
+"233164|GM": {
+"by": 2010,
+"fed": "UZB",
+"high": 2489,
+"id": 14210207,
+"list": [
+{
+"cells": [
+"SS",
+"2536",
+"5.5",
+"5.5",
+"9",
+"6",
+"2",
+"1",
+"9",
+"0",
+"2",
+"7"
+],
+"city": "Dubai",
+"end": "2024-05-13",
+"event": "Dubai Police Global Challenge for Chess - Masters",
+"fed": "UAE",
+"start": "2024-05-03"
+},
+{
+"cells": [
+"SS",
+"2502",
+"6.5",
+"7",
+"10",
+"6",
+"2",
+"1",
+"10",
+"0",
+"1",
+"9"
+],
+"city": "Tashkent",
+"end": "2025-03-29",
+"event": "18th Intl \"Memorial of Georgy Agzamov, the first GM of Uzbekistan\" A-group",
+"fed": "UZB",
+"start": "2025-03-20"
+},
+{
+"cells": [
+"SS",
+"2474",
+"6.5",
+"6.5",
+"9",
+"5",
+"1",
+"2",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Menorca",
+"end": "2026-04-12",
+"event": "V Open Chess Menorca 2026",
+"fed": "ESP",
+"start": "2026-04-07"
+}
+],
+"name": "Begmuratov, Khumoyun",
+"pb": 83,
+"publ": "2026-04-16",
+"rec": "233164",
+"title": "GM"
+},
+"233206|GM": {
+"by": 2010,
+"fed": "FID",
+"high": 2496,
+"id": 24250775,
+"list": [
+{
+"cells": [
+"RR",
+"2413",
+"7",
+"7",
+"9",
+"3",
+"1",
+"3",
+"9",
+"0",
+"1",
+"8"
+],
+"city": "Budapest",
+"end": "2025-04-12",
+"event": "First Saturday 2025 April GM",
+"fed": "HUN",
+"start": "2025-04-05"
+},
+{
+"cells": [
+"SS",
+"2595",
+"5",
+"5.5",
+"9",
+"8",
+"0",
+"1",
+"9",
+"0",
+"1",
+"8"
+],
+"city": "Moscow",
+"end": "2026-03-05",
+"event": "Aeroflot Open 2026",
+"fed": "RUS",
+"start": "2026-02-28"
+},
+{
+"cells": [
+"SS",
+"2449",
+"6.5",
+"6.5",
+"9",
+"6",
+"0",
+"1",
+"9",
+"0",
+"3",
+"6"
+],
+"city": "Oskemen",
+"end": "2026-07-29",
+"event": "Oskemen Open 2026 MASTERS",
+"fed": "KAZ",
+"start": "2026-07-21"
+}
+],
+"name": "Zverev, Lev",
+"pb": 83,
+"publ": "2026-08-03",
+"rec": "233206",
+"title": "GM"
+},
+"233449|GM": {
+"by": 2010,
+"fed": "CZE",
+"high": 2529,
+"id": 23718293,
+"list": [
+{
+"cells": [
+"TM",
+"2502",
+"6",
+"6",
+"9",
+"3",
+"5",
+"1",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Trencin",
+"end": "2025-05-22",
+"event": "MITROPA CUP 2025 Open",
+"fed": "SVK",
+"start": "2025-05-14"
+},
+{
+"cells": [
+"SS",
+"2546",
+"5",
+"5",
+"8",
+"7",
+"0",
+"1",
+"8",
+"0",
+"0",
+"8"
+],
+"city": "Batumi",
+"end": "2025-10-14",
+"event": "European Team Ch 2025",
+"fed": "GEO",
+"start": "2025-10-05"
+},
+{
+"cells": [
+"RR",
+"2554",
+"5.5",
+"6.5",
+"9",
+"7",
+"2",
+"0",
+"9",
+"0",
+"2",
+"7"
+],
+"city": "Praha",
+"end": "2026-03-06",
+"event": "PRAGUE INTERNATIONAL CHESS FESTIVAL - CHALLENGERS TOURNAMENT 2026",
+"fed": "CZE",
+"start": "2026-02-24"
+},
+{
+"cells": [
+"SS",
+"2434",
+"6.5",
+"6.5",
+"9",
+"3",
+"5",
+"4",
+"9",
+"0",
+"1",
+"8"
+],
+"city": "Katowice",
+"end": "2026-04-20",
+"event": "European Individual Chess Championship 2026",
+"fed": "POL",
+"start": "2026-04-06"
+}
+],
+"name": "Finek, Vaclav",
+"pb": 83,
+"publ": "2026-05-01",
+"rec": "233449",
+"title": "GM"
+},
+"233540|IM": {
+"by": 2014,
+"fed": "ENG",
+"high": 2420,
+"id": 2410079,
+"list": [
+{
+"cells": [
+"SS",
+"2342",
+"6",
+"6",
+"9",
+"4",
+"2",
+"0",
+"9",
+"0",
+"8",
+"1"
+],
+"city": "Liverpool",
+"end": "2025-08-10",
+"event": "2025 British Championship",
+"fed": "ENG",
+"start": "2025-08-02"
+},
+{
+"cells": [
+"RR",
+"2288",
+"6.5",
+"6.5",
+"9",
+"1w",
+"3",
+"1",
+"9",
+"0",
+"3",
+"6"
+],
+"city": "Sheffield",
+"end": "2026-07-10",
+"event": "ECF Sheffield Training IM Norm Event",
+"fed": "ENG",
+"start": "2026-07-06"
+},
+{
+"cells": [
+"SS",
+"2378",
+"5.5",
+"6",
+"9",
+"3",
+"3",
+"1",
+"9",
+"0",
+"5",
+"4"
+],
+"city": "Coventry",
+"end": "2026-08-09",
+"event": "2026 British Championship",
+"fed": "ENG",
+"start": "2026-08-01"
+}
+],
+"name": "Banerjee, Supratit",
+"pb": 84,
+"publ": "2026-08-19",
+"rec": "233540",
+"title": "IM"
+},
+"233586|WGM": {
+"by": 2015,
+"fed": "ENG",
+"high": 2374,
+"id": 497592,
+"list": [
+{
+"cells": [
+"SS",
+"2401",
+"4.5",
+"4.5",
+"9",
+"1",
+"5",
+"3",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "AIX EN PROVENCE",
+"end": "2025-07-27",
+"event": "Open International d'Aix en Provence - Trophee Dole 2025 - Tournoi Masters (p2100 elo)",
+"fed": "FRA",
+"start": "2025-07-19"
+},
+{
+"cells": [
+"SS",
+"2420",
+"4.5",
+"5",
+"9",
+"4",
+"2",
+"1",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "AIX EN PROVENCE",
+"end": "2026-07-26",
+"event": "Open International d'Aix en Provence - Trophee Dole 2026 - Tournoi Masters (2100 elo)",
+"fed": "FRA",
+"start": "2026-07-18"
+},
+{
+"cells": [
+"TM",
+"2272",
+"7.5",
+"8",
+"11",
+"1/1w",
+"3",
+"1/5w",
+"11",
+"0",
+"0",
+"11"
+],
+"city": "Samarkand",
+"end": "2026-09-27",
+"event": "46th Chess Olympiad Samarkand 2026 Women",
+"fed": "UZB",
+"start": "2026-09-16"
+}
+],
+"name": "Sivanandan, Bodhana",
+"pb": 85,
+"publ": "2026-10-13",
+"rec": "233586",
+"title": "WGM"
+},
+"233826|WGM": {
+"by": 2010,
+"fed": "KAZ",
+"high": 2347,
+"id": 13730169,
+"list": [
+{
+"cells": [
+"SS",
+"2415",
+"5",
+"5",
+"11",
+"4/1w",
+"6",
+"0",
+"11",
+"0",
+"1",
+"10"
+],
+"city": "Samarkand",
+"end": "2025-09-16",
+"event": "FIDE Women`s Grand Swiss 2025",
+"fed": "UZB",
+"start": "2025-09-03"
+},
+{
+"cells": [
+"SS",
+"2409",
+"5",
+"5.5",
+"9",
+"1",
+"5",
+"2",
+"9",
+"0",
+"1",
+"8"
+],
+"city": "Nagykanizsa",
+"end": "2026-08-23",
+"event": "Kanizsa Open - Group A",
+"fed": "HUN",
+"start": "2026-08-15"
+},
+{
+"cells": [
+"TM",
+"2240",
+"6.5",
+"7.5",
+"9",
+"2w",
+"2/3w",
+"2w",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Samarkand",
+"end": "2026-09-27",
+"event": "46th Chess Olympiad Samarkand 2026 Women",
+"fed": "UZB",
+"start": "2026-09-16"
+}
+],
+"name": "Kaliakhmet, Elnaz",
+"pb": 86,
+"publ": "2026-11-26",
+"rec": "233826",
+"title": "WGM"
+},
+"233945|GM": {
+"by": 2011,
+"fed": "IND",
+"high": 2529,
+"id": 25940783,
+"list": [
+{
+"cells": [
+"RR",
+"2401",
+"7",
+"7.5",
+"9",
+"3",
+"3",
+"2",
+"9",
+"0",
+"2",
+"7"
+],
+"city": "Bijeljina",
+"end": "2025-10-30",
+"event": "GM4_Festival saha \"Bijeljina 2025\"",
+"fed": "BIH",
+"start": "2025-10-24"
+},
+{
+"cells": [
+"SS",
+"2433",
+"7",
+"7",
+"9",
+"3",
+"2",
+"3",
+"9",
+"0",
+"1",
+"8"
+],
+"city": "Senta",
+"end": "2026-01-08",
+"event": "GM Mix 11 Fantastico 3-8. jan 2026 SENTA",
+"fed": "SRB",
+"start": "2026-01-03"
+},
+{
+"cells": [
+"SS",
+"2423",
+"7",
+"7",
+"9",
+"3",
+"3",
+"3",
+"9",
+"0",
+"2",
+"7"
+],
+"city": "Istocno Sarajevo",
+"end": "2026-06-27",
+"event": "CHESS SUMMER IN SARAJEVO-GM MIX",
+"fed": "BIH",
+"start": "2026-06-22"
+}
+],
+"name": "Vaz, Ethan",
+"pb": 85,
+"publ": "2026-08-17",
+"rec": "233945",
+"title": "GM"
+},
+"233971|IM": {
+"by": 2011,
+"fed": "IND",
+"high": 2421,
+"id": 25968343,
+"list": [
+{
+"cells": [
+"RR",
+"2396",
+"5.5",
+"5.5",
+"9",
+"3",
+"2",
+"3",
+"9",
+"0",
+"1",
+"8"
+],
+"city": "Budapest",
+"end": "2025-11-25",
+"event": "Vezerkepzo GM November 2025",
+"fed": "HUN",
+"start": "2025-11-18"
+},
+{
+"cells": [
+"RR",
+"2387",
+"5.5",
+"5.5",
+"9",
+"3/1w",
+"3",
+"2",
+"9",
+"0",
+"1",
+"7"
+],
+"city": "Budapest",
+"end": "2026-08-01",
+"event": "SixDays July 2026 - GM-A",
+"fed": "HUN",
+"start": "2026-07-27"
+},
+{
+"cells": [
+"SS",
+"2372",
+"5.5",
+"5.5",
+"9",
+"3",
+"1",
+"2",
+"9",
+"0",
+"4",
+"5"
+],
+"city": "Nagykanizsa",
+"end": "2026-08-23",
+"event": "Kanizsa Open - Group A",
+"fed": "HUN",
+"start": "2026-08-15"
+}
+],
+"name": "Jval Saurin Patel",
+"pb": 85,
+"publ": "2026-09-30",
+"rec": "233971",
+"title": "IM"
+},
+"234083|IM": {
+"by": 2012,
+"fed": "ARM",
+"high": 2398,
+"id": 34161112,
+"list": [
+{
+"cells": [
+"SS",
+"2398",
+"5.5",
+"5.5",
+"9",
+"2",
+"2",
+"3",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Kavala",
+"end": "2025-08-04",
+"event": "34th OPEN CHESS TOURNAMENT OF KAVALA VASILIS THEODORIDIS A",
+"fed": "GRE",
+"start": "2025-07-28"
+},
+{
+"cells": [
+"SS",
+"2424",
+"5.5",
+"5.5",
+"10",
+"5",
+"3",
+"0",
+"10",
+"0",
+"0",
+"10"
+],
+"city": "Katowice",
+"end": "2026-04-20",
+"event": "European Individual Chess Championship 2026",
+"fed": "POL",
+"start": "2026-04-06"
+},
+{
+"cells": [
+"SS",
+"2351",
+"6",
+"6",
+"9",
+"3",
+"2",
+"2",
+"9",
+"0",
+"4",
+"5"
+],
+"city": "Yerevan",
+"end": "2026-12-10",
+"event": "Yerevan Open 2026 (A)",
+"fed": "ARM",
+"start": "2026-12-04"
+}
+],
+"name": "Ambartsumian, Tyhran",
+"pb": 86,
+"publ": "2026-12-21",
+"rec": "234083",
+"title": "IM"
+},
+"234127|IM": {
+"by": 2011,
+"fed": "IND",
+"high": 2408,
+"id": 33478066,
+"list": [
+{
+"cells": [
+"RR",
+"2258",
+"7",
+"8",
+"9",
+"1",
+"2",
+"3",
+"9",
+"0",
+"3",
+"6"
+],
+"city": "Novi Sad",
+"end": "2025-12-24",
+"event": "IM PUTNIK 96",
+"fed": "SRB",
+"start": "2025-12-19"
+},
+{
+"cells": [
+"RR",
+"2232",
+"7",
+"7",
+"9",
+"0",
+"3/1w",
+"2",
+"9",
+"0",
+"3",
+"6"
+],
+"city": "Budapest",
+"end": "2026-01-30",
+"event": "SixDays Budapest January 2026 - IM-A",
+"fed": "HUN",
+"start": "2026-01-25"
+},
+{
+"cells": [
+"SS",
+"2428",
+"5",
+"6",
+"9",
+"2",
+"4",
+"3",
+"9",
+"0",
+"2",
+"7"
+],
+"city": "Budapest",
+"end": "2026-03-07",
+"event": "Budapest Spring Festival 2026",
+"fed": "HUN",
+"start": "2026-02-27"
+}
+],
+"name": "Jake Shanty",
+"pb": 83,
+"publ": "2026-04-17",
+"rec": "234127",
+"title": "IM"
+},
+"234597|GM": {
+"by": 2013,
+"fed": "ARG",
+"high": 2528,
+"id": 20000197,
+"list": [
+{
+"cells": [
+"DR",
+"2486",
+"6",
+"7.5",
+"9",
+"5",
+"4",
+"0",
+"9",
+"0",
+"1",
+"8"
+],
+"city": "Madrid",
+"end": "2025-09-25",
+"event": "Nave Bellver Insud",
+"fed": "ESP",
+"start": "2025-09-17"
+},
+{
+"cells": [
+"RR",
+"2528",
+"5.5",
+"5.5",
+"9",
+"7",
+"2",
+"0",
+"9",
+"0",
+"5",
+"4"
+],
+"city": "CABA",
+"end": "2025-12-16",
+"event": "Magistral Szmetan Giardelli 2025",
+"fed": "ARG",
+"start": "2025-12-08"
+},
+{
+"cells": [
+"SS",
+"2476",
+"6",
+"6",
+"9",
+"4",
+"3",
+"2",
+"9",
+"0",
+"0",
+"8"
+],
+"city": "Orosei",
+"end": "2026-05-10",
+"event": "FE 3 Sardinia world chess",
+"fed": "ITA",
+"start": "2026-05-03"
+}
+],
+"name": "Oro, Faustino",
+"pb": 83,
+"publ": "2026-06-02",
+"rec": "234597",
+"title": "GM"
+},
+"234608|WGM": {
+"by": 2012,
+"fed": "IND",
+"high": 2376,
+"id": 33486697,
+"list": [
+{
+"cells": [
+"SS",
+"2397",
+"5",
+"5",
+"9",
+"4",
+"2",
+"2",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Orosei",
+"end": "2026-05-10",
+"event": "FE 3 Sardinia world chess",
+"fed": "ITA",
+"start": "2026-05-03"
+},
+{
+"cells": [
+"RR",
+"2237",
+"6.5",
+"6.5",
+"9",
+"2",
+"2",
+"3",
+"9",
+"0",
+"1",
+"8"
+],
+"city": "Istocno Sarajevo",
+"end": "2026-07-15",
+"event": "SAHOVSKO LJETO IM RR 3",
+"fed": "BIH",
+"start": "2026-07-10"
+},
+{
+"cells": [
+"SS",
+"2336",
+"5.5",
+"5.5",
+"9",
+"2",
+"3",
+"1",
+"9",
+"0",
+"2",
+"7"
+],
+"city": "Sarajevo",
+"end": "2026-10-21",
+"event": "GM MIX SWISS 16-21 October BIH Chess Legend Zlatko Basagic",
+"fed": "BIH",
+"start": "2026-10-16"
+}
+],
+"name": "Aamuktha Guntaka",
+"pb": 86,
+"publ": "2026-12-15",
+"rec": "234608",
+"title": "WGM"
+},
+"234641|IM": {
+"by": 2012,
+"fed": "IND",
+"high": 2396,
+"id": 25937219,
+"list": [
+{
+"cells": [
+"RR",
+"2242",
+"7",
+"7",
+"9",
+"1",
+"2",
+"4/1w",
+"9",
+"0",
+"3",
+"6"
+],
+"city": "Bijeljina",
+"end": "2026-03-30",
+"event": "IM Renome 2",
+"fed": "BIH",
+"start": "2026-03-25"
+},
+{
+"cells": [
+"SS",
+"2376",
+"5.5",
+"7",
+"9",
+"1",
+"6/1w",
+"0",
+"9",
+"0",
+"2",
+"7"
+],
+"city": "San Vicente del Raspeig (Alicante)",
+"end": "2026-04-06",
+"event": "X Open Internacional de Ajedrez Semana Santa San Vicente del Raspeig 2026 A",
+"fed": "ESP",
+"start": "2026-04-01"
+},
+{
+"cells": [
+"RR",
+"2237",
+"7",
+"7",
+"9",
+"2",
+"2",
+"3",
+"9",
+"0",
+"0",
+"7"
+],
+"city": "Novi Sad",
+"end": "2026-05-03",
+"event": "IM RR 114 Putnik",
+"fed": "SRB",
+"start": "2026-04-28"
+}
+],
+"name": "Apaar Saxena",
+"pb": 83,
+"publ": "2026-07-07",
+"rec": "234641",
+"title": "IM"
+},
+"234712|IM": {
+"by": 2012,
+"fed": "IND",
+"high": 2384,
+"id": 33362041,
+"list": [
+{
+"cells": [
+"SS",
+"2387",
+"5.5",
+"5.5",
+"9",
+"4",
+"4",
+"1",
+"9",
+"0",
+"3",
+"6"
+],
+"city": "Ahmedabad",
+"end": "2026-06-08",
+"event": "4th Gujarat International Open Grandmasters Chess Tournament-2026 (Category A)",
+"fed": "IND",
+"start": "2026-06-01"
+},
+{
+"cells": [
+"SS",
+"2390",
+"5.5",
+"5.5",
+"9",
+"3/1w",
+"2",
+"3",
+"9",
+"0",
+"3",
+"5"
+],
+"city": "Budapest",
+"end": "2026-08-14",
+"event": "Budapest One Week 2026 August GM-A",
+"fed": "HUN",
+"start": "2026-08-08"
+},
+{
+"cells": [
+"SS",
+"2475",
+"4.5",
+"4.5",
+"9",
+"6",
+"2",
+"1",
+"9",
+"0",
+"6",
+"3"
+],
+"city": "Chennai",
+"end": "2026-11-07",
+"event": "1st Chola Chess Open International Grandmasters Chess Tournament 2026",
+"fed": "IND",
+"start": "2026-10-30"
+}
+],
+"name": "Aadik Theophane Lenin",
+"pb": 86,
+"publ": "2026-12-21",
+"rec": "234712",
+"title": "IM"
+},
+"234783|IM": {
+"by": 2011,
+"fed": "AZE",
+"high": 2336,
+"id": 13424491,
+"list": [
+{
+"cells": [
+"RR",
+"2283",
+"7",
+"7",
+"9",
+"2",
+"1/1w",
+"1/1w",
+"9",
+"0",
+"5",
+"3"
+],
+"city": "Baku",
+"end": "2026-07-12",
+"event": "Aslanov Memorial-2026, Master B",
+"fed": "AZE",
+"start": "2026-07-07"
+},
+{
+"cells": [
+"RR",
+"2429",
+"5",
+"5",
+"9",
+"3",
+"2/1w",
+"2",
+"9",
+"0",
+"2",
+"7"
+],
+"city": "Guba",
+"end": "2026-09-02",
+"event": "Masters tournament dedicated to the memory Gudrat Ismayilov, Group GM",
+"fed": "AZE",
+"start": "2026-08-27"
+},
+{
+"cells": [
+"SS",
+"2286",
+"6.5",
+"6.5",
+"9",
+"3",
+"2",
+"1w",
+"9",
+"0",
+"5",
+"4"
+],
+"city": "Guba",
+"end": "2026-09-10",
+"event": "Guba Open - 2026, dedicated to the memory of Gudrat Ismayilov, Group A",
+"fed": "AZE",
+"start": "2026-09-04"
+}
+],
+"name": "Alizada, Pasham",
+"pb": 86,
+"publ": "2026-11-17",
+"rec": "234783",
+"title": "IM"
+},
+"234968|IM": {
+"by": 2012,
+"fed": "TUR",
+"high": 2444,
+"id": 26363542,
+"list": [
+{
+"cells": [
+"TM",
+"2419",
+"7",
+"7",
+"9",
+"4",
+"2",
+"1",
+"9",
+"0",
+"4",
+"5"
+],
+"city": "Ankara",
+"end": "2026-08-09",
+"event": "Turkiye Chess First League - 2026",
+"fed": "TUR",
+"start": "2026-08-03"
+},
+{
+"cells": [
+"SS",
+"2422",
+"5",
+"5.5",
+"9",
+"2",
+"4",
+"2",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Nagykanizsa",
+"end": "2026-08-23",
+"event": "Kanizsa Open - Group A",
+"fed": "HUN",
+"start": "2026-08-15"
+},
+{
+"cells": [
+"SS",
+"2378",
+"5.5",
+"6.5",
+"9",
+"3",
+"3",
+"1",
+"9",
+"0",
+"2",
+"7"
+],
+"city": "Gaziantep",
+"end": "2026-09-06",
+"event": "Gaziantep Metropolitan Municipality 1st International Gazi Open Chess Tournament - A Category",
+"fed": "TUR",
+"start": "2026-08-31"
+}
+],
+"name": "Yilmaz, Baver",
+"pb": 85,
+"publ": "2026-10-01",
+"rec": "234968",
+"title": "IM"
+},
+"235026|WIM": {
+"by": 2012,
+"fed": "IND",
+"high": 2454,
+"id": 33389454,
+"list": [
+{
+"cells": [
+"SS",
+"2385",
+"5.5",
+"5.5",
+"9",
+"2",
+"5",
+"1",
+"9",
+"0",
+"1",
+"8"
+],
+"city": "Pontevedra",
+"end": "2026-07-30",
+"event": "XIV Torneo Internacional Cidade de Pontevedra",
+"fed": "ESP",
+"start": "2026-07-24"
+},
+{
+"cells": [
+"SS",
+"2302",
+"4",
+"4.5",
+"9",
+"0",
+"3",
+"6",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Leca da Palmeira",
+"end": "2026-08-06",
+"event": "Leca Chess Open 2026",
+"fed": "POR",
+"start": "2026-07-31"
+},
+{
+"cells": [
+"SS",
+"2323",
+"4",
+"5",
+"9",
+"2",
+"1",
+"3/1w",
+"9",
+"0",
+"3",
+"6"
+],
+"city": "Sarajevo",
+"end": "2026-10-21",
+"event": "GM MIX SWISS 16-21 October BIH Chess Legend Zlatko Basagic",
+"fed": "BIH",
+"start": "2026-10-16"
+}
+],
+"name": "Modipalli Deekshitha",
+"pb": 86,
+"publ": "2026-12-15",
+"rec": "235026",
+"title": "WIM"
+},
+"235070|IM": {
+"by": 2011,
+"fed": "SCO",
+"high": 2387,
+"id": 2408953,
+"list": [
+{
+"cells": [
+"SS",
+"2293",
+"6.5",
+"6.5",
+"9",
+"2",
+"2",
+"1",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "London",
+"end": "2026-08-29",
+"event": "VI Mindsports International Festival 2026 - Super Swiss",
+"fed": "ENG",
+"start": "2026-08-24"
+},
+{
+"cells": [
+"TM",
+"2332",
+"6",
+"6",
+"9",
+"2",
+"3",
+"3",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Samarkand",
+"end": "2026-09-27",
+"event": "46th Chess Olympiad Samarkand 2026 Open",
+"fed": "UZB",
+"start": "2026-09-16"
+},
+{
+"cells": [
+"RR",
+"2397",
+"5.5",
+"5.5",
+"9",
+"3/1w",
+"3",
+"1",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "Budapest",
+"end": "2026-10-10",
+"event": "First Saturday 2026 October - GM",
+"fed": "HUN",
+"start": "2026-10-03"
+}
+],
+"name": "Vijayakumar, Rishi",
+"pb": 85,
+"publ": "2026-10-21",
+"rec": "235070",
+"title": "IM"
+},
+"235144|IM": {
+"by": 2015,
+"fed": "ENG",
+"high": 2375,
+"id": 497592,
+"list": [
+{
+"cells": [
+"SS",
+"2420",
+"5",
+"5",
+"9",
+"4",
+"2",
+"1",
+"9",
+"0",
+"0",
+"9"
+],
+"city": "AIX EN PROVENCE",
+"end": "2026-07-26",
+"event": "Open International d'Aix en Provence - Trophee Dole 2026 - Tournoi Masters (2100 elo)",
+"fed": "FRA",
+"start": "2026-07-18"
+},
+{
+"cells": [
+"TM",
+"2277",
+"8",
+"8",
+"11",
+"1/1w",
+"3",
+"1/5w",
+"11",
+"0",
+"0",
+"11"
+],
+"city": "Samarkand",
+"end": "2026-09-27",
+"event": "46th Chess Olympiad Samarkand 2026 Women",
+"fed": "UZB",
+"start": "2026-09-16"
+},
+{
+"cells": [
+"TM",
+"2284",
+"5.5",
+"5.5",
+"7",
+"2",
+"1/1w",
+"1/1w",
+"7",
+"0",
+"0",
+"7"
+],
+"city": "Budva",
+"end": "2026-10-23",
+"event": "30th European Chess Club Cup for Women",
+"fed": "MNE",
+"start": "2026-10-17"
+}
+],
+"name": "Sivanandan, Bodhana",
+"pb": 85,
+"publ": "2026-11-06",
+"rec": "235144",
+"title": "IM"
+}
+}
+}

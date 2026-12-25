@@ -8540,6 +8540,123 @@
 }
 ]
 },
+"496995|2024-06": {
+"total": 179.2,
+"tours": [
+{
+"end": "2024-04-28",
+"games": [
+[
+"Guilfoyle, John M",
+2070,
+1.0,
+30.0
+],
+[
+"Beaumont, Chris R",
+2191,
+0.0,
+-5.6
+],
+[
+"Smith, Andrew Philip",
+2055,
+1.0,
+29.2
+],
+[
+"Banerjee, Supratit",
+2060,
+1.0,
+29.6
+]
+],
+"name": "Bristol Centenary Congress including West of England Championship",
+"start": "2024-04-26"
+},
+{
+"end": "2024-05-06",
+"games": [
+[
+"Compton, Alistair",
+2023,
+0.5,
+2.0
+],
+[
+"Rabbitt, Michael",
+1952,
+0.5,
+-2.0
+],
+[
+"Rawlinson, Aidan M",
+2113,
+1.0,
+26.8
+]
+],
+"name": "2023-24 4NCL Division 3 Bishops Rounds 9-11",
+"start": "2024-05-04"
+},
+{
+"end": "2024-05-19",
+"games": [
+[
+"Marsden, Rupert",
+1786,
+0.5,
+-10.4
+],
+[
+"McGhee, David",
+1821,
+1.0,
+11.2
+],
+[
+"Bourne, Johnathan D",
+1932,
+1.0,
+17.2
+],
+[
+"Stubbs, Oliver",
+2121,
+0.5,
+7.2
+]
+],
+"name": "33rd Frome Chess Congress and Somerset Championships",
+"start": "2024-05-17"
+},
+{
+"end": "2024-05-25",
+"games": [
+[
+"Banerjee, Supratit",
+2139,
+1.0,
+28.4
+],
+[
+"Lalic, Peter D",
+2156,
+0.5,
+9.2
+],
+[
+"Dougherty, Michael",
+2100,
+0.5,
+6.4
+]
+],
+"name": "Wimbledon FIDE Congress May 2024 - FM Pool",
+"start": "2024-05-24"
+}
+]
+},
 "496995|2024-07": {
 "total": 48.4,
 "tours": [
