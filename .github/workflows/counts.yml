@@ -1,4 +1,4 @@
-name: World ranks for rapid and blitz
+name: Full FIDE lists (world ranks, girls from 1600)
 
 # Counts how many active players were rated how high on every rapid and blitz list,
 # for the world rank view. The first run fetches every list since 2012; after that
@@ -10,7 +10,7 @@ on:
         description: "Machines tried so far (set by the workflow itself)"
         default: "0"
       kind:
-        description: "rapid or blitz; empty for both"
+        description: "standard, rapid or blitz; empty for all"
         default: ""
   schedule:
     - cron: "23 7,15 1-6 * *"
@@ -26,7 +26,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        kind: ${{ fromJSON(inputs.kind && format('["{0}"]', inputs.kind) || '["rapid", "blitz"]') }}
+        kind: ${{ fromJSON(inputs.kind && format('["{0}"]', inputs.kind) || '["standard", "rapid", "blitz"]') }}
     steps:
       - name: Can this machine reach FIDE?
         id: reach
@@ -68,7 +68,7 @@ jobs:
         run: |
           git config user.name "prodigy-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/world_counts_${{ matrix.kind }}.npz data/girls_low_${{ matrix.kind }} || exit 0
+          git add data/world_counts*.npz data/girls_low* || exit 0
           git diff --cached --quiet && exit 0
           git commit -qm "World counts for ${{ matrix.kind }}"
           for i in 1 2 3 4; do git pull -q --rebase && git push -q && break; sleep 7; done

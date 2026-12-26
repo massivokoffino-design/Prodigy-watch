@@ -12,7 +12,7 @@
 import sys
 from pathlib import Path
 
-from pipeline import build, countries, exact, fide, forecast, gmwatch, live, olimpbase, playerpages, site, titles, wikidata, world, young
+from pipeline import allplayers, build, countries, exact, extras, fide, forecast, gmwatch, live, olimpbase, playerpages, site, titles, wikidata, world, young
 
 from pipeline.parts import Parts
 
@@ -61,14 +61,29 @@ def build_site(full=False):
         build.build_all(DATA, SITE, table_from=cc / "data")
         parts.done("classical")
 
-    def single_country(kind, fingerprint, out, wd):
-        """One file per country, for the country choice on the page. Never stops the site."""
+    def single_country(kind, fingerprint, dirs, wd):
+        """One file per country and continent, for the country choice on the page, and
+        everyone who can be looked up (dirs: the last one gets them). Never stops the site."""
+        full, out, pipe = {}, dirs[-1], ROOT / "pipeline"
+
+        def everyone():
+            if not full:
+                full[0] = countries.database(DATA)
+            return full[0]
+        fp = Parts.of(fingerprint, pipe / "countries.py", pipe / "ranks.py", pipe / "ranks.c")
         try:
-            if parts.stale(f"countries {kind}", Parts.of(fingerprint, ROOT / "pipeline" / "countries.py"), out / "countries.json"):
-                countries.export(countries.database(DATA), out, wd)
+            if parts.stale(f"countries {kind}", Parts.of(fp, pipe / "extras.py", extras.girls_dir(DATA)), out / "countries.json"):
+                countries.export(everyone(), out, wd, DATA)
                 parts.done(f"countries {kind}")
         except Exception as e:
             print("countries skipped:", kind, e)
+        try:
+            if parts.stale(f"players {kind}", Parts.of(fp, pipe / "allplayers.py"), out / "search.json"):
+                main, line = (allplayers.database(m)(DATA) for m in ("chesscom", "same-age"))
+                allplayers.export(everyone(), main, line, dirs, wd)
+                parts.done(f"players {kind}")
+        except Exception as e:
+            print("players skipped:", kind, e)
 
     # Rapid and blitz (FIDE lists since Sep 2012).
     for kind in ("rapid", "blitz"):
@@ -103,19 +118,20 @@ def build_site(full=False):
             if parts.stale(f"ages {kind}", fw, out[0] / "ages.json"):
                 world.export_ages(kind_db(), out, wd)
                 parts.done(f"ages {kind}")
-            if parts.stale(f"world rank {kind}", fw, out[0] / "player_eras.json"):
+            if parts.stale(f"world rank {kind}", fw, out[0] / "ages.json"):
                 if wd:
                     world.export(kind_db(), out, DATA)
                     world.export_milestones(kind_db(), out, DATA)
                     (out[0] / "world" / "index.json").write_text("[]")
-                world.export_histories(kind_db(), out, wd)
                 parts.done(f"world rank {kind}")
-            single_country(kind, fw, out[0], wd)
+            single_country(kind, fw, out, wd)
         finally:
             fide.KIND = "standard"
     try:
         if {f"{d:%Y-%m}" for d in fide.stored_months(DATA)} - set(world.load(DATA)):
             world.refresh(DATA)
+        if extras.missing(DATA):
+            extras.refresh(DATA)
     except Exception as e:  # tried again with the next build
         print("world counts skipped:", e)
     if parts.stale("live base standard", Parts.of(tables, live.export_base, live._add_world, live._cutoffs, live.REACH, live.SPARE,
@@ -130,13 +146,12 @@ def build_site(full=False):
     try:
         if parts.stale("world rank", Parts.of(tables, ROOT / "pipeline" / "world.py", DATA / "world_counts.npz"), SITE / "data" / "world" / "index.json"):
             world.export(database(), [cc / "data", SITE / "data"], DATA)
-            world.export_histories(database(), [cc / "data", SITE / "data"], DATA)
             (SITE / "data" / "world" / "index.json").write_text("[]")
             parts.done("world rank")
     except Exception as e:  # tried again with the next build
         print("world rank skipped:", e)
 
-    single_country("standard", Parts.of(tables, ROOT / "pipeline" / "world.py", DATA / "world_counts.npz"), SITE / "data", DATA)
+    single_country("standard", Parts.of(tables, ROOT / "pipeline" / "world.py", DATA / "world_counts.npz"), [cc / "data", SITE / "data"], DATA)
 
     # Experimental forecasts (GitHub Pages only) and what is worked out with the
     # same model: the chances in "Who could beat it". Never let them stop the site.
@@ -201,9 +216,12 @@ def main(cmd: str):
         print("new dates:", new)
 
     if cmd == "counts":
-        # run.py counts rapid|blitz <minutes>: places in the world on those lists
+        # run.py counts standard|rapid|blitz <minutes>: what is kept from the full lists
         fide.KIND = sys.argv[2]
-        world.fill(DATA, float(sys.argv[3]) if len(sys.argv) > 3 else 10)
+        if fide.KIND == "standard":        # classical counts come with the monthly build
+            extras.refresh(DATA)
+        else:
+            world.fill(DATA, float(sys.argv[3]) if len(sys.argv) > 3 else 10)
         fide.KIND = "standard"
 
     if cmd == "titles":
