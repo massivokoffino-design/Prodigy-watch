@@ -1,19 +1,15 @@
-"""Two small extras kept from every full FIDE list.
+"""Girls below the usual limit of 1800, kept from every full FIDE list.
 
 data/girls_low[_rapid|_blitz]/YYYY-MM.csv.gz: girls under 18 rated 1600 to 1799.
     Used for the girls lists of single countries only (pipeline/countries.py):
     outside the largest countries, few girls are rated 1800.
-data/reached[_rapid|_blitz].txt.gz: the FIDE ids of everyone ever rated 2100 or
-    more at any age, so that all of them who were on a list as juniors can be
-    looked up (pipeline/allplayers.py).
 """
 import datetime as dt
-import gzip
 from pathlib import Path
 
 from . import fide
 
-GIRLS_FROM, REACHED = 1600, 2100
+GIRLS_FROM = 1600
 START = dt.date(2001, 1, 1)
 
 
@@ -25,15 +21,6 @@ def girls_dir(data_dir: Path) -> Path:
     return data_dir / _name("girls_low")
 
 
-def reached_path(data_dir: Path) -> Path:
-    return data_dir / f"{_name('reached')}.txt.gz"
-
-
-def reached(data_dir: Path) -> set[str]:
-    p = reached_path(data_dir)
-    return set(gzip.decompress(p.read_bytes()).decode().split()) if p.exists() else set()
-
-
 def missing(data_dir: Path) -> list[str]:
     to = girls_dir(data_dir)
     return [m for m in (f"{d:%Y-%m}" for d in fide.stored_months(data_dir) if d >= START)
@@ -43,10 +30,6 @@ def missing(data_dir: Path) -> list[str]:
 def add(data_dir: Path, month: str, rows: list[dict]) -> None:
     """rows: one full list, as fide.parse_zip gives it."""
     year = int(month[:4])
-    ids = reached(data_dir)
-    more = ids | {str(r["fide_id"]) for r in rows if r["fide_id"] and (r["rating"] or 0) >= REACHED}
-    if more != ids:
-        reached_path(data_dir).write_bytes(gzip.compress("\n".join(sorted(more, key=int)).encode(), mtime=0))
     fide.save_list(girls_dir(data_dir) / f"{month}.csv.gz",
                    [r for r in rows if r["fide_id"] and r["byear"] and r["sex"] == "F" and r["byear"] >= year - 18
                     and GIRLS_FROM <= (r["rating"] or 0) < fide.MIN_RATING])
@@ -91,5 +74,5 @@ def refresh(data_dir: Path, log=print) -> int:
                 log(f"  ! {m}: {e}"); continue
             if rows:
                 add(data_dir, m, rows); new += 1
-    log(f"girls from {GIRLS_FROM}: {new} new lists; {len(reached(data_dir))} players have been rated {REACHED}")
+    log(f"girls from {GIRLS_FROM}: {new} new lists")
     return new
