@@ -21,6 +21,31 @@ MIN_NOW = 10                     # active juniors on the newest list for a count
 SAME = {"FRG": "GER", "ROM": "ROU"}     # codes that have changed for the same federation
 
 
+# These look like the entries below, but are real juniors: Samantha Edithso, Islombek
+# Sindarov, Nicholas Nip
+REAL = {"7111924", "14205475", "2005786"}
+
+
+def adult_like(key: str, fed: str, exact: bool, pts: list) -> bool:
+    """An entry that must have a wrong birth year: rated like a prodigy on the very
+    first list, and never better in the many years after. Only when FIDE is the one
+    source for the birth year, and only for classical ratings: a real junior's first
+    rapid or blitz rating can easily be their best. The 1999 and 2000 lists also gave
+    a group of Chinese children ratings that none of them came near later.
+    In the main tables such entries hardly matter, but in one country they could take
+    the records. Anyone who reached 2400 is kept, as in the main tables."""
+    ld, days, first, _ = pts[0]
+    age, top = days / 365.25, max(p[2] for p in pts)
+    if fide.KIND != "standard" or key in REAL or top >= 2400 or top - first >= 30:
+        return False
+    limit = next((r for a, r in ((8, 1900), (9, 1950), (10, 2000), (11, 2050), (12, 2120), (13, 2250)) if age < a), None)
+    if limit is None or first < limit:
+        return False
+    if ld.year in (1999, 2000) and fed == "CHN":
+        return True
+    return ld.year >= 2001 and not exact and pts[-1][1] - days >= 5 * 365
+
+
 def month_no(d: dt.date) -> int:
     return (d.year - 1970) * 12 + d.month - 1
 
@@ -48,13 +73,16 @@ def export(db, out_dir: Path, data_dir: Path | None = None, log=print) -> None:
             now[fed] += 1
     to = out_dir / "c"
     to.mkdir(parents=True, exist_ok=True)
-    keep, index = set(), []
+    keep, index, dropped = set(), [], []
     ranks: dict[tuple, int] = {}
     for fed, n in now.items():
         if n < MIN_NOW or not fed:
             continue
         players = []
         for k, pts in points[fed].items():
+            if adult_like(k, fed, bool(db.meta[k]["bk"]), pts):
+                dropped.append(f"{db.meta[k]['name']} ({fed}, {pts[0][2]} at {pts[0][1] / 365.25:.2f})")
+                continue
             m, flat, last, shift = db.meta[k], [], 0, []
             born = pts[-1][0].toordinal() - pts[-1][1]
             for i, (ld, days, rt, idle) in enumerate(pts):
@@ -75,4 +103,4 @@ def export(db, out_dir: Path, data_dir: Path | None = None, log=print) -> None:
             f.unlink()
     (out_dir / "countries.json").write_text(json.dumps(
         {"months": [month_no(d) for d in db.months], "list": sorted(index)}, separators=(",", ":")))
-    log(f"countries, {fide.KIND}: {len(index)}")
+    log(f"countries, {fide.KIND}: {len(index)}; left out as adults with a wrong birth year: {'; '.join(dropped) or 'none'}")
