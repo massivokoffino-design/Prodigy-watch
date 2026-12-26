@@ -171,11 +171,12 @@ def fill(data_dir: Path, minutes: float, log=print) -> int:
     archive has classical lists only, so these come from FIDE, one at a time and
     within a time limit; what is missing is fetched next time."""
     import time
+    from . import extras
     stop, new, failed = time.time() + minutes * 60, 0, 0
-    counts = load(data_dir)
+    counts, more = load(data_dir), set(extras.missing(data_dir))
     for d in sorted(fide.stored_months(data_dir), reverse=True):
         m = f"{d:%Y-%m}"
-        if m in counts:
+        if m in counts and m not in more:
             continue
         if time.time() > stop or failed >= 6:
             break
@@ -193,6 +194,7 @@ def fill(data_dir: Path, minutes: float, log=print) -> int:
             log(f"  {fide.KIND} {m}: no list at FIDE")
             continue
         counts[m] = count([r["fide_id"] for r in rows], [r["rating"] for r in rows], [r["flag"] for r in rows])
+        extras.add(data_dir, m, rows)
         new += 1
         save(data_dir, counts)
         log(f"  {fide.KIND} {m}: {int(counts[m][0])} active players rated {LOW} or more, best {LOW + int(np.nonzero(counts[m])[0].max())}")

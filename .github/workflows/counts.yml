@@ -41,9 +41,9 @@ jobs:
           python - <<'P' >> "$GITHUB_OUTPUT"
           import sys; sys.path.insert(0, ".")
           from pathlib import Path
-          from pipeline import fide, world
+          from pipeline import extras, fide, world
           fide.KIND = "${{ matrix.kind }}"; d = Path("data")
-          print("ok=" + str(bool({f"{m:%Y-%m}" for m in fide.stored_months(d)} - set(world.load(d)))).lower())
+          print("ok=" + str(bool({f"{m:%Y-%m}" for m in fide.stored_months(d)} - set(world.load(d)) or extras.missing(d))).lower())
           P
       - name: Try another machine
         if: steps.need.outputs.ok == 'true' && steps.reach.outputs.ok != 'true' && fromJSON(inputs.attempt || '0') < 8
@@ -65,7 +65,7 @@ jobs:
         run: |
           git config user.name "prodigy-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/world_counts_${{ matrix.kind }}.npz || exit 0
+          git add data/world_counts_${{ matrix.kind }}.npz data/girls_low_${{ matrix.kind }} data/reached_${{ matrix.kind }}.txt.gz || exit 0
           git diff --cached --quiet && exit 0
           git commit -qm "World counts for ${{ matrix.kind }}"
           for i in 1 2 3 4; do git pull -q --rebase && git push -q && break; sleep 7; done
