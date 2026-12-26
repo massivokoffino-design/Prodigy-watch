@@ -599,7 +599,7 @@ function natOwnLine(key,W,girls){               // the record line as it was whe
 }
 function drawHero(){
   const which=list==='girls'?'girls':'open';
-  const kind=lineKey(which), txt=nat?LINES[view][kind].map((t,i)=>i===1||i===2?t.replace('anyone','anyone playing '+natFor()):t):LINES[view][kind];
+  const kind=lineKey(which), txt=nat?LINES[view][kind].map((t,i)=>i===1||i===2?t.replace('anyone','anyone '+natPlay()):t):LINES[view][kind];
   document.querySelectorAll('#lineBy button').forEach(b=>{const on=b.dataset.l===kind;b.textContent=LINES[view][b.dataset.l][0];b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
   const rec=cur[which+(kind==='best'&&cur[which+'_best']?'_best':'_record')]||[], rows=(liveRows(cur[which]||[],which)||cur[which]||[]).slice(0,nat?250:1e4);
   $('#heroTitle').textContent='The record line'+(nat?' '+natFor():'')+(which==='girls'?', girls':'');
