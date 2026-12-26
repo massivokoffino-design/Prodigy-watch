@@ -46,6 +46,8 @@ a{color:inherit}
 .tcnote{max-width:62ch;margin:14px 0 0;padding:10px 14px;border-left:4px solid var(--record);background:var(--wash);font-size:15px}
 .method[hidden],.viewby[hidden]{display:none}
 .views{display:flex;flex-wrap:wrap;align-items:center;gap:14px 40px;margin-top:30px}
+.natby{display:flex;align-items:center;font-size:14px}.natby[hidden]{display:none}.natby label{color:var(--muted);margin-right:10px}.natby select{font-size:14px;font-weight:600;border:1.5px solid var(--ink);padding:6px 10px;max-width:230px}
+#thr .fill{display:none}@media (max-width:640px){#thr.g5 .fill{display:block;background:#fff}}
 .viewby{display:flex;flex-wrap:wrap;align-items:center;font-size:14px}.viewby span{color:var(--muted);margin-right:10px}
 .viewby button{all:unset;cursor:pointer;padding:6px 14px;border:1.5px solid var(--ink);font-weight:600;color:var(--ink)}.viewby button+button{border-left:0}.viewby button.on{background:var(--ink);color:#fff}.viewby button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .sub{font-size:12px;font-weight:400;color:var(--muted);white-space:nowrap}
@@ -249,6 +251,7 @@ footer a{color:var(--muted)}
 </nav>
 <div class="views">
   <div class="viewby" id="viewBy" role="group" aria-label="Rank players by" __WORLD_HIDDEN__><span>Rank players by</span><button data-v="rating" class="on" aria-pressed="true">Rating</button><button data-v="world" aria-pressed="false">World rank</button></div>
+  <div class="natby" id="natBy" hidden><label for="nat">Country</label><select id="nat"><option value="">All countries</option></select></div>
   <div class="method" id="lineBy" role="group" aria-label="Record line"><span class="lbl">Record line</span><button data-l="held"></button><button data-l="best"></button></div>
 </div>
 <p class="lede" id="lede">__LEDE__</p>
@@ -283,7 +286,7 @@ __TC_NOTE__
 
 <div id="tablecard">
   <div class="status"><span id="caption"></span><span id="cmp"></span></div>
-  <p id="worldnote" class="small" hidden>World rank is a player's place among all active players of any age on that month's FIDE __KIND_LIST__. A prodigy rank of 1 means no other junior had stood higher in the world by the same age. __WORLD_NOTE__</p>
+  <p id="worldnote" class="small" hidden>World rank is a player's place among all active players of any age on that month's FIDE __KIND_LIST__. A prodigy rank of 1 means <span id="wnWho">no other junior</span> had stood higher in the world by the same age. __WORLD_NOTE__</p>
   <p id="livenote" class="livenote" hidden></p>
 <p class="swipe">Swipe the table sideways to see all columns.</p>
   <div class="scroll"><table>
@@ -293,6 +296,7 @@ __TC_NOTE__
     </tr></thead>
     <tbody id="rows"></tbody>
   </table></div>
+  <div class="seg" id="natMore" role="group" aria-label="Number of players to show" hidden></div>
 </div>
 
 <div id="compare">
@@ -387,7 +391,7 @@ __TC_NOTE__
     <div><dt>We remove some entries, and might be wrong</dt><dd>FIDE's lists contain adults with a wrong birth year, who look like record-breaking children. We remove entries like these using FIDE's later corrections, checks for impossible rating histories and a hand-checked list. A few of them appeared in Prodigy Watch's tables. Our checks could also remove a real player by mistake.</dd></div>
     <div><dt>It keeps updating</dt><dd>Prodigy Watch stopped after the October 2026 list. This site rebuilds itself every month when FIDE publishes a new list, and live ratings update about once an hour.</dd></div>
     <div><dt>Two ways to draw the record line</dt><dd>“Best rating by each age” follows Prodigy Watch: the line only goes up. “Rating held at each age” shows the highest rating anyone actually held at that exact age, so it can drop. The tables are the same in both views.</dd></div>
-    <div><dt>Some extra views</dt><dd>Girls' rankings, comparing players at the same age, the youngest players to reach each rating, the highest ratings at each age, a ranking by place in the world, player pages, live ratings between lists, and rapid and blitz from 2012 on.</dd></div>
+    <div><dt>Some extra views</dt><dd>Girls' rankings, comparing players at the same age, the youngest players to reach each rating, the highest ratings at each age, a ranking by place in the world, rankings within one country (these also count players from before 2001 who never reached 2400), player pages, live ratings between lists, and rapid and blitz from 2012 on.</dd></div>
     <div><dt>Help us get it right</dt><dd>If something looks wrong, especially where we differ from Prodigy Watch, please report it. Fixes appear with the next update.</dd></div>
   </dl>
 </section>
@@ -417,23 +421,22 @@ const LINES={rating:{held:['Rating held at each age','Highest rating anyone held
 const PAGELINE='__LINE__', asked=new URLSearchParams(location.search);      // rating tables come with this line; the other has its own name
 let line=asked.get('line')==='best'||asked.get('line')==='held'?asked.get('line'):PAGELINE;
 const lineKey=which=>isWorld()?(line==='best'&&cur[which+'_best']?'best':'held'):PAGELINE==='best'?'best':line==='best'&&cur[which+'_best']?'best':'held';
+let viewQ='';
 function keepView(){                           // Classical, Rapid and Blitz open with the same choices
-  const q=[isWorld()?'by=world':'',line!==PAGELINE?'line='+line:''].filter(Boolean).join('&');
+  const q=[nat?'country='+nat:'',isWorld()?'by=world':'',line!==PAGELINE?'line='+line:''].filter(Boolean).join('&');
   document.querySelectorAll('nav.tc a:not(.gmw)').forEach(a=>{a.dataset.o??=a.getAttribute('href');a.setAttribute('href',a.dataset.o+(q?'?'+q:''))});
-  if(location.search&&!window.OWN_PLAYER) history.replaceState(history.state,'',location.pathname+(q?'?'+q:'')+location.hash);
+  viewQ=(location.search||nat)&&q?'?'+q:'';
+  if((location.search||nat)&&!window.OWN_PLAYER) history.replaceState(history.state,'',location.pathname+(q?'?'+q:'')+location.hash);
 }
 const nf=n=>n.toLocaleString('en-US');
 // a scale for ranks: 1 at the top, equal steps for equal factors
 const rankScale=(title,col)=>({type:'logarithmic',reverse:true,title:{display:true,text:title,color:col},
-  ticks:{color:col,autoSkip:false,callback:v=>{const l=Math.log10(v)%1;return [0,Math.log10(2),Math.log10(5)].some(x=>Math.abs(l-x)<.001)?nf(v):null}}});
+  ticks:{color:col,autoSkip:false,callback:function(v){if(this.max<=12)return Number.isInteger(v)?v:null;const l=Math.log10(v)%1;return [0,Math.log10(2),Math.log10(5)].some(x=>Math.abs(l-x)<.001)?nf(v):null}}});
 function setViewBy(v,go=true){
   view=v; document.querySelectorAll('#viewBy button').forEach(b=>{const on=b.dataset.v===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});
   keepView(); $('#worldnote').hidden=!isWorld();
   $('#tabRec').textContent=isWorld()?'Youngest to each rank':'Youngest to each rating';
-  const ld=$('#lede'); ld.dataset.o??=ld.innerHTML;
-  ld.innerHTML=isWorld()?'Each month, every junior under 18 is compared with the best place in the world any player in history had reached by the same age. Rank 1 means no one else had ever stood higher in the world by that age.':ld.dataset.o;
-  if(!go) return;
-  return loadMonth($('#month').value||latest.date.slice(0,7)).then(()=>{if(list==='compare')drawCompare();else if(list==='records')openRecords();else if(list==='ages')openAges();else if(list==='player'&&curPlayer)openPlayer(curPlayer,false)});
+  setLede(); if(go) return refresh();
 }
 const $=s=>document.querySelector(s);
 const fmtMonth=iso=>{const [y,m]=iso.split('-');return MONTHS[+m-1]+' '+y};
@@ -447,19 +450,152 @@ function delta(v){
   if(v==='new') return '<span class="new">new</span>';
   return v>0?`<span class="up">▲ ${v}</span>`:`<span class="down">▼ ${-v}</span>`;
 }
+// ------------------------------------------------------------- one country (data/c/NOR.json, see pipeline/countries.py)
+const monthKey=m=>`${1970+Math.floor(m/12)}-${String(m%12+1).padStart(2,'0')}`, monthNo=k=>(+k.slice(0,4)-1970)*12+ +k.slice(5,7)-1;
+const dayNo=m=>Date.UTC(1970,m,1)/864e5, OLDTITLE={g:'GM',m:'IM',f:'FM',c:'CM',wg:'WGM',wm:'WIM',wf:'WFM',wc:'WCM'};
+function natParse(raw){                        // each point: m month, r rating, w world rank, d age in days, off inactive
+  return raw.map(([key,name,title,sex,bk,born,id,flat,shift])=>{
+    const pts=[]; let m=0;
+    for(let i=0;i<flat.length;i+=3){m+=flat[i];pts.push({m,r:Math.abs(flat[i+1]),off:flat[i+1]<0,w:flat[i+2],d:dayNo(m)-born})}
+    for(let i=0;shift&&i<shift.length;i+=2) pts[shift[i]].d+=shift[i+1];
+    return {key,name,title:OLDTITLE[title]||title,sex,bk:!!bk,id,pts}});
+}
+// how good a point is: the rating, or the place in the world turned round so that more is better
+const natVal=(p,W)=>W?(p.w?1e7-p.w:0):p.r;
+// everyone's own best at each age, by age; cut to the lists up to month m
+function natPeaks(N,W,girls){
+  const c=N.peaks??={}, k=W+'-'+girls; if(c[k]) return c[k];
+  const out=[]; N.players.forEach((p,i)=>{if(girls&&p.sex!=='F')return;let best=0;for(const q of [...p.pts].sort((a,b)=>a.d-b.d||a.m-b.m)){const v=natVal(q,W);if(v>best){best=v;out.push({i,v,d:q.d,m:q.m})}}});
+  return c[k]=out.sort((a,b)=>a.d-b.d||a.v-b.v);
+}
+// rank of each question {i: player, v, d}: 1 + the others who had done better at the same age or younger
+function natRanks(N,W,girls,m,qs){
+  const P=natPeaks(N,W,girls), vals=[...new Set(P.map(p=>p.v))].sort((a,b)=>a-b), at=v=>{let lo=0,hi=vals.length;while(lo<hi){const x=lo+hi>>1;vals[x]<=v?lo=x+1:hi=x}return lo};
+  const tree=new Int32Array(vals.length+2), add=(j,n)=>{for(;j<tree.length;j+=j&-j)tree[j]+=n}, sum=j=>{let s=0;for(;j>0;j-=j&-j)s+=tree[j];return s};
+  const best=new Map(), out=new Array(qs.length); let total=0, n=0;
+  for(const [q,x] of qs.map((q,x)=>[q,x]).sort((a,b)=>a[0].d-b[0].d)){
+    for(;n<P.length&&P[n].d<=q.d;n++){const p=P[n];if(p.m>m)continue;const o=best.get(p.i);if(o!==undefined)add(at(o),-1);else total++;add(at(p.v),1);best.set(p.i,p.v)}
+    const own=best.get(q.i); out[x]=1+total-sum(at(q.v))-(own!==undefined&&own>q.v?1:0);
+  }
+  return out;
+}
+function natTable(N,W,girls,m){                // the players on the list of month m, and their ranks
+  const rows=[]; N.players.forEach((p,i)=>{if(girls&&p.sex!=='F')return;const q=p.pts.find(q=>q.m===m);if(q&&!q.off&&natVal(q,W))rows.push({i,v:natVal(q,W),d:q.d,q})});
+  const rk=natRanks(N,W,girls,m,rows); rows.forEach((r,x)=>r.rank=rk[x]); return rows;
+}
+function natBest(N,W,girls,m){                 // red line: the best reached by each age
+  let best=0; const out=[];
+  for(const p of natPeaks(N,W,girls)) if(p.m<=m&&p.d>=2191.5&&p.v>best){best=p.v;out.push([Math.round(p.d/365.25*100)/100,W?1e7-p.v:p.v,N.players[p.i].name])}
+  return out;
+}
+function natHeld(N,W,girls,m){                 // red line: the best held at each age (a rating counts until the next list, 400 days at most)
+  const today=dayNo(m), S=[];
+  N.players.forEach((p,i)=>{if(girls&&p.sex!=='F')return;p.pts.forEach((q,j)=>{if(q.m>m)return;const v=natVal(q,W);if(!v)return;
+    const nx=p.pts[j+1]; let end=q.d+400; if(nx&&nx.m<=m) end=Math.min(end,nx.d); end=Math.min(end,q.d+today-dayNo(q.m)+1); S.push([v,Math.max(q.d,0),Math.min(end,6576),i])})});
+  S.sort((a,b)=>b[0]-a[0]); const own=new Int32Array(6577).fill(-1), next=Int32Array.from({length:6578},(_,i)=>i);
+  const free=d=>{while(next[d]!==d){next[d]=next[next[d]];d=next[d]}return d};      // the first day not taken by something better
+  S.forEach((s,x)=>{for(let d=free(s[1]);d<s[2];d=free(d)){own[d]=x;next[d]=d+1}});
+  const out=[]; let prev=0; for(let d=2191;d<=6575;d++){const x=own[d];if(x<0)continue;if(S[x][0]!==prev){prev=S[x][0];out.push([Math.round(d/365.25*100)/100,W?1e7-prev:prev,N.players[S[x][3]].name])}}
+  return out;
+}
+function natMonth(N,W,key){                    // the same shape as data/YYYY-MM.json
+  const m=monthNo(key), before=n=>{const L=N.months.filter(x=>x<=m-n);return L.length?L[L.length-1]:null}, pm=before(1), py=before(12);
+  const out={date:key+'-01',generated:latest.generated,compared_to:{month:pm===null?null:monthKey(pm)+'-01',year:py===null?null:monthKey(py)+'-01'}};
+  for(const which of ['open','girls']){
+    const g=which==='girls', was=x=>x===null?null:new Map(natTable(N,W,g,x).map(r=>[r.i,r.rank])), bm=was(pm), by=was(py);
+    const ch=(r,b)=>!b?null:b.has(r.i)?b.get(r.i)-r.rank:'new';
+    out[which]=natTable(N,W,g,m).sort((a,b)=>a.rank-b.rank||a.d-b.d).map(r=>{const p=N.players[r.i];
+      return {fide_id:p.key,name:p.name,title:p.title,fed:N.code,rating:r.q.r,...(W?{world:r.q.w}:{}),age:r.d/365.25,bday_known:p.bk,rank:r.rank,d_month:ch(r,bm),d_year:ch(r,by)}});
+    out[which+'_record']=natHeld(N,W,g,m); out[which+'_best']=natBest(N,W,g,m);
+  }
+  return out;
+}
+function natAbove(N,W,girls,m,key){            // who was better by the same age: [name, fed, value, age, month]
+  const i=N.players.findIndex(p=>p.key===key), q=N.players[i].pts.find(q=>q.m===m), v=natVal(q,W), best=new Map();
+  for(const p of natPeaks(N,W,girls)){if(p.d>q.d)break;if(p.m<=m&&p.i!==i&&p.v>v)best.set(p.i,p)}
+  return [...best.values()].sort((a,b)=>b.v-a.v).map(p=>[N.players[p.i].name,N.code,W?1e7-p.v:p.v,p.d/365.25,monthKey(p.m)]);
+}
+let nat='', N=null, natList=null, natShow=50;     // nat: the chosen country, N: its players; '' means all countries
+const natCache={}, NATNAME={TPE:'Chinese Taipei',HKG:'Hong Kong',MAC:'Macau',PLE:'Palestine',TUR:'Turkey',FID:'FIDE flag',MYA:'Myanmar',BIH:'Bosnia and Herzegovina',CIV:'Ivory Coast'};
+const natLabel=c=>NATNAME[c]||countryName(c)||c;
+const natFor=()=>{if(nat==='FID')return 'under the FIDE flag';const n=natLabel(nat);return 'for '+(/^(United|Netherlands|Philippines|Dominican Rep|Faroe|Maldives|Bahamas)/.test(n)?'the ':'')+n};
+const natOk=c=>!!natList&&natList.list.some(x=>x[0]===c);
+async function natIndex(){if(!natList){try{const r=await fetch('data/countries.json');natList=r.ok?await r.json():{months:[],list:[]}}catch(e){natList={months:[],list:[]}}}return natList}
+async function natLoad(c){                     // true when the country can be shown
+  await natIndex(); if(!natOk(c)) return false;
+  if(!natCache[c]){try{natCache[c]={code:c,months:natList.months,players:natParse(await (await fetch(`data/c/${c}.json`)).json())}}catch(e){return false}}
+  return true;
+}
+function setLede(missing){
+  const ld=$('#lede'), W=isWorld(); ld.dataset.o??=ld.innerHTML;
+  const best=W?'the best place in the world':'the best rating', high=W?'stood higher in the world':'been rated higher';
+  if(nat) ld.textContent=`Every junior under 18 playing ${natFor()} is compared with ${best} anyone else playing ${natFor()} had reached by the same age. Rank 1 means no one playing ${natFor()} had ever ${high} by that age. Results count for the ${nat==='FID'?'flag':'country'} the player represented at the time.`;
+  else if(W) ld.textContent='Each month, every junior under 18 is compared with the best place in the world any player in history had reached by the same age. Rank 1 means no one else had ever stood higher in the world by that age.';
+  else ld.innerHTML=ld.dataset.o;
+  if(missing) ld.textContent=`Fewer than 10 juniors from ${natLabel(missing)} are on the newest list here, so all countries are shown. `+ld.textContent;
+  $('#wnWho').textContent=nat?`no other junior playing ${natFor()}`:'no other junior';
+}
+function refresh(){
+  return loadMonth($('#month').value||latest.date.slice(0,7)).then(()=>{if(list==='compare')drawCompare();else if(list==='records')openRecords();else if(list==='ages')openAges();else if(list==='player'&&curPlayer)openPlayer(curPlayer,false)});
+}
+async function setNat(c,go=true){
+  const sel=$('#nat'), asked=c;
+  if(c){sel.disabled=true;const ok=await natLoad(c);sel.disabled=false;if(!ok)c=''}
+  nat=c; N=c?natCache[c]:null; natShow=50; sel.value=c;
+  setLede(asked&&!c?asked:''); keepView(); if(go) return refresh();
+}
+// players of the chosen country who have no place in players.json: their page and Compare work as well
+function natJoin(){
+  if(!N||N.joined||!players) return; N.joined=true;
+  for(const p of N.players){ if(byKey[p.key]) continue;
+    const o={key:p.key,name:p.name,fed:N.code,title:p.title,sex:p.sex,bk:p.bk,id:p.id,pts:p.pts.map(q=>[Math.round(q.d/365.25*100)/100,q.r,monthKey(q.m)]),w:p.pts.map(q=>q.w)};
+    players.push(o); byKey[p.key]=o; playerInfo(o)}
+}
+const natFirst=(p,W,t)=>[...p.pts].sort((a,b)=>a.d-b.d).find(q=>W?q.w&&q.w<=t:q.r>=t);
+async function natRecords(W){                  // the same shape as data/milestones.json
+  const get=async(k,f)=>{if(!msAll[k]){try{msAll[k]=await (await fetch('data/'+f)).json()}catch(e){return {}}}return msAll[k]};
+  const all=W?await get('world','world_milestones.json'):await get('rating','milestones.json');
+  const T=W?all.thresholds||[]:[1900,2000,2100,2200,2300,2400,2500,2600,2700], out={thresholds:[],open:{},girls:{},targets:all.targets};
+  for(const t of T){
+    for(const which of ['open','girls']){
+      out[which][t]=N.players.filter(p=>which==='open'||p.sex==='F').map(p=>{const q=natFirst(p,W,t);if(!q)return null;
+        const ex=!W&&((all[which]||{})[t]||[]).find(r=>String(r[5])===p.key&&r.length>6&&r[4]===monthKey(q.m));      // the exact day, where it is known
+        return ex||[p.name,N.code,Math.round(q.d/365.25*100)/100,W?q.w:q.r,monthKey(q.m),p.key]}).filter(Boolean).sort((a,b)=>(a.length>6?a[6]:a[2])-(b.length>6?b[6]:b[2])).slice(0,250);
+    }
+    if(out.open[t].length) out.thresholds.push(t);
+  }
+  return out;
+}
+function natAges(){                            // the same shape as data/ages.json
+  const out={};
+  for(const W of [false,true]) for(const which of ['open','girls']){
+    const tab=out[(W?'w_':'')+which]={};
+    for(let y=6;y<18;y++) tab[y]=N.players.filter(p=>which==='open'||p.sex==='F').map(p=>{
+      const q=p.pts.filter(q=>Math.floor(q.d/365.25)===y&&natVal(q,W)).sort((a,b)=>natVal(b,W)-natVal(a,W)||a.d-b.d)[0];
+      return q&&[p.name,N.code,W?q.w:q.r,Math.floor(q.d/365.25*100)/100,monthKey(q.m),p.key]}).filter(Boolean).sort((a,b)=>(W?a[2]-b[2]:b[2]-a[2])||a[3]-b[3]).slice(0,25);
+  }
+  return out;
+}
+function natCurve(key,W,girls,now){            // a player's rank within the country at each point: at the time, or counted today
+  const i=N.players.findIndex(p=>p.key===key), me=N.players[i]; if(!me||(girls&&me.sex!=='F')) return [];
+  const P=natPeaks(N,W,girls), newest=N.months[N.months.length-1];
+  return me.pts.filter(q=>natVal(q,W)).map(q=>{const v=natVal(q,W), m=now?newest:q.m, up=new Set();
+    for(const p of P){if(p.d>q.d)break;if(p.v>v&&p.m<=m&&p.i!==i)up.add(p.i)}
+    return {x:q.d/365.25,y:1+up.size,m:monthKey(q.m)}});
+}
 function drawHero(){
   const which=list==='girls'?'girls':'open';
-  const kind=lineKey(which), txt=LINES[view][kind];
+  const kind=lineKey(which), txt=nat?LINES[view][kind].map((t,i)=>i===1||i===2?t.replace('anyone','anyone playing '+natFor()):t):LINES[view][kind];
   document.querySelectorAll('#lineBy button').forEach(b=>{const on=b.dataset.l===kind;b.textContent=LINES[view][b.dataset.l][0];b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
-  const rec=cur[which+(kind==='best'&&cur[which+'_best']?'_best':'_record')]||[], rows=liveRows(cur[which]||[],which)||cur[which]||[];
-  $('#heroTitle').textContent=which==='girls'?'The record line, girls':'The record line';
+  const rec=cur[which+(kind==='best'&&cur[which+'_best']?'_best':'_record')]||[], rows=(liveRows(cur[which]||[],which)||cur[which]||[]).slice(0,nat?250:1e4);
+  $('#heroTitle').textContent='The record line'+(nat?' '+natFor():'')+(which==='girls'?', girls':'');
   const W=isWorld(); $('#legendTxt').textContent=txt[1]; $('#asideTxt').textContent=txt[2];
   const css=getComputedStyle(document.documentElement);
   const C=n=>css.getPropertyValue(n).trim();
   const line=rec.filter(r=>r[0]>=6).map(r=>({x:r[0],y:r[1],n:r[2]}));
   if(line.length) line.push({x:18,y:line[line.length-1].y,n:line[line.length-1].n});
   const dots=rows.map(r=>({x:r.age,y:W?r.world:r.rating,n:r.name,rk:r.rank}));
-  const lo=Math.max(6,Math.floor(Math.min(...dots.map(d=>d.x),18)));
+  const lo=Math.max(6,Math.floor(Math.min(...dots.map(d=>d.x),nat&&line.length?line[0].x:18,17)));
   if(hero) hero.destroy();
   let hoverAge=null;
   const recordAt=a=>{let cur=null;for(const r of rec){if(r[0]<=a)cur=r;else break}return cur};
@@ -499,7 +635,7 @@ let LIVE=null, liveOn=false;
 const LIVE_KIND='__LIVE_KIND__';
 $('#cmpKind').textContent=LIVE_KIND==='standard'?'classical':LIVE_KIND;
 const livePart=()=>LIVE&&LIVE.kinds&&LIVE.kinds[LIVE_KIND];
-const liveFresh=()=>{const P=livePart();return P&&P.month===latest.date.slice(0,7)&&(Date.now()-Date.parse(LIVE.updated))<3*864e5};
+const liveFresh=()=>{if(nat)return false;const P=livePart();return P&&P.month===latest.date.slice(0,7)&&(Date.now()-Date.parse(LIVE.updated))<3*864e5};
 function liveFor(id,lst){
   if(!liveOn||!liveFresh()) return null;
   const L=livePart().lists; id=Number(id);
@@ -542,13 +678,13 @@ const placesCell=r=>{if(!r.live) return `${nf(r.world)}<div class="sub">rating $
   return `${nf(r.world)}<span class="ld ${d>=0?'up':'down'}" title="${d===0?'Same place':nf(Math.abs(d))+(d>0?' places up':' places down')} since the monthly list, from ${r.games} game${r.games===1?'':'s'}">${d===0?'±0':(d>0?'▲ ':'▼ ')+nf(Math.abs(d))}</span>${glassBtn(r)}<div class="sub">rating ${r.rating.toFixed(1)}</div>`};
 const valCell=r=>(isWorld()?placesCell(r):ratingCell(r))+(r.days?`<div class="sub">games ${daySpan(r.days)}</div>`:'');
 function render(){
-  if(isWorld()!==!!cur.world) return;          // the other view's table is still loading
+  if(isWorld()!==!!cur.world||(cur.nat||'')!==nat) return;          // the other view's table is still loading
   const q=foldText($('#q').value.trim()), words=q.split(/\s+/);
   const fits=r=>{if(!q)return true;const t=foldText(r.name+' '+r.fed+' '+countryName(r.fed));return words.every(w=>t.includes(w))};
   const rows=(cur[list]||[]).filter(fits), all=liveRows(cur[list]||[]);
   $('#issue').textContent=fmtMonth(cur.date);
-  $('#caption').textContent=`${rows.length} ${list==='open'?'players':'girls'} on the ${fmtMonth(cur.date)} list`;
-  const lv=all&&all.filter(fits); const shown=lv||rows;
+  $('#caption').textContent=`${rows.length} ${list==='open'?(nat?'junior':'player')+(rows.length===1?'':'s'):(rows.length===1?'girl':'girls')}${nat?' playing '+natFor():''} on the ${fmtMonth(cur.date)} list`;
+  const lv=all&&all.filter(fits); const shown=nat?rows.slice(0,natShow):lv||rows; natMore(rows.length);
   if(lv) $('#caption').textContent=`${lv.length} ${list==='open'?'players':'girls'} if a new list came out today`;
   $('#livenote').hidden=!lv; $('#thLive').hidden=!lv; $('#thMonth').hidden=!!lv;
   if(lv){const n=all.filter(r=>r.live).length, nw=all.filter(r=>r.isNew).length, gone=(cur[list]||[]).filter(r=>!all.some(x=>x.fide_id===r.fide_id)).length;$('#livenote').innerHTML=`<b>Live:</b> ${n} ${n===1?'player has':'players have'} played ${LIVE_KIND==='standard'?'classical':LIVE_KIND} games broadcast on Lichess since the ${fmtMonth(cur.date)} list. The table is what a new list would look like today${nw||gone?`: ${[nw?`${nw} ${nw===1?'player is':'players are'} new`:'',gone?`${gone} ${gone===1?'has':'have'} dropped out`:''].filter(Boolean).join(' and ')}`:''}. Click the magnifying glass to see every game. Updated ${new Date(LIVE.updated).toLocaleString('en-GB',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})} your time. Games that are not broadcast are missing until FIDE's next list.`}
@@ -567,8 +703,16 @@ function render(){
       ${lv?'':`<td class="hide-sm">${delta(r.d_month)}</td>`}
       <td class="hide-sm">${delta(lv&&typeof r.d_year==='number'&&r.rank0!=null?r.d_year+r.rank0-r.rank:r.d_year)}</td>
     </tr>`).join(''):'<tr><td colspan="8" class="empty">Not on this list. Looking through all players…</td></tr>';
+  if(!q&&!shown.length) $('#rows').innerHTML=`<tr><td colspan="8" class="empty">No ${list==='girls'?'girls':'juniors'} ${nat?'playing '+natFor()+' ':''}${isWorld()?'with a known world rank':'rated 1800 or more'} on this list.</td></tr>`;
   if(q&&!shown.length) searchAll(q);
   if(list!=='compare') drawHero();
+}
+function natMore(n){                           // a country can have hundreds of juniors: 50 at first, never more than 250
+  const box=$('#natMore'); box.hidden=!nat||n<=50; if(box.hidden) return;
+  const sizes=[50,100,250].filter(x=>x<n); if(n<=250) sizes.push(Infinity);
+  const pick=sizes.find(x=>x>=natShow)||sizes[sizes.length-1];
+  box.innerHTML=sizes.map(x=>`<button data-n="${x}" class="${x===pick?'on':''}" aria-pressed="${x===pick}">${x===Infinity?`All ${n}`:x===50?'Show 50':x}</button>`).join('');
+  box.querySelectorAll('button').forEach(b=>b.onclick=()=>{natShow=+b.dataset.n;render()});
 }
 let lastList='open';
 function setView(v){
@@ -584,7 +728,7 @@ function setView(v){
   if(v==='compare') openCompare();
   else if(v==='records') openRecords();
   else if(v==='ages') openAges();
-  else if(table){ history.replaceState(history.state,'',v==='girls'?'#girls':HOME); render(); }
+  else if(table){ history.replaceState(history.state,'',v==='girls'?'#girls':HOME+viewQ); render(); }
 }
 document.querySelectorAll('nav.sections>button').forEach(b=>b.onclick=()=>setView(b.dataset.list));
 $('#q').oninput=render;
@@ -621,20 +765,25 @@ async function toggleAbove(btn,id){
   const tr=btn.closest('tr'), open=btn.getAttribute('aria-expanded')==='true';
   if(open){btn.setAttribute('aria-expanded','false');document.getElementById('a'+id)?.remove();return}
   btn.setAttribute('aria-expanded','true');
-  const W=isWorld(), key=(W?'world/above/':'above/')+cur.date.slice(0,7);
-  if(!aboveCache[key]){try{aboveCache[key]=await (await fetch(`data/${key}.json`)).json()}catch(e){aboveCache[key]={}}}
+  const W=isWorld(), key=(nat?nat+'/':'')+(W?'world/above/':'above/')+cur.date.slice(0,7);
+  if(nat) aboveCache[key]={[list]:{[id]:natAbove(N,W,list==='girls',monthNo(cur.date),String(id))}};
+  else if(!aboveCache[key]){try{aboveCache[key]=await (await fetch(`data/${key}.json`)).json()}catch(e){aboveCache[key]={}}}
   const rows=((aboveCache[key][list]||{})[id])||[];
   const me=(cur[list]||[]).find(r=>String(r.fide_id)===String(id));
   const row=document.createElement('tr'); row.className='above'; row.id='a'+id;
   const lvN=liveOn&&liveFresh()?(livePart().lists[(W?'w_':'')+list]||[]).find(e=>String(e.id)===String(id)):null;
   if(!me){row.innerHTML='<td colspan="8"><div class="abin"><p>This player is not on the monthly list, only on the live one. The players above are shown when the next monthly list is out.</p></div></td>';tr.after(row);return}
-  row.innerHTML=`<td colspan="8"><div class="abin"><h3>${rows.length} ${W?(rows.length===1?'player':'players')+' stood higher in the world than number '+nf(me.world):(rows.length===1?'player was':'players were')+' rated higher than '+me.rating} by age ${me?me.age.toFixed(2):''}${list==='girls'?' (girls only)':''}</h3>${lvN?`<p class="small">This is the official ${fmtMonth(cur.date)} list. Live, the player is rank ${lvN.rank}${lvN.live?` at ${lvN.live.toFixed(1)}`:''}, age ${lvN.age.toFixed(2)}.</p>`:''}${rows.length?`<ol>${rows.map(p=>`<li><span class="fl">${flag(p[1])}</span><b>${esc(p[0])}</b> ${W?'no. '+nf(p[2]):p[2]} <span>from the ${fmtMonth(p[4]+'-01')} list, age ${p[3].toFixed(2)}</span></li>`).join('')}</ol>`:'<p>The list could not be loaded.</p>'}</div></td>`;
+  row.innerHTML=`<td colspan="8"><div class="abin"><h3>${rows.length} ${W?(rows.length===1?'player':'players')+' stood higher in the world than number '+nf(me.world):(rows.length===1?'player ':'players ')+(nat?'had been':rows.length===1?'was':'were')+' rated higher than '+me.rating} ${nat?natFor()+' ':''}by age ${me?me.age.toFixed(2):''}${list==='girls'?' (girls only)':''}</h3>${lvN?`<p class="small">This is the official ${fmtMonth(cur.date)} list. Live, the player is rank ${lvN.rank}${lvN.live?` at ${lvN.live.toFixed(1)}`:''}, age ${lvN.age.toFixed(2)}.</p>`:''}${rows.length?`<ol>${rows.map(p=>`<li><span class="fl">${flag(p[1])}</span><b>${esc(p[0])}</b> ${W?'no. '+nf(p[2]):p[2]} <span>from the ${fmtMonth(p[4]+'-01')} list, age ${p[3].toFixed(2)}</span></li>`).join('')}</ol>`:'<p>The list could not be loaded.</p>'}</div></td>`;
   tr.after(row);
 }
 async function loadMonth(key){
+  if(nat){
+    const ck=`${nat}/${view}/${key}`; if(!cache[ck]){cache[ck]=natMonth(N,isWorld(),key);cache[ck].nat=nat}
+    cur=cache[ck]; cur.world=isWorld(); liveButton(); render(); return;
+  }
   const at=view, ck=(isWorld()?'world/':'')+key;
   if(!cache[ck]){try{cache[ck]=await (await fetch(`data/${ck}.json`)).json()}catch(e){if(at==='world'&&isWorld()){setViewBy('rating',false);await loadMonth(key);$('#caption').textContent='World rank could not be loaded for this month, so this is the rating view.'}return}}
-  if(at!==view) return;
+  if(at!==view||nat) return;
   cur=cache[ck]; cur.world=isWorld(); if(!isWorld()) ratingCur=cur;
   liveButton(); render();
 }
@@ -660,12 +809,12 @@ document.querySelectorAll('#viewBy button').forEach(b=>b.onclick=()=>{if(view!==
 // ------------------------------------------------------------- compare
 const COLORS=['#1d3fa8','#d2142d','#0f7a6a','#c98a00'];
 let players=null, byKey={}, picked=[], chart=null;
+const playerInfo=p=>{const f=p.pts[0]; p.by=f?Math.floor(+f[2].slice(0,4)+(+f[2].slice(5,7)-1)/12-f[0]):'';
+  p.best=Math.max(...p.pts.map(x=>x[1])); p.q=foldText(p.name+' '+p.fed+' '+countryName(p.fed))};
 async function loadPlayers(){
-  if(players) return;
+  if(players){natJoin();return}
   try{players=await (await fetch('data/players.json')).json()}catch(e){players=[]}
-  const fold=t=>t.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-  players.forEach(p=>{byKey[p.key]=p; p.by=p.pts.length?Math.floor(+p.pts[0][2].slice(0,4)+(+p.pts[0][2].slice(5,7)-1)/12-p.pts[0][0]):'';
-    p.best=Math.max(...p.pts.map(x=>x[1])); p.q=fold(p.name+' '+p.fed+' '+countryName(p.fed))});
+  players.forEach(p=>{byKey[p.key]=p; playerInfo(p)}); natJoin();
 }
 function showTab(name){setView(name)}
 async function addCompare(key,go){
@@ -712,7 +861,7 @@ function worldLive(id){if(!liveOn||!liveFresh())return null;id=Number(id);const 
 let eras=null;                                 // per player: rank in own time (open, girls), world rank
 async function loadEras(){if(!eras){try{eras=await (await fetch('data/player_eras.json')).json()}catch(e){eras={}}}return eras}
 function worldPts(k){                          // a player's points with world rank in place of rating
-  const w=(eras&&eras[k]||[])[2]||[], pts=byKey[k].pts.map((p,i)=>[p[0],w[i],p[2]]).filter(p=>p[1]>0);
+  const w=(eras&&eras[k]||[])[2]||byKey[k].w||[], pts=byKey[k].pts.map((p,i)=>[p[0],w[i],p[2]]).filter(p=>p[1]>0);
   if(liveOn&&liveFresh()){const id=Number(k),L=livePart().lists,e=[...(L.w_open||[]),...(L.w_girls||[])].find(e=>e.id===id&&e.live);if(e)pts.push([e.age,e.world,'live'])}
   return {...byKey[k],pts};
 }
@@ -721,7 +870,7 @@ async function drawCompare(){
   if(isWorld()&&!eras){await loadEras();if(list!=='compare')return}
   $('#chips').innerHTML=picked.map((k,i)=>`<span class="chip"><i class="key" style="background:${COLORS[i]}"></i>${flag(byKey[k].fed)}${esc(byKey[k].name)}<button onclick="picked.splice(${i},1);drawCompare()" aria-label="Remove ${esc(byKey[k].name)}">×</button></span>`).join(' ');
   document.querySelectorAll('.presets button').forEach(b=>b.disabled=picked.includes(b.dataset.k)||picked.length>=4);
-  history.replaceState(null,'',picked.length?'#compare='+picked.join(','):HOME);
+  history.replaceState(null,'',picked.length?'#compare='+picked.join(','):HOME+viewQ);
   const has=picked.length>0;
   $('#cmpEmpty').style.display=has?'none':'block'; $('#cmpBody').style.display=has?'block':'none';
   if(!has) return;
@@ -761,15 +910,16 @@ $('#age').addEventListener('input',()=>{$('#age').dataset.set=1;drawTable();char
 let ms=null, msT='2500', msSex='open', msAge='18', msShow=30, msEvery=null;      // msAge: only for world ranks
 const msAll={}, msPick={rating:'2500',world:'1000'};      // both views keep their own table and choice
 async function openRecords(){
-  const at=view;
-  if(!msAll[at]){let d;try{d=await (await fetch(at==='world'?'data/world_milestones.json':'data/milestones.json')).json()}catch(e){d={thresholds:[],open:{},girls:{}}}
-    msAll[at]=d;}
-  if(at!==view||list!=='records') return;
-  ms=msAll[at]; msT=msPick[at];
+  const at=view, of=nat, id=nat?nat+'/'+at:at;
+  if(!msAll[id]&&nat) msAll[id]=await natRecords(at==='world');
+  if(!msAll[id]){let d;try{d=await (await fetch(at==='world'?'data/world_milestones.json':'data/milestones.json')).json()}catch(e){d={thresholds:[],open:{},girls:{}}}
+    msAll[id]=d;}
+  if(at!==view||of!==nat||list!=='records') return;
+  ms=msAll[id]; msT=msPick[at];
   const h=!isWorld()&&location.hash.match(/^#records=(\d+)-(open|girls)/); if(h){msT=h[1];msSex=h[2]}
   if(!ms.thresholds.includes(+msT)&&ms.thresholds.length) msT=String(ms.thresholds[Math.floor(ms.thresholds.length/2)]);
-  $('#thr').className='seg'+(isWorld()?' g5':'');
-  $('#thr').innerHTML=ms.thresholds.map(t=>`<button data-t="${t}">${isWorld()?nf(t):t}</button>`).join('');
+  $('#thr').className='seg'+(isWorld()||nat?' g5':'');
+  $('#thr').innerHTML=ms.thresholds.map(t=>`<button data-t="${t}">${isWorld()?nf(t):t}</button>`).join('')+(nat?'<i class="fill"></i>'.repeat((5-ms.thresholds.length%5)%5):'');
   $('#thr').querySelectorAll('button').forEach(b=>b.onclick=()=>{msT=b.dataset.t;drawRecords()});
   $('#recSex').querySelectorAll('button').forEach(b=>b.onclick=()=>{msSex=b.dataset.sex;drawRecords()});
   $('#recAge').querySelectorAll('button').forEach(b=>b.onclick=()=>{msAge=b.dataset.age;drawRecords()});
@@ -826,7 +976,7 @@ function drawRecords(){
   $('#thr').classList.toggle('g7',!!older);
   if(older&&!older.open[msT]){msT=Object.keys(older.open).map(Number).sort((a,b)=>b-a)[0]+'';return drawRecords()}
   let rows=((older||ms)[msSex]||{})[msT]||[];
-  const total=W&&ms.totals?((ms.totals[older?msAge:'18']||{})[msSex]||{})[msT]||0:0, more=$('#recMore');
+  const total=nat?rows.length:W&&ms.totals?((ms.totals[older?msAge:'18']||{})[msSex]||{})[msT]||0:0, more=$('#recMore');
   more.hidden=total<=30;
   if(total>30){
     const sizes=[30,50,100,250].filter(n=>n<total); if(total<=250) sizes.push(Infinity);      // never more than 250
@@ -834,19 +984,20 @@ function drawRecords(){
     more.innerHTML=sizes.map(n=>`<button data-n="${n}" class="${n===pick?'on':''}" aria-pressed="${n===pick}">${n===Infinity?`All ${nf(total)}`:(n===30?'Show 30':n)}</button>`).join('');
     more.querySelectorAll('button').forEach(b=>b.onclick=async()=>{
       msShow=+b.dataset.n;
-      if(msShow>30&&!msEvery){b.textContent='Loading';try{msEvery=await (await fetch('data/world_all.json')).json()}catch(e){msShow=30}}
+      if(!nat&&msShow>30&&!msEvery){b.textContent='Loading';try{msEvery=await (await fetch('data/world_all.json')).json()}catch(e){msShow=30}}
       drawRecords()});
-    if(pick>30&&msEvery) rows=msEvery[older?msAge:'18'][msSex][msT].slice(0,pick).map(([i,a,w,m])=>{const p=msEvery.players[i];return [p[0],p[1],a,w,`${1970+Math.floor(m/12)}-${String(m%12+1).padStart(2,'0')}`,p[2]]});
+    if(nat) rows=rows.slice(0,pick);
+    else if(pick>30&&msEvery) rows=msEvery[older?msAge:'18'][msSex][msT].slice(0,pick).map(([i,a,w,m])=>{const p=msEvery.players[i];return [p[0],p[1],a,w,`${1970+Math.floor(m/12)}-${String(m%12+1).padStart(2,'0')}`,p[2]]});
   }
   const anyExact=rows.some(r=>r.length>6);
-  $('#recNote').textContent=!rows.length?'':`The ${nf(rows.length)} youngest ${msSex==='girls'?'girls':'players'} to reach ${W?`the top ${nf(+msT)} in the world`:`a FIDE rating of ${msT}`} before turning ${older?msAge:18}. `+(W&&ms.targets?`On the newest list that takes a rating of about ${ms.targets[msT]}. `:'')+
+  $('#recNote').textContent=!rows.length?'':`The ${nf(rows.length)} youngest ${msSex==='girls'?'girls':nat?'juniors':'players'}${nat?' playing '+natFor():''} to reach ${W?`the top ${nf(+msT)} in the world`:`a FIDE rating of ${msT}`} before turning ${older?msAge:18}. `+(W&&ms.targets?`On the newest list that takes a rating of about ${ms.targets[msT]}. `:'')+
     (W?'Ages are on the first day of the first list where the player stood that high.'+(LIVE_KIND!=='standard'&&rows.some(r=>r[4]==='2013-07')?' World ranks start in July 2013 here, so those listed with that month may have got there earlier.':''):anyExact?'Ages marked exact are on the day of the game that first took the player to the rating, worked out game by game within the rating period that put it on the list. Where only the tournament\'s dates are known, the age shows how many days it can be off. The others are on the first day of the list where the rating first appeared.':'Ages are on the first day of the list where the rating first appeared.');
   $('#recTable tbody').innerHTML=rows.length?rows.map((r,i)=>{
     const ex=r.length>6, age=ex?r[6]:r[2], off=ex?(r[11]||0):0;
     const tip=ex?`Reached in game ${r[9]} of ${r[10]} at ${r[8]}, ${off?`on about ${fmtDay(r[7])} (FIDE gives only the tournament\'s dates, so it can be ${off} day${off===1?'':'s'} off)`:`on ${fmtDay(r[7])}`}. On the ${fmtMonth(r[4]+'-01')} list the age was ${r[2].toFixed(2)}.`:'';
     return `<tr${i===0?' class="r1"':''}><td class="rk">${i+1}</td>
     <td class="nm"><span class="fed" style="margin-right:8px">${flag(r[1])}</span>${r[5]?`<a class="pl" href="#player=${r[5]}" onclick="openPlayer('${r[5]}');return false">${esc(r[0])}</a>`:esc(r[0])}</td>
-    <td>${age.toFixed(2)}${ex?` <span class="exact${off?' near':''}" title="${esc(tip)}">${off?`± ${off} day${off===1?'':'s'}`:'exact'}</span>`:''}</td><td class="rt">${W?nf(r[3]):r[3]}</td><td class="hide-sm">${ex?fmtDay(r[7]):fmtMonth(r[4]+'-01')}</td></tr>`}).join(''):`<tr><td colspan="5" class="empty">No one has reached this ${W?'place':'rating'} before ${older?msAge:18} yet.</td></tr>`;
+    <td>${age.toFixed(2)}${ex?` <span class="exact${off?' near':''}" title="${esc(tip)}">${off?`± ${off} day${off===1?'':'s'}`:'exact'}</span>`:''}</td><td class="rt">${W?nf(r[3]):r[3]}</td><td class="hide-sm">${ex?fmtDay(r[7]):fmtMonth(r[4]+'-01')}</td></tr>`}).join(''):`<tr><td colspan="5" class="empty">No ${msSex==='girls'?'girl':'one'}${nat?' playing '+natFor():''} has reached this ${W?'place':'rating'} before ${older?msAge:18} yet.</td></tr>`;
   drawChallengers();
 }
 // ------------------------------------------------------------- player page
@@ -854,6 +1005,11 @@ let pranks=null, pChart=null, pRankChart=null;
 const HOME=new URL('.',document.baseURI).pathname;
 let pushedPlayer=false, pEra='then';
 let curPlayer=null;
+async function allTable(W){                    // this month's table for all countries, also while a single one is shown
+  const m=$('#month').value||latest.date.slice(0,7), k=(W?'world/':'')+m;
+  if(!cache[k]){try{cache[k]=await (await fetch(`data/${k}.json`)).json()}catch(e){return W?{open:[],girls:[],date:m+'-01'}:latest}}
+  return cache[k];
+}
 async function openPlayer(id,push=true){
   id=String(id); curPlayer=id;
   if(push){
@@ -861,7 +1017,7 @@ async function openPlayer(id,push=true){
     history.pushState({player:id},'','#player='+id); pushedPlayer=true;
   }
   await Promise.all([loadPlayers(),loadEras()]);
-  const W=isWorld(), cur=W?tableNow():ratingCur;
+  const W=isWorld(), own1=nat&&N.players.find(p=>p.key===id), cur=nat?await allTable(W):W?tableNow():ratingCur, home=own1?tableNow():cur;
   if(!pranks){try{pranks=await (await fetch('data/player_ranks.json')).json()}catch(e){pranks={}}}
   const p=withLive(byKey[id]); const lv=W?worldLive(id):liveFor(id); const rows=(cur.open||[]).concat(cur.girls||[]); const row=rows.find(r=>String(r.fide_id)===id);
   const name=p?p.name:(row?row.name:'Unknown player'), fed=p?p.fed:(row?row.fed:''), title=p?p.title:(row?row.title:'');
@@ -870,11 +1026,13 @@ async function openPlayer(id,push=true){
   const born=p&&p.by?`born ${p.by}`:'';
   $('#pMeta').textContent=[title||null,fed||null,born||null].filter(Boolean).join(', ');
   const rk=W?{}:pranks[id]||{}; const stats=[];
+  if(own1) for(const lab of own1.sex==='F'?['open','girls']:['open']){
+    const r=(home[lab]||[]).find(r=>r.fide_id===id); if(r) stats.push(`<div>${lab==='girls'?'Girls list, ':''}rank ${natFor()} now<b class="${r.rank===1?'rec1':''}">${r.rank}</b></div>`)}
   if(W&&p){                                    // the same figures, by place in the world
     const E=eras[id]||[], P=byKey[id].pts;
     for(const [lab,A] of [['open',E[3]||[]],['girls',E[4]||[]]]){
       const best=A.reduce((b,v,i)=>v&&(b<0||v<A[b])?i:b,-1); if(best<0) continue;
-      const pre=lab==='girls'?'Girls list, ':'', nowRow=(cur[lab]||[]).find(r=>String(r.fide_id)===id);
+      const pre=(nat?'All countries, ':'')+(lab==='girls'?(nat?'girls list, ':'Girls list, '):''), nowRow=(cur[lab]||[]).find(r=>String(r.fide_id)===id);
       stats.push(`<div>${pre}rank now<b class="${nowRow&&nowRow.rank===1?'rec1':''}">${nowRow?nowRow.rank:'not listed'}</b></div>`);
       stats.push(`<div>${pre}best rank<b class="${A[best]===1?'rec1':''}">${nf(A[best])}</b>in their own time, ${fmtMonth(P[best][2]+'-01')}</div>`);
     }
@@ -883,7 +1041,7 @@ async function openPlayer(id,push=true){
   }
   for(const lab of ['open','girls']){
     const L=rk[lab]; if(!L||!L.length) continue;
-    const pre=lab==='girls'?'Girls list, ':'';
+    const pre=(nat?'All countries, ':'')+(lab==='girls'?(nat?'girls list, ':'Girls list, '):'');
     const bestR=Math.min(...L.map(x=>x[1]));
     const atBest=L.filter(x=>x[1]===bestR);
     const nowRow=(cur[lab]||[]).find(r=>String(r.fide_id)===id);
@@ -905,7 +1063,7 @@ async function openPlayer(id,push=true){
   if(lv&&lv.live) loadGames().then(g=>{if(curPlayer!==id||!g[id])return;box.innerHTML='<h3 class="ph">Live games</h3><p class="small">Games broadcast on Lichess that are not in the monthly rating yet, with the rating change of each game worked out the way FIDE does it.</p>'+gamesHtml(g[id]);box.hidden=false});
   const css=getComputedStyle(document.documentElement), C=n=>css.getPropertyValue(n).trim();
   const girl=p&&p.sex==='F';
-  const recLine=(cur[girl?'girls_record':'open_record']||[]).map(r=>({x:r[0],y:r[1],n:r[2]}));
+  const recLine=(home[girl?'girls_record':'open_record']||[]).map(r=>({x:r[0],y:r[1],n:r[2]}));
   if(recLine.length) recLine.push({x:18,y:recLine[recLine.length-1].y,n:recLine[recLine.length-1].n});
   const wp=W&&p?worldPts(id):null;
   const pts=p?(W?wp:p).pts.map(([a,r,m])=>({x:a,y:r,m})):[];
@@ -920,11 +1078,13 @@ async function openPlayer(id,push=true){
         callbacks:{title:()=>'',label:c=>`${W?`no. ${nf(c.raw.y)} in the world`:c.raw.y} at ${c.raw.x.toFixed(2)} (${monthLabel(c.raw.m)})`}}}}});
   if(pChart) pChart.destroy(); pChart=new Chart($('#pChart'),cfg1());
   $('#pChartTitle').textContent=W?'World rank by age':'Rating by age';
-  $('#pChartNote').textContent=!pts.length?(W?'No world rank on file for this player.':'No rating history on file for this player.'):W?`${name}'s place among all active players in the world on each list before turning 18${wp.pts.some(x=>x[2]==='live')?', with today\'s live place at the end':''}.`:`Blue: ${name}'s rating on each list before turning 18${lv&&lv.live?', with today\'s live rating at the end':''}. Dashed red: the ${girl?'girls ':''}record line from the ${fmtMonth(cur.date)} list.`;
+  $('#pChartNote').textContent=!pts.length?(W?'No world rank on file for this player.':'No rating history on file for this player.'):W?`${name}'s place among all active players in the world on each list before turning 18${wp.pts.some(x=>x[2]==='live')?', with today\'s live place at the end':''}.`:`Blue: ${name}'s rating on each list before turning 18${lv&&lv.live?', with today\'s live rating at the end':''}. Dashed red: the ${girl?'girls ':''}record line ${own1?natFor()+' ':''}from the ${fmtMonth(cur.date)} list.`;
   // rank in their own time: against everyone up to each list
   const er=eras[id]||[[],[],[]], base=p?byKey[id].pts:[], own=(E,which)=>{const d=base.map((x,i)=>({x:x[0],y:E[i],m:x[2]})).filter(x=>x.y);
     const e=lv&&lv.live&&(livePart().lists[(W?'w_':'')+which]||[]).find(e=>e.id===Number(id)); if(e) d.push({x:e.age,y:e.rank,m:'live'}); return d};
-  const eOpen=own(er[W?3:0]||[],'open'), eGirls=own(er[W?4:1]||[],'girls'), nOpen=own(er[W?7:5]||[],'open'), nGirls=own(er[W?8:6]||[],'girls');
+  const [eOpen,eGirls,nOpen,nGirls]=own1?[natCurve(id,W,false,false),natCurve(id,W,true,false),natCurve(id,W,false,true),natCurve(id,W,true,true)]
+    :[own(er[W?3:0]||[],'open'),own(er[W?4:1]||[],'girls'),own(er[W?7:5]||[],'open'),own(er[W?8:6]||[],'girls')];
+  $('#pRankTitle').textContent=own1?`Prodigy rank ${natFor()} by age`:'Prodigy rank by age';
   const now=pEra==='now', rl=(label,data,col)=>({label,data,borderColor:C(col),backgroundColor:C(col),pointRadius:2.5,pointHoverRadius:5,borderWidth:2});
   document.querySelectorAll('#pEra button').forEach(b=>{const on=b.dataset.e===pEra;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.onclick=()=>{if(pEra!==b.dataset.e){pEra=b.dataset.e;const y=scrollY;openPlayer(id,false).then(()=>scrollTo(0,y))}}});
   const cfg2=()=>({type:'line',data:{datasets:[
@@ -935,9 +1095,9 @@ async function openPlayer(id,push=true){
         callbacks:{title:()=>'',label:c=>`${eGirls.length?c.dataset.label+': ':''}rank ${nf(c.raw.y)} at ${c.raw.x.toFixed(2)} (${monthLabel(c.raw.m)})`}}}}});
   if(pRankChart) pRankChart.destroy(); pRankChart=new Chart($('#pRank'),cfg2());
   const shown=now?nOpen:eOpen, top=shown.reduce((a,b)=>!a||b.y<a.y?b:a,null);
-  $('#pRankNote').textContent=top?`Rank = 1 + the players who had ${W?'stood higher in the world':'been rated higher'} at the same age or younger. ${now?'This counts everyone up to today, so it shows what the same result would rank now.':'This counts only the lists up to that date, so it shows the rank they had at the time.'} Best: ${nf(top.y)} at age ${top.x.toFixed(2)} (${top.m==='live'?'live':fmtMonth(top.m+'-01')}).${LIVE_KIND==='standard'?' Players from before 2001 are counted only if they reached 2400 before 18.':''}`:'No ranks on file for this player.';
+  $('#pRankNote').textContent=top?`Rank = 1 + the players ${own1?natFor()+' ':''}who had ${W?'stood higher in the world':'been rated higher'} at the same age or younger. ${now?'This counts everyone up to today, so it shows what the same result would rank now.':'This counts only the lists up to that date, so it shows the rank they had at the time.'} Best: ${nf(top.y)} at age ${top.x.toFixed(2)} (${top.m==='live'?'live':fmtMonth(top.m+'-01')}).${LIVE_KIND==='standard'&&!own1?' Players from before 2001 are counted only if they reached 2400 before 18.':''}`:'No ranks on file for this player.';
   $('#pImage').hidden=!top||!pts.length;
-  $('#pImage').onclick=()=>saveGraphs(name,cfg1(),cfg2(),W,top,now);
+  $('#pImage').onclick=()=>saveGraphs(name,cfg1(),cfg2(),W,top,now,own1?' '+natFor():'');
   const fid=p&&p.id>0?p.id:(/^\d+$/.test(id)?id:null);
   $('#pFide').hidden=!fid; if(fid) $('#pFide').href=`https://ratings.fide.com/profile/${fid}`;
   $('#pReport').href=`__REPORT_URL__&title=${encodeURIComponent('Data error: '+name+(fid?' ('+fid+')':''))}`;
@@ -945,17 +1105,17 @@ async function openPlayer(id,push=true){
   window.scrollTo({top:$('#player').offsetTop-20});
 }
 // both graphs on one picture, drawn at a fixed size so that it looks the same from a phone
-async function saveGraphs(name,c1,c2,W,top,now){
+async function saveGraphs(name,c1,c2,W,top,now,where=''){
   const w=1200,h=1180,k=2,out=document.createElement('canvas'); out.width=w*k; out.height=h*k;
   const g=out.getContext('2d'), fam=getComputedStyle(document.body).fontFamily; g.scale(k,k); g.fillStyle='#fff'; g.fillRect(0,0,w,h);
   const text=(t,x,y,size,wt,col,al='left')=>{g.font=`${wt} ${size}px ${fam}`;g.fillStyle=col;g.textAlign=al;g.fillText(t,x,y)};
   text(name,60,72,40,800,'#141a2e'); text('prodigy-index.pages.dev',w-60,66,18,600,'#5d6478','right');
-  text(`${LIVE_KIND==='standard'?'Classical':LIVE_KIND[0].toUpperCase()+LIVE_KIND.slice(1)} chess before turning 18. Best prodigy rank ${now?'counted today':'in their own time'}: ${nf(top.y)} at age ${top.x.toFixed(2)}`,60,106,18,400,'#5d6478');
+  text(`${LIVE_KIND==='standard'?'Classical':LIVE_KIND[0].toUpperCase()+LIVE_KIND.slice(1)} chess before turning 18. Best prodigy rank${where} ${now?'counted today':'in their own time'}: ${nf(top.y)} at age ${top.x.toFixed(2)}`,60,106,18,400,'#5d6478');
   const draw=(c,y,ht)=>{const cv=document.createElement('canvas');cv.width=1080;cv.height=ht;
     c.options={...c.options,responsive:false,devicePixelRatio:k,font:{size:15}};const ch=new Chart(cv,c);g.drawImage(cv,60,y,1080,ht);ch.destroy()};
   text(W?'World rank by age':'Rating by age, with the record line',60,156,22,700,'#141a2e'); draw(c1,172,440);
-  text(now?'Prodigy rank counted today':'Prodigy rank in their own time',60,668,22,700,'#141a2e'); draw(c2,684,420);
-  text(`Rank = 1 + the players who had ${W?'stood higher in the world':'been rated higher'} at the same age or younger, ${now?'on all lists up to today':'on any FIDE list up to that date'}.`,60,1146,15,400,'#5d6478');
+  text(`Prodigy rank${where} `+(now?'counted today':'in their own time'),60,668,22,700,'#141a2e'); draw(c2,684,420);
+  text(`Rank = 1 + the players${where} who had ${W?'stood higher in the world':'been rated higher'} at the same age or younger, ${now?'on all lists up to today':'on any FIDE list up to that date'}.`,60,1146,15,400,'#5d6478');
   const blob=await new Promise(r=>out.toBlob(r,'image/png')), file=new File([blob],name.replace(/[^\p{L}\d]+/gu,'_')+'_prodigy_rank.png',{type:'image/png'});
   if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]})}catch(e){}return}
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=file.name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),5000);
@@ -963,10 +1123,12 @@ async function saveGraphs(name,c1,c2,W,top,now){
 $('#pBack').onclick=()=>{ if(pushedPlayer) history.back(); else setView(lastList); };
 // ------------------------------------------------------------- best at each age, world rank
 const plink=(k,n)=>`<a class="pl" href="#player=${k}" onclick="openPlayer('${k}');return false">${esc(n)}</a>`;
-let agesData=null, ageNow='12', ageSex='open';
+let agesData=null, agesAll=null, ageNow='12', ageSex='open';
 async function openAges(){
   const h=location.hash.match(/^#age=(\d+)-(open|girls)/); if(h){ageNow=h[1];ageSex=h[2]}
-  if(!agesData){try{agesData=await (await fetch('data/ages.json')).json()}catch(e){agesData={open:{},girls:{}}}
+  if(nat) agesData=N.ages??=natAges();
+  else {if(!agesAll){try{agesAll=await (await fetch('data/ages.json')).json()}catch(e){agesAll={open:{},girls:{}}}} if(!nat) agesData=agesAll}
+  if(!$('#ageBtns').children.length){
     $('#ageBtns').innerHTML=Object.keys(agesData.open).map(a=>`<button data-a="${a}">${a}</button>`).join('');
     $('#ageBtns').querySelectorAll('button').forEach(b=>b.onclick=()=>{ageNow=b.dataset.a;drawAges()});
     $('#ageSex').querySelectorAll('button').forEach(b=>b.onclick=()=>{ageSex=b.dataset.sex;drawAges()});}
@@ -977,7 +1139,7 @@ function drawAges(){
   $('#ageBtns').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.a===ageNow));
   $('#ageSex').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.sex===ageSex));
   const W=isWorld(), rows=(agesData[(W?'w_':'')+ageSex]||{})[ageNow]||[]; $('#ageVal').textContent=W?'World rank':'Rating';
-  $('#ageNote').textContent=`The ${W?'best places in the world':'highest FIDE ratings'} ${ageSex==='girls'?'girls':'players'} have had while they were ${ageNow} years old, on any monthly list${LIVE_KIND==='standard'?' since 1971':W?' since July 2013':' since 2012'}. Each player counts once, with their best ${W?'place':'rating'} at that age. Where the birthday is unknown we use 1 January, so some players may have been a little younger.`;
+  $('#ageNote').textContent=`The ${W?'best places in the world':'highest FIDE ratings'} ${ageSex==='girls'?'girls':nat?'juniors':'players'}${nat?' playing '+natFor():''} have had while they were ${ageNow} years old, on any monthly list${LIVE_KIND==='standard'?' since 1971':W?' since July 2013':' since 2012'}. Each player counts once, with their best ${W?'place':'rating'} at that age. Where the birthday is unknown we use 1 January, so some players may have been a little younger.`;
   $('#ageRows').innerHTML=rows.length?rows.map((r,i)=>`<tr${i===0?' class="r1"':''}><td class="rk">${i+1}</td><td class="nm"><span class="fed" style="margin-right:8px">${flag(r[1])}</span>${plink(r[5],r[0])}</td><td class="rt">${W?nf(r[2]):r[2]}</td><td>${r[3].toFixed(2)}</td><td class="hide-sm">${fmtMonth(r[4]+'-01')}</td></tr>`).join(''):`<tr><td colspan="5" class="empty">${W?'No world ranks on file for this age.':'No one has been rated 1800 or more at this age.'}</td></tr>`;
 }
 // ------------------------------------------------------------- routing
@@ -995,7 +1157,13 @@ window.addEventListener('popstate',async e=>{
   await route();
   if(e.state&&e.state.scroll!=null) requestAnimationFrame(()=>scrollTo(0,e.state.scroll));
 });
-if(asked.get('by')==='world'&&!$('#viewBy').hidden) setViewBy('world').then(()=>{if(location.hash)route()});
+natIndex().then(L=>{
+  $('#nat').insertAdjacentHTML('beforeend',L.list.map(([c,n])=>[natLabel(c),c,n]).sort((a,b)=>a[0].localeCompare(b[0],'en')).map(([t,c,n])=>`<option value="${c}">${esc(t)} (${n})</option>`).join(''));
+  $('#natBy').hidden=!L.list.length; $('#nat').value=nat;
+  $('#nat').onchange=e=>setNat(e.target.value);
+});
+const world0=asked.get('by')==='world'&&!$('#viewBy').hidden, nat0=(asked.get('country')||'').toUpperCase();
+if(world0||nat0) (async()=>{if(world0)setViewBy('world',false);if(nat0)await setNat(nat0,false);await refresh();if(location.hash)route()})();
 else if(location.hash) route(); else if(window.OWN_PLAYER) openPlayer(window.OWN_PLAYER,false);
 </script>
 </body>

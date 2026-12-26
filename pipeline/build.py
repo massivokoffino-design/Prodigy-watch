@@ -29,6 +29,7 @@ USE_EXACT_FROM_LISTS = True   # exact birthdays printed in old lists (OlimpBase,
 USE_BYEAR_FIX = True          # FIDE's later birth-year corrections
 USE_EXCLUDE = True            # data/exclude.csv
 WIKI_MIN_RATING = 2600
+KEEP_FEDS = False             # remember each list entry's federation (pipeline/countries.py)
 EARLY_AGE2, EARLY_RATING2 = 0, 9999
 DECLINE_AGE, DECLINE_RATING = 12.0, 2200
 DECLINE_BEFORE = dt.date(2012, 8, 1)
@@ -100,6 +101,7 @@ class Database:
         self.ident: dict[str, tuple] = {}
         self._rank_cache: dict = {}
         self.curated: set[str] = set()
+        self.feds: dict[tuple, tuple] = {}      # (list, key) -> (federation, inactive)
         # data/exclude_rows.csv: single wrong entries that FIDE has since removed
         # (fide_id,list,reason). The player's other ratings are kept.
         wrong = set()
@@ -132,12 +134,15 @@ class Database:
                 if r["age"] < JUNIOR_AGE:
                     self.history.append((d, key, r["age"], r["rating"], r["sex"]))
                     self.ident[key] = (norm_name(r["name"]), r["byear"], d)
+                    if KEEP_FEDS:
+                        self.feds[(d, key)] = (r["fed"], "i" in r["flag"].lower())
                     self.meta[key] = {
                         "id": r["fide_id"], "name": display_name(r["name"]), "fed": r["fed"],
                         "sex": r["sex"], "title": r["title"], "bk": r["bday_known"]}
             self.lists[d] = rows
         self._load_extra()
         self._merge_identities()
+        self._settle_sex()
         self._drop_implausible()
 
     def _load_extra(self):
@@ -181,11 +186,25 @@ class Database:
         if not canon:
             return
         self.history = [(ld, canon.get(k, k), a, rt, sx) for (ld, k, a, rt, sx) in self.history]
+        self.feds = {(ld, canon.get(k, k)): v for (ld, k), v in self.feds.items()}
         self.curated |= {canon[k] for k in self.curated if k in canon}
         for k, main in canon.items():
             if k != main:
                 self.meta.pop(k, None)
         self.merged = len(canon)
+
+    def _settle_sex(self):
+        """Some lists leave out the mark for women, or put it on a man, mostly
+        in a player's first years. FIDE has corrected these later, so the
+        newest list a junior was on decides for all of them."""
+        self.history = [(ld, k, a, rt, self.meta[k]["sex"] if k in self.meta else sx)
+                        for (ld, k, a, rt, sx) in self.history]
+        for d, rows in self.lists.items():
+            if d >= MODERN_FROM:
+                for r in rows:
+                    m = self.meta.get(str(r["fide_id"])) if r["age"] < JUNIOR_AGE else None
+                    if m:
+                        r["sex"] = m["sex"]
 
     def _drop_implausible(self):
         """Source data has wrong birth years (adults shown as 6-year-olds, a
