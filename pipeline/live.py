@@ -517,7 +517,12 @@ def by_player(store: dict, kind: str, list_date: dt.date, lists: Lists | None = 
                 totals = {t: (store[t]["players"].get(kind, {}).get(fid) or [0, 0])[1] for t in fam[tid]}
                 if _found(store, fam[tid], fid) or tid != max(totals, key=totals.get):
                     continue
-            if not det or not det["games"] or sum(1 for x in det["sig"] or [0] if x) > 1:
+            mixed = sum(k in ev["players"] and fid in ev["players"][k] for k in KINDS) > 1
+            if mixed and det and det["games"] and (named := [k for k in ("rapid", "blitz") if k in ev["name"].lower()]) and len(named) == 1:
+                # rapid and blitz share one total, but the games here are of the kind in the name
+                mixed = named[0] != kind
+                played = max(played - len(det["games"]), 1) if mixed else played
+            if not det or not det["games"] or mixed:
                 if not long:                       # a league's total would include games already rated
                     put("cur" if end is None or end > closing else "late",
                         dict(name=ev["name"], url=ev["url"], diff=est, n=played, games=None))

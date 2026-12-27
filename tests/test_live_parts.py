@@ -50,3 +50,14 @@ def test_missing_games_are_asked_for_again(monkeypatch):
     assert asked == []
     live.details(part, want, lambda *a: None)
     assert sorted(asked) == ["A", "B"]
+
+
+def test_rapid_and_blitz_with_one_total():
+    s = store([game(i, str(i), 1) for i in range(1, 11)], [], 20, 20)
+    del s["B"]
+    s["A"].update(name="Memorial 2026 | Blitz", players={"rapid": {"7": [13.0, 20]}, "blitz": {"7": [16.0, 20]}})
+    s["A"]["detail"]["7"]["sig"] = [None, [13.0, 20], [16.0, 20]]
+    e, = live.by_player(s, "rapid", dt.date(2026, 12, 1), None, KIDS)[7]["cur"]
+    assert (e["n"], e["diff"], e["games"]) == (10, 13.0, None)
+    e, = live.by_player(s, "blitz", dt.date(2026, 12, 1), None, KIDS)[7]["cur"]
+    assert e["n"] == 10 and len(e["games"]) == 10
