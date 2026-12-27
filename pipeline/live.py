@@ -408,6 +408,26 @@ def _pgn(tid: str):
     return games
 
 
+def family(name: str) -> str:
+    """The tournament's name without "Boards 1-30": Lichess splits big tournaments
+    into several broadcasts, which can share one list of players and results."""
+    import re
+    return re.sub(r"\s*\|?\s*\bBoards?\s*\d+\s*(?:\+|(?:[-–—]|to)\s*\d+)?", "", name, flags=re.I).strip(" |")
+
+
+def families(store: dict) -> dict[str, list[str]]:
+    """tour id -> all broadcasts of the same tournament (itself included)."""
+    groups: dict = {}
+    for tid, ev in store.items():
+        split = family(ev.get("name", "")) != ev.get("name", "").strip(" |")
+        groups.setdefault((family(ev["name"]), (ev.get("start") or "")[:10]) if split else tid, []).append(tid)
+    return {t: ts for ts in groups.values() for t in ts}
+
+
+def _found(store, tids, fid) -> int:
+    return sum(len(((store[t].get("detail") or {}).get(fid) or {}).get("games") or []) for t in tids)
+
+
 def details(store: dict, wanted: dict[tuple[str, str], int], log=print) -> int:
     """Look up the games of the wanted (tournament, FIDE id) pairs that are new or
     changed, tournament by tournament, best placed players first."""
@@ -417,6 +437,16 @@ def details(store: dict, wanted: dict[tuple[str, str], int], log=print) -> int:
         old = (store[tid].get("detail") or {}).get(fid)
         if not old or old["sig"] != sig(tid, fid):
             todo[tid] = min(todo.get(tid, 9999), rank)
+    # Lichess' player totals can be ahead of (or behind) the games it hands out:
+    # ask again while a tournament is on, as long as somebody's games are missing
+    fam, now = families(store), dt.datetime.now(dt.timezone.utc)
+    for (tid, fid), rank in wanted.items():
+        end = _time(store[tid].get("end"))
+        if tid in todo or (end and end < now - dt.timedelta(days=2)):
+            continue
+        played = max(x[1] for t in fam[tid] for x in sig(t, fid) + [[0, 0]] if x)
+        if _found(store, fam[tid], fid) < played:
+            todo[tid] = 10_000 + rank                     # after the ones known to have changed
     asked = 0
     for tid in sorted(todo, key=todo.get):
         if spent() > BUDGET:
@@ -470,6 +500,7 @@ def by_player(store: dict, kind: str, list_date: dt.date, lists: Lists | None = 
     newest = month_of(list_date)
     before = month_of(list_date - dt.timedelta(days=1))
     out: dict[int, dict] = {}
+    fam = families(store)
     for tid, ev in store.items():
         start, end = _time(ev.get("start")), _time(ev.get("end"))
         if end is not None and end <= prev_closing:
@@ -480,6 +511,11 @@ def by_player(store: dict, kind: str, list_date: dt.date, lists: Lists | None = 
             put = lambda part, e: out.setdefault(i, {"cur": [], "late": []})[part].append(e)
             det = (ev.get("detail") or {}).get(fid)
             me = (kids or {}).get(fid) or {}
+            if len(fam[tid]) > 1 and not (det and det["games"]):
+                # the total covers the whole tournament: never on top of a sister broadcast
+                totals = {t: (store[t]["players"].get(kind, {}).get(fid) or [0, 0])[1] for t in fam[tid]}
+                if _found(store, fam[tid], fid) or tid != max(totals, key=totals.get):
+                    continue
             if not det or not det["games"] or sum(1 for x in det["sig"] or [0] if x) > 1:
                 if not long:                       # a league's total would include games already rated
                     put("cur" if end is None or end > closing else "late",
@@ -504,13 +540,39 @@ def by_player(store: dict, kind: str, list_date: dt.date, lists: Lists | None = 
                 if own and opp_r:
                     ch = change(own[0], opp_r, g["score"], own[1] if own[1] in (10, 20, 40) else k_factor(own[0], me.get("age", 17), kind), kind)
                 split[part].append(dict(name=g["name"], title=g["title"], fed=(opp[2] if opp else ""), rating=opp_r,
-                                        color=g["color"], score=g["score"], diff=ch, round=g["round"], at=g.get("day"),
+                                        color=g["color"], score=g["score"], diff=ch, round=g["round"],
+                                        # some games carry the day the broadcast was set up
+                                        at=max(g["day"], f"{start:%Y-%m-%d}") if g.get("day") and start else g.get("day"),
                                         own=own[0] if own else None, url=g["url"]))
             for part, gs in split.items():
                 if gs:
                     gs.sort(key=lambda g: g["at"] or "")
                     put(part, dict(name=ev["name"], url=ev["url"], n=len(gs), games=gs,
                                    diff=round(sum(g["diff"] or 0 for g in gs), 2) if long or any(g["own"] for g in gs) else est))
+    for parts in out.values():
+        for part, evs in parts.items():
+            parts[part] = _join(evs)
+    return out
+
+
+def _join(events: list[dict]) -> list[dict]:
+    """One entry for a tournament that was broadcast in several parts."""
+    out, at = [], {}
+    for e in events:
+        name = family(e["name"])
+        old = at.get(name)
+        if old is None or not (old["games"] and e["games"]) or name == e["name"]:
+            out.append(e)
+            if name != e["name"]:
+                at[name] = e
+            continue
+        have = {(g["name"], g["round"], g["color"]) for g in old["games"]}
+        new = [g for g in e["games"] if (g["name"], g["round"], g["color"]) not in have]
+        old["games"] = sorted(old["games"] + new, key=lambda g: (int("".join(filter(str.isdigit, g["round"])) or 0), g["at"] or ""))
+        old["n"] = len(old["games"])
+        old["diff"] = round(sum(g["diff"] or 0 for g in old["games"]), 2)
+    for name, e in at.items():
+        e["name"] = name
     return out
 
 
