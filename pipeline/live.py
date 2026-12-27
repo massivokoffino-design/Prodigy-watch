@@ -395,7 +395,8 @@ def _pgn(tid: str):
     else:
         return None
     games, tags = [], {}
-    for line in text.splitlines():
+    for line in text.split("\n"):              # not splitlines: names can hold odd characters it breaks on
+        line = line.rstrip("\r")
         if line.startswith("["):
             if "moves" in tags:
                 games.append(tags); tags = {}
@@ -442,7 +443,7 @@ def details(store: dict, wanted: dict[tuple[str, str], int], log=print) -> int:
     fam, now = families(store), dt.datetime.now(dt.timezone.utc)
     for (tid, fid), rank in wanted.items():
         end = _time(store[tid].get("end"))
-        if tid in todo or (end and end < now - dt.timedelta(days=2)):
+        if tid in todo or (end and end < now - dt.timedelta(days=7)):
             continue
         played = max(x[1] for t in fam[tid] for x in sig(t, fid) + [[0, 0]] if x)
         if _found(store, fam[tid], fid) < played:
