@@ -25,6 +25,7 @@ have to publish the whole site; the page reads them from there.
 from __future__ import annotations
 
 import datetime as dt
+import heapq
 import json
 import time
 import urllib.error
@@ -227,7 +228,19 @@ def fetch(since: dt.datetime, log=print, store=None, only=None) -> dict[str, dic
     if only is None:
         queue += [t for t, ev in store.items() if t not in listed and "start" in ev and ev.get("end")
                   and not over(_time(ev["end"])) and not (ev["start"] and _time(ev["start"]) > now)]
-    seen, later, n = set(queue), [], 0
+    seen, n = set(queue), 0
+
+    def order(tid) -> int:
+        """What is being played comes first, rapid and blitz before the rest;
+        looking for sister broadcasts of finished events comes last."""
+        t, old = listed.get(tid) or {}, store.get(tid) or {}
+        d = t.get("dates") or []
+        end = _when(d[-1]) if d else _time(old.get("end"))
+        if over(end, 1):
+            return 3 if "start" in old else 2
+        return 0 if (t.get("info") or {}).get("fideTC") in ("rapid", "blitz") or old.get("times") or {"rapid", "blitz"} & set(old.get("players") or {}) else 1
+    queue = [(order(t), i, t) for i, t in enumerate(queue)]
+    heapq.heapify(queue)
 
     def look(tid) -> dict:
         """The tournament itself: dates, rounds and the other broadcasts of the event."""
@@ -236,7 +249,7 @@ def fetch(since: dt.datetime, log=print, store=None, only=None) -> dict[str, dic
         kin = [x["id"] for x in (got.get("group") or {}).get("tours") or [] if not not_chess(x.get("name", ""))]
         return dict(tour=got.get("tour"), kin=kin, times=[r["startsAt"] // 1000 for r in got.get("rounds") or [] if r.get("startsAt")])
 
-    def handle(tid):
+    def handle(tid, rank):
         nonlocal n
         old, t = store.get(tid) or {}, listed.get(tid)
         carry = {x: old[x] for x in ("kin", "kin_at", "times") if x in old}
@@ -259,8 +272,10 @@ def fetch(since: dt.datetime, log=print, store=None, only=None) -> dict[str, dic
                 carry = {**carry, "kin": got["kin"], "kin_at": now.isoformat()}
                 if (t.get("info") or {}).get("fideTC") in ("rapid", "blitz"):
                     carry["times"] = got["times"]
-                later.extend(x for x in got["kin"] if x not in seen and x not in store)
-                seen.update(got["kin"])
+                for x in got["kin"]:
+                    if x not in seen and x not in store:
+                        heapq.heappush(queue, (rank, 10_000 + len(seen), x))
+                        seen.add(x)
             if known:
                 out[tid] = {**old, **carry}
                 return
@@ -288,11 +303,10 @@ def fetch(since: dt.datetime, log=print, store=None, only=None) -> dict[str, dic
 
     done = 0
     while queue and spent() < FETCH:
-        handle(queue.pop(0))
+        rank, _, tid = heapq.heappop(queue)
+        handle(tid, rank)
         done += 1
-        if not queue:
-            queue, later = later, []
-    left = len(queue) + len(later)
+    left = len(queue)
     log(f"live: {done} broadcasts looked at, {n} player lists fetched ({spent():.0f} s)" + (f"; {left} left for the next run" if left else ""))
     return out
 
