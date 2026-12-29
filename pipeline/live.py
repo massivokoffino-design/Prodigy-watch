@@ -157,18 +157,26 @@ def export_base(db, site_dir: Path, out: Path, kind: str = "standard", log=print
 
 # ------------------------------------------------------------------- hourly part
 
-def _get(path: str, tries=3):
+class Busy(Exception):
+    """Lichess asks to wait, and this can be asked for later instead."""
+
+
+def _get(path: str, tries=3, wait=True):
     for i in range(tries):
         try:
             req = urllib.request.Request(SITE + path, headers={"User-Agent": UA, "Accept": "application/json"})
             with urllib.request.urlopen(req, timeout=60) as r:
                 return json.loads(r.read().decode())
         except urllib.error.HTTPError as e:
+            if e.code == 429 and not wait:
+                raise Busy(path)
             if e.code == 429:              # Lichess asks to wait a minute
                 time.sleep(61)
                 continue
             if e.code in (400, 404):     # e.g. a page past the last one
                 return None
+            raise
+        except Busy:
             raise
         except Exception:
             if i == tries - 1:
@@ -189,6 +197,7 @@ def _utcnow() -> dt.datetime:
     return dt.datetime.now(dt.timezone.utc)
 
 
+LOOKS = 12            # how many events a run may ask Lichess about
 FETCH = 7 * 60        # seconds for finding tournaments and players; the rest waits for the next run
 
 
@@ -228,7 +237,9 @@ def fetch(since: dt.datetime, log=print, store=None, only=None) -> dict[str, dic
     if only is None:
         queue += [t for t, ev in store.items() if t not in listed and "start" in ev and ev.get("end")
                   and not over(_time(ev["end"])) and not (ev["start"] and _time(ev["start"]) > now)]
-    seen, n = set(queue), 0
+        # sister broadcasts found before that Lichess had no time to tell about
+        queue += list(dict.fromkeys(x for t in queue for x in (store.get(t) or {}).get("kin") or [] if x not in store and x not in listed))
+    seen, n, looks = set(queue), 0, 0
 
     def order(tid) -> int:
         """What is being played comes first, rapid and blitz before the rest;
@@ -242,9 +253,18 @@ def fetch(since: dt.datetime, log=print, store=None, only=None) -> dict[str, dic
     queue = [(order(t), i, t) for i, t in enumerate(queue)]
     heapq.heapify(queue)
 
-    def look(tid) -> dict:
-        """The tournament itself: dates, rounds and the other broadcasts of the event."""
-        got = _get(f"/api/broadcast/{tid}") or {}
+    def look(tid) -> dict | None:
+        """The tournament itself: dates, rounds and the other broadcasts of the event.
+        Lichess allows only a few of these a minute, so the rest wait for the next run."""
+        nonlocal looks
+        if looks >= LOOKS:
+            return None
+        try:
+            looks += 1
+            got = _get(f"/api/broadcast/{tid}", wait=False) or {}
+        except Busy:
+            looks = LOOKS
+            return None
         time.sleep(1)
         kin = [x["id"] for x in (got.get("group") or {}).get("tours") or [] if not not_chess(x.get("name", ""))]
         return dict(tour=got.get("tour"), kin=kin, times=[r["startsAt"] // 1000 for r in got.get("rounds") or [] if r.get("startsAt")])
@@ -264,11 +284,16 @@ def fetch(since: dt.datetime, log=print, store=None, only=None) -> dict[str, dic
             known = "start" in old and over(end)         # finished, and its games are here
             fast = ((t or {}).get("info") or {}).get("fideTC") in ("rapid", "blitz") or bool(old.get("times"))
             fresh_kin = old.get("kin_at") and (known or _time(old["kin_at"]) > now - dt.timedelta(hours=12))
-            if not t or (t.get("event") and not fresh_kin) or (fast and not known):
+            told = bool(t)
+            if not t and old.get("name"):
+                t = {**{x: old.get(x) for x in ("name", "url")}, "dates": [int(_time(x).timestamp() * 1000) for x in (old.get("start"), old.get("end")) if x]}
+            got = None
+            if not t or not fresh_kin and (t.get("event") or fast or not told):
                 got = look(tid)
+            if not t and not got:
+                return
+            if got:
                 t = got["tour"] or t
-                if not t:
-                    return
                 carry = {**carry, "kin": got["kin"], "kin_at": now.isoformat()}
                 if (t.get("info") or {}).get("fideTC") in ("rapid", "blitz"):
                     carry["times"] = got["times"]
@@ -277,7 +302,8 @@ def fetch(since: dt.datetime, log=print, store=None, only=None) -> dict[str, dic
                         heapq.heappush(queue, (rank, 10_000 + len(seen), x))
                         seen.add(x)
             if known:
-                out[tid] = {**old, **carry}
+                if got:
+                    out[tid] = {**old, **carry}
                 return
             if not_chess(t.get("name", "")):
                 return

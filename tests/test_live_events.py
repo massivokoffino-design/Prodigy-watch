@@ -12,7 +12,7 @@ def lichess(monkeypatch, listed):
     tours = {"open": tour("open", "Cup | Blitz | Open"), "women": tour("women", "Cup | Blitz | Women"), "b960": tour("b960", "Cup | Freestyle")}
     asked = []
 
-    def get(path, tries=3):
+    def get(path, tries=3, wait=True):
         asked.append(path)
         if path.startswith("/api/broadcast/top"):
             return dict(active=[dict(tour=tours[i], group="Cup") for i in listed], past={})
@@ -57,3 +57,13 @@ def test_parts_with_different_bars_are_one():
     ev = lambda n: dict(name=n, start="2026-12-29T11:02:00+00:00", players={})
     fam = live.families({"a": ev("Champs 2026 Blitz | Stage 1 | Open | Boards 1-30"), "b": ev("Champs 2026 | Blitz | Stage 1 | Open | Boards 31+")})
     assert fam["a"] == ["a", "b"]
+
+
+def test_games_never_wait_for_the_slow_question(monkeypatch):
+    lichess(monkeypatch, ["open"])
+    got = live.fetch(SINCE, QUIET, {})
+    for e in got.values():
+        e.pop("kin_at"); e["players"] = {}
+    monkeypatch.setattr(live, "LOOKS", 0)
+    again = live.fetch(SINCE, QUIET, got)
+    assert all(again[t]["players"]["blitz"]["7"] == [57.0, 10] for t in ("open", "women"))
