@@ -814,6 +814,16 @@ document.querySelectorAll('.livetoggle').forEach(b=>b.onclick=()=>{
   if(list==='compare') drawCompare(); else if(list==='records') drawRecords(); else if(list==='player'&&curPlayer) openPlayer(curPlayer,false); else render();
 });
 ('__LIVE_URL__'?fetch('__LIVE_URL__',{cache:'no-store'}):Promise.reject()).then(r=>r.ok?r.json():null).then(d=>{LIVE=d;liveButton()}).catch(()=>{});
+// an open page keeps up: look for newer live ratings every five minutes
+setInterval(async()=>{
+  if(!LIVE||document.hidden) return;
+  try{
+    const r=await fetch('__LIVE_URL__',{cache:'no-store'}), d=r.ok?await r.json():null;
+    if(!d||d.updated===LIVE.updated) return;
+    LIVE=d; liveButton();
+    if(liveOn&&!document.querySelector('tr.above')){if(list==='open'||list==='girls') render(); else if(list==='player'&&curPlayer) openPlayer(curPlayer,false)}
+  }catch(e){}
+},3e5);
 (async()=>{
   let months=[latest.date.slice(0,7)];
   try{months=await (await fetch('data/index.json')).json()}catch(e){}

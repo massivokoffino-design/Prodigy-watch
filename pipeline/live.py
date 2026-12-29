@@ -180,59 +180,134 @@ def closing_of(d: dt.date) -> dt.datetime:
     return dt.datetime.combine(d - dt.timedelta(days=3), dt.time(23, 59), dt.timezone.utc)
 
 
-def fetch(since: dt.datetime, log=print, store=None) -> dict[str, dict]:
-    """Broadcasts that are live or ended after `since`:
-    tour id -> {name, url, end (ISO or None), players: {kind: {fide id: [change, games]}}}."""
-    def ended(b):
-        d = (b.get("tour") or {}).get("dates") or []
-        return dt.datetime.fromtimestamp(d[-1] / 1000, dt.timezone.utc) if d else None
+def _when(ms) -> dt.datetime:
+    return dt.datetime.fromtimestamp(ms / 1000, dt.timezone.utc)
 
-    # the same order as lichess.org/broadcast: live ones, then finished, newest first
-    tours, seen = [], set()
-    for page in range(1, 21):
-        top = _get(f"/api/broadcast/top?page={page}") or {}
-        past = (top.get("past") or {}).get("currentPageResults") or []
-        for b in (top.get("active") or []) + past:
-            tid = (b.get("tour") or {}).get("id")
-            if tid and tid not in seen:
-                seen.add(tid); tours.append(b)
-        last = ended(past[-1]) if past else None
-        if not (top.get("past") or {}).get("nextPage") or (last and last < since):
-            break
+
+def _utcnow() -> dt.datetime:
+    return dt.datetime.now(dt.timezone.utc)
+
+
+FETCH = 7 * 60        # seconds for finding tournaments and players; the rest waits for the next run
+
+
+def fetch(since: dt.datetime, log=print, store=None, only=None) -> dict[str, dict]:
+    """Broadcasts that are on or ended after `since`:
+    tour id -> {name, url, start, end (ISO or None), players: {kind: {fide id: [change, games]}},
+                kin (all broadcasts of the same event), times (when the rounds start; rapid and blitz)}.
+
+    Lichess' list shows only one broadcast of every event at a time: during the
+    World Blitz either the open section or the women's, and never the B group of an
+    open. So the others are found through the event (kin), and a tournament that has
+    been seen once is followed until it is over, listed or not.
+    only: just refresh these known tournaments (between the hourly runs)."""
+    store, out, now = store or {}, {}, _utcnow()
+    listed: dict[str, dict] = {}
+    if only is None:
+        for page in range(1, 21):
+            top = _get(f"/api/broadcast/top?page={page}") or {}
+            past = (top.get("past") or {}).get("currentPageResults") or []
+            for b in (top.get("active") or []) + past:
+                t = b.get("tour") or {}
+                if t.get("id"):
+                    listed.setdefault(t["id"], {**t, "event": b.get("group")})
+            d = ((past[-1].get("tour") or {}).get("dates") if past else None) or []
+            if not (top.get("past") or {}).get("nextPage") or (d and _when(d[-1]) < since):
+                break
+            time.sleep(1)
+        # broadcasts added by hand (data/live_extra.txt): older ones Lichess no longer lists
+        for path in extra_ids():
+            t = (_get(path) or {}).get("tour")
+            if t:
+                listed.setdefault(t["id"], {**t, "extra": True})
+            time.sleep(1)
+
+    over = lambda end, days=2: end is not None and end < now - dt.timedelta(days=days)
+    queue = list(only) if only is not None else list(listed)
+    if only is None:
+        queue += [t for t, ev in store.items() if t not in listed and "start" in ev and ev.get("end")
+                  and not over(_time(ev["end"])) and not (ev["start"] and _time(ev["start"]) > now)]
+    seen, later, n = set(queue), [], 0
+
+    def look(tid) -> dict:
+        """The tournament itself: dates, rounds and the other broadcasts of the event."""
+        got = _get(f"/api/broadcast/{tid}") or {}
         time.sleep(1)
-    # broadcasts added by hand (data/live_extra.txt): older ones Lichess no longer lists
-    for path in extra_ids():
-        got = _get(path)
-        t = (got or {}).get("tour")
-        if t and t.get("id") not in seen:
-            seen.add(t["id"]); tours.append(dict(tour=t, extra=True))
-        time.sleep(1)
-    out = {}
-    for b in tours:
-        t = b.get("tour", {})
-        end = ended(b)
-        if end is not None and end <= since and not b.get("extra"):
-            continue
-        old = (store or {}).get(t["id"])
-        if old and "start" in old and end and end < dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=2):
-            continue                      # finished and already known
-        players = _get(f"/broadcast/{t['id']}/players")
+        kin = [x["id"] for x in (got.get("group") or {}).get("tours") or [] if not not_chess(x.get("name", ""))]
+        return dict(tour=got.get("tour"), kin=kin, times=[r["startsAt"] // 1000 for r in got.get("rounds") or [] if r.get("startsAt")])
+
+    def handle(tid):
+        nonlocal n
+        old, t = store.get(tid) or {}, listed.get(tid)
+        carry = {x: old[x] for x in ("kin", "kin_at", "times") if x in old}
+        if only is not None:
+            ev = {x: old.get(x) for x in ("name", "url", "start", "end")}
+        else:
+            d = (t or {}).get("dates") or []
+            end = _when(d[-1]) if d else _time(old.get("end")) if not t else None
+            extra = (t or {}).get("extra")
+            if t and end is not None and end <= since and not extra:
+                return
+            known = "start" in old and over(end)         # finished, and its games are here
+            fast = ((t or {}).get("info") or {}).get("fideTC") in ("rapid", "blitz") or bool(old.get("times"))
+            fresh_kin = old.get("kin_at") and (known or _time(old["kin_at"]) > now - dt.timedelta(hours=12))
+            if not t or (t.get("event") and not fresh_kin) or (fast and not known):
+                got = look(tid)
+                t = got["tour"] or t
+                if not t:
+                    return
+                carry = {**carry, "kin": got["kin"], "kin_at": now.isoformat()}
+                if (t.get("info") or {}).get("fideTC") in ("rapid", "blitz"):
+                    carry["times"] = got["times"]
+                later.extend(x for x in got["kin"] if x not in seen and x not in store)
+                seen.update(got["kin"])
+            if known:
+                out[tid] = {**old, **carry}
+                return
+            if not_chess(t.get("name", "")):
+                return
+            d = t.get("dates") or []
+            start, end = (_when(d[0]), _when(d[-1])) if d else (None, None)
+            ev = dict(name=t.get("name", ""), url=t.get("url", ""), start=start.isoformat() if start else None,
+                      end=end.isoformat() if end else None)
+            if (start and start > now) or (end is not None and end <= since and not extra):
+                out[tid] = {**ev, **carry, "players": {}}    # not begun, or too old: remembered, so it is not asked for again
+                return
+        players = _get(f"/broadcast/{tid}/players")
+        n += 1
         time.sleep(1)                     # be gentle with Lichess
         if not players:
-            continue
-        if not_chess(t.get("name", "")):
-            continue
-        d0 = t.get("dates") or []
-        start = dt.datetime.fromtimestamp(d0[0] / 1000, dt.timezone.utc) if d0 else None
-        ev = dict(name=t.get("name", ""), url=t.get("url", ""), start=start.isoformat() if start else None,
-                  end=end.isoformat() if end else None, players={})
+            return
+        ev = {**ev, **carry, "players": {}}
         for p in players:
             fid = p.get("fideId")
             for kind, diff in (p.get("ratingDiffs") or {}).items() if fid else ():
                 if kind in KINDS and diff is not None:
                     ev["players"].setdefault(kind, {})[str(fid)] = [float(diff), int(p.get("played") or 0)]
-        out[t["id"]] = ev
-    log(f"live: {len(out)} broadcasts fetched from Lichess ({spent():.0f} s)")
+        out[tid] = ev
+
+    done = 0
+    while queue and spent() < FETCH:
+        handle(queue.pop(0))
+        done += 1
+        if not queue:
+            queue, later = later, []
+    left = len(queue) + len(later)
+    log(f"live: {done} broadcasts looked at, {n} player lists fetched ({spent():.0f} s)" + (f"; {left} left for the next run" if left else ""))
+    return out
+
+
+def on_now(store: dict, now: dt.datetime | None = None) -> list[str]:
+    """Rapid and blitz tournaments being played now: from the day's first round
+    to an hour and a half after the start of its last."""
+    now = (now or _utcnow()).timestamp()
+    out = []
+    for tid, ev in store.items():
+        days: dict = {}
+        for t in ev.get("times") or []:
+            days.setdefault(int(t) // 86400, []).append(t)
+        if any(min(ts) <= now <= max(ts) + 5400 for ts in days.values()):
+            out.append(tid)
     return out
 
 
@@ -274,7 +349,7 @@ def remember(folder: Path, fresh: dict, keep_days=100) -> dict:
     store = json.loads(p.read_text()) if p.exists() else {}
     for tid, ev in fresh.items():         # keep the games already looked up
         old = store.get(tid) or {}
-        store[tid] = {**{x: old[x] for x in ("detail",) if x in old}, **ev}
+        store[tid] = {**{x: old[x] for x in ("detail", "kin", "kin_at", "times") if x in old}, **ev}
     for ev in store.values():             # games in an older format are fetched again
         ev["detail"] = {f: d for f, d in (ev.get("detail") or {}).items() if all("moves" in g for g in d["games"])}
     store = {k: v for k, v in store.items() if not not_chess(v.get("name", ""))}
@@ -416,12 +491,17 @@ def family(name: str) -> str:
     return re.sub(r"\s*\|?\s*\bBoards?\s*\d+\s*(?:\+|(?:[-–—]|to)\s*\d+)?", "", name, flags=re.I).strip(" |")
 
 
+def _plain(name: str) -> str:
+    """family() without the bars, which the parts do not always share."""
+    return " ".join(family(name).replace("|", " ").lower().split())
+
+
 def families(store: dict) -> dict[str, list[str]]:
     """tour id -> all broadcasts of the same tournament (itself included)."""
     groups: dict = {}
     for tid, ev in store.items():
         split = family(ev.get("name", "")) != ev.get("name", "").strip(" |")
-        groups.setdefault((family(ev["name"]), (ev.get("start") or "")[:10]) if split else tid, []).append(tid)
+        groups.setdefault((_plain(ev["name"]), (ev.get("start") or "")[:10]) if split else tid, []).append(tid)
     return {t: ts for ts in groups.values() for t in ts}
 
 
@@ -566,19 +646,19 @@ def _join(events: list[dict]) -> list[dict]:
     out, at = [], {}
     for e in events:
         name = family(e["name"])
-        old = at.get(name)
+        old = at.get(_plain(name))
         if old is None or not (old["games"] and e["games"]) or name == e["name"]:
             out.append(e)
             if name != e["name"]:
-                at[name] = e
+                at[_plain(name)] = e
             continue
         have = {(g["name"], g["round"], g["color"]) for g in old["games"]}
         new = [g for g in e["games"] if (g["name"], g["round"], g["color"]) not in have]
         old["games"] = sorted(old["games"] + new, key=lambda g: (int("".join(filter(str.isdigit, g["round"])) or 0), g["at"] or ""))
         old["n"] = len(old["games"])
         old["diff"] = round(sum(g["diff"] or 0 for g in old["games"]), 2)
-    for name, e in at.items():
-        e["name"] = name
+    for e in at.values():
+        e["name"] = family(e["name"])
     return out
 
 
@@ -639,8 +719,9 @@ def _outsiders(kind, part, games, lists, today, birthdays) -> dict[str, dict]:
     return out
 
 
-def update(folder: Path, today: dt.date | None = None, log=print, fetch_now=True, lists=None) -> bool:
-    """folder holds live_base.json (from the monthly build); writes live.json and games.json there."""
+def update(folder: Path, today: dt.date | None = None, log=print, fetch_now=True, lists=None, quick=False) -> bool:
+    """folder holds live_base.json (from the monthly build); writes live.json and games.json there.
+    quick: only the rapid and blitz tournaments being played now; False if there are none."""
     from .rank import Birthdays
     bp = folder / "live_base.json"
     if not bp.exists():
@@ -655,7 +736,14 @@ def update(folder: Path, today: dt.date | None = None, log=print, fetch_now=True
     earliest = min(dt.date.fromisoformat(p_["month"] + "-01") for p_ in parts.values())
     since = closing_of((earliest.replace(day=1) - dt.timedelta(days=1)).replace(day=1))
     known = folder / "events.json"
-    store = remember(folder, fetch(since, log, json.loads(known.read_text()) if known.exists() else {}) if fetch_now else {})
+    store = json.loads(known.read_text()) if known.exists() else {}
+    only = None
+    if quick:
+        only = [t for t in on_now(store) if any(f in parts[k]["kids"] for k in store[t]["players"] if k in parts for f in store[t]["players"][k])]
+        if not only:
+            log("live: no rapid or blitz tournament with juniors on the tables right now")
+            return False
+    store = remember(folder, fetch(since, log, store, only) if fetch_now else {})
     lists = lists or Lists(folder, log)
     birthdays = Birthdays(Path(__file__).resolve().parent.parent / "data" / "birthdays.csv")
 
@@ -674,6 +762,8 @@ def update(folder: Path, today: dt.date | None = None, log=print, fetch_now=True
         want = {}
         for kind, kids in everyone.items():
             for tid, ev in store.items():
+                if only is not None and tid not in only:
+                    continue
                 for fid in ev["players"].get(kind, {}):
                     if fid in kids:
                         r = min((v for w, v in kids[fid]["rank"].items() if w in SIZES), default=999)

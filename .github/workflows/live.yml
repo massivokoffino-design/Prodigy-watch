@@ -42,10 +42,10 @@ jobs:
     needs: wait
     if: ${{ !cancelled() && needs.wait.result != 'failure' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 345
     concurrency:
       group: prodigy-live
-      cancel-in-progress: false
+      cancel-in-progress: ${{ github.event_name == 'push' }}
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -78,13 +78,31 @@ jobs:
       - name: Fetch live ratings
         if: steps.base.outputs.ok == 'true'
         run: python -u run.py live .cache/live
-      - name: Publish to the live branch
+      # While a rapid or blitz tournament with juniors is on, stay and update every
+      # five minutes (everything else every hour). Otherwise this ends after one round.
+      - name: Publish to the live branch, and keep up with rapid and blitz
         if: steps.base.outputs.ok == 'true'
         run: |
-          cd .cache/live
-          git init -q && git checkout -q -b live && git add live_base.json live.json events.json && (git add games.json norms.json || true)
-          git -c user.name="github-actions" -c user.email="actions@github.com" commit -qm "Live ratings"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" live
+          publish() {
+            ( cd .cache/live && rm -rf .git && git init -q && git checkout -q -b live
+              git add live_base.json live.json events.json && (git add games.json norms.json || true)
+              git -c user.name="github-actions" -c user.email="actions@github.com" commit -qm "Live ratings"
+              git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" live )
+          }
+          newbase() { git fetch -q --depth 1 origin live && git show FETCH_HEAD:live_base.json > /tmp/base.json && mv /tmp/base.json .cache/live/live_base.json; }
+          publish
+          begun=$(date +%s); full=$begun
+          while [ $(( $(date +%s) - begun )) -lt 18000 ]; do
+            sleep 240
+            newbase || true
+            if [ $(( $(date +%s) - full )) -gt 3300 ]; then
+              python -u run.py live .cache/live && publish; full=$(date +%s)
+            else
+              code=0; python -u run.py live-quick .cache/live || code=$?
+              if [ "$code" = "3" ]; then break; fi
+              if [ "$code" = "0" ]; then publish; fi
+            fi
+          done
       - name: Book the next run
         if: ${{ !cancelled() }}
         run: |

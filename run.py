@@ -232,6 +232,11 @@ def main(cmd: str):
         # hourly: classical games juniors have played since the list (Lichess broadcasts)
         live.update(Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / ".cache" / "live")
 
+    if cmd == "live-quick":
+        # every few minutes while a rapid or blitz tournament is on; exit code 3: nothing is on
+        if not live.update(Path(sys.argv[2]), quick=True):
+            sys.exit(3)
+
     if cmd == "render":
         # only the page itself changed (text, layout): reuse the tables built last time
         print("site written to", site.render(SITE, "chesscom"))
