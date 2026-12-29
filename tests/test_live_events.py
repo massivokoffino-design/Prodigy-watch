@@ -48,6 +48,7 @@ def test_quick_round(monkeypatch):
     got = live.fetch(SINCE, QUIET, {})
     assert set(live.on_now(got, NOW)) == {"open", "women"}
     assert live.on_now(got, NOW + dt.timedelta(hours=2)) == []
+    assert len(live.on_now(got, NOW - dt.timedelta(hours=5.5))) == 2      # ready before the first round
     asked = lichess(monkeypatch, ["open"])
     again = live.fetch(SINCE, QUIET, got, only=["women"])
     assert asked == ["/broadcast/women/players"] and again["women"]["times"] == got["women"]["times"]

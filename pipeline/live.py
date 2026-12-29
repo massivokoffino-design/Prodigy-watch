@@ -338,15 +338,15 @@ def fetch(since: dt.datetime, log=print, store=None, only=None) -> dict[str, dic
 
 
 def on_now(store: dict, now: dt.datetime | None = None) -> list[str]:
-    """Rapid and blitz tournaments being played now: from the day's first round
-    to an hour and a half after the start of its last."""
+    """Rapid and blitz tournaments being played now: from an hour before the
+    day's first round (the hourly run before it then stays on) to an hour and a half after the start of its last."""
     now = (now or _utcnow()).timestamp()
     out = []
     for tid, ev in store.items():
         days: dict = {}
         for t in ev.get("times") or []:
             days.setdefault(int(t) // 86400, []).append(t)
-        if any(min(ts) <= now <= max(ts) + 5400 for ts in days.values()):
+        if any(min(ts) - 3600 <= now <= max(ts) + 5400 for ts in days.values()):
             out.append(tid)
     return out
 
@@ -779,7 +779,9 @@ def update(folder: Path, today: dt.date | None = None, log=print, fetch_now=True
     store = json.loads(known.read_text()) if known.exists() else {}
     only = None
     if quick:
-        only = [t for t in on_now(store) if any(f in parts[k]["kids"] for k in store[t]["players"] if k in parts for f in store[t]["players"][k])]
+        juniors = lambda t: any(f in parts[k]["kids"] for k in store[t]["players"] if k in parts for f in store[t]["players"][k])
+        # a stage that is just starting has no players yet: judge it by the rest of the event
+        only = [t for t in on_now(store) if juniors(t) or not store[t]["players"] and any(juniors(x) for x in store[t].get("kin") or [] if x in store)]
         if not only:
             log("live: no rapid or blitz tournament with juniors on the tables right now")
             return False
