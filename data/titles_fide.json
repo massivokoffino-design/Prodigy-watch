@@ -1,5 +1,5 @@
 {
-"fetched": "2026-12-29",
+"fetched": "2026-12-31",
 "meetings": {
 "1": 39,
 "10": 28,
@@ -85,7 +85,7 @@
 "83": 324,
 "84": 97,
 "85": 146,
-"86": 138,
+"86": 140,
 "87": 0,
 "9": 144
 },
@@ -94,6 +94,7 @@
 "by": 2010,
 "fed": "AZE",
 "high": 2088,
+"id": 287763,
 "list": [
 {
 "cells": [
@@ -119,13 +120,14 @@
 ],
 "name": "Azadaliyev, Jahandar",
 "rec": "229737",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "229792|IM": {
 "by": 2011,
 "fed": "IND",
 "high": 2380,
+"id": 285967,
 "list": [
 {
 "cells": [
@@ -193,14 +195,13 @@
 ],
 "name": "Rosh Jain",
 "rec": "229792",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "229797|WIM": {
 "by": 2008,
 "fed": "USA",
 "high": 2098,
-"id": 284929,
 "list": [
 {
 "cells": [
@@ -233,6 +234,7 @@
 "by": 2009,
 "fed": "COL",
 "high": 2255,
+"id": 270539,
 "list": [
 {
 "cells": [
@@ -279,7 +281,7 @@
 ],
 "name": "Lopez Rayo, Santiago",
 "rec": "230093",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "230382|IM": {
@@ -339,6 +341,7 @@
 "by": 2008,
 "fed": "FID",
 "high": 2315,
+"id": 312852,
 "list": [
 {
 "cells": [
@@ -364,13 +367,14 @@
 ],
 "name": "Zhapova, Yana",
 "rec": "230602",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "230704|GM": {
 "by": 2008,
 "fed": "BOL",
 "high": 2262,
+"id": 308842,
 "list": [
 {
 "cells": [
@@ -396,13 +400,14 @@
 ],
 "name": "Ticona Rocabado, Licael Roderick",
 "rec": "230704",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "GM"
 },
 "230713|GM": {
 "by": 2008,
 "fed": "RSA",
 "high": 2292,
+"id": 308001,
 "list": [
 {
 "cells": [
@@ -428,14 +433,13 @@
 ],
 "name": "Karsten, Jan",
 "rec": "230713",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "GM"
 },
 "230717|WGM": {
 "by": 2008,
 "fed": "ITA",
 "high": 2145,
-"id": 317916,
 "list": [
 {
 "cells": [
@@ -468,7 +472,6 @@
 "by": 2010,
 "fed": "FID",
 "high": 1811,
-"id": 317916,
 "list": [
 {
 "cells": [
@@ -522,7 +525,6 @@
 "by": 2009,
 "fed": "USA",
 "high": 2093,
-"id": 302385,
 "list": [
 {
 "cells": [
@@ -756,6 +758,7 @@
 "by": 2008,
 "fed": "CHN",
 "high": 2316,
+"id": 337699,
 "list": [
 {
 "cells": [
@@ -823,13 +826,14 @@
 ],
 "name": "Xiao, Tong(QD)",
 "rec": "231257",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "231271|GM": {
 "by": 2008,
 "fed": "TUR",
 "high": 2433,
+"id": 336802,
 "list": [
 {
 "cells": [
@@ -855,14 +859,13 @@
 ],
 "name": "Celik, Hasan Huseyin",
 "rec": "231271",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "GM"
 },
 "231312|WIM": {
 "by": 2009,
 "fed": "USA",
 "high": 2119,
-"id": 318074,
 "list": [
 {
 "cells": [
@@ -916,6 +919,7 @@
 "by": 2009,
 "fed": "USA",
 "high": 2330,
+"id": 327235,
 "list": [
 {
 "cells": [
@@ -941,7 +945,7 @@
 ],
 "name": "Guo, Andrew",
 "rec": "231343",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "231439|IM": {
@@ -980,7 +984,6 @@
 "by": 2009,
 "fed": "USA",
 "high": 2393,
-"id": 340660,
 "list": [
 {
 "cells": [
@@ -1013,7 +1016,6 @@
 "by": 2009,
 "fed": "FID",
 "high": 2238,
-"id": 339710,
 "list": [
 {
 "cells": [
@@ -1046,6 +1048,7 @@
 "by": 2010,
 "fed": "RUS",
 "high": 2368,
+"id": 344226,
 "list": [
 {
 "cells": [
@@ -1155,14 +1158,13 @@
 ],
 "name": "Zemlyanskii, Ivan",
 "rec": "231600",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "231613|WIM": {
 "by": 2009,
 "fed": "IRI",
 "high": 2133,
-"id": 346284,
 "list": [
 {
 "cells": [
@@ -1227,7 +1229,6 @@
 "by": 2009,
 "fed": "USA",
 "high": 2220,
-"id": 348171,
 "list": [
 {
 "cells": [
@@ -1355,6 +1356,7 @@
 "by": 2009,
 "fed": "UZB",
 "high": 2329,
+"id": 327289,
 "list": [
 {
 "cells": [
@@ -1401,13 +1403,14 @@
 ],
 "name": "Abdukhakimov, Akbarali",
 "rec": "231784",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "231812|GM": {
 "by": 2009,
 "fed": "VIE",
 "high": 2416,
+"id": 347169,
 "list": [
 {
 "cells": [
@@ -1433,7 +1436,7 @@
 ],
 "name": "Pham Tran Gia Phuc",
 "rec": "231812",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "GM"
 },
 "231831|IM": {
@@ -1472,6 +1475,7 @@
 "by": 2008,
 "fed": "CAN",
 "high": 2309,
+"id": 336899,
 "list": [
 {
 "cells": [
@@ -1497,7 +1501,7 @@
 ],
 "name": "Xu, Daniel",
 "rec": "231832",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "231844|IM": {
@@ -1578,6 +1582,7 @@
 "by": 2008,
 "fed": "USA",
 "high": 2472,
+"id": 359214,
 "list": [
 {
 "cells": [
@@ -1624,7 +1629,7 @@
 ],
 "name": "Mardov, Dimitar",
 "rec": "231879",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "GM"
 },
 "231882|IM": {
@@ -1663,7 +1668,6 @@
 "by": 2008,
 "fed": "FID",
 "high": 1936,
-"id": 359508,
 "list": [
 {
 "cells": [
@@ -1696,7 +1700,6 @@
 "by": 2008,
 "fed": "IND",
 "high": 2063,
-"id": 358465,
 "list": [
 {
 "cells": [
@@ -1729,7 +1732,6 @@
 "by": 2009,
 "fed": "USA",
 "high": 1929,
-"id": 355470,
 "list": [
 {
 "cells": [
@@ -1794,6 +1796,7 @@
 "by": 2008,
 "fed": "UKR",
 "high": 2458,
+"id": 391803,
 "list": [
 {
 "cells": [
@@ -1840,7 +1843,7 @@
 ],
 "name": "Bazakutsa, Svyatoslav",
 "rec": "232153",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "GM"
 },
 "232160|IM": {
@@ -1879,6 +1882,7 @@
 "by": 2009,
 "fed": "KAZ",
 "high": 2056,
+"id": 373638,
 "list": [
 {
 "cells": [
@@ -1904,13 +1908,14 @@
 ],
 "name": "Dumanuly, Sultanbeibarys",
 "rec": "232194",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "232222|IM": {
 "by": 2010,
 "fed": "TUR",
 "high": 2008,
+"id": 373730,
 "list": [
 {
 "cells": [
@@ -1957,7 +1962,7 @@
 ],
 "name": "Zerey, Demhat",
 "rec": "232222",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "232227|IM": {
@@ -1996,7 +2001,6 @@
 "by": 2008,
 "fed": "FID",
 "high": 1913,
-"id": 373644,
 "list": [
 {
 "cells": [
@@ -2029,6 +2033,7 @@
 "by": 2008,
 "fed": "IND",
 "high": 2397,
+"id": 357446,
 "list": [
 {
 "cells": [
@@ -2054,13 +2059,14 @@
 ],
 "name": "Sahib Singh",
 "rec": "232250",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "GM"
 },
 "232330|GM": {
 "by": 2010,
 "fed": "USA",
 "high": 2425,
+"id": 370111,
 "list": [
 {
 "cells": [
@@ -2107,13 +2113,14 @@
 ],
 "name": "Chen, Ryo",
 "rec": "232330",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "GM"
 },
 "232346|IM": {
 "by": 2008,
 "fed": "CHN",
 "high": 2455,
+"id": 358153,
 "list": [
 {
 "cells": [
@@ -2160,13 +2167,14 @@
 ],
 "name": "Xue, Haowen",
 "rec": "232346",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "232350|GM": {
 "by": 2011,
 "fed": "VIE",
 "high": 2309,
+"id": 372805,
 "list": [
 {
 "cells": [
@@ -2192,13 +2200,14 @@
 ],
 "name": "Dau Khuong Duy",
 "rec": "232350",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "GM"
 },
 "232467|GM": {
 "by": 2010,
 "fed": "POL",
 "high": 2469,
+"id": 363095,
 "list": [
 {
 "cells": [
@@ -2245,7 +2254,7 @@
 ],
 "name": "Sowinski, Pawel",
 "rec": "232467",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "GM"
 },
 "232487|WIM": {
@@ -2284,7 +2293,6 @@
 "by": 2011,
 "fed": "KAZ",
 "high": 1952,
-"id": 380149,
 "list": [
 {
 "cells": [
@@ -2338,7 +2346,6 @@
 "by": 2008,
 "fed": "POL",
 "high": 2101,
-"id": 381413,
 "list": [
 {
 "cells": [
@@ -2403,7 +2410,6 @@
 "by": 2008,
 "fed": "BAN",
 "high": 2059,
-"id": 383211,
 "list": [
 {
 "cells": [
@@ -2436,7 +2442,6 @@
 "by": 2008,
 "fed": "BIH",
 "high": 2227,
-"id": 381200,
 "list": [
 {
 "cells": [
@@ -2522,7 +2527,6 @@
 "by": 2008,
 "fed": "CUB",
 "high": 1993,
-"id": 380348,
 "list": [
 {
 "cells": [
@@ -2555,7 +2559,6 @@
 "by": 2009,
 "fed": "FID",
 "high": 2281,
-"id": 392180,
 "list": [
 {
 "cells": [
@@ -2588,7 +2591,6 @@
 "by": 2009,
 "fed": "IND",
 "high": 2063,
-"id": 392180,
 "list": [
 {
 "cells": [
@@ -2737,6 +2739,7 @@
 "by": 2012,
 "fed": "CAN",
 "high": 2328,
+"id": 388180,
 "list": [
 {
 "cells": [
@@ -2762,13 +2765,14 @@
 ],
 "name": "Mendes Aaron Reeve",
 "rec": "232711",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "232721|IM": {
 "by": 2009,
 "fed": "GEO",
 "high": 2304,
+"id": 395106,
 "list": [
 {
 "cells": [
@@ -2836,14 +2840,13 @@
 ],
 "name": "kiladze, Luka",
 "rec": "232721",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "232781|WIM": {
 "by": 2008,
 "fed": "MEX",
 "high": 1945,
-"id": 345821,
 "list": [
 {
 "cells": [
@@ -2876,7 +2879,6 @@
 "by": 2008,
 "fed": "MGL",
 "high": 2184,
-"id": 390734,
 "list": [
 {
 "cells": [
@@ -2909,6 +2911,7 @@
 "by": 2010,
 "fed": "IND",
 "high": 2357,
+"id": 398487,
 "list": [
 {
 "cells": [
@@ -2955,7 +2958,7 @@
 ],
 "name": "Raghav V",
 "rec": "232804",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "232820|IM": {
@@ -3015,6 +3018,7 @@
 "by": 2011,
 "fed": "IRI",
 "high": 2355,
+"id": 406623,
 "list": [
 {
 "cells": [
@@ -3061,14 +3065,13 @@
 ],
 "name": "Yeganegi, Barad",
 "rec": "232839",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "232887|WIM": {
 "by": 2010,
 "fed": "UKR",
 "high": 2116,
-"id": 399402,
 "list": [
 {
 "cells": [
@@ -3101,7 +3104,6 @@
 "by": 2010,
 "fed": "UKR",
 "high": 2218,
-"id": 399402,
 "list": [
 {
 "cells": [
@@ -3176,7 +3178,6 @@
 "by": 2009,
 "fed": "ROU",
 "high": 2119,
-"id": 396337,
 "list": [
 {
 "cells": [
@@ -3209,6 +3210,7 @@
 "by": 2011,
 "fed": "USA",
 "high": 2312,
+"id": 400275,
 "list": [
 {
 "cells": [
@@ -3255,7 +3257,7 @@
 ],
 "name": "Sun, Ryan",
 "rec": "232960",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "232970|IM": {
@@ -3294,7 +3296,6 @@
 "by": 2009,
 "fed": "ARG",
 "high": 1990,
-"id": 396049,
 "list": [
 {
 "cells": [
@@ -3327,6 +3328,7 @@
 "by": 2008,
 "fed": "CZE",
 "high": 2321,
+"id": 378738,
 "list": [
 {
 "cells": [
@@ -3352,14 +3354,13 @@
 ],
 "name": "Prazak, Daniel",
 "rec": "232980",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "233019|WIM": {
 "by": 2010,
 "fed": "FID",
 "high": 2119,
-"id": 395102,
 "list": [
 {
 "cells": [
@@ -3445,6 +3446,7 @@
 "by": 2011,
 "fed": "CHN",
 "high": 2470,
+"id": 404384,
 "list": [
 {
 "cells": [
@@ -3491,14 +3493,13 @@
 ],
 "name": "Jiang, Haochen",
 "rec": "233115",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "GM"
 },
 "233123|WIM": {
 "by": 2008,
 "fed": "KAZ",
 "high": 1905,
-"id": 378915,
 "list": [
 {
 "cells": [
@@ -3531,6 +3532,7 @@
 "by": 2009,
 "fed": "IND",
 "high": 2424,
+"id": 410535,
 "list": [
 {
 "cells": [
@@ -3556,7 +3558,7 @@
 ],
 "name": "Borgaonkar Akshay",
 "rec": "233147",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "GM"
 },
 "233148|IM": {
@@ -3595,6 +3597,7 @@
 "by": 2011,
 "fed": "GER",
 "high": 2321,
+"id": 378745,
 "list": [
 {
 "cells": [
@@ -3662,13 +3665,14 @@
 ],
 "name": "Nemitz, Alfred",
 "rec": "233149",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "233158|GM": {
 "by": 2008,
 "fed": "ARM",
 "high": 2451,
+"id": 406623,
 "list": [
 {
 "cells": [
@@ -3694,13 +3698,14 @@
 ],
 "name": "Sukiasyan, Vahe A.",
 "rec": "233158",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "GM"
 },
 "233159|GM": {
 "by": 2008,
 "fed": "RUS",
 "high": 2466,
+"id": 406623,
 "list": [
 {
 "cells": [
@@ -3726,14 +3731,13 @@
 ],
 "name": "Pingin, Artem",
 "rec": "233159",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "GM"
 },
 "233163|WIM": {
 "by": 2010,
 "fed": "IND",
 "high": 2067,
-"id": 413398,
 "list": [
 {
 "cells": [
@@ -3850,6 +3854,7 @@
 "by": 2009,
 "fed": "IND",
 "high": 2317,
+"id": 385508,
 "list": [
 {
 "cells": [
@@ -3896,13 +3901,14 @@
 ],
 "name": "Priansh Das",
 "rec": "233181",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "233183|IM": {
 "by": 2009,
 "fed": "CAN",
 "high": 2315,
+"id": 409594,
 "list": [
 {
 "cells": [
@@ -3928,13 +3934,14 @@
 ],
 "name": "Song, Ethan",
 "rec": "233183",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "233229|GM": {
 "by": 2010,
 "fed": "IND",
 "high": 2368,
+"id": 415717,
 "list": [
 {
 "cells": [
@@ -3960,13 +3967,14 @@
 ],
 "name": "Sriram Adarsh Uppala",
 "rec": "233229",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "GM"
 },
 "233230|IM": {
 "by": 2011,
 "fed": "FRA",
 "high": 2273,
+"id": 385508,
 "list": [
 {
 "cells": [
@@ -3992,13 +4000,14 @@
 ],
 "name": "Borne, Felix",
 "rec": "233230",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "233240|IM": {
 "by": 2009,
 "fed": "GEO",
 "high": 2218,
+"id": 420651,
 "list": [
 {
 "cells": [
@@ -4024,14 +4033,13 @@
 ],
 "name": "Kirtadze, Anastasia",
 "rec": "233240",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "233241|WGM": {
 "by": 2009,
 "fed": "GEO",
 "high": 2218,
-"id": 420651,
 "list": [
 {
 "cells": [
@@ -4064,7 +4072,6 @@
 "by": 2008,
 "fed": "TUR",
 "high": 2160,
-"id": 420651,
 "list": [
 {
 "cells": [
@@ -4097,7 +4104,6 @@
 "by": 2010,
 "fed": "SRI",
 "high": 1896,
-"id": 415181,
 "list": [
 {
 "cells": [
@@ -4130,6 +4136,7 @@
 "by": 2009,
 "fed": "IND",
 "high": 2339,
+"id": 413108,
 "list": [
 {
 "cells": [
@@ -4176,13 +4183,14 @@
 ],
 "name": "Samyak Dharewa",
 "rec": "233252",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "233266|IM": {
 "by": 2008,
 "fed": "GER",
 "high": 2381,
+"id": 416142,
 "list": [
 {
 "cells": [
@@ -4208,14 +4216,13 @@
 ],
 "name": "von Mettenheim, Johannes",
 "rec": "233266",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "233267|WGM": {
 "by": 2009,
 "fed": "KAZ",
 "high": 2265,
-"id": 416142,
 "list": [
 {
 "cells": [
@@ -4301,6 +4308,7 @@
 "by": 2008,
 "fed": "CZE",
 "high": 2321,
+"id": 390874,
 "list": [
 {
 "cells": [
@@ -4326,14 +4334,13 @@
 ],
 "name": "Brozka, Karel",
 "rec": "233369",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "233400|WIM": {
 "by": 2010,
 "fed": "RUS",
 "high": 1932,
-"id": 420008,
 "list": [
 {
 "cells": [
@@ -4398,6 +4405,7 @@
 "by": 2015,
 "fed": "SGP",
 "high": 2092,
+"id": 413429,
 "list": [
 {
 "cells": [
@@ -4423,13 +4431,14 @@
 ],
 "name": "Ashwath Kaushik",
 "rec": "233442",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "233446|IM": {
 "by": 2011,
 "fed": "IND",
 "high": 2346,
+"id": 418265,
 "list": [
 {
 "cells": [
@@ -4455,13 +4464,14 @@
 ],
 "name": "Adharsh K",
 "rec": "233446",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "233452|GM": {
 "by": 2008,
 "fed": "CUB",
 "high": 2405,
+"id": 412344,
 "list": [
 {
 "cells": [
@@ -4487,14 +4497,13 @@
 ],
 "name": "Hidalgo Diaz, Daniel",
 "rec": "233452",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "GM"
 },
 "233453|WGM": {
 "by": 2009,
 "fed": "CUB",
 "high": 2167,
-"id": 412345,
 "list": [
 {
 "cells": [
@@ -4559,7 +4568,6 @@
 "by": 2011,
 "fed": "SRB",
 "high": 2187,
-"id": 422676,
 "list": [
 {
 "cells": [
@@ -4624,6 +4632,7 @@
 "by": 2009,
 "fed": "USA",
 "high": 2394,
+"id": 426750,
 "list": [
 {
 "cells": [
@@ -4649,13 +4658,14 @@
 ],
 "name": "Kunka, Harshid",
 "rec": "233493",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "GM"
 },
 "233524|IM": {
 "by": 2011,
 "fed": "MAS",
 "high": 2180,
+"id": 433046,
 "list": [
 {
 "cells": [
@@ -4702,13 +4712,14 @@
 ],
 "name": "Kavin Mohan",
 "rec": "233524",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "233556|IM": {
 "by": 2010,
 "fed": "FID",
 "high": 2303,
+"id": 415118,
 "list": [
 {
 "cells": [
@@ -4755,14 +4766,13 @@
 ],
 "name": "Prokhorov, Aleksey",
 "rec": "233556",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "233592|WIM": {
 "by": 2010,
 "fed": "KGZ",
 "high": 1961,
-"id": 431555,
 "list": [
 {
 "cells": [
@@ -4795,6 +4805,7 @@
 "by": 2010,
 "fed": "USA",
 "high": 2315,
+"id": 427640,
 "list": [
 {
 "cells": [
@@ -4820,14 +4831,13 @@
 ],
 "name": "Colville, Julian",
 "rec": "233618",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "233619|WIM": {
 "by": 2009,
 "fed": "CAN",
 "high": 1984,
-"id": 427639,
 "list": [
 {
 "cells": [
@@ -4860,7 +4870,6 @@
 "by": 2008,
 "fed": "GER",
 "high": 2227,
-"id": 415423,
 "list": [
 {
 "cells": [
@@ -4967,6 +4976,7 @@
 "by": 2010,
 "fed": "UZB",
 "high": 2101,
+"id": 431549,
 "list": [
 {
 "cells": [
@@ -4992,7 +5002,7 @@
 ],
 "name": "Hamzaev, Shahzodbek",
 "rec": "233648",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "233743|IM": {
@@ -5052,6 +5062,7 @@
 "by": 2011,
 "fed": "FID",
 "high": 2391,
+"id": 430883,
 "list": [
 {
 "cells": [
@@ -5077,13 +5088,14 @@
 ],
 "name": "Vasilkov, Nikolay",
 "rec": "233750",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "233753|IM": {
 "by": 2009,
 "fed": "SRB",
 "high": 2296,
+"id": 425196,
 "list": [
 {
 "cells": [
@@ -5130,14 +5142,13 @@
 ],
 "name": "Gusev, Mikhail",
 "rec": "233753",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "233755|WIM": {
 "by": 2008,
 "fed": "VIE",
 "high": 2091,
-"id": 432643,
 "list": [
 {
 "cells": [
@@ -5170,6 +5181,7 @@
 "by": 2010,
 "fed": "IND",
 "high": 2348,
+"id": 428148,
 "list": [
 {
 "cells": [
@@ -5195,13 +5207,14 @@
 ],
 "name": "Aakash G",
 "rec": "233774",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "233775|IM": {
 "by": 2012,
 "fed": "IND",
 "high": 2216,
+"id": 428148,
 "list": [
 {
 "cells": [
@@ -5227,7 +5240,7 @@
 ],
 "name": "Siddhanth Poonja",
 "rec": "233775",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "233790|IM": {
@@ -5266,6 +5279,7 @@
 "by": 2009,
 "fed": "TUR",
 "high": 2490,
+"id": 428514,
 "list": [
 {
 "cells": [
@@ -5291,13 +5305,14 @@
 ],
 "name": "Camlar, Arda",
 "rec": "233793",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "GM"
 },
 "233794|GM": {
 "by": 2008,
 "fed": "IRI",
 "high": 2492,
+"id": 428514,
 "list": [
 {
 "cells": [
@@ -5344,7 +5359,7 @@
 ],
 "name": "Mahdavi, Reza",
 "rec": "233794",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "GM"
 },
 "233811|IM": {
@@ -5383,6 +5398,7 @@
 "by": 2010,
 "fed": "FID",
 "high": 2446,
+"id": 411587,
 "list": [
 {
 "cells": [
@@ -5408,7 +5424,7 @@
 ],
 "name": "Averin, Nikolay",
 "rec": "233819",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "GM"
 },
 "233831|IM": {
@@ -5447,6 +5463,7 @@
 "by": 2011,
 "fed": "KAZ",
 "high": 2332,
+"id": 435813,
 "list": [
 {
 "cells": [
@@ -5514,13 +5531,14 @@
 ],
 "name": "Zhauynbay Aldiyar",
 "rec": "233833",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "233837|IM": {
 "by": 2009,
 "fed": "POR",
 "high": 2296,
+"id": 432937,
 "list": [
 {
 "cells": [
@@ -5546,13 +5564,14 @@
 ],
 "name": "Farias, David Nuno M E",
 "rec": "233837",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "233839|IM": {
 "by": 2008,
 "fed": "ESP",
 "high": 2345,
+"id": 432937,
 "list": [
 {
 "cells": [
@@ -5578,13 +5597,14 @@
 ],
 "name": "Domene Mulyukov, Alexander",
 "rec": "233839",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "233847|IM": {
 "by": 2009,
 "fed": "SGP",
 "high": 2334,
+"id": 437359,
 "list": [
 {
 "cells": [
@@ -5631,14 +5651,13 @@
 ],
 "name": "Goh, Zi Han",
 "rec": "233847",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "233866|WIM": {
 "by": 2008,
 "fed": "VIE",
 "high": 2113,
-"id": 432643,
 "list": [
 {
 "cells": [
@@ -5671,6 +5690,7 @@
 "by": 2012,
 "fed": "CHN",
 "high": 2388,
+"id": 405201,
 "list": [
 {
 "cells": [
@@ -5696,14 +5716,13 @@
 ],
 "name": "Yang, Zilong",
 "rec": "233868",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "233922|WIM": {
 "by": 2008,
 "fed": "TUR",
 "high": 2195,
-"id": 447168,
 "list": [
 {
 "cells": [
@@ -5757,6 +5776,7 @@
 "by": 2011,
 "fed": "MDA",
 "high": 2275,
+"id": 445609,
 "list": [
 {
 "cells": [
@@ -5782,13 +5802,14 @@
 ],
 "name": "Gubin, Dmitrii",
 "rec": "233927",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "233932|GM": {
 "by": 2008,
 "fed": "HUN",
 "high": 2481,
+"id": 436620,
 "list": [
 {
 "cells": [
@@ -5835,13 +5856,14 @@
 ],
 "name": "Bodrogi, Bendeguz",
 "rec": "233932",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "GM"
 },
 "233933|IM": {
 "by": 2012,
 "fed": "IND",
 "high": 2208,
+"id": 439769,
 "list": [
 {
 "cells": [
@@ -5867,13 +5889,14 @@
 ],
 "name": "Pavan Karthikeya Varma Gunturi",
 "rec": "233933",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "233944|IM": {
 "by": 2011,
 "fed": "CHN",
 "high": 2236,
+"id": 439773,
 "list": [
 {
 "cells": [
@@ -5899,13 +5922,14 @@
 ],
 "name": "Xie, Jiaxiang",
 "rec": "233944",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "233952|GM": {
 "by": 2008,
 "fed": "ECU",
 "high": 2289,
+"id": 445655,
 "list": [
 {
 "cells": [
@@ -5931,13 +5955,14 @@
 ],
 "name": "Garzon Zapatanga, Christopher Leonel",
 "rec": "233952",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "GM"
 },
 "233955|IM": {
 "by": 2010,
 "fed": "VEN",
 "high": 2163,
+"id": 445655,
 "list": [
 {
 "cells": [
@@ -5963,13 +5988,14 @@
 ],
 "name": "Casares Ugueto, Santiago de Jesus",
 "rec": "233955",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "233959|IM": {
 "by": 2010,
 "fed": "GEQ",
 "high": 2341,
+"id": 430697,
 "list": [
 {
 "cells": [
@@ -5995,14 +6021,13 @@
 ],
 "name": "Mompel Ferruz, Xavier",
 "rec": "233959",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "233960|WGM": {
 "by": 2009,
 "fed": "EGY",
 "high": 2023,
-"id": 431131,
 "list": [
 {
 "cells": [
@@ -6056,7 +6081,6 @@
 "by": 2008,
 "fed": "UGA",
 "high": 1986,
-"id": 431131,
 "list": [
 {
 "cells": [
@@ -6089,7 +6113,6 @@
 "by": 2010,
 "fed": "KEN",
 "high": 1865,
-"id": 431131,
 "list": [
 {
 "cells": [
@@ -6122,6 +6145,7 @@
 "by": 2011,
 "fed": "IND",
 "high": 2316,
+"id": 424210,
 "list": [
 {
 "cells": [
@@ -6147,14 +6171,13 @@
 ],
 "name": "Binu, Devdutt",
 "rec": "233972",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "233973|WIM": {
 "by": 2010,
 "fed": "USA",
 "high": 2306,
-"id": 424927,
 "list": [
 {
 "cells": [
@@ -6187,6 +6210,7 @@
 "by": 2010,
 "fed": "USA",
 "high": 2338,
+"id": 424927,
 "list": [
 {
 "cells": [
@@ -6212,7 +6236,7 @@
 ],
 "name": "Deng, Henry",
 "rec": "233974",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234026|WIM": {
@@ -6293,7 +6317,6 @@
 "by": 2009,
 "fed": "FRA",
 "high": 2207,
-"id": 449132,
 "list": [
 {
 "cells": [
@@ -6326,6 +6349,7 @@
 "by": 2008,
 "fed": "EGY",
 "high": 2334,
+"id": 375552,
 "list": [
 {
 "cells": [
@@ -6372,14 +6396,13 @@
 ],
 "name": "Kandil, Ahmed",
 "rec": "234034",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234051|WIM": {
 "by": 2008,
 "fed": "IND",
 "high": 2131,
-"id": 410831,
 "list": [
 {
 "cells": [
@@ -6412,6 +6435,7 @@
 "by": 2010,
 "fed": "IRI",
 "high": 2426,
+"id": 362790,
 "list": [
 {
 "cells": [
@@ -6437,13 +6461,14 @@
 ],
 "name": "Yadegar, Radin",
 "rec": "234066",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "GM"
 },
 "234073|IM": {
 "by": 2009,
 "fed": "POL",
 "high": 2294,
+"id": 427996,
 "list": [
 {
 "cells": [
@@ -6469,13 +6494,14 @@
 ],
 "name": "Rekuc, Patryk",
 "rec": "234073",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234074|IM": {
 "by": 2010,
 "fed": "FID",
 "high": 2401,
+"id": 432009,
 "list": [
 {
 "cells": [
@@ -6522,13 +6548,14 @@
 ],
 "name": "Volodin, Alexandr E.",
 "rec": "234074",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234075|IM": {
 "by": 2010,
 "fed": "FID",
 "high": 2349,
+"id": 432009,
 "list": [
 {
 "cells": [
@@ -6554,13 +6581,14 @@
 ],
 "name": "Rumyantsev, Semen",
 "rec": "234075",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234077|IM": {
 "by": 2009,
 "fed": "IND",
 "high": 2276,
+"id": 428150,
 "list": [
 {
 "cells": [
@@ -6586,14 +6614,13 @@
 ],
 "name": "Pranav K P",
 "rec": "234077",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234079|WIM": {
 "by": 2008,
 "fed": "ARM",
 "high": 2077,
-"id": 437694,
 "list": [
 {
 "cells": [
@@ -6626,7 +6653,6 @@
 "by": 2008,
 "fed": "FID",
 "high": 2289,
-"id": 437694,
 "list": [
 {
 "cells": [
@@ -6659,6 +6685,7 @@
 "by": 2009,
 "fed": "GRE",
 "high": 2343,
+"id": 437693,
 "list": [
 {
 "cells": [
@@ -6684,14 +6711,13 @@
 ],
 "name": "Papaioannou, Dimitrios",
 "rec": "234081",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234082|WIM": {
 "by": 2010,
 "fed": "FID",
 "high": 2176,
-"id": 437692,
 "list": [
 {
 "cells": [
@@ -6724,6 +6750,7 @@
 "by": 2010,
 "fed": "CHN",
 "high": 2322,
+"id": 425680,
 "list": [
 {
 "cells": [
@@ -6749,13 +6776,14 @@
 ],
 "name": "Dong, Hongfu",
 "rec": "234087",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234088|IM": {
 "by": 2011,
 "fed": "GEO",
 "high": 2285,
+"id": 425680,
 "list": [
 {
 "cells": [
@@ -6781,13 +6809,14 @@
 ],
 "name": "Kviriashvili, Andria",
 "rec": "234088",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234096|GM": {
 "by": 2010,
 "fed": "AUT",
 "high": 2483,
+"id": 447586,
 "list": [
 {
 "cells": [
@@ -6834,13 +6863,14 @@
 ],
 "name": "Dotzer, Lukas",
 "rec": "234096",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "GM"
 },
 "234101|IM": {
 "by": 2010,
 "fed": "FID",
 "high": 2354,
+"id": 452318,
 "list": [
 {
 "cells": [
@@ -6887,14 +6917,13 @@
 ],
 "name": "Scheglov, Gleb",
 "rec": "234101",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234102|WIM": {
 "by": 2009,
 "fed": "MGL",
 "high": 2177,
-"id": 452324,
 "list": [
 {
 "cells": [
@@ -6927,7 +6956,6 @@
 "by": 2010,
 "fed": "ECU",
 "high": 1878,
-"id": 447419,
 "list": [
 {
 "cells": [
@@ -6960,6 +6988,7 @@
 "by": 2009,
 "fed": "PER",
 "high": 2075,
+"id": 447412,
 "list": [
 {
 "cells": [
@@ -6985,13 +7014,14 @@
 ],
 "name": "Ortiz Menacho, Sebastian Alonso",
 "rec": "234105",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234106|GM": {
 "by": 2010,
 "fed": "USA",
 "high": 2358,
+"id": 453491,
 "list": [
 {
 "cells": [
@@ -7017,13 +7047,14 @@
 ],
 "name": "Colville, Julian",
 "rec": "234106",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "GM"
 },
 "234107|IM": {
 "by": 2009,
 "fed": "CAN",
 "high": 2373,
+"id": 453491,
 "list": [
 {
 "cells": [
@@ -7070,7 +7101,7 @@
 ],
 "name": "Yang, Jingyun (ryan)",
 "rec": "234107",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234108|WGM": {
@@ -7109,7 +7140,6 @@
 "by": 2009,
 "fed": "CAN",
 "high": 1965,
-"id": 453492,
 "list": [
 {
 "cells": [
@@ -7142,7 +7172,6 @@
 "by": 2011,
 "fed": "MEX",
 "high": 1981,
-"id": 453492,
 "list": [
 {
 "cells": [
@@ -7196,6 +7225,7 @@
 "by": 2010,
 "fed": "KEN",
 "high": 1924,
+"id": 449698,
 "list": [
 {
 "cells": [
@@ -7221,13 +7251,14 @@
 ],
 "name": "Mbaabu Cyprian",
 "rec": "234111",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234112|IM": {
 "by": 2014,
 "fed": "GUA",
 "high": 2134,
+"id": 448066,
 "list": [
 {
 "cells": [
@@ -7253,13 +7284,14 @@
 ],
 "name": "Ordonez Bonilla, Ricardo Andres",
 "rec": "234112",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234113|IM": {
 "by": 2009,
 "fed": "ESA",
 "high": 2110,
+"id": 448068,
 "list": [
 {
 "cells": [
@@ -7285,7 +7317,7 @@
 ],
 "name": "Guevara Ruiz, Marvin Andres",
 "rec": "234113",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234114|WIM": {
@@ -7324,6 +7356,7 @@
 "by": 2009,
 "fed": "IND",
 "high": 2150,
+"id": 428127,
 "list": [
 {
 "cells": [
@@ -7349,13 +7382,14 @@
 ],
 "name": "Sharnarthi Shlok",
 "rec": "234126",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234143|GM": {
 "by": 2011,
 "fed": "BEL",
 "high": 2433,
+"id": 450355,
 "list": [
 {
 "cells": [
@@ -7381,7 +7415,7 @@
 ],
 "name": "Ruzhansky, Elias",
 "rec": "234143",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "GM"
 },
 "234155|WGM": {
@@ -7537,6 +7571,7 @@
 "by": 2009,
 "fed": "MGL",
 "high": 2363,
+"id": 451189,
 "list": [
 {
 "cells": [
@@ -7562,13 +7597,14 @@
 ],
 "name": "Sodbilegt, Naranbold",
 "rec": "234169",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234182|IM": {
 "by": 2012,
 "fed": "USA",
 "high": 2360,
+"id": 429000,
 "list": [
 {
 "cells": [
@@ -7615,13 +7651,14 @@
 ],
 "name": "Jing, Andrew",
 "rec": "234182",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234183|IM": {
 "by": 2014,
 "fed": "USA",
 "high": 2320,
+"id": 428999,
 "list": [
 {
 "cells": [
@@ -7668,13 +7705,14 @@
 ],
 "name": "Zhu, Linxi",
 "rec": "234183",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234212|IM": {
 "by": 2013,
 "fed": "PAR",
 "high": 2199,
+"id": 428386,
 "list": [
 {
 "cells": [
@@ -7700,7 +7738,7 @@
 ],
 "name": "Vinales Gonzalez, Enzo Mathias",
 "rec": "234212",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234214|WIM": {
@@ -7760,6 +7798,7 @@
 "by": 2013,
 "fed": "FID",
 "high": 2360,
+"id": 434614,
 "list": [
 {
 "cells": [
@@ -7785,13 +7824,14 @@
 ],
 "name": "Kudrin, Ivan",
 "rec": "234215",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234235|GM": {
 "by": 2009,
 "fed": "CHN",
 "high": 2502,
+"id": 434616,
 "list": [
 {
 "cells": [
@@ -7817,13 +7857,14 @@
 ],
 "name": "Meng, Yihan",
 "rec": "234235",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "GM"
 },
 "234239|IM": {
 "by": 2009,
 "fed": "IND",
 "high": 2362,
+"id": 436753,
 "list": [
 {
 "cells": [
@@ -7849,13 +7890,14 @@
 ],
 "name": "Kshatriya Nitin Vekhande",
 "rec": "234239",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234241|IM": {
 "by": 2008,
 "fed": "CHN",
 "high": 2456,
+"id": 436750,
 "list": [
 {
 "cells": [
@@ -7923,13 +7965,14 @@
 ],
 "name": "Xu, Ziyuan",
 "rec": "234241",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234243|GM": {
 "by": 2008,
 "fed": "NZL",
 "high": 2407,
+"id": 440501,
 "list": [
 {
 "cells": [
@@ -7997,13 +8040,14 @@
 ],
 "name": "Xie, Felix",
 "rec": "234243",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "GM"
 },
 "234244|IM": {
 "by": 2009,
 "fed": "NZL",
 "high": 2116,
+"id": 440498,
 "list": [
 {
 "cells": [
@@ -8029,14 +8073,13 @@
 ],
 "name": "Zhang, Kendrick Botong",
 "rec": "234244",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234245|WGM": {
 "by": 2009,
 "fed": "NZL",
 "high": 2117,
-"id": 440511,
 "list": [
 {
 "cells": [
@@ -8069,6 +8112,7 @@
 "by": 2014,
 "fed": "AUS",
 "high": 2346,
+"id": 440501,
 "list": [
 {
 "cells": [
@@ -8094,7 +8138,7 @@
 ],
 "name": "Chakrabarty, Reyaansh",
 "rec": "234246",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234248|WIM": {
@@ -8133,6 +8177,7 @@
 "by": 2009,
 "fed": "IND",
 "high": 2392,
+"id": 454354,
 "list": [
 {
 "cells": [
@@ -8179,13 +8224,14 @@
 ],
 "name": "Jaiveer Mahendru",
 "rec": "234249",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234250|IM": {
 "by": 2013,
 "fed": "IND",
 "high": 2353,
+"id": 454356,
 "list": [
 {
 "cells": [
@@ -8232,13 +8278,14 @@
 ],
 "name": "Madhvendra Pratap Sharma",
 "rec": "234250",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234251|IM": {
 "by": 2011,
 "fed": "IND",
 "high": 2165,
+"id": 450579,
 "list": [
 {
 "cells": [
@@ -8264,13 +8311,14 @@
 ],
 "name": "Vivaan Vijay Saraogi",
 "rec": "234251",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234279|IM": {
 "by": 2009,
 "fed": "USA",
 "high": 2315,
+"id": 450800,
 "list": [
 {
 "cells": [
@@ -8296,13 +8344,14 @@
 ],
 "name": "Melillo, Lucius",
 "rec": "234279",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234298|IM": {
 "by": 2009,
 "fed": "SLO",
 "high": 2334,
+"id": 434834,
 "list": [
 {
 "cells": [
@@ -8328,13 +8377,14 @@
 ],
 "name": "Kozlovic, Jernej",
 "rec": "234298",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234299|IM": {
 "by": 2010,
 "fed": "TUR",
 "high": 2374,
+"id": 434834,
 "list": [
 {
 "cells": [
@@ -8381,7 +8431,7 @@
 ],
 "name": "Oktem, Ege Tuna",
 "rec": "234299",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234300|IM": {
@@ -8420,6 +8470,7 @@
 "by": 2011,
 "fed": "USA",
 "high": 2385,
+"id": 432334,
 "list": [
 {
 "cells": [
@@ -8529,14 +8580,13 @@
 ],
 "name": "Singh, Siddharth",
 "rec": "234318",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234416|WGM": {
 "by": 2010,
 "fed": "IND",
 "high": 2330,
-"id": 453426,
 "list": [
 {
 "cells": [
@@ -8569,7 +8619,6 @@
 "by": 2010,
 "fed": "LAT",
 "high": 2314,
-"id": 452241,
 "list": [
 {
 "cells": [
@@ -8602,6 +8651,7 @@
 "by": 2009,
 "fed": "RUS",
 "high": 2396,
+"id": 462223,
 "list": [
 {
 "cells": [
@@ -8627,13 +8677,14 @@
 ],
 "name": "Chertkov, Maksim",
 "rec": "234439",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "GM"
 },
 "234440|GM": {
 "by": 2010,
 "fed": "KAZ",
 "high": 2461,
+"id": 462223,
 "list": [
 {
 "cells": [
@@ -8659,13 +8710,14 @@
 ],
 "name": "Nurgaliyev, Sauat",
 "rec": "234440",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "GM"
 },
 "234442|IM": {
 "by": 2011,
 "fed": "RUS",
 "high": 2346,
+"id": 462223,
 "list": [
 {
 "cells": [
@@ -8691,13 +8743,14 @@
 ],
 "name": "Ganiev, Artur",
 "rec": "234442",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234443|IM": {
 "by": 2011,
 "fed": "FID",
 "high": 2367,
+"id": 462223,
 "list": [
 {
 "cells": [
@@ -8723,13 +8776,14 @@
 ],
 "name": "Lebedev, Artem S.",
 "rec": "234443",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234444|IM": {
 "by": 2010,
 "fed": "FID",
 "high": 2351,
+"id": 462223,
 "list": [
 {
 "cells": [
@@ -8755,13 +8809,14 @@
 ],
 "name": "Melnikov, Fedor",
 "rec": "234444",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234473|GM": {
 "by": 2008,
 "fed": "ROU",
 "high": 2486,
+"id": 463108,
 "list": [
 {
 "cells": [
@@ -8787,14 +8842,13 @@
 ],
 "name": "Magold, Filip",
 "rec": "234473",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "GM"
 },
 "234474|WIM": {
 "by": 2009,
 "fed": "GEO",
 "high": 2252,
-"id": 462710,
 "list": [
 {
 "cells": [
@@ -8827,6 +8881,7 @@
 "by": 2008,
 "fed": "GER",
 "high": 2468,
+"id": 387155,
 "list": [
 {
 "cells": [
@@ -8873,7 +8928,7 @@
 ],
 "name": "Hagner, Bennet",
 "rec": "234492",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "GM"
 },
 "234493|IM": {
@@ -8912,6 +8967,7 @@
 "by": 2009,
 "fed": "UZB",
 "high": 2282,
+"id": 468946,
 "list": [
 {
 "cells": [
@@ -8937,13 +8993,14 @@
 ],
 "name": "Matyakubov, Miraziz",
 "rec": "234494",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234500|IM": {
 "by": 2009,
 "fed": "ROU",
 "high": 2341,
+"id": 475283,
 "list": [
 {
 "cells": [
@@ -8990,13 +9047,14 @@
 ],
 "name": "Tamas, Christian-Arrydan",
 "rec": "234500",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234507|IM": {
 "by": 2010,
 "fed": "NED",
 "high": 2347,
+"id": 428593,
 "list": [
 {
 "cells": [
@@ -9022,13 +9080,14 @@
 ],
 "name": "Grooten, Tommy",
 "rec": "234507",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234510|IM": {
 "by": 2013,
 "fed": "KAZ",
 "high": 2414,
+"id": 469055,
 "list": [
 {
 "cells": [
@@ -9054,13 +9113,14 @@
 ],
 "name": "Kuandykuly, Danis",
 "rec": "234510",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234521|IM": {
 "by": 2010,
 "fed": "NED",
 "high": 2336,
+"id": 467748,
 "list": [
 {
 "cells": [
@@ -9086,13 +9146,14 @@
 ],
 "name": "Kurt, Sascha",
 "rec": "234521",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234536|IM": {
 "by": 2010,
 "fed": "FID",
 "high": 2364,
+"id": 462633,
 "list": [
 {
 "cells": [
@@ -9139,14 +9200,13 @@
 ],
 "name": "Puzyrevsky, Semyon",
 "rec": "234536",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234537|WIM": {
 "by": 2010,
 "fed": "FID",
 "high": 2243,
-"id": 462633,
 "list": [
 {
 "cells": [
@@ -9179,7 +9239,6 @@
 "by": 2010,
 "fed": "RUS",
 "high": 2234,
-"id": 462633,
 "list": [
 {
 "cells": [
@@ -9212,6 +9271,7 @@
 "by": 2008,
 "fed": "CAN",
 "high": 2464,
+"id": 442110,
 "list": [
 {
 "cells": [
@@ -9237,13 +9297,14 @@
 ],
 "name": "Atanasov, Anthony",
 "rec": "234548",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "GM"
 },
 "234549|IM": {
 "by": 2009,
 "fed": "LTU",
 "high": 2406,
+"id": 472459,
 "list": [
 {
 "cells": [
@@ -9269,13 +9330,14 @@
 ],
 "name": "Nainys, Zanas",
 "rec": "234549",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234554|IM": {
 "by": 2013,
 "fed": "ROU",
 "high": 2313,
+"id": 412486,
 "list": [
 {
 "cells": [
@@ -9301,13 +9363,14 @@
 ],
 "name": "Sofronie, Vladimir",
 "rec": "234554",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234566|IM": {
 "by": 2010,
 "fed": "EGY",
 "high": 2302,
+"id": 391683,
 "list": [
 {
 "cells": [
@@ -9354,13 +9417,14 @@
 ],
 "name": "Tamer Waguih, Farid",
 "rec": "234566",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234568|GM": {
 "by": 2010,
 "fed": "CUB",
 "high": 2238,
+"id": 463861,
 "list": [
 {
 "cells": [
@@ -9386,14 +9450,13 @@
 ],
 "name": "Herrera Benitez, Felipe",
 "rec": "234568",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "GM"
 },
 "234569|WGM": {
 "by": 2009,
 "fed": "CUB",
 "high": 2039,
-"id": 463862,
 "list": [
 {
 "cells": [
@@ -9426,6 +9489,7 @@
 "by": 2015,
 "fed": "IND",
 "high": 2382,
+"id": 474921,
 "list": [
 {
 "cells": [
@@ -9493,13 +9557,14 @@
 ],
 "name": "Advik Amit Agrawal",
 "rec": "234603",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234604|IM": {
 "by": 2008,
 "fed": "AZE",
 "high": 2307,
+"id": 474921,
 "list": [
 {
 "cells": [
@@ -9525,7 +9590,7 @@
 ],
 "name": "Hamidov, Allahverdi",
 "rec": "234604",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234605|IM": {
@@ -9564,6 +9629,7 @@
 "by": 2010,
 "fed": "IND",
 "high": 2482,
+"id": 474921,
 "list": [
 {
 "cells": [
@@ -9610,13 +9676,14 @@
 ],
 "name": "Ajay Santhosh Parvathareddy",
 "rec": "234607",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "GM"
 },
 "234609|IM": {
 "by": 2010,
 "fed": "AUS",
 "high": 2216,
+"id": 470990,
 "list": [
 {
 "cells": [
@@ -9642,13 +9709,14 @@
 ],
 "name": "Ooi, Jayden",
 "rec": "234609",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234610|IM": {
 "by": 2012,
 "fed": "AUS",
 "high": 2280,
+"id": 470990,
 "list": [
 {
 "cells": [
@@ -9674,14 +9742,13 @@
 ],
 "name": "Hu, Yifei",
 "rec": "234610",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234611|WIM": {
 "by": 2010,
 "fed": "NZL",
 "high": 1896,
-"id": 470991,
 "list": [
 {
 "cells": [
@@ -9714,6 +9781,7 @@
 "by": 2010,
 "fed": "IRI",
 "high": 2390,
+"id": 474609,
 "list": [
 {
 "cells": [
@@ -9739,13 +9807,14 @@
 ],
 "name": "Mohammadian sechani, Arshia",
 "rec": "234634",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234636|IM": {
 "by": 2009,
 "fed": "TUR",
 "high": 2373,
+"id": 472177,
 "list": [
 {
 "cells": [
@@ -9792,14 +9861,13 @@
 ],
 "name": "Dirikolu, Deniz",
 "rec": "234636",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234642|WIM": {
 "by": 2008,
 "fed": "FID",
 "high": 2250,
-"id": 474139,
 "list": [
 {
 "cells": [
@@ -9864,7 +9932,6 @@
 "by": 2009,
 "fed": "PER",
 "high": 1963,
-"id": 479562,
 "list": [
 {
 "cells": [
@@ -9897,6 +9964,7 @@
 "by": 2008,
 "fed": "KAZ",
 "high": 2465,
+"id": 477081,
 "list": [
 {
 "cells": [
@@ -9922,13 +9990,14 @@
 ],
 "name": "Sapenov, Daniyal",
 "rec": "234664",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "GM"
 },
 "234665|GM": {
 "by": 2013,
 "fed": "ARM",
 "high": 2440,
+"id": 477081,
 "list": [
 {
 "cells": [
@@ -9954,13 +10023,14 @@
 ],
 "name": "Sklokin-Bagiyan, Sergey",
 "rec": "234665",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "GM"
 },
 "234668|IM": {
 "by": 2011,
 "fed": "USA",
 "high": 2367,
+"id": 447661,
 "list": [
 {
 "cells": [
@@ -10007,13 +10077,14 @@
 ],
 "name": "Jiang, Lucas",
 "rec": "234668",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234669|GM": {
 "by": 2010,
 "fed": "USA",
 "high": 2473,
+"id": 442110,
 "list": [
 {
 "cells": [
@@ -10039,7 +10110,7 @@
 ],
 "name": "Adewumi, Tanitoluwa",
 "rec": "234669",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "GM"
 },
 "234672|IM": {
@@ -10078,7 +10149,6 @@
 "by": 2010,
 "fed": "USA",
 "high": 2375,
-"id": 432334,
 "list": [
 {
 "cells": [
@@ -10132,6 +10202,7 @@
 "by": 2009,
 "fed": "USA",
 "high": 2442,
+"id": 461154,
 "list": [
 {
 "cells": [
@@ -10157,13 +10228,14 @@
 ],
 "name": "Liu, Eric",
 "rec": "234675",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "GM"
 },
 "234678|GM": {
 "by": 2012,
 "fed": "USA",
 "high": 2389,
+"id": 461174,
 "list": [
 {
 "cells": [
@@ -10189,7 +10261,7 @@
 ],
 "name": "Luger, Sam",
 "rec": "234678",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "GM"
 },
 "234679|IM": {
@@ -10228,6 +10300,7 @@
 "by": 2008,
 "fed": "CAN",
 "high": 2337,
+"id": 476094,
 "list": [
 {
 "cells": [
@@ -10253,13 +10326,14 @@
 ],
 "name": "Latorre, Vincent",
 "rec": "234699",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234700|GM": {
 "by": 2009,
 "fed": "IND",
 "high": 2482,
+"id": 476093,
 "list": [
 {
 "cells": [
@@ -10306,13 +10380,14 @@
 ],
 "name": "Md Imran",
 "rec": "234700",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "GM"
 },
 "234701|IM": {
 "by": 2009,
 "fed": "MEX",
 "high": 2229,
+"id": 480011,
 "list": [
 {
 "cells": [
@@ -10338,14 +10413,13 @@
 ],
 "name": "Salinas Cardenas, Rodrigo Salvador",
 "rec": "234701",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234718|WIM": {
 "by": 2009,
 "fed": "CZE",
 "high": 2148,
-"id": 451561,
 "list": [
 {
 "cells": [
@@ -10378,7 +10452,6 @@
 "by": 2011,
 "fed": "TUR",
 "high": 2120,
-"id": 451561,
 "list": [
 {
 "cells": [
@@ -10411,6 +10484,7 @@
 "by": 2009,
 "fed": "POL",
 "high": 2393,
+"id": 483805,
 "list": [
 {
 "cells": [
@@ -10436,13 +10510,14 @@
 ],
 "name": "Terkiewicz, Bruno",
 "rec": "234720",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234723|IM": {
 "by": 2009,
 "fed": "HUN",
 "high": 2321,
+"id": 474435,
 "list": [
 {
 "cells": [
@@ -10468,13 +10543,14 @@
 ],
 "name": "Matyassy, Lazar",
 "rec": "234723",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234738|IM": {
 "by": 2012,
 "fed": "EGY",
 "high": 2287,
+"id": 475257,
 "list": [
 {
 "cells": [
@@ -10500,14 +10576,13 @@
 ],
 "name": "Elhusseiny, Eyad",
 "rec": "234738",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234739|WIM": {
 "by": 2011,
 "fed": "KEN",
 "high": 1967,
-"id": 475250,
 "list": [
 {
 "cells": [
@@ -10561,6 +10636,7 @@
 "by": 2011,
 "fed": "UGA",
 "high": 1983,
+"id": 475256,
 "list": [
 {
 "cells": [
@@ -10607,13 +10683,14 @@
 ],
 "name": "Muhirwa Alvin",
 "rec": "234740",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234775|IM": {
 "by": 2009,
 "fed": "USA",
 "high": 2203,
+"id": 478260,
 "list": [
 {
 "cells": [
@@ -10639,13 +10716,14 @@
 ],
 "name": "Widjaja, Luke",
 "rec": "234775",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234782|IM": {
 "by": 2012,
 "fed": "FID",
 "high": 2339,
+"id": 483719,
 "list": [
 {
 "cells": [
@@ -10671,13 +10749,14 @@
 ],
 "name": "Gadzhiev, Ruslan",
 "rec": "234782",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234788|IM": {
 "by": 2011,
 "fed": "CZE",
 "high": 2334,
+"id": 481871,
 "list": [
 {
 "cells": [
@@ -10724,13 +10803,14 @@
 ],
 "name": "Bouska, Jiri",
 "rec": "234788",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234796|IM": {
 "by": 2011,
 "fed": "USA",
 "high": 2313,
+"id": 462656,
 "list": [
 {
 "cells": [
@@ -10756,13 +10836,14 @@
 ],
 "name": "Fang, Elbert",
 "rec": "234796",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234802|IM": {
 "by": 2009,
 "fed": "GER",
 "high": 2378,
+"id": 469425,
 "list": [
 {
 "cells": [
@@ -10788,13 +10869,14 @@
 ],
 "name": "Atoyan, Alberto",
 "rec": "234802",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234805|IM": {
 "by": 2013,
 "fed": "ISR",
 "high": 2404,
+"id": 469425,
 "list": [
 {
 "cells": [
@@ -10820,13 +10902,14 @@
 ],
 "name": "Sason, Noam",
 "rec": "234805",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234806|IM": {
 "by": 2011,
 "fed": "ISR",
 "high": 2371,
+"id": 469425,
 "list": [
 {
 "cells": [
@@ -10873,13 +10956,14 @@
 ],
 "name": "Zakin, Ilay",
 "rec": "234806",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234812|GM": {
 "by": 2008,
 "fed": "SLO",
 "high": 2495,
+"id": 469425,
 "list": [
 {
 "cells": [
@@ -10905,13 +10989,14 @@
 ],
 "name": "Lavrencic, Matic",
 "rec": "234812",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "GM"
 },
 "234813|IM": {
 "by": 2009,
 "fed": "ROU",
 "high": 2360,
+"id": 469425,
 "list": [
 {
 "cells": [
@@ -10958,13 +11043,14 @@
 ],
 "name": "Coicev, Matei-Andrei",
 "rec": "234813",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234815|GM": {
 "by": 2008,
 "fed": "UKR",
 "high": 2507,
+"id": 469425,
 "list": [
 {
 "cells": [
@@ -10990,13 +11076,14 @@
 ],
 "name": "Dehtiarov, Roman",
 "rec": "234815",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "GM"
 },
 "234828|IM": {
 "by": 2013,
 "fed": "IND",
 "high": 2312,
+"id": 471146,
 "list": [
 {
 "cells": [
@@ -11022,14 +11109,13 @@
 ],
 "name": "Aarav Sarbalia",
 "rec": "234828",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234829|WGM": {
 "by": 2010,
 "fed": "IND",
 "high": 2426,
-"id": 475440,
 "list": [
 {
 "cells": [
@@ -11062,6 +11148,7 @@
 "by": 2010,
 "fed": "IND",
 "high": 2426,
+"id": 466829,
 "list": [
 {
 "cells": [
@@ -11087,7 +11174,7 @@
 ],
 "name": "Shubhi Gupta",
 "rec": "234835",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234836|IM": {
@@ -11126,6 +11213,7 @@
 "by": 2008,
 "fed": "CAN",
 "high": 2330,
+"id": 479970,
 "list": [
 {
 "cells": [
@@ -11151,13 +11239,14 @@
 ],
 "name": "Kot, Emanuel",
 "rec": "234846",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "GM"
 },
 "234849|IM": {
 "by": 2010,
 "fed": "KGZ",
 "high": 2217,
+"id": 485056,
 "list": [
 {
 "cells": [
@@ -11183,13 +11272,14 @@
 ],
 "name": "Sharshenbekov, Emir",
 "rec": "234849",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234862|IM": {
 "by": 2015,
 "fed": "IND",
 "high": 2334,
+"id": 442614,
 "list": [
 {
 "cells": [
@@ -11257,13 +11347,14 @@
 ],
 "name": "Aarit Kapil",
 "rec": "234862",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234864|IM": {
 "by": 2010,
 "fed": "KAZ",
 "high": 2365,
+"id": 483879,
 "list": [
 {
 "cells": [
@@ -11289,13 +11380,14 @@
 ],
 "name": "Talgatov, Nazar",
 "rec": "234864",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234866|GM": {
 "by": 2010,
 "fed": "RUS",
 "high": 2436,
+"id": 483879,
 "list": [
 {
 "cells": [
@@ -11321,13 +11413,14 @@
 ],
 "name": "Usov, Aleksandr E.",
 "rec": "234866",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "GM"
 },
 "234867|GM": {
 "by": 2012,
 "fed": "FID",
 "high": 2407,
+"id": 488309,
 "list": [
 {
 "cells": [
@@ -11353,13 +11446,14 @@
 ],
 "name": "Yurasov, Matfey",
 "rec": "234867",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "GM"
 },
 "234868|IM": {
 "by": 2010,
 "fed": "TUR",
 "high": 2301,
+"id": 488309,
 "list": [
 {
 "cells": [
@@ -11406,13 +11500,14 @@
 ],
 "name": "Durucay, Uygar",
 "rec": "234868",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234874|IM": {
 "by": 2009,
 "fed": "GER",
 "high": 2290,
+"id": 461927,
 "list": [
 {
 "cells": [
@@ -11438,13 +11533,14 @@
 ],
 "name": "Engel, Bruno",
 "rec": "234874",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234875|GM": {
 "by": 2009,
 "fed": "GER",
 "high": 2290,
+"id": 461927,
 "list": [
 {
 "cells": [
@@ -11470,13 +11566,14 @@
 ],
 "name": "Engel, Bruno",
 "rec": "234875",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "GM"
 },
 "234879|IM": {
 "by": 2014,
 "fed": "IND",
 "high": 2226,
+"id": 462205,
 "list": [
 {
 "cells": [
@@ -11523,7 +11620,7 @@
 ],
 "name": "Vyom Malhotra",
 "rec": "234879",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234880|WIM": {
@@ -11583,6 +11680,7 @@
 "by": 2010,
 "fed": "IRI",
 "high": 2300,
+"id": 486004,
 "list": [
 {
 "cells": [
@@ -11608,13 +11706,14 @@
 ],
 "name": "Darvishi, Mohammad Hossein",
 "rec": "234885",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234887|IM": {
 "by": 2009,
 "fed": "BEL",
 "high": 2342,
+"id": 475054,
 "list": [
 {
 "cells": [
@@ -11661,13 +11760,14 @@
 ],
 "name": "Vandenhole, Kobe",
 "rec": "234887",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234888|IM": {
 "by": 2010,
 "fed": "GER",
 "high": 2319,
+"id": 456715,
 "list": [
 {
 "cells": [
@@ -11693,13 +11793,14 @@
 ],
 "name": "Dordevic, Tom",
 "rec": "234888",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234898|GM": {
 "by": 2012,
 "fed": "TUR",
 "high": 2329,
+"id": 488670,
 "list": [
 {
 "cells": [
@@ -11725,13 +11826,14 @@
 ],
 "name": "Yilmaz, Baver",
 "rec": "234898",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "GM"
 },
 "234900|IM": {
 "by": 2009,
 "fed": "IND",
 "high": 2338,
+"id": 486654,
 "list": [
 {
 "cells": [
@@ -11778,13 +11880,14 @@
 ],
 "name": "Jihan Tejas Shah",
 "rec": "234900",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234908|GM": {
 "by": 2008,
 "fed": "KAZ",
 "high": 2393,
+"id": 485054,
 "list": [
 {
 "cells": [
@@ -11810,14 +11913,13 @@
 ],
 "name": "Akhilbay, Imangali",
 "rec": "234908",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "GM"
 },
 "234909|WGM": {
 "by": 2011,
 "fed": "KAZ",
 "high": 2240,
-"id": 485061,
 "list": [
 {
 "cells": [
@@ -11850,6 +11952,7 @@
 "by": 2009,
 "fed": "MAS",
 "high": 2470,
+"id": 467766,
 "list": [
 {
 "cells": [
@@ -11875,13 +11978,14 @@
 ],
 "name": "Poh, Yu Tian",
 "rec": "234911",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "GM"
 },
 "234919|GM": {
 "by": 2011,
 "fed": "AZE",
 "high": 2483,
+"id": 482338,
 "list": [
 {
 "cells": [
@@ -11907,14 +12011,13 @@
 ],
 "name": "Ahmad, Khagan",
 "rec": "234919",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "GM"
 },
 "234926|WIM": {
 "by": 2010,
 "fed": "IND",
 "high": 2304,
-"id": 449745,
 "list": [
 {
 "cells": [
@@ -11947,7 +12050,6 @@
 "by": 2010,
 "fed": "IND",
 "high": 2244,
-"id": 449748,
 "list": [
 {
 "cells": [
@@ -11980,6 +12082,7 @@
 "by": 2012,
 "fed": "USA",
 "high": 2308,
+"id": 477105,
 "list": [
 {
 "cells": [
@@ -12005,13 +12108,14 @@
 ],
 "name": "Jagirapu, Harshin Reddy",
 "rec": "234951",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234962|IM": {
 "by": 2009,
 "fed": "UZB",
 "high": 2257,
+"id": 485054,
 "list": [
 {
 "cells": [
@@ -12037,7 +12141,7 @@
 ],
 "name": "Elmirzaev, Khondamir",
 "rec": "234962",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234967|WIM": {
@@ -12076,6 +12180,7 @@
 "by": 2008,
 "fed": "TUR",
 "high": 2472,
+"id": 476530,
 "list": [
 {
 "cells": [
@@ -12101,13 +12206,14 @@
 ],
 "name": "Erten, Kerem",
 "rec": "234983",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "GM"
 },
 "234988|IM": {
 "by": 2011,
 "fed": "IRI",
 "high": 2270,
+"id": 481642,
 "list": [
 {
 "cells": [
@@ -12133,13 +12239,14 @@
 ],
 "name": "Neshan, Arshiya",
 "rec": "234988",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234989|IM": {
 "by": 2012,
 "fed": "IND",
 "high": 2367,
+"id": 466824,
 "list": [
 {
 "cells": [
@@ -12165,13 +12272,14 @@
 ],
 "name": "Bhuvan Krishna Prasanth",
 "rec": "234989",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "234991|GM": {
 "by": 2010,
 "fed": "KAZ",
 "high": 2455,
+"id": 463527,
 "list": [
 {
 "cells": [
@@ -12197,7 +12305,7 @@
 ],
 "name": "Bogdanov, Artyom",
 "rec": "234991",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "GM"
 },
 "234998|WIM": {
@@ -12268,6 +12376,7 @@
 "by": 2009,
 "fed": "IND",
 "high": 2346,
+"id": 463190,
 "list": [
 {
 "cells": [
@@ -12335,13 +12444,14 @@
 ],
 "name": "Aarav Sinha",
 "rec": "235000",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "235001|IM": {
 "by": 2009,
 "fed": "KAZ",
 "high": 2362,
+"id": 477899,
 "list": [
 {
 "cells": [
@@ -12367,13 +12477,14 @@
 ],
 "name": "Daulet, Alikhan",
 "rec": "235001",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "235002|IM": {
 "by": 2011,
 "fed": "FID",
 "high": 2368,
+"id": 483651,
 "list": [
 {
 "cells": [
@@ -12399,7 +12510,7 @@
 ],
 "name": "Karpenko, Anton",
 "rec": "235002",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "235013|WGM": {
@@ -12491,7 +12602,6 @@
 "by": 2009,
 "fed": "IND",
 "high": 2271,
-"id": 491898,
 "list": [
 {
 "cells": [
@@ -12524,6 +12634,7 @@
 "by": 2009,
 "fed": "IND",
 "high": 2358,
+"id": 475283,
 "list": [
 {
 "cells": [
@@ -12549,13 +12660,14 @@
 ],
 "name": "Jyotshnav Talukdar",
 "rec": "235016",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "235027|IM": {
 "by": 2012,
 "fed": "BRA",
 "high": 2380,
+"id": 472674,
 "list": [
 {
 "cells": [
@@ -12602,13 +12714,14 @@
 ],
 "name": "Casalaspro, Mathias Andre",
 "rec": "235027",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "235037|IM": {
 "by": 2012,
 "fed": "IND",
 "high": 2454,
+"id": 468084,
 "list": [
 {
 "cells": [
@@ -12634,13 +12747,14 @@
 ],
 "name": "Modipalli Deekshitha",
 "rec": "235037",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "235046|IM": {
 "by": 2010,
 "fed": "UKR",
 "high": 2352,
+"id": 492867,
 "list": [
 {
 "cells": [
@@ -12666,13 +12780,14 @@
 ],
 "name": "Karvatskyi, Oleksii",
 "rec": "235046",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "235048|IM": {
 "by": 2009,
 "fed": "PAR",
 "high": 2338,
+"id": 483608,
 "list": [
 {
 "cells": [
@@ -12698,13 +12813,14 @@
 ],
 "name": "Caceres Benitez, Arturo Eduardo",
 "rec": "235048",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "235051|IM": {
 "by": 2010,
 "fed": "CHN",
 "high": 2169,
+"id": 493204,
 "list": [
 {
 "cells": [
@@ -12730,13 +12846,14 @@
 ],
 "name": "Zhong, Taoyu",
 "rec": "235051",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "235053|IM": {
 "by": 2009,
 "fed": "IND",
 "high": 2337,
+"id": 486589,
 "list": [
 {
 "cells": [
@@ -12762,14 +12879,13 @@
 ],
 "name": "Arshpreet Singh",
 "rec": "235053",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "235069|WIM": {
 "by": 2010,
 "fed": "TKM",
 "high": 2132,
-"id": 492114,
 "list": [
 {
 "cells": [
@@ -12802,7 +12918,6 @@
 "by": 2009,
 "fed": "UKR",
 "high": 2298,
-"id": 488172,
 "list": [
 {
 "cells": [
@@ -12835,7 +12950,6 @@
 "by": 2009,
 "fed": "UKR",
 "high": 2298,
-"id": 488172,
 "list": [
 {
 "cells": [
@@ -12868,6 +12982,7 @@
 "by": 2009,
 "fed": "UKR",
 "high": 2440,
+"id": 475283,
 "list": [
 {
 "cells": [
@@ -12935,14 +13050,13 @@
 ],
 "name": "Dubnevych, Maksym",
 "rec": "235080",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "235081|WIM": {
 "by": 2010,
 "fed": "MAS",
 "high": 2006,
-"id": 493211,
 "list": [
 {
 "cells": [
@@ -13007,6 +13121,7 @@
 "by": 2012,
 "fed": "USA",
 "high": 2357,
+"id": 483607,
 "list": [
 {
 "cells": [
@@ -13032,14 +13147,13 @@
 ],
 "name": "Liu, Patrick",
 "rec": "235083",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "235085|WIM": {
 "by": 2010,
 "fed": "TKM",
 "high": 2151,
-"id": 417321,
 "list": [
 {
 "cells": [
@@ -13104,6 +13218,7 @@
 "by": 2010,
 "fed": "TUN",
 "high": 2108,
+"id": 486854,
 "list": [
 {
 "cells": [
@@ -13129,13 +13244,14 @@
 ],
 "name": "Chelly, Yahya",
 "rec": "235091",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "235101|GM": {
 "by": 2015,
 "fed": "FID",
 "high": 2464,
+"id": 504016,
 "list": [
 {
 "cells": [
@@ -13161,13 +13277,14 @@
 ],
 "name": "Shogdzhiev, Roman",
 "rec": "235101",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "GM"
 },
 "235102|IM": {
 "by": 2011,
 "fed": "SRB",
 "high": 2349,
+"id": 504016,
 "list": [
 {
 "cells": [
@@ -13193,13 +13310,14 @@
 ],
 "name": "Dumbelovic, Novak",
 "rec": "235102",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "235118|IM": {
 "by": 2009,
 "fed": "TUR",
 "high": 2305,
+"id": 488668,
 "list": [
 {
 "cells": [
@@ -13246,7 +13364,7 @@
 ],
 "name": "Biyiksiz, Ali Batuhan",
 "rec": "235118",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "235123|WIM": {
@@ -13359,6 +13477,7 @@
 "by": 2012,
 "fed": "KEN",
 "high": 2212,
+"id": 493805,
 "list": [
 {
 "cells": [
@@ -13384,13 +13503,14 @@
 ],
 "name": "Simiyu Jadon",
 "rec": "235128",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "235140|IM": {
 "by": 2010,
 "fed": "USA",
 "high": 2288,
+"id": 488340,
 "list": [
 {
 "cells": [
@@ -13416,13 +13536,14 @@
 ],
 "name": "Venkatesh, Narayan",
 "rec": "235140",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "235150|GM": {
 "by": 2011,
 "fed": "GER",
 "high": 2519,
+"id": 495349,
 "list": [
 {
 "cells": [
@@ -13448,13 +13569,14 @@
 ],
 "name": "Gloeckler, Christian",
 "rec": "235150",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "GM"
 },
 "235159|IM": {
 "by": 2012,
 "fed": "UZB",
 "high": 2368,
+"id": 470806,
 "list": [
 {
 "cells": [
@@ -13480,13 +13602,14 @@
 ],
 "name": "Botiraliev, Abdumajid",
 "rec": "235159",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "235161|IM": {
 "by": 2014,
 "fed": "FRA",
 "high": 2361,
+"id": 470806,
 "list": [
 {
 "cells": [
@@ -13512,13 +13635,14 @@
 ],
 "name": "Llari, Marc",
 "rec": "235161",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "235162|IM": {
 "by": 2012,
 "fed": "AZE",
 "high": 2333,
+"id": 470806,
 "list": [
 {
 "cells": [
@@ -13565,13 +13689,14 @@
 ],
 "name": "Garakhanov, Shamsi",
 "rec": "235162",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "235166|IM": {
 "by": 2009,
 "fed": "AZE",
 "high": 2409,
+"id": 471931,
 "list": [
 {
 "cells": [
@@ -13618,13 +13743,14 @@
 ],
 "name": "Rustamov, Rustam",
 "rec": "235166",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "235168|IM": {
 "by": 2009,
 "fed": "PER",
 "high": 2349,
+"id": 496095,
 "list": [
 {
 "cells": [
@@ -13650,14 +13776,13 @@
 ],
 "name": "Sanchez Negreiros, Jose Alberto",
 "rec": "235168",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "235169|WIM": {
 "by": 2009,
 "fed": "ARG",
 "high": 2249,
-"id": 502365,
 "list": [
 {
 "cells": [
@@ -13690,6 +13815,7 @@
 "by": 2010,
 "fed": "IND",
 "high": 2368,
+"id": 490143,
 "list": [
 {
 "cells": [
@@ -13715,7 +13841,7 @@
 ],
 "name": "Advaitt Srikant Koduri",
 "rec": "235171",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "235178|IM": {
@@ -13811,13 +13937,14 @@
 ],
 "name": "Jasiulewicz, Dawid",
 "rec": "235207",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "235233|GM": {
 "by": 2009,
 "fed": "LTU",
 "high": 2406,
+"id": 506547,
 "list": [
 {
 "cells": [
@@ -13843,13 +13970,14 @@
 ],
 "name": "Nainys, Zanas",
 "rec": "235233",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "GM"
 },
 "235234|IM": {
 "by": 2009,
 "fed": "ESP",
 "high": 2264,
+"id": 506547,
 "list": [
 {
 "cells": [
@@ -13875,7 +14003,7 @@
 ],
 "name": "Fernandez Ramos, Iago",
 "rec": "235234",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "235235|WGM": {
@@ -13914,6 +14042,7 @@
 "by": 2010,
 "fed": "IND",
 "high": 2361,
+"id": 500328,
 "list": [
 {
 "cells": [
@@ -13960,13 +14089,14 @@
 ],
 "name": "Sharnarthi Viresh",
 "rec": "235236",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "GM"
 },
 "235237|IM": {
 "by": 2008,
 "fed": "ESP",
 "high": 2431,
+"id": 468084,
 "list": [
 {
 "cells": [
@@ -14013,14 +14143,13 @@
 ],
 "name": "Cacheiro Blanco, Diego",
 "rec": "235237",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "235239|WIM": {
 "by": 2009,
 "fed": "IND",
 "high": 2165,
-"id": 473938,
 "list": [
 {
 "cells": [
@@ -14053,7 +14182,6 @@
 "by": 2008,
 "fed": "IND",
 "high": 2186,
-"id": 476682,
 "list": [
 {
 "cells": [
@@ -14139,6 +14267,7 @@
 "by": 2016,
 "fed": "IND",
 "high": 2379,
+"id": 500978,
 "list": [
 {
 "cells": [
@@ -14164,13 +14293,14 @@
 ],
 "name": "Mani, Sarbartho",
 "rec": "235245",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "235247|IM": {
 "by": 2009,
 "fed": "IND",
 "high": 2423,
+"id": 472826,
 "list": [
 {
 "cells": [
@@ -14196,13 +14326,14 @@
 ],
 "name": "Bhoir Paras Dilip",
 "rec": "235247",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "235248|IM": {
 "by": 2009,
 "fed": "IND",
 "high": 2332,
+"id": 484267,
 "list": [
 {
 "cells": [
@@ -14228,13 +14359,14 @@
 ],
 "name": "Jagesia Daksh",
 "rec": "235248",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "235251|IM": {
 "by": 2010,
 "fed": "IND",
 "high": 2344,
+"id": 500978,
 "list": [
 {
 "cells": [
@@ -14260,13 +14392,14 @@
 ],
 "name": "Yohan Yadav Tarala",
 "rec": "235251",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "235252|IM": {
 "by": 2012,
 "fed": "IND",
 "high": 2382,
+"id": 500978,
 "list": [
 {
 "cells": [
@@ -14292,13 +14425,14 @@
 ],
 "name": "Madhesh Kumar S",
 "rec": "235252",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "235253|IM": {
 "by": 2014,
 "fed": "IND",
 "high": 2393,
+"id": 500978,
 "list": [
 {
 "cells": [
@@ -14324,14 +14458,13 @@
 ],
 "name": "Avirat Chauhan",
 "rec": "235253",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "235254|WGM": {
 "by": 2010,
 "fed": "UKR",
 "high": 2465,
-"id": 475283,
 "list": [
 {
 "cells": [
@@ -14364,6 +14497,7 @@
 "by": 2010,
 "fed": "KAZ",
 "high": 2383,
+"id": 475283,
 "list": [
 {
 "cells": [
@@ -14389,13 +14523,14 @@
 ],
 "name": "Kaliakhmet, Elnaz",
 "rec": "235257",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "235263|IM": {
 "by": 2015,
 "fed": "SRB",
 "high": 2409,
+"id": 497558,
 "list": [
 {
 "cells": [
@@ -14421,14 +14556,13 @@
 ],
 "name": "Ivanovic, Leonid",
 "rec": "235263",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "235266|WIM": {
 "by": 2011,
 "fed": "SRB",
 "high": 2224,
-"id": 507294,
 "list": [
 {
 "cells": [
@@ -14461,6 +14595,7 @@
 "by": 2011,
 "fed": "BLR",
 "high": 2394,
+"id": 495297,
 "list": [
 {
 "cells": [
@@ -14486,14 +14621,13 @@
 ],
 "name": "Savelev, Matvei",
 "rec": "235268",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "235280|WIM": {
 "by": 2010,
 "fed": "CRC",
 "high": 2000,
-"id": 487808,
 "list": [
 {
 "cells": [
@@ -14526,6 +14660,7 @@
 "by": 2011,
 "fed": "CRC",
 "high": 1990,
+"id": 487807,
 "list": [
 {
 "cells": [
@@ -14551,13 +14686,14 @@
 ],
 "name": "Lezcano Martinez, Christopher",
 "rec": "235281",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "235295|IM": {
 "by": 2010,
 "fed": "MAS",
 "high": 2348,
+"id": 510000,
 "list": [
 {
 "cells": [
@@ -14583,13 +14719,14 @@
 ],
 "name": "Ang, Ern Jie Anderson",
 "rec": "235295",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "235296|IM": {
 "by": 2009,
 "fed": "UZB",
 "high": 2391,
+"id": 510000,
 "list": [
 {
 "cells": [
@@ -14615,7 +14752,7 @@
 ],
 "name": "Ravshanov, Sheralijon",
 "rec": "235296",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "235299|IM": {
@@ -14654,6 +14791,7 @@
 "by": 2010,
 "fed": "UKR",
 "high": 2392,
+"id": 506737,
 "list": [
 {
 "cells": [
@@ -14679,13 +14817,14 @@
 ],
 "name": "Domin, Yan",
 "rec": "235310",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "235311|IM": {
 "by": 2011,
 "fed": "SUI",
 "high": 2372,
+"id": 506737,
 "list": [
 {
 "cells": [
@@ -14711,13 +14850,14 @@
 ],
 "name": "Federer, Colin",
 "rec": "235311",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "235316|IM": {
 "by": 2014,
 "fed": "KAZ",
 "high": 2250,
+"id": 505710,
 "list": [
 {
 "cells": [
@@ -14743,7 +14883,7 @@
 ],
 "name": "Zhauynbay, Alimzhan",
 "rec": "235316",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "235317|WIM": {
@@ -14814,6 +14954,7 @@
 "by": 2009,
 "fed": "TUR",
 "high": 2279,
+"id": 511513,
 "list": [
 {
 "cells": [
@@ -14839,14 +14980,13 @@
 ],
 "name": "Binboga, Yaman",
 "rec": "235332",
-"seen": "2026-12-28",
+"seen": "2026-12-31",
 "title": "IM"
 },
 "235340|WIM": {
 "by": 2010,
 "fed": "FRA",
 "high": 2255,
-"id": 463190,
 "list": [
 {
 "cells": [
