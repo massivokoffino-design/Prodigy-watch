@@ -85,11 +85,11 @@ def build_site(full=False):
         except Exception as e:
             print("players skipped:", kind, e)
 
-    def monthly_news(kind, db, fingerprint, out):
+    def monthly_news(kind, db, fingerprint, out, wd):
         """What changed with each list, shown above the tables. Never stops the site."""
         try:
             if parts.stale(f"news {kind}", Parts.of(fingerprint, ROOT / "pipeline" / "news.py"), out / "news.json"):
-                news.export(db(), out, titles=kind == "standard")
+                news.export(db(), out, titles=kind == "standard", counts_dir=wd)
                 parts.done(f"news {kind}")
         except Exception as e:
             print("news skipped:", kind, e)
@@ -134,7 +134,7 @@ def build_site(full=False):
                     (out[0] / "world" / "index.json").write_text("[]")
                 parts.done(f"world rank {kind}")
             single_country(kind, fw, out, wd)
-            monthly_news(kind, kind_db, fp, out[0])
+            monthly_news(kind, kind_db, fw, out[0], wd)
         finally:
             fide.KIND = "standard"
     try:
@@ -163,8 +163,6 @@ def build_site(full=False):
 
     single_country("standard", Parts.of(tables, ROOT / "pipeline" / "world.py", DATA / "world_counts.npz"), [cc / "data", SITE / "data"], DATA)
 
-    monthly_news("standard", database, tables, SITE / "data")
-
     # Experimental forecasts (GitHub Pages only) and what is worked out with the
     # same model: the chances in "Who could beat it". Never let them stop the site.
     model = Parts.of(tables, ROOT / "pipeline" / "forecast.py", ROOT / "pipeline" / "young.py")
@@ -190,6 +188,9 @@ def build_site(full=False):
         import traceback
         traceback.print_exc()
         print("forecast or records skipped:", e)
+    # after the records by world rank, which it reads
+    monthly_news("standard", database, Parts.of(tables, ROOT / "pipeline" / "world.py", DATA / "world_counts.npz"),
+                 SITE / "data", DATA if world.ready(DATA) else None)
     print("rebuilt:", ", ".join(parts.rebuilt) or "nothing")
     (ROOT / ".cache" / "rebuilt.txt").write_text("\n".join(parts.rebuilt))
 

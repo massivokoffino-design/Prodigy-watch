@@ -73,16 +73,24 @@ a{color:inherit}
 .newsbtn .more{color:var(--blue);font-weight:600;white-space:nowrap}
 .newsbtn:hover .more{text-decoration:underline;text-underline-offset:3px}
 .newspanel{padding:6px 0 20px}
-.newsgrid{columns:3 280px;column-gap:40px}
-.newsgrid section{break-inside:avoid;padding-bottom:20px}
-.newsgrid h3{font-size:16px;font-weight:700;margin:0 0 4px;padding-bottom:5px;border-bottom:1px solid var(--ink)}
-.newsgrid ul{list-style:none;margin:0;padding:0}
-.newsgrid li{padding:7px 0;border-bottom:1px solid var(--rule);font-size:14px;line-height:1.4;color:var(--muted)}
-.newsgrid li .flag{margin-right:8px;vertical-align:-2px}
-.newsgrid li a{color:var(--ink);font-weight:600;font-size:15px;text-decoration:none}.newsgrid li a:hover{text-decoration:underline;text-underline-offset:3px}
-.newsgrid li b{color:var(--ink);font-weight:600;font-size:15px}
-.newsgrid li div{padding-left:29px}
-.newspanel .foot{margin:0;font-size:13px;color:var(--muted)}
+.newscols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}
+.newscols.also{border-top:1px solid var(--rule);margin-top:22px;padding-top:4px}
+.newscols h3,.newscols summary{font-size:19px;font-weight:700;letter-spacing:-.015em;margin:0;padding:10px 0 6px;border-bottom:1px solid var(--ink)}
+.newscols summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline}.newscols summary::-webkit-details-marker{display:none}
+.newscols summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.newscols summary::after{content:'Show';font-size:14px;font-weight:600;letter-spacing:0;color:var(--blue)}.newscols details[open]>summary::after{content:'Hide'}
+@media (min-width:861px){.newscols summary{cursor:default;pointer-events:none}.newscols summary::after{content:none!important}}
+@media (max-width:860px){.newscols{grid-template-columns:minmax(0,1fr)}}
+.newscols h4{font-size:14px;font-weight:700;margin:14px 0 2px}
+.newscols ul{list-style:none;margin:0;padding:0}
+.newscols li{padding:6px 0;border-bottom:1px solid var(--rule);font-size:14px;line-height:1.4;color:var(--muted)}
+.newscols li .flag{margin-right:8px;vertical-align:-2px}
+.newscols li a,.newscols li b{color:var(--ink);font-weight:600;font-size:15px;text-decoration:none}.newscols li a:hover{text-decoration:underline;text-underline-offset:3px}
+.newscols li div{padding-left:29px}
+.newscols li .fidebadge{display:inline-block;width:29px;margin:0}
+.newscols .two{grid-column:span 2}.newscols .two ul{columns:2;column-gap:40px}.newscols .two li{break-inside:avoid}
+@media (max-width:860px){.newscols .two{grid-column:auto}.newscols .two ul{columns:1}}
+.newspanel .foot{margin:18px 0 0;max-width:80ch;font-size:13px;color:var(--muted)}
 
 /* the record line */
 .hero{margin:34px 0 8px;display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:32px}
@@ -718,43 +726,63 @@ const placesCell=r=>{if(!r.live) return `${nf(r.world)}<div class="sub">rating $
   const d=(r.was??r.world)-r.world;
   return `${nf(r.world)}<span class="ld ${d>=0?'up':'down'}" title="${d===0?'Same place':nf(Math.abs(d))+(d>0?' places up':' places down')} since the monthly list, from ${r.games} game${r.games===1?'':'s'}">${d===0?'±0':(d>0?'▲ ':'▼ ')+nf(Math.abs(d))}</span>${glassBtn(r)}<div class="sub">rating ${r.rating.toFixed(1)}</div>`};
 const valCell=r=>(isWorld()?placesCell(r):ratingCell(r))+(r.days?`<div class="sub">games ${daySpan(r.days)}</div>`:'');
-// What changed with each monthly list (pipeline/news.py): one line above the page, the rest on request
+// What changed with the monthly lists (pipeline/news.py): one line above the page, the rest on request.
+// The same on every tab: classical, rapid and blitz together, by rating and by world rank
 let NEWS=null, newsKey='', newsOpen=false;
-const TCNAME={standard:'',rapid:' in rapid',blitz:' in blitz'}[LIVE_KIND]||'', FULLT={GM:'grandmaster',IM:'international master',WGM:'woman grandmaster',WIM:'woman international master'};
+const KINDS=[['standard','Classical',''],['rapid','Rapid',' in rapid'],['blitz','Blitz',' in blitz']], FULLT={GM:'grandmaster',IM:'international master',WGM:'woman grandmaster',WIM:'woman international master'};
 const nth=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th');
-const newsSeen=k=>{try{if(k) localStorage.setItem('news-'+LIVE_KIND,k);return localStorage.getItem('news-'+LIVE_KIND)}catch(e){return k||''}};
-const newsRecord=p=>`${p[7]===1?'youngest':nth(p[7])+' youngest'} ${p[5]==='girls'?'girl':'player'} on record to reach ${p[6]}${TCNAME}, at ${p[8].toFixed(2)}`;
-function newsSay(h){
-  const p=h.p, n=p[1], a=Math.floor(p[4]);
-  if(h.kind==='record') return `${n} is the ${newsRecord(p)}.`;
-  if(h.kind==='climb') return `${n}, age ${a}, climbs from ${nth(p[5])} to ${nth(p[6])} on the ${h.girls?'girls':'prodigy'} list.`;
-  if(h.kind==='title') return `${n} is now a ${FULLT[p[3]]}, at age ${a}.`;
-  return `${n}, age ${a}, gains ${p[6]-p[5]} points.`;
+const newsSeen=k=>{try{if(k) localStorage.setItem('news-seen',k);return localStorage.getItem('news-seen')}catch(e){return k||''}};
+const tabUrl=i=>new URL(document.querySelectorAll('nav.tc a')[i].href), capital=t=>t[0].toUpperCase()+t.slice(1);
+const goalOf=p=>p[9]==='world'?`the world's top ${nf(p[6])}`:p[6];
+const youngest=p=>`${p[7]===1?'youngest':nth(p[7])+' youngest'} ${p[5]==='girls'?'girl':'player'} on record to reach ${goalOf(p)}`;
+function newsSay(h,i){
+  const p=h.p, n=p[1], a=Math.floor(p[4]), inn=KINDS[i][2];
+  if(h.kind==='record') return `${n} is the ${youngest(p)}${inn}, at ${p[8].toFixed(2)}.`;
+  if(h.kind==='climb') return `${n}, age ${a}, climbs from ${nth(p[5][0])} to ${nth(p[5][1])} on the ${p[7]==='girls'?'girls':'prodigy'} list${inn}.`;
+  if(h.kind==='title') return `${n} is now ${p[3]==='IM'?'an':'a'} ${FULLT[p[3]]}, at age ${a}.`;
+  return `${n}, age ${a}, gains ${p[6]-p[5]} points${inn}.`;
 }
-function newsPanel(d,key){
-  const li=(p,t,a)=>`<li>${flag(p[2])}${p[0]?plink(p[0],p[1]):`<b>${esc(p[1])}</b>`}, ${a||Math.floor(p[4])}<div>${t}</div></li>`;
-  const box=(h,rows)=>rows.length?`<section><h3>${h}</h3><ul>${rows.join('')}</ul></section>`:'';
-  const moved=(p,g)=>li(p,`From ${nth(p[5])} to ${nth(p[6])} place${g?' among the girls':''}`), fresh=(p,g)=>li(p,`Starts at ${p[5]}, ${nth(p[6])} place${g?' among the girls':''}`);
-  const T=d.titles, and=a=>a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:a.join('');
-  const tl=T.named.map(p=>li(p,`New ${FULLT[p[3]]}`)), oth=T.more.map(([t,n])=>`${n} ${t}`);
-  if(T.rest||oth.length) tl.push(`<li>${T.rest?`${T.rest} more IM, WGM and WIM titles${oth.length?', and ':''}`:'Also '}${and(oth)}${T.rest?'':' titles'}</li>`);
-  const old=new Date(Date.UTC(+key.slice(0,4),+key.slice(5)-2,1)).toISOString().slice(0,10), names=new Set(d.climbs.open.map(p=>p[0])), nf0=new Set(d.fresh.open.map(p=>p[0]));
-  return `<div class="newsgrid">`+box('Age records',d.records.map(p=>{const t=newsRecord(p);return li(p,t[0].toUpperCase()+t.slice(1))}))
-    +box('Biggest climbs',[...d.climbs.open.map(p=>moved(p)),...d.climbs.girls.filter(p=>!names.has(p[0])).map(p=>moved(p,1))])
-    +box('Most rating points gained',d.gains.map(p=>li(p,`${p[6]-p[5]} points, from ${p[5]} to ${p[6]}`)))
-    +box('New titles',tl)
-    +box('New on the list',[...d.fresh.open.map(p=>fresh(p)),...d.fresh.girls.filter(p=>!nf0.has(p[0])).map(p=>fresh(p,1))])
-    +box('No longer juniors',d.left.map(p=>li(p,`Turned 18, was in ${nth(p[5])} place`,18)))
-    +`</div><p class="foot">The ${fmtMonth(key+'-01')} list compared with ${fmtMonth(old)}. Places are the rank by rating among all countries. Points gained: juniors now rated 2200 or more.</p>`;
+function newsPanel(D,key){
+  const link=(i,p)=>!p[0]?`<b>${esc(p[1])}</b>`:KINDS[i][0]===LIVE_KIND?plink(p[0],p[1]):`<a href="${esc(tabUrl(i).href.split('#')[0])}#player=${p[0]}">${esc(p[1])}</a>`;
+  const li=(i,p,t,a)=>`<li>${flag(p[2])}${link(i,p)}, ${a||Math.floor(p[4])}<div>${t}</div></li>`;
+  const box=(h,rows,tag='h4')=>rows.length?`<${tag}>${h}</${tag}><ul>${rows.join('')}</ul>`:'';
+  const both=p=>[p[5]&&`Rating: ${nth(p[5][0])} to ${nth(p[5][1])}`,p[6]&&`World: ${nth(p[6][0])} to ${nth(p[6][1])}`].filter(Boolean).join('. ');
+  const reached=ps=>{const w=p=>`${p[7]===1?'youngest':nth(p[7])+' youngest'} ${p[5]==='girls'?'girl':'player'}`;
+    return capital(ps.map((p,j)=>j&&w(p)===w(ps[0])?goalOf(p):`${w(p)} to reach ${goalOf(p)}`).join(' and '))+`, at ${ps[0][8].toFixed(2)}`};
+  const part=(d,i)=>{
+    const who=new Map(); d.records.forEach(p=>who.set(p[0]+p[1],[...(who.get(p[0]+p[1])||[]),p]));      // a rating and a world rank record of one player: one entry
+    const recs=[...who.values()].map(ps=>li(i,ps[0],reached(ps)));
+    const open=new Set(d.climbs.open.map(p=>p[0]));
+    return box('Age records',recs)
+      +box('Biggest climbs on the prodigy list',d.climbs.open.map(p=>li(i,p,both(p))))
+      +box('Biggest climbs on the girls list',d.climbs.girls.filter(p=>!open.has(p[0])).map(p=>li(i,p,both(p))))
+      +box("New in the world's top",d.first.map(p=>li(i,p,`No. ${nf(p[5])} in the world, first time in the top ${nf(p[6])}`)))
+      +box('Most rating points gained',d.gains.map(p=>li(i,p,`${p[6]-p[5]} points, from ${p[5]} to ${p[6]}`)))
+      +box('New on the prodigy list',d.fresh.map(p=>li(i,p,`Starts at ${p[5]}, ${nth(p[6])} place by rating`)));
+  };
+  const wide=matchMedia('(min-width:861px)').matches;
+  const cols=D.map((d,i)=>d?`<details${wide||KINDS[i][0]===LIVE_KIND?' open':''}><summary>${KINDS[i][1]}</summary>${part(d,i)}</details>`:'').join('');
+  const and=a=>a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:a.join('');
+  let titles='', also='';
+  if(D[0]){
+    const T=D[0].titles, tl=T.named.map(p=>li(0,p,`New ${FULLT[p[3]]}`)), oth=T.more.map(([t,n])=>`${n} ${t}`);
+    if(T.rest||oth.length) tl.push(`<li>${T.rest?`${T.rest} more IM, WGM and WIM titles${oth.length?', and ':''}`:'Also '}${and(oth)}${T.rest?'':' titles'}</li>`);
+    titles=tl.length?`<section${tl.length>4?' class="two"':''}>${box('New titles',tl,'h3')}</section>`:'';
+  }
+  const gone=new Map(); D.forEach((d,i)=>d&&d.left.forEach(p=>{const k=p[2]+p[1];if(!gone.has(k))gone.set(k,[i,p,[]]);gone.get(k)[2].push(`${nth(p[5])} in ${KINDS[i][1].toLowerCase()}`)}));
+  if(gone.size) also=`<section>${box('No longer juniors',[...gone.values()].slice(0,5).map(([i,p,w])=>li(i,p,`Turned 18, was ${and(w)}`,18)),'h3')}</section>`;
+  const old=new Date(Date.UTC(+key.slice(0,4),+key.slice(5)-2,1)).toISOString().slice(0,10);
+  return `<div class="newscols">${cols}</div>${titles||also?`<div class="newscols also">${titles}${also}</div>`:''}<p class="foot">The ${fmtMonth(key+'-01')} lists compared with ${fmtMonth(old)}, all countries. Climbs show the place on this site's two lists: juniors ranked by rating, and by place in the world. Points gained: juniors now rated 2200 or more. Rapid and blitz records go back to 2012 by rating and 2013 by world rank.</p>`;
 }
 async function newsShow(){
-  if(!NEWS){NEWS=fetch('data/news.json').then(r=>r.ok?r.json():{}).catch(()=>({}))}
-  const all=await NEWS, key=cur.date.slice(0,7), d=all[key], box=$('#news');
-  box.hidden=!d||!d.head; if(box.hidden){newsKey='';return}
+  if(!NEWS){const root=tabUrl(0).pathname; NEWS=Promise.all(KINDS.map((k,i)=>fetch(root+(i?k[0]+'/':'')+'data/news.json').then(r=>r.ok?r.json():{}).catch(()=>({}))))}
+  const all=await NEWS, key=cur.date.slice(0,7), D=all.map(a=>a[key]), box=$('#news');
+  let at=-1; D.forEach((d,i)=>{if(d&&d.head&&(at<0||d.head.s>D[at].head.s+(at?0:10)))at=i});      // the biggest news of the three, classical before the others
+  box.hidden=at<0; if(box.hidden){newsKey='';return}
   const unread=key===latest.date.slice(0,7)&&newsSeen()!==key;
-  $('#newsBtn').innerHTML=`<b>${unread?'<span class="mark" role="img" aria-label="Not read yet"></span>':''}New in ${MONTHS[+key.slice(5)-1]}</b><span class="say">${esc(newsSay(d.head))}</span><span class="more">${newsOpen?'Close':'See all changes'}</span>`;
+  $('#newsBtn').innerHTML=`<b>${unread?'<span class="mark" role="img" aria-label="Not read yet"></span>':''}New in ${MONTHS[+key.slice(5)-1]}</b><span class="say">${esc(newsSay(D[at].head,at))}</span><span class="more">${newsOpen?'Close':'See all changes'}</span>`;
   $('#newsBtn').setAttribute('aria-expanded',newsOpen); $('#newsPanel').hidden=!newsOpen;
-  if(newsOpen&&newsKey!==key){$('#newsPanel').innerHTML=newsPanel(d,key);newsKey=key}
+  if(newsOpen&&newsKey!==key){$('#newsPanel').innerHTML=newsPanel(D,key);newsKey=key}
 }
 function newsToggle(open){
   newsOpen=open; if(open&&cur.date===latest.date) newsSeen(cur.date.slice(0,7));
