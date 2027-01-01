@@ -74,22 +74,14 @@ a{color:inherit}
 .newsbtn:hover .more{text-decoration:underline;text-underline-offset:3px}
 .newspanel{padding:6px 0 20px}
 .newscols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}
-.newscols.also{border-top:1px solid var(--rule);margin-top:22px;padding-top:4px}
-.newscols h3,.newscols summary{font-size:19px;font-weight:700;letter-spacing:-.015em;margin:0;padding:10px 0 6px;border-bottom:1px solid var(--ink)}
-.newscols summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline}.newscols summary::-webkit-details-marker{display:none}
-.newscols summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.newscols summary::after{content:'Show';font-size:14px;font-weight:600;letter-spacing:0;color:var(--blue)}.newscols details[open]>summary::after{content:'Hide'}
-@media (min-width:861px){.newscols summary{cursor:default;pointer-events:none}.newscols summary::after{content:none!important}}
+.newscols h3{font-size:19px;font-weight:700;letter-spacing:-.015em;margin:0;padding:10px 0 6px;border-bottom:1px solid var(--ink)}
 @media (max-width:860px){.newscols{grid-template-columns:minmax(0,1fr)}}
-.newscols h4{font-size:14px;font-weight:700;margin:14px 0 2px}
 .newscols ul{list-style:none;margin:0;padding:0}
 .newscols li{padding:6px 0;border-bottom:1px solid var(--rule);font-size:14px;line-height:1.4;color:var(--muted)}
 .newscols li .flag{margin-right:8px;vertical-align:-2px}
 .newscols li a,.newscols li b{color:var(--ink);font-weight:600;font-size:15px;text-decoration:none}.newscols li a:hover{text-decoration:underline;text-underline-offset:3px}
 .newscols li div{padding-left:29px}
 .newscols li .fidebadge{display:inline-block;width:29px;margin:0}
-.newscols .two{grid-column:span 2}.newscols .two ul{columns:2;column-gap:40px}.newscols .two li{break-inside:avoid}
-@media (max-width:860px){.newscols .two{grid-column:auto}.newscols .two ul{columns:1}}
 .newspanel .foot{margin:18px 0 0;max-width:80ch;font-size:13px;color:var(--muted)}
 
 /* the record line */
@@ -744,35 +736,19 @@ function newsSay(h,i){
 }
 function newsPanel(D,key){
   const link=(i,p)=>!p[0]?`<b>${esc(p[1])}</b>`:KINDS[i][0]===LIVE_KIND?plink(p[0],p[1]):`<a href="${esc(tabUrl(i).href.split('#')[0])}#player=${p[0]}">${esc(p[1])}</a>`;
-  const li=(i,p,t,a)=>`<li>${flag(p[2])}${link(i,p)}, ${a||Math.floor(p[4])}<div>${t}</div></li>`;
-  const box=(h,rows,tag='h4')=>rows.length?`<${tag}>${h}</${tag}><ul>${rows.join('')}</ul>`:'';
-  const both=p=>[p[5]&&`Rating: ${nth(p[5][0])} to ${nth(p[5][1])}`,p[6]&&`World: ${nth(p[6][0])} to ${nth(p[6][1])}`].filter(Boolean).join('. ');
-  const reached=ps=>{const w=p=>`${p[7]===1?'youngest':nth(p[7])+' youngest'} ${p[5]==='girls'?'girl':'player'}`;
-    return capital(ps.map((p,j)=>j&&w(p)===w(ps[0])?goalOf(p):`${w(p)} to reach ${goalOf(p)}`).join(' and '))+`, at ${ps[0][8].toFixed(2)}`};
-  const part=(d,i)=>{
-    const who=new Map(); d.records.forEach(p=>who.set(p[0]+p[1],[...(who.get(p[0]+p[1])||[]),p]));      // a rating and a world rank record of one player: one entry
-    const recs=[...who.values()].map(ps=>li(i,ps[0],reached(ps)));
-    const open=new Set(d.climbs.open.map(p=>p[0]));
-    return box('Age records',recs)
-      +box('Biggest climbs on the prodigy list',d.climbs.open.map(p=>li(i,p,both(p))))
-      +box('Biggest climbs on the girls list',d.climbs.girls.filter(p=>!open.has(p[0])).map(p=>li(i,p,both(p))))
-      +box("New in the world's top",d.first.map(p=>li(i,p,`No. ${nf(p[5])} in the world, first time in the top ${nf(p[6])}`)))
-      +box('Most rating points gained',d.gains.map(p=>li(i,p,`${p[6]-p[5]} points, from ${p[5]} to ${p[6]}`)))
-      +box('New on the prodigy list',d.fresh.map(p=>li(i,p,`Starts at ${p[5]}, ${nth(p[6])} place by rating`)));
-  };
-  const wide=matchMedia('(min-width:861px)').matches;
-  const cols=D.map((d,i)=>d?`<details${wide||KINDS[i][0]===LIVE_KIND?' open':''}><summary>${KINDS[i][1]}</summary>${part(d,i)}</details>`:'').join('');
-  const and=a=>a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:a.join('');
-  let titles='', also='';
-  if(D[0]){
-    const T=D[0].titles, tl=T.named.map(p=>li(0,p,`New ${FULLT[p[3]]}`)), oth=T.more.map(([t,n])=>`${n} ${t}`);
-    if(T.rest||oth.length) tl.push(`<li>${T.rest?`${T.rest} more IM, WGM and WIM titles${oth.length?', and ':''}`:'Also '}${and(oth)}${T.rest?'':' titles'}</li>`);
-    titles=tl.length?`<section${tl.length>4?' class="two"':''}>${box('New titles',tl,'h3')}</section>`:'';
-  }
-  const gone=new Map(); D.forEach((d,i)=>d&&d.left.forEach(p=>{const k=p[2]+p[1];if(!gone.has(k))gone.set(k,[i,p,[]]);gone.get(k)[2].push(`${nth(p[5])} in ${KINDS[i][1].toLowerCase()}`)}));
-  if(gone.size) also=`<section>${box('No longer juniors',[...gone.values()].slice(0,5).map(([i,p,w])=>li(i,p,`Turned 18, was ${and(w)}`,18)),'h3')}</section>`;
-  const old=new Date(Date.UTC(+key.slice(0,4),+key.slice(5)-2,1)).toISOString().slice(0,10);
-  return `<div class="newscols">${cols}</div>${titles||also?`<div class="newscols also">${titles}${also}</div>`:''}<p class="foot">The ${fmtMonth(key+'-01')} lists compared with ${fmtMonth(old)}, all countries. Climbs show the place on this site's two lists: juniors ranked by rating, and by place in the world. Points gained: juniors now rated 2200 or more. Rapid and blitz records go back to 2012 by rating and 2013 by world rank.</p>`;
+  const li=(i,p,t)=>`<li>${flag(p[2])}${link(i,p)}, ${Math.floor(p[4])}<div>${t}</div></li>`;
+  const inn=i=>KINDS[i][2]||' in classical', all=f=>D.flatMap((d,i)=>d?f(d).map(p=>[i,p]):[]);
+  const reached=(i,ps)=>{const w=p=>`${p[7]===1?'youngest':nth(p[7])+' youngest'} ${p[5]==='girls'?'girl':'player'}`;
+    return capital(ps.map((p,j)=>j&&w(p)===w(ps[0])?goalOf(p):`${w(p)} to reach ${goalOf(p)}`).join(' and '))+`${inn(i)}, at ${ps[0][8].toFixed(2)}`};
+  const who=new Map(); all(d=>d.records).forEach(([i,p])=>{const k=i+p[0]+p[1];if(!who.has(k))who.set(k,[i,[]]);who.get(k)[1].push(p)});      // a rating and a world rank record of one player: one entry
+  const best=ps=>Math.min(...ps.map(p=>p[7])), girl=ps=>ps[0][5]==='girls'?1:0;
+  const parts=[
+    ['Age records',[...who.values()].sort(([i,a],[j,b])=>best(a)-best(b)||girl(a)-girl(b)||i-j).map(([i,ps])=>li(i,ps[0],reached(i,ps.filter(p=>p[7]===best(ps)))))],
+    ["New in the world's top",all(d=>d.first.filter(p=>p[6]<=200&&p[4]<18)).sort(([i,a],[j,b])=>a[6]-b[6]||i-j||a[5]-b[5]).map(([i,p])=>li(i,p,`No. ${nf(p[5])}${inn(i)}, first time in the top ${nf(p[6])}`))],
+    ['New titles',D[0]?D[0].titles.named.filter(p=>p[3]!=='WIM').map(p=>li(0,p,capital(FULLT[p[3]]))):[]],
+    ['Biggest climbs',all(d=>d.climbs.open.filter(p=>p[5]).slice(0,1)).map(([i,p])=>li(i,p,`From ${nth(p[5][0])} to ${nth(p[5][1])} on the prodigy list${inn(i)}`))],      // only when one of the others is empty
+  ].filter(x=>x[1].length).slice(0,3);
+  return `<div class="newscols">${parts.map(([h,rows])=>`<section><h3>${h}</h3><ul>${rows.slice(0,3).join('')}</ul></section>`).join('')}</div><p class="foot">The biggest news from the classical, rapid and blitz lists. Rapid and blitz records go back to 2012 by rating and 2013 by world rank.</p>`;
 }
 async function newsShow(){
   if(!NEWS){const root=tabUrl(0).pathname; NEWS=Promise.all(KINDS.map((k,i)=>fetch(root+(i?k[0]+'/':'')+'data/news.json').then(r=>r.ok?r.json():{}).catch(()=>({}))))}
@@ -780,7 +756,7 @@ async function newsShow(){
   let at=-1; D.forEach((d,i)=>{if(d&&d.head&&(at<0||d.head.s>D[at].head.s+(at?0:10)))at=i});      // the biggest news of the three, classical before the others
   box.hidden=at<0; if(box.hidden){newsKey='';return}
   const unread=key===latest.date.slice(0,7)&&newsSeen()!==key;
-  $('#newsBtn').innerHTML=`<b>${unread?'<span class="mark" role="img" aria-label="Not read yet"></span>':''}New in ${MONTHS[+key.slice(5)-1]}</b><span class="say">${esc(newsSay(D[at].head,at))}</span><span class="more">${newsOpen?'Close':'See all changes'}</span>`;
+  $('#newsBtn').innerHTML=`<b>${unread?'<span class="mark" role="img" aria-label="Not read yet"></span>':''}New in ${MONTHS[+key.slice(5)-1]}</b><span class="say">${esc(newsSay(D[at].head,at))}</span><span class="more">${newsOpen?'Close':'Read more'}</span>`;
   $('#newsBtn').setAttribute('aria-expanded',newsOpen); $('#newsPanel').hidden=!newsOpen;
   if(newsOpen&&newsKey!==key){$('#newsPanel').innerHTML=newsPanel(D,key);newsKey=key}
 }
