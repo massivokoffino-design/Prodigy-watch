@@ -218,8 +218,9 @@ def main(cmd: str):
     if cmd == "counts":
         # run.py counts standard|rapid|blitz <minutes>: what is kept from the full lists
         fide.KIND = sys.argv[2]
-        if fide.KIND == "standard":        # classical counts come with the monthly build
+        if fide.KIND == "standard":
             extras.refresh(DATA)
+            world.refresh(DATA)
         else:
             world.fill(DATA, float(sys.argv[3]) if len(sys.argv) > 3 else 10)
         fide.KIND = "standard"
