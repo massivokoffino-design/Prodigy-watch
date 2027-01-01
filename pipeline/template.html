@@ -62,6 +62,28 @@ a{color:inherit}
 .method button.on{color:var(--ink);font-weight:700;border-bottom-color:var(--ink)}
 .lede{max-width:62ch;font-size:18px;line-height:1.5;margin:18px 0 0}
 
+/* what changed with the newest list */
+.news{margin-top:22px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.news[hidden],.newspanel[hidden],.news .mark[hidden]{display:none}
+.newsbtn{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;padding:11px 0;font-size:15px}
+.newsbtn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.newsbtn b{font-weight:700}
+.newsbtn .mark{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--record);margin-right:8px;vertical-align:1px}
+.newsbtn .say{flex:1 1 300px}
+.newsbtn .more{color:var(--blue);font-weight:600;white-space:nowrap}
+.newsbtn:hover .more{text-decoration:underline;text-underline-offset:3px}
+.newspanel{padding:6px 0 20px}
+.newsgrid{columns:3 280px;column-gap:40px}
+.newsgrid section{break-inside:avoid;padding-bottom:20px}
+.newsgrid h3{font-size:16px;font-weight:700;margin:0 0 4px;padding-bottom:5px;border-bottom:1px solid var(--ink)}
+.newsgrid ul{list-style:none;margin:0;padding:0}
+.newsgrid li{padding:7px 0;border-bottom:1px solid var(--rule);font-size:14px;line-height:1.4;color:var(--muted)}
+.newsgrid li .flag{margin-right:8px;vertical-align:-2px}
+.newsgrid li a{color:var(--ink);font-weight:600;font-size:15px;text-decoration:none}.newsgrid li a:hover{text-decoration:underline;text-underline-offset:3px}
+.newsgrid li b{color:var(--ink);font-weight:600;font-size:15px}
+.newsgrid li div{padding-left:29px}
+.newspanel .foot{margin:0;font-size:13px;color:var(--muted)}
+
 /* the record line */
 .hero{margin:34px 0 8px;display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:32px}
 .hero .plot{position:relative;height:390px}
@@ -249,6 +271,10 @@ footer a{color:var(--muted)}
   <a href="__TC_BLITZ__" __CUR_BLITZ__>Blitz</a>
   <a class="gmw" href="__TC_CLASSICAL__gm-watch/">GM Watch</a>
 </nav>
+<div class="news" id="news" hidden>
+  <button class="newsbtn" id="newsBtn" aria-expanded="false" aria-controls="newsPanel"></button>
+  <div class="newspanel" id="newsPanel" hidden></div>
+</div>
 <div class="views">
   <div class="viewby" id="viewBy" role="group" aria-label="Rank players by" __WORLD_HIDDEN__><span>Rank players by</span><button data-v="rating" class="on" aria-pressed="true">Rating</button><button data-v="world" aria-pressed="false">World rank</button></div>
   <div class="natby" id="natBy" hidden><label for="nat">Country</label><select id="nat"><option value="">All countries</option></select></div>
@@ -692,7 +718,52 @@ const placesCell=r=>{if(!r.live) return `${nf(r.world)}<div class="sub">rating $
   const d=(r.was??r.world)-r.world;
   return `${nf(r.world)}<span class="ld ${d>=0?'up':'down'}" title="${d===0?'Same place':nf(Math.abs(d))+(d>0?' places up':' places down')} since the monthly list, from ${r.games} game${r.games===1?'':'s'}">${d===0?'±0':(d>0?'▲ ':'▼ ')+nf(Math.abs(d))}</span>${glassBtn(r)}<div class="sub">rating ${r.rating.toFixed(1)}</div>`};
 const valCell=r=>(isWorld()?placesCell(r):ratingCell(r))+(r.days?`<div class="sub">games ${daySpan(r.days)}</div>`:'');
+// What changed with each monthly list (pipeline/news.py): one line above the page, the rest on request
+let NEWS=null, newsKey='', newsOpen=false;
+const TCNAME={standard:'',rapid:' in rapid',blitz:' in blitz'}[LIVE_KIND]||'', FULLT={GM:'grandmaster',IM:'international master',WGM:'woman grandmaster',WIM:'woman international master'};
+const nth=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th');
+const newsSeen=k=>{try{if(k) localStorage.setItem('news-'+LIVE_KIND,k);return localStorage.getItem('news-'+LIVE_KIND)}catch(e){return k||''}};
+const newsRecord=p=>`${p[7]===1?'youngest':nth(p[7])+' youngest'} ${p[5]==='girls'?'girl':'player'} on record to reach ${p[6]}${TCNAME}, at ${p[8].toFixed(2)}`;
+function newsSay(h){
+  const p=h.p, n=p[1], a=Math.floor(p[4]);
+  if(h.kind==='record') return `${n} is the ${newsRecord(p)}.`;
+  if(h.kind==='climb') return `${n}, age ${a}, climbs from ${nth(p[5])} to ${nth(p[6])} on the ${h.girls?'girls':'prodigy'} list.`;
+  if(h.kind==='title') return `${n} is now a ${FULLT[p[3]]}, at age ${a}.`;
+  return `${n}, age ${a}, gains ${p[6]-p[5]} points.`;
+}
+function newsPanel(d,key){
+  const li=(p,t,a)=>`<li>${flag(p[2])}${p[0]?plink(p[0],p[1]):`<b>${esc(p[1])}</b>`}, ${a||Math.floor(p[4])}<div>${t}</div></li>`;
+  const box=(h,rows)=>rows.length?`<section><h3>${h}</h3><ul>${rows.join('')}</ul></section>`:'';
+  const moved=(p,g)=>li(p,`From ${nth(p[5])} to ${nth(p[6])} place${g?' among the girls':''}`), fresh=(p,g)=>li(p,`Starts at ${p[5]}, ${nth(p[6])} place${g?' among the girls':''}`);
+  const T=d.titles, and=a=>a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:a.join('');
+  const tl=T.named.map(p=>li(p,`New ${FULLT[p[3]]}`)), oth=T.more.map(([t,n])=>`${n} ${t}`);
+  if(T.rest||oth.length) tl.push(`<li>${T.rest?`${T.rest} more IM, WGM and WIM titles${oth.length?', and ':''}`:'Also '}${and(oth)}${T.rest?'':' titles'}</li>`);
+  const old=new Date(Date.UTC(+key.slice(0,4),+key.slice(5)-2,1)).toISOString().slice(0,10), names=new Set(d.climbs.open.map(p=>p[0])), nf0=new Set(d.fresh.open.map(p=>p[0]));
+  return `<div class="newsgrid">`+box('Age records',d.records.map(p=>{const t=newsRecord(p);return li(p,t[0].toUpperCase()+t.slice(1))}))
+    +box('Biggest climbs',[...d.climbs.open.map(p=>moved(p)),...d.climbs.girls.filter(p=>!names.has(p[0])).map(p=>moved(p,1))])
+    +box('Most rating points gained',d.gains.map(p=>li(p,`${p[6]-p[5]} points, from ${p[5]} to ${p[6]}`)))
+    +box('New titles',tl)
+    +box('New on the list',[...d.fresh.open.map(p=>fresh(p)),...d.fresh.girls.filter(p=>!nf0.has(p[0])).map(p=>fresh(p,1))])
+    +box('No longer juniors',d.left.map(p=>li(p,`Turned 18, was in ${nth(p[5])} place`,18)))
+    +`</div><p class="foot">The ${fmtMonth(key+'-01')} list compared with ${fmtMonth(old)}. Places are the rank by rating among all countries. Points gained: juniors now rated 2200 or more.</p>`;
+}
+async function newsShow(){
+  if(!NEWS){NEWS=fetch('data/news.json').then(r=>r.ok?r.json():{}).catch(()=>({}))}
+  const all=await NEWS, key=cur.date.slice(0,7), d=all[key], box=$('#news');
+  box.hidden=!d||!d.head; if(box.hidden){newsKey='';return}
+  const unread=key===latest.date.slice(0,7)&&newsSeen()!==key;
+  $('#newsBtn').innerHTML=`<b>${unread?'<span class="mark" role="img" aria-label="Not read yet"></span>':''}New in ${MONTHS[+key.slice(5)-1]}</b><span class="say">${esc(newsSay(d.head))}</span><span class="more">${newsOpen?'Close':'See all changes'}</span>`;
+  $('#newsBtn').setAttribute('aria-expanded',newsOpen); $('#newsPanel').hidden=!newsOpen;
+  if(newsOpen&&newsKey!==key){$('#newsPanel').innerHTML=newsPanel(d,key);newsKey=key}
+}
+function newsToggle(open){
+  newsOpen=open; if(open&&cur.date===latest.date) newsSeen(cur.date.slice(0,7));
+  if(list==='open'||list==='girls') history.replaceState(history.state,'',open?'#news':list==='girls'?'#girls':HOME+viewQ);
+  return newsShow();
+}
+$('#newsBtn').onclick=()=>newsToggle(!newsOpen);
 function render(){
+  newsShow();
   if(isWorld()!==!!cur.world||(cur.nat||'')!==nat) return;          // the other view's table is still loading
   const q=foldText($('#q').value.trim()), words=q.split(/\s+/);
   const fits=r=>{if(!q)return true;const t=foldText(r.name+' '+r.fed+' '+countryName(r.fed));return words.every(w=>t.includes(w))};
@@ -1208,6 +1279,7 @@ async function route(){const h=location.hash;
  else if(!h&&window.OWN_PLAYER&&location.pathname.includes('/players/')) { await openPlayer(window.OWN_PLAYER,false); return; }
  else if(h.startsWith('#records')) { setView('records'); }
  else if(h.startsWith('#age=')) { setView('ages'); }
+ else if(h==='#news') { if(list!=='open'&&list!=='girls') setView('open'); if(!newsOpen) newsToggle(true); }
  else if(h==='#girls') { if(list!=='girls') setView('girls'); }
  else if(list!=='open') setView('open');}
 window.addEventListener('popstate',async e=>{

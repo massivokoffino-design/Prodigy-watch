@@ -12,7 +12,7 @@
 import sys
 from pathlib import Path
 
-from pipeline import allplayers, build, countries, exact, extras, fide, forecast, gmwatch, live, olimpbase, playerpages, site, titles, wikidata, world, young
+from pipeline import allplayers, build, countries, exact, extras, fide, forecast, gmwatch, live, news, olimpbase, playerpages, site, titles, wikidata, world, young
 
 from pipeline.parts import Parts
 
@@ -85,6 +85,15 @@ def build_site(full=False):
         except Exception as e:
             print("players skipped:", kind, e)
 
+    def monthly_news(kind, db, fingerprint, out):
+        """What changed with each list, shown above the tables. Never stops the site."""
+        try:
+            if parts.stale(f"news {kind}", Parts.of(fingerprint, ROOT / "pipeline" / "news.py"), out / "news.json"):
+                news.export(db(), out, titles=kind == "standard")
+                parts.done(f"news {kind}")
+        except Exception as e:
+            print("news skipped:", kind, e)
+
     # Rapid and blitz (FIDE lists since Sep 2012).
     for kind in ("rapid", "blitz"):
         fide.KIND = kind
@@ -125,6 +134,7 @@ def build_site(full=False):
                     (out[0] / "world" / "index.json").write_text("[]")
                 parts.done(f"world rank {kind}")
             single_country(kind, fw, out, wd)
+            monthly_news(kind, kind_db, fp, out[0])
         finally:
             fide.KIND = "standard"
     try:
@@ -152,6 +162,8 @@ def build_site(full=False):
         print("world rank skipped:", e)
 
     single_country("standard", Parts.of(tables, ROOT / "pipeline" / "world.py", DATA / "world_counts.npz"), [cc / "data", SITE / "data"], DATA)
+
+    monthly_news("standard", database, tables, SITE / "data")
 
     # Experimental forecasts (GitHub Pages only) and what is worked out with the
     # same model: the chances in "Who could beat it". Never let them stop the site.
