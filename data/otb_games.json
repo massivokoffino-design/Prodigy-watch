@@ -3687,9 +3687,102 @@
 },
 "2026-11": {
 "asked": [
+"33408947",
 "9214512"
 ],
 "games": {
+"33408947": [
+[
+"2026-11-02",
+"Alexakis, Dimitris",
+2536,
+0.5,
+"1st Chola Chess Open International Grandmasters Chess Tournament 2026",
+"4.17",
+2335
+],
+[
+"2026-11-04",
+"Ganguly, Surya Shekhar",
+2562,
+0.5,
+"1st Chola Chess Open International Grandmasters Chess Tournament 2026",
+"6.11",
+2296
+],
+[
+"2026-11-04",
+"Pantsulaia, Levan",
+2498,
+0.0,
+"1st Chola Chess Open International Grandmasters Chess Tournament 2026",
+"7.14",
+2296
+],
+[
+"2026-11-27",
+"Sumets, Andrey",
+2493,
+1.0,
+"Funchal Chess Open 2026",
+"1.11",
+2296
+],
+[
+"2026-11-28",
+"Levin, Guy",
+2480,
+0.5,
+"Funchal Chess Open 2026",
+"2.9",
+2296
+],
+[
+"2026-11-28",
+"Larkin, Vladyslav",
+2491,
+0.5,
+"Funchal Chess Open 2026",
+"3.9",
+2296
+],
+[
+"2026-11-28",
+"Panda Sambit",
+2365,
+1.0,
+"Funchal Chess Open 2026",
+"4.14",
+2296
+],
+[
+"2026-11-29",
+"Kazakouski, Valery",
+2555,
+1.0,
+"Funchal Chess Open 2026",
+"5.5",
+2296
+],
+[
+"2026-11-29",
+"Bogdanov, Egor",
+2508,
+0.5,
+"Funchal Chess Open 2026",
+"6.2",
+2296
+],
+[
+"2026-11-30",
+"Socko, Bartosz",
+2557,
+0.5,
+"Funchal Chess Open 2026",
+"7.2",
+2296
+]
+],
 "9214512": [
 [
 "2026-11-01",
@@ -3780,6 +3873,150 @@
 "European Youth Chess Championship 2026 | O12",
 "9.4",
 2357
+]
+]
+}
+},
+"2026-12": {
+"asked": [
+"33408947"
+],
+"games": {
+"33408947": [
+[
+"2026-11-30",
+"Demchenko, Anton",
+2571,
+0.0,
+"Funchal Chess Open 2026",
+"8.2",
+2322
+],
+[
+"2026-12-01",
+"Sousa, Andre Ventura",
+2433,
+0.5,
+"Funchal Chess Open 2026",
+"9.6",
+2322
+],
+[
+"2026-12-14",
+"Mamyrov, Beybarys",
+2307,
+0.5,
+"II. FORINTOS GYŐZŐ MEMORIAL TOURNAMENT | GM-B",
+"1.2",
+2322
+],
+[
+"2026-12-15",
+"Aveskulov, Valeriy",
+2459,
+1.0,
+"II. FORINTOS GYŐZŐ MEMORIAL TOURNAMENT | GM-B",
+"2.4",
+2322
+],
+[
+"2026-12-16",
+"Orujov, Farid",
+2366,
+1.0,
+"II. FORINTOS GYŐZŐ MEMORIAL TOURNAMENT | GM-B",
+"3.3",
+2322
+],
+[
+"2026-12-17",
+"Geher, Koppany",
+2347,
+0.5,
+"II. FORINTOS GYŐZŐ MEMORIAL TOURNAMENT | GM-B",
+"4.3",
+2322
+],
+[
+"2026-12-18",
+"Pasztor, Balazs",
+2408,
+0.5,
+"II. FORINTOS GYŐZŐ MEMORIAL TOURNAMENT | GM-B",
+"5.4",
+2322
+],
+[
+"2026-12-19",
+"Plat, Vojtech",
+2501,
+1.0,
+"II. FORINTOS GYŐZŐ MEMORIAL TOURNAMENT | GM-B",
+"6.2",
+2322
+],
+[
+"2026-12-20",
+"Pasti, Aron",
+2438,
+1.0,
+"II. FORINTOS GYŐZŐ MEMORIAL TOURNAMENT | GM-B",
+"7.5",
+2322
+],
+[
+"2026-12-05",
+"Kovalev, Andrei",
+2394,
+1.0,
+"II. FORINTOS GYŐZŐ MEMORIAL TOURNAMENT | GM-B",
+"8.1",
+2322
+],
+[
+"2026-12-22",
+"Noy, Eyal",
+2385,
+0.0,
+"II. FORINTOS GYŐZŐ MEMORIAL TOURNAMENT | GM-B",
+"9.5",
+2322
+],
+[
+"2026-12-28",
+"Ermitsch, Magnus",
+2443,
+0.5,
+"54th Rilton Cup | Rilton Cup",
+"2.20",
+2322
+],
+[
+"2026-12-29",
+"Baenziger, Fabian",
+2445,
+0.5,
+"54th Rilton Cup | Rilton Cup",
+"3.20",
+2322
+],
+[
+"2026-12-30",
+"Colbow, Collin",
+2427,
+1.0,
+"54th Rilton Cup | Rilton Cup",
+"4.22",
+2322
+],
+[
+"2026-12-31",
+"Sivuk, Vitaly",
+2464,
+0.0,
+"54th Rilton Cup | Rilton Cup",
+"5.12",
+2322
 ]
 ]
 }
