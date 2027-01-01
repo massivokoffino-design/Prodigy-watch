@@ -1,0 +1,64 @@
+name: Look for the new FIDE list
+
+# The first days of the month, every hour: is the new list out? Some of GitHub's
+# machines never get an answer from FIDE, so if this one does not, two others try.
+# The list is saved by the machine that got it, and then the site is built.
+# Once the month's three lists are here, each run ends after a few seconds.
+on:
+  schedule:
+    - cron: "11 * 1-6 * *"
+  workflow_dispatch:
+    inputs:
+      attempt:
+        description: "Machines tried so far (set by the workflow itself)"
+        default: "0"
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Is this month's list missing, and does FIDE answer?
+        id: look
+        run: |
+          m=$(date -u +%Y-%m); missing=""
+          for d in lists lists_rapid lists_blitz; do [ -f "data/$d/$m.csv.gz" ] || missing="$missing $d"; done
+          if [ -z "$missing" ]; then echo "All three lists for $m are here"; exit 0; fi
+          echo "Missing for $m:$missing"
+          mon=$(LC_ALL=C date -u +%b%y | tr 'A-Z' 'a-z')
+          for i in 1 2; do
+            code=$(curl -sIm 25 -o /dev/null -w '%{http_code}' "https://ratings.fide.com/download/standard_${mon}frl_xml.zip" || true)
+            echo "FIDE answers: $code"
+            if [ "$code" != "000" ]; then break; fi
+          done
+          if [ "$code" = "000" ]; then echo "other=true" >> "$GITHUB_OUTPUT";
+          elif [ "$code" = "200" ]; then echo "get=true" >> "$GITHUB_OUTPUT";
+          else echo "Not published yet"; fi
+      - name: Try another machine
+        if: steps.look.outputs.other == 'true' && fromJSON(inputs.attempt || '0') < 2
+        run: gh workflow run newlist.yml --ref main -f attempt=$(( ${{ inputs.attempt || '0' }} + 1 ))
+      - uses: actions/setup-python@v6
+        if: steps.look.outputs.get == 'true'
+        with:
+          python-version: "3.12"
+      - name: Download and save
+        if: steps.look.outputs.get == 'true'
+        run: |
+          pip install -q pyarrow numpy pillow lightgbm scikit-learn
+          python -u run.py sync
+          git config user.name "prodigy-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
+          git commit -qm "New FIDE lists $(date -u +%Y-%m)"
+          for i in 1 2 3 4; do git pull -q --rebase -X theirs && git push -q && ok=1 && break; sleep 7; done
+          [ "${ok:-}" = "1" ]
+          gh workflow run monthly.yml --ref main
+          gh workflow run counts.yml --ref main
